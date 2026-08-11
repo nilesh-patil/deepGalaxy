@@ -1,9 +1,3 @@
-# uncompyle6 version 2.12.0
-# Python bytecode 2.7 (62211)
-# Decompiled from: Python 3.6.2 |Anaconda custom (64-bit)| (default, Sep 30 2017, 18:42:57)
-# [GCC 7.2.0]
-# Embedded file name: deepGalaxy/generator.py
-# Compiled at: 2017-09-29 00:06:29
 import cv2
 import numpy as np
 from gc import collect
@@ -22,7 +16,13 @@ def image_generator(input_paths, full_output, batch_size=25, output_dims=2, img_
         batch_labels = []
 
         for current_file in batch_files:
-            current_image, current_labels = custom_processing(img_path=current_file, img_size=input_size, image_output=full_output, rotation_range=rotation_range, spread=spread, flip=flip, crop=crop, rotate=rotate)
+            current_image, current_labels = custom_processing(img_path=current_file, img_size=input_size,
+                                                              image_output=full_output,
+                                                              rotation_range=rotation_range,
+                                                              spread=spread,
+                                                              flip=flip,
+                                                              crop=crop, 
+                                                              rotate=rotate)
             batch_images.append(current_image)
             batch_labels.append(current_labels)
 
@@ -35,4 +35,3 @@ def image_generator(input_paths, full_output, batch_size=25, output_dims=2, img_
         batch_x, batch_y = batch_images, batch_labels
 
         yield ( batch_x, batch_y )
-# okay decompiling generator.pyc
