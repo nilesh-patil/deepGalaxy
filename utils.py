@@ -9,6 +9,7 @@ import keras.backend as K
 from keras.models import Model
 from keras.layers.core import Lambda
 from keras.layers import Input, Dense
+from keras.regularizers import l2
 from keras.optimizers import Adagrad, Adam
 from keras.layers import BatchNormalization, Conv2D, Activation, MaxPool2D, Dropout
 
@@ -59,12 +60,18 @@ def Dropout_custom(x, dropout_rate=0.5):
 
     return(x)
 
-def conv_block(x,n_filter,kernel_size=(2,2),pool_size=(2,2),dropout=0.5,n_blocks=2):
+def conv_block(x,n_filter,kernel_size=(2,2),pool_size=(2,2),dropout=0.5, n_conv=2, regulizer_parameter=1e-5):
 
     x = BatchNormalization()(x)
 
-    for i in range(n_blocks):
-        x = Conv2D(filters = n_filter, kernel_size=kernel_size, padding='same')(x)
+    for i in range(n_conv):
+        x = Conv2D(filters = n_filter, 
+                   kernel_size=kernel_size, 
+                   padding='same',
+                   kernel_regularizer = l2(regulizer_parameter),
+                   activity_regularizer = l2(regulizer_parameter),
+                   bias_regularizer = l2(regulizer_parameter)
+                  )(x)
     x = Activation('relu')(x)
     x = MaxPool2D(pool_size = pool_size)(x)
     x = Lambda(lambda x: K.dropout(x,level=dropout))(x)
