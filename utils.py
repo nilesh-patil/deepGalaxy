@@ -19,11 +19,29 @@ def rmse(y_true, y_pred):
 
     return(loss)
 
+def mse_vector(y_true, y_pred):
+
+    error = K.mean(K.square(K.variable(y_true) - K.variable(y_pred)),
+                   axis=0)
+    return(error)
+
 def rmse_vector(y_true, y_pred):
 
     loss = K.sqrt(K.mean(K.square(y_pred - y_true), axis=0))
 
     return(loss)
+
+def msle_vector(y_true, y_pred):
+
+    error = K.mean(K.square(K.log(K.variable(y_true)) - K.log(K.variable(y_pred))),
+                   axis=0)
+    return(error)
+
+def bce_vector(y_true, y_pred):
+
+    error = K.mean(K.binary_crossentropy(y_true,y_pred),
+                   axis=0)
+    return(error)
 
 def predict_batch(model, batch_id, batch_size, test_files, input_size):
     """
@@ -65,8 +83,8 @@ def conv_block(x,n_filter,kernel_size=(2,2),pool_size=(2,2),dropout=0.5, n_conv=
     x = BatchNormalization()(x)
 
     for i in range(n_conv):
-        x = Conv2D(filters = n_filter, 
-                   kernel_size=kernel_size, 
+        x = Conv2D(filters = n_filter,
+                   kernel_size=kernel_size,
                    padding='same',
                    kernel_regularizer = l2(regulizer_parameter),
                    activity_regularizer = l2(regulizer_parameter),
