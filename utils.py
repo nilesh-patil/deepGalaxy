@@ -21,8 +21,8 @@ def rmse(y_true, y_pred):
 
 def mse_vector(y_true, y_pred):
 
-    error = K.mean(K.square(K.variable(y_true) - K.variable(y_pred)),
-                   axis=0)
+    error = K.mean(K.square(y_true - y_pred), axis=0)
+    
     return(error)
 
 def rmse_vector(y_true, y_pred):
@@ -32,18 +32,21 @@ def rmse_vector(y_true, y_pred):
     return(loss)
 
 def msle_vector(y_true, y_pred):
+    
+    first_log = K.log(K.clip(y_pred, K.epsilon(), None) + 1.)
+    second_log = K.log(K.clip(y_true, K.epsilon(), None) + 1.)
+    error =  K.mean(K.square(first_log - second_log), axis=0)
 
-    error = K.mean(K.square(K.log(K.variable(y_true)) - K.log(K.variable(y_pred))),
-                   axis=0)
     return(error)
 
 def bce_vector(y_true, y_pred):
 
-    error = K.mean(K.binary_crossentropy(y_true,y_pred),
-                   axis=0)
+    error = K.mean(K.binary_crossentropy(y_true,y_pred), axis=0)
+    
     return(error)
 
 def predict_batch(model, batch_id, batch_size, test_files, input_size):
+    
     """
     Takes in batch_id, size & test paths to give predictions for predictions on one batch out of the full test files list.
 
@@ -52,6 +55,7 @@ def predict_batch(model, batch_id, batch_size, test_files, input_size):
     test_files = list paths to ALL test files, constant * batch_size
 
     """
+    
     predict_x = []
     predict_ids = []
 
