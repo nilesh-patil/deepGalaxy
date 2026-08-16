@@ -1,11 +1,10 @@
-import cv2
 import numpy as np
-from gc import collect
-import keras.backend as K
-from keras.preprocessing.image import random_rotation, flip_axis
-from data import get_image, get_labels, rescale_image, custom_processing
+from data import custom_processing
 
-def image_generator(input_paths, full_output, batch_size=25, output_dims=2, img_channels=3, rotation_range=45, input_size=(32, 32), spread=125, crop=True, flip=True, rotate=True):
+def image_generator(input_paths, full_output, batch_size=25, output_dims=2,
+                    img_channels=3, rotation_range=45,
+                    input_size=(32, 32), spread=125,
+                    crop=True, flip=True, rotate=True):
 
     img_rows, img_cols = input_size
 
@@ -16,12 +15,13 @@ def image_generator(input_paths, full_output, batch_size=25, output_dims=2, img_
         batch_labels = []
 
         for current_file in batch_files:
-            current_image, current_labels = custom_processing(img_path=current_file, img_size=input_size,
+            current_image, current_labels = custom_processing(img_path=current_file,
+                                                              img_size=input_size,
                                                               image_output=full_output,
                                                               rotation_range=rotation_range,
                                                               spread=spread,
                                                               flip=flip,
-                                                              crop=crop, 
+                                                              crop=crop,
                                                               rotate=rotate)
             batch_images.append(current_image)
             batch_labels.append(current_labels)
@@ -34,4 +34,4 @@ def image_generator(input_paths, full_output, batch_size=25, output_dims=2, img_
 
         batch_x, batch_y = batch_images, batch_labels
 
-        yield ( batch_x, batch_y )
+        yield (batch_x, batch_y)
