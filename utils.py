@@ -82,13 +82,6 @@ def predict_batch(model, batch_id, batch_size, test_files, input_size):
     return(predict_ids, predict_y)
 
 
-def Dropout_custom(x, dropout_rate=0.5):
-
-    x = Lambda(lambda x: K.dropout(x, level=dropout_rate))(x)
-
-    return(x)
-
-
 def conv_block(x, n_filter, kernel_size=(2,2), pool_size=(2,2), dropout=0.5, n_conv=2, regulizer_parameter=1e-5):
 
     x = BatchNormalization()(x)
@@ -101,7 +94,7 @@ def conv_block(x, n_filter, kernel_size=(2,2), pool_size=(2,2), dropout=0.5, n_c
                    activity_regularizer = l2(regulizer_parameter),
                    bias_regularizer = l2(regulizer_parameter)
                   )(x)
-    x = Activation('relu')(x)
+    x = Lambda(lambda x : x*K.sigmoid(x))(x)
     x = MaxPool2D(pool_size = pool_size)(x)
     x = Lambda(lambda x: K.dropout(x,level=dropout))(x)
 

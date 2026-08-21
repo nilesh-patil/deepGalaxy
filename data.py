@@ -60,30 +60,12 @@ def rescale_image(img):
 
     return(img)
 
-def zca_whiten(x):
-
-    """Apply ZCA whitening to the image
-
-    # Arguments
-        x: batch of inputs to be Whitened
-    # Returns
-        Whitened image
-
-    """
-
-    zca_epsilon = 1e-7
-    flat_x = x.reshape((-1,x.shape[1] * x.shape[2] * x.shape[3]))
-    sigma = flat_x.T.dot(flat_x)*1.0/flat_x.shape[0]
-
-    u, s, _ = np.linalg.svd(sigma)
-    d = np.diag(1. / np.sqrt(s + zca_epsilon))
-    principal_components = u.dot(d).dot(u.T)
-
-    flatx = np.reshape(x, (-1, np.prod(x.shape[-3:])))
-    whitex = np.dot(flatx, principal_components)
-    x = np.reshape(whitex, x.shape)
-
-    return x
+def get_redshift(file_name, data_all):
+    
+    object_id = file_name.split('/')[-1].split('.')[0]
+    redshift = data_all.loc[data_all.dr7objid==np.int64(object_id),'redshift'].values[0]
+    
+    return(redshift)
 
 def invscale_image(img):
 
