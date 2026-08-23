@@ -4,6 +4,7 @@ from gc import collect
 import keras.backend as K
 from keras.preprocessing.image import random_rotation, flip_axis
 
+
 def get_image(image_path=None, image_size=(128, 128), spread=125, crop=True):
 
     """
@@ -46,6 +47,24 @@ def get_labels(image_path, image_output):
     return(image_labels)
 
 
+def get_labelsDistinct(image_path, image_output, col_all):
+
+    """
+
+    Get labels as a numpy array of shape ( observations x classes )
+
+    Input : File name of image
+    Output : Numpy array of shape = len(num_classes)
+
+    """
+    
+    image_id = image_path.split('/')[-1].split('.')[0]
+    image_number = np.int64(image_id)
+    image_labels = [image_output.loc[image_number,columns].values for columns in col_all]
+
+    return(image_labels)
+
+
 def rescale_image(img):
 
     img = img * 1.0
@@ -81,7 +100,9 @@ def invscale_image(img):
 
     return(img)
 
-def custom_processing(img_path, img_size, image_output, rotation_range=45, spread=125, flip=True, crop=True, rotate=True):
+def custom_processing(img_path, img_size, image_output, 
+                      rotation_range=45, spread=125, flip=True, 
+                      crop=True, rotate=True, col_all=None):
 
     """
 
@@ -93,7 +114,12 @@ def custom_processing(img_path, img_size, image_output, rotation_range=45, sprea
     """
 
     img_x = get_image(image_path=img_path, image_size=img_size, spread=spread, crop=crop)
-    img_y = get_labels(img_path, image_output)
+    
+    if col_all is None:
+        img_y = get_labels(img_path, image_output)
+    else:
+        img_y = get_labelsDistinct(img_path, image_output, col_all)
+        
     axis = np.random.choice([1, 2])
 
     img_x = rescale_image(img_x)
