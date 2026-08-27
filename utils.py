@@ -1,10 +1,10 @@
 import numpy as np
 import keras.backend as K
-from data import get_image, rescale_image
 from keras.layers.core import Lambda
 from keras.regularizers import l2
 from keras.layers import BatchNormalization, Conv2D, Activation, MaxPool2D
 
+from .data import get_image, rescale_image
 
 def rmse(y_true, y_pred):
 
@@ -82,13 +82,14 @@ def predict_batch(model, batch_id, batch_size, test_files, input_size):
     return(predict_ids, predict_y)
 
 
-def conv_block(x, n_filter, kernel_size=(2,2), pool_size=(2,2), dropout=0.5, n_conv=2, regulizer_parameter=1e-5):
+def conv_block(x, n_filter, kernel_size=(2,2), pool_size=(2,2),dropout=0.5, n_conv=2, regulizer_parameter=1e-5):
 
     x = BatchNormalization()(x)
 
     for i in range(n_conv):
         x = Conv2D(filters= n_filter,
                    kernel_size = kernel_size,
+                   strides=(1,1),
                    padding = 'same',
                    kernel_regularizer = l2(regulizer_parameter),
                    activity_regularizer = l2(regulizer_parameter),

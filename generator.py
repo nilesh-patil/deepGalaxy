@@ -1,5 +1,5 @@
 import numpy as np
-from data import custom_processing
+from .data import custom_processing
 
 def image_generator(input_paths, full_output, batch_size=25, output_dims=2,
                     img_channels=3, rotation_range=45,

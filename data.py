@@ -19,7 +19,7 @@ def get_image(image_path=None, image_size=(128, 128), spread=125, crop=True):
     img = cv2.imread(image_path)
 
     if crop:
-        center = img.shape[0]/2
+        center = img.shape[0]//2
         lower = center - spread
         higher = center + spread
         img = img[lower:higher, lower:higher, :]
