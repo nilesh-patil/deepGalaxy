@@ -3,7 +3,7 @@ import cv2
 from .data import custom_processing
 
 def image_generator(input_paths, full_output, batch_size=25, output_dims=2,
-                    img_channels=3, rotation_range=45,
+                    img_channels=3, rotation_range=45,rescale=True,
                     input_size=(32, 32), spread=125,
                     crop=True, flip=True, rotate=True, col_all=None):
 
@@ -24,6 +24,7 @@ def image_generator(input_paths, full_output, batch_size=25, output_dims=2,
                                                               spread=spread,
                                                               flip=flip,
                                                               crop=crop,
+                                                              rescale=rescale,
                                                               rotate=rotate, 
                                                               col_all=col_all)
             batch_images.append(current_image)
