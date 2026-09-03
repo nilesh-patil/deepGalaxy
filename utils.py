@@ -4,7 +4,7 @@ from keras.layers.core import Lambda
 from keras.regularizers import l2
 from keras.layers import BatchNormalization, Conv2D, Activation, MaxPool2D
 
-from .data import get_image, rescale_image
+from .data import get_image
 
 def rmse(y_true, y_pred):
 

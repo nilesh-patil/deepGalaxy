@@ -47,7 +47,7 @@ def get_labels(image_path, image_output):
 
 
 def custom_processing(img_path, img_size, image_output,
-                      rotation_range=45, spread=125, 
+                      rotation_range=45, spread=125,
                       flip=True, shift=True,
                       crop=True, rotate=True, rescale=True):
 
@@ -64,7 +64,7 @@ def custom_processing(img_path, img_size, image_output,
     img_y = get_labels(img_path, image_output)
 
     axis = np.random.choice([1, 2])
-    
+
     if rescale:
         img_x = img_x * 1.0/255
 
@@ -73,10 +73,10 @@ def custom_processing(img_path, img_size, image_output,
 
     if rotate:
         img_x = random_rotation(x=img_x, rg=rotation_range, channel_axis=2)
-     
+
     if shift:
         img_x = random_shift(x = img_x, wrg=0.1, hrg=0.1,
-                             channel_axis=2, row_axis=0, 
+                             channel_axis=2, row_axis=0,
                              col_axis=1, fill_mode='nearest')
 
     output = img_x,img_y
