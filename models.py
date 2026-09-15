@@ -327,11 +327,11 @@ class create_model(object):
                 self.depth = 100
             else:
                 self.depth = depth
-            if depth is None:
+            if dense_blocks is None:
                 self.nb_dense_block = 8
             else:
                 self.nb_dense_block = dense_block
-            if rate is None:
+            if growth_rate is None:
                 self.growth_rate = 12
             else:
                 self.growth_rate = growth_rate
