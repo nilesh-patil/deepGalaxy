@@ -1,8 +1,11 @@
-import cv2
 import numpy as np
 from gc import collect
 import keras.backend as K
-from keras.preprocessing.image import random_rotation, flip_axis, random_shift
+from keras.preprocessing.image import random_shift
+
+from skimage.io import imread
+from skimage.transform import resize, rotate
+from skimage.exposure import equalize_adapthist
 
 def get_image(image_path=None, image_size=(128, 128), spread=125, crop=True):
 
@@ -15,7 +18,7 @@ def get_image(image_path=None, image_size=(128, 128), spread=125, crop=True):
 
     """
 
-    img = cv2.imread(image_path)
+    img = imread(image_path)
 
     if crop:
         center = img.shape[0]//2
@@ -23,8 +26,8 @@ def get_image(image_path=None, image_size=(128, 128), spread=125, crop=True):
         higher = center + spread
         img = img[lower:higher, lower:higher, :]
 
-    img = cv2.resize(src=img, dsize=image_size, interpolation=cv2.INTER_NEAREST)
-
+    img = resize(img, image_size)
+    
     return(img)
 
 
@@ -48,8 +51,9 @@ def get_labels(image_path, image_output):
 
 def custom_processing(img_path, img_size, image_output,
                       rotation_range=45, spread=125,
-                      flip=True, shift=True,
-                      crop=True, rotate=True, rescale=True):
+                      flip=True, shift=False,
+                      crop=True, rotate=True,
+                      equalize_hist=False):
 
     """
 
@@ -59,20 +63,32 @@ def custom_processing(img_path, img_size, image_output,
     img_size = expected output size
 
     """
+    
+    img_x = get_image(image_path  = img_path, 
+                      image_size  = img_size, 
+                      spread      = spread, 
+                      crop=crop)
+    img_y = get_labels(image_path   = img_path, 
+                       image_output = image_output)
 
-    img_x = get_image(image_path=img_path, image_size=img_size, spread=spread, crop=crop)
-    img_y = get_labels(img_path, image_output)
-
-    axis = np.random.choice([1, 2])
-
-    if rescale:
-        img_x = img_x * 1.0/255
+    if equalize_hist:
+        img_x = equalize_adapthist(img_x)
+    else:
+        img_x = img_x*1.0/255
 
     if flip:
-        img_x = flip_axis(img_x, axis)
+        state = np.random.randint(0,4)
+        if state==1:
+            img_x = np.flipr(img_x)
+        elif state==2:
+            img_x = np.flipud(img_x)
+        elif state==3:
+            img_x = np.flipr(img_x)
+            img_x = np.flipud(img_x)
 
     if rotate:
-        img_x = random_rotation(x=img_x, rg=rotation_range, channel_axis=2)
+        rot_angle = np.random.randint(0, rotation_range)
+        img_x = rotate(img_x, rot_angle, mode='reflect')
 
     if shift:
         img_x = random_shift(x = img_x, wrg=0.1, hrg=0.1,

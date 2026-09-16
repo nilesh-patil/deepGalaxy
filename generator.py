@@ -3,9 +3,11 @@ import cv2
 from .data import custom_processing
 
 def image_generator(input_paths, full_output, batch_size=25, output_dims=2,
-                    img_channels=3, rotation_range=45,rescale=True,
-                    input_size=(32, 32), spread=125,
-                    crop=True, flip=True, rotate=True):
+                    img_channels=3, rotation_range=45,
+                    input_size=(32, 32), spread=125, 
+                    crop=True, flip=True, 
+                    shift=False, rotate=True, 
+                    equalize_hist=False):
 
     img_rows, img_cols = input_size
 
@@ -24,7 +26,8 @@ def image_generator(input_paths, full_output, batch_size=25, output_dims=2,
                                                               spread=spread,
                                                               flip=flip,
                                                               crop=crop,
-                                                              rescale=rescale,
+                                                              shift = shift,
+                                                              equalize_hist=equalize_hist,
                                                               rotate=rotate)
             batch_images.append(current_image)
             batch_labels.append(current_labels)
