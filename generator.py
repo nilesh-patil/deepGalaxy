@@ -6,7 +6,7 @@ def image_generator(input_paths, full_output, batch_size=25, output_dims=2,
                     img_channels=3, rotation_range=45,
                     input_size=(32, 32), spread=125, 
                     crop=True, flip=True, 
-                    shift=False, rotate=True, 
+                    shift=False, rotation=True, 
                     equalize_hist=False):
 
     img_rows, img_cols = input_size
@@ -28,7 +28,7 @@ def image_generator(input_paths, full_output, batch_size=25, output_dims=2,
                                                               crop=crop,
                                                               shift = shift,
                                                               equalize_hist=equalize_hist,
-                                                              rotate=rotate)
+                                                              rotation=rotation)
             batch_images.append(current_image)
             batch_labels.append(current_labels)
 

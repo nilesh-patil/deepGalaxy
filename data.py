@@ -52,7 +52,7 @@ def get_labels(image_path, image_output):
 def custom_processing(img_path, img_size, image_output,
                       rotation_range=45, spread=125,
                       flip=True, shift=False,
-                      crop=True, rotate=True,
+                      crop=True, rotation=True,
                       equalize_hist=False):
 
     """
@@ -79,14 +79,14 @@ def custom_processing(img_path, img_size, image_output,
     if flip:
         state = np.random.randint(0,4)
         if state==1:
-            img_x = np.flipr(img_x)
+            img_x = np.fliplr(img_x)
         elif state==2:
             img_x = np.flipud(img_x)
         elif state==3:
-            img_x = np.flipr(img_x)
+            img_x = np.fliplr(img_x)
             img_x = np.flipud(img_x)
 
-    if rotate:
+    if rotation:
         rot_angle = np.random.randint(0, rotation_range)
         img_x = rotate(img_x, rot_angle, mode='reflect')
 
