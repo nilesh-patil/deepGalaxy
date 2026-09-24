@@ -1,17 +1,13 @@
 import numpy as np
+from os.path import getsize
+from skimage.exposure import equalize_adapthist
+
 import keras.backend as K
-from keras.layers.core import Lambda
 from keras.regularizers import l2
+from keras.layers.core import Lambda
 from keras.layers import BatchNormalization, Conv2D, Activation, MaxPool2D
 
 from .data import get_image
-
-def rmse(y_true, y_pred):
-
-    loss = K.sqrt(K.mean(K.square(y_pred - y_true), axis=-1))
-
-    return(loss)
-
 
 def mse_vector(y_true, y_pred):
 
@@ -19,6 +15,11 @@ def mse_vector(y_true, y_pred):
 
     return(error)
 
+def rmse(y_true, y_pred):
+
+    loss = K.sqrt(K.mean(K.square(y_pred - y_true), axis=-1))
+
+    return(loss)
 
 def rmse_vector(y_true, y_pred):
 
@@ -26,12 +27,6 @@ def rmse_vector(y_true, y_pred):
 
     return(loss)
 
-def rmse_relative(y_true, y_pred):
-
-    loss = K.sqrt(K.mean(K.square(y_pred - y_true), axis=-1))
-    rel_loss = loss*1.0/(y_true+1.0)
-    
-    return(rel_loss)
 
 def bce_vector(y_true, y_pred):
     
@@ -39,37 +34,51 @@ def bce_vector(y_true, y_pred):
     
     return(loss)
 
-def predict_batch(file_names, model,train_output):
+def multitask_loss(y_true, y_pred):
+    
+    # Avoid divide by 0
+    y_pred = K.clip(y_pred, K.epsilon(), 1 - K.epsilon())
+    
+    # Multi-task loss
+    loss = K.mean(K.sum(- y_true * K.log(y_pred) - (1 - y_true) * K.log(1 - y_pred), axis=1))
+    
+    return(loss)
+
+def predict_batch(file_names, spread=125, input_size=(75,75), batch=25, model=None, equalize_hist=True,multi_output=False):
     
     objids = []
     images = []
-    actual = []
     
     for file_name in file_names:
         objid = np.int64(file_name.split('/')[-1].split('.')[0])
         img = get_image(file_name, input_size, spread)
-        img_p = img*1.0/255
-
-        actual += [train_output.loc[objid][3:]]
+        
+        if equalize_hist:
+            img_p = equalize_adapthist(img)
+        else:
+            img_p = img*1.0/255
+            
         objids += [objid]
         images += [img_p]
 
-    actual = np.array(actual)           
     objids = np.array(objids)
     images = np.array(images)
     
     predicted = []
     for i in range(50):
-        pred = model.predict(images,batch_size=25)
+        pred = model.predict(images, batch_size=batch)
+        
+        if multi_output:
+             pred = np.concatenate(pred,-1)
         predicted += [pred]
-
+    
+        
     predicted = np.array(predicted)
     predicted_mu = predicted.mean(axis=0)
     predicted_std = predicted.std(axis=0)
     
     output = {
               'objid' : objids,
-              'actual' : actual,
               'predicted_mu' : predicted_mu,
               'predicted_std' : predicted_std
              }

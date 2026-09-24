@@ -48,6 +48,25 @@ def get_labels(image_path, image_output):
 
     return(image_labels)
 
+def split_output(batch_y,column_structure):
+    
+    begin = 0
+    batch_output = []
+
+    for i in range(1,12):
+        if i<10:
+            question = 't0'+str(i)
+        else:
+            question = 't'+str(i)
+
+        answers = column_structure[question]
+        output_len = len(answers)
+        end = begin+output_len
+
+        batch_output += [batch_y[...,begin:end]]
+        begin += output_len
+
+    return(batch_output)
 
 def custom_processing(img_path, img_size, image_output,
                       rotation_range=45, spread=125,
