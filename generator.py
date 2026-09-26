@@ -1,14 +1,19 @@
 import numpy as np
 import cv2
-from .data import custom_processing, split_output
+from .data import custom_processing
 
-def image_generator(input_paths, full_output, batch_size=25, output_dims=2,
-                    img_channels=3, rotation_range=45,
-                    input_size=(32, 32), spread=125, 
+def image_generator(input_paths, 
+                    full_output, 
+                    batch_size=25,
+                    img_channels=3, 
+                    rotation_range=45,
+                    input_size=(32, 32), 
+                    spread=125, 
                     crop=True, flip=True, 
                     shift=False, rotation=True,
-                    multi_output=False, column_structure=None,
-                    equalize_hist=False):
+                    multi_output=False,
+                    column_structure = [3, 2, 2, 2, 4, 2, 3, 7, 3, 3, 6],
+                    equalize_hist=True):
 
     img_rows, img_cols = input_size
 
@@ -37,28 +42,20 @@ def image_generator(input_paths, full_output, batch_size=25, output_dims=2,
         batch_labels = np.array(batch_labels)
         
 
-        if output_dims == 4:
-            batch_labels = np.expand_dims(np.expand_dims(batch_labels, 1), 1)
+        batch_labels = np.expand_dims(np.expand_dims(batch_labels, 1), 1)
 
         batch_x, batch_y = batch_images, batch_labels
         
         if multi_output:
-            begin = 0
             batch_output = []
             
-            for i in range(1,12):
-                if i<10:
-                    question = 't0'+str(i)
-                else:
-                    question = 't'+str(i)
+            for question in range(1, 12):
 
-                answers = column_structure[question]
-                output_len = len(answers)
-                end = begin+output_len
+                begin = np.int64(sum(column_structure[:question-1]))
+                end = np.int64(sum(column_structure[:question]))
                 
                 batch_output += [batch_y[...,begin:end]]
-                begin += output_len
                                  
             batch_y = batch_output
-                            
+        
         yield (batch_x, batch_y)

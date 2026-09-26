@@ -86,7 +86,7 @@ def transition(x,
 
 
 def denseblock(x, concat_axis, nb_layers, nb_filter, growth_rate,
-               dropout_rate=None, weight_decay=1E-4):
+               dropout_rate=None, weight_decay=1e-4):
     """Build a denseblock where the output of each
        conv_factory is fed to subsequent ones
 
@@ -155,18 +155,18 @@ def denseblock_altern(x,
     return x, nb_filter
 
 
-def DenseNet(nb_classes,
-             img_dim,
-             depth,
+def DenseNet(depth,
              nb_dense_block,
              growth_rate,
              nb_filter,
-             dropout_rate=None,
-             weight_decay=1e-4):
+             input_shape=(75,75,3),
+             dropout_rate=0.25,
+             regulizer_parameter=1e-4):
+    
     """ Build the DenseNet model
 
     :param nb_classes: int -- number of classes
-    :param img_dim: tuple -- (channels, rows, columns)
+    :param input_shape: tuple -- (channels, rows, columns)
     :param depth: int -- how many layers
     :param nb_dense_block: int -- number of dense blocks to add to end
     :param growth_rate: int -- number of filters to add
@@ -181,7 +181,7 @@ def DenseNet(nb_classes,
 
     concat_axis = -1
 
-    model_input = Input(shape=img_dim)
+    main_input = Input(shape=input_shape, name='Main-Input')
 
     assert (depth - 4) % 3 == 0, "Depth must be 3 N + 4"
 
@@ -189,14 +189,14 @@ def DenseNet(nb_classes,
     nb_layers = int((depth - 4) / 3)
 
     # Initial convolution
-    x = BatchNormalization()(model_input)
+    x = BatchNormalization()(main_input)
     x = Conv2D(filters = nb_filter,
                kernel_size = (6, 6),
                padding="same",
                name="initial_conv2D",
-               kernel_regularizer = l2(weight_decay),
-               activity_regularizer = l2(weight_decay),
-               bias_regularizer = l2(weight_decay),
+               kernel_regularizer = l2(regulizer_parameter),
+               activity_regularizer = l2(regulizer_parameter),
+               bias_regularizer = l2(regulizer_parameter),
                kernel_initializer='he_normal',
                bias_initializer='ones'
               )(x)
@@ -210,13 +210,13 @@ def DenseNet(nb_classes,
                                   nb_filter = nb_filter,
                                   growth_rate = growth_rate,
                                   dropout_rate=dropout_rate,
-                                  weight_decay=weight_decay)
+                                  weight_decay=regulizer_parameter)
         # add transition
         x = transition(x = x,
                        concat_axis = concat_axis,
                        nb_filter = nb_filter,
                        dropout_rate=dropout_rate,
-                       weight_decay=weight_decay)
+                       weight_decay=regulizer_parameter)
 
     # The last denseblock does not have a transition
     x, nb_filter = denseblock(x = x,
@@ -225,18 +225,18 @@ def DenseNet(nb_classes,
                               nb_filter = nb_filter,
                               growth_rate = growth_rate,
                               dropout_rate = dropout_rate,
-                              weight_decay = weight_decay)
-    features = GlobalAveragePooling2D()(x)
+                              weight_decay = regulizer_parameter)
+    x = AveragePooling2D((3, 3), name='avg_pool')(x)
+    
+    x = BatchNormalization()(x)
+    x = Dense(1024,
+              kernel_regularizer = l2(regulizer_parameter),
+              activity_regularizer = l2(regulizer_parameter),
+              bias_regularizer = l2(regulizer_parameter),
+              kernel_initializer='he_normal',
+              bias_initializer='ones'
+             )(x)
+    x = Activation('relu')(x)
+    features = Dropout(dropout_rate)(x,training=True)
 
-
-    #features = BatchNormalization(axis=concat_axis,
-    #                       gamma_regularizer=l2(weight_decay),
-    #                       beta_regularizer=l2(weight_decay))(features)
-    #features = Dense(nb_classes,
-    #                 activation='sigmoid',
-    #                 kernel_regularizer=l2(weight_decay),
-    #                 bias_regularizer=l2(weight_decay))(features)
-
-    #densenet = Model(inputs=[model_input], outputs=[features], name="DenseNet")
-
-    return(model_input,features)
+    return(main_input, features)

@@ -5,7 +5,7 @@ from skimage.exposure import equalize_adapthist
 import keras.backend as K
 from keras.regularizers import l2
 from keras.layers.core import Lambda
-from keras.layers import BatchNormalization, Conv2D, Activation, MaxPool2D
+from keras.layers import BatchNormalization, Conv2D, Activation, Dense, Dropout
 
 from .data import get_image
 
@@ -84,3 +84,48 @@ def predict_batch(file_names, spread=125, input_size=(75,75), batch=25, model=No
              }
     
     return(output)
+
+def classifier_module(incoming_layer, 
+                      regulizer_parameter=1e-4,
+                      dropout_rate=0.25, 
+                      multiple_output=False,
+                      answers_list=[3, 2, 2, 2, 4, 2, 3, 7, 3, 3, 6]):
+    
+    
+    x = BatchNormalization()(incoming_layer)
+    
+    
+    if multiple_output:
+        
+        main_output = []
+
+        for answers in answers_list:
+
+            outgoing_layer = Dense(256,
+                                   kernel_regularizer = l2(regulizer_parameter),
+                                   activity_regularizer = l2(regulizer_parameter),
+                                   bias_regularizer = l2(regulizer_parameter),
+                                   kernel_initializer='he_normal',
+                                   bias_initializer='ones'
+                                  )(x)
+            outgoing_layer = Activation('relu')(outgoing_layer)
+            outgoing_layer = Dropout(dropout_rate)(outgoing_layer,training=True)
+
+            
+            classifier_layer = Dense(answers, activation='sigmoid')(outgoing_layer)
+            main_output += [classifier_layer]
+
+    else:
+        x = Dense(2408,
+                  kernel_regularizer = l2(regulizer_parameter),
+                  activity_regularizer = l2(regulizer_parameter),
+                  bias_regularizer = l2(regulizer_parameter),
+                  kernel_initializer='he_normal',
+                  bias_initializer='ones'
+                 )(x)
+        x = Activation('relu', name='features')(x)
+        x = Dropout(dropout_rate)(x,training=True)
+
+        main_output = Dense(sum(answers_list), activation='sigmoid', name='output-layer')(x)
+        
+    return(main_output)
