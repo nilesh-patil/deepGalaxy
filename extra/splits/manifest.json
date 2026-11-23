@@ -1,0 +1,614 @@
+{
+ "buffer_arcsec": 60.0,
+ "counts": {
+  "gz2_galaxies_with_a_twin": [
+   {
+    "galaxies": 18735,
+    "gz2_list": "test",
+    "published": "test",
+    "set": "gz_desi"
+   },
+   {
+    "galaxies": 1,
+    "gz2_list": "test",
+    "published": "test",
+    "set": "gz_hubble"
+   },
+   {
+    "galaxies": 4,
+    "gz2_list": "test",
+    "published": "train",
+    "set": "gz_hubble"
+   },
+   {
+    "galaxies": 1,
+    "gz2_list": "train",
+    "published": "test",
+    "set": "gz_desi"
+   },
+   {
+    "galaxies": 74459,
+    "gz2_list": "train",
+    "published": "train",
+    "set": "gz_desi"
+   },
+   {
+    "galaxies": 3,
+    "gz2_list": "train",
+    "published": "test",
+    "set": "gz_hubble"
+   },
+   {
+    "galaxies": 15,
+    "gz2_list": "train",
+    "published": "train",
+    "set": "gz_hubble"
+   },
+   {
+    "galaxies": 855,
+    "gz2_list": "val",
+    "published": "train",
+    "set": "gz_desi"
+   }
+  ],
+  "rows": [
+   {
+    "note": "gz2_test",
+    "published": "test",
+    "rows": 18797,
+    "set": "gz2",
+    "split": "test"
+   },
+   {
+    "note": "gz2_val",
+    "published": "train",
+    "rows": 2000,
+    "set": "gz2",
+    "split": "eval"
+   },
+   {
+    "note": "gz2_train",
+    "published": "train",
+    "rows": 170377,
+    "set": "gz2",
+    "split": "train"
+   },
+   {
+    "note": "published test split",
+    "published": "test",
+    "rows": 9620,
+    "set": "gz_candels",
+    "split": "test"
+   },
+   {
+    "note": "same galaxy in a test split",
+    "published": "train",
+    "rows": 487,
+    "set": "gz_candels",
+    "split": "dropped"
+   },
+   {
+    "note": "eval draw of gz_candels",
+    "published": "train",
+    "rows": 2000,
+    "set": "gz_candels",
+    "split": "eval"
+   },
+   {
+    "note": "eval draw of gz_hubble",
+    "published": "train",
+    "rows": 57,
+    "set": "gz_candels",
+    "split": "eval"
+   },
+   {
+    "note": "published train split",
+    "published": "train",
+    "rows": 35934,
+    "set": "gz_candels",
+    "split": "train"
+   },
+   {
+    "note": "twin of a gz2 training galaxy in a published test split",
+    "published": "test",
+    "rows": 1,
+    "set": "gz_desi",
+    "split": "dropped"
+   },
+   {
+    "note": "published test split",
+    "published": "test",
+    "rows": 61147,
+    "set": "gz_desi",
+    "split": "test"
+   },
+   {
+    "note": "twin_of_gz2_test",
+    "published": "test",
+    "rows": 18735,
+    "set": "gz_desi",
+    "split": "test"
+   },
+   {
+    "note": "same galaxy in a test split",
+    "published": "train",
+    "rows": 11,
+    "set": "gz_desi",
+    "split": "dropped"
+   },
+   {
+    "note": "within 60 arcsec of a held-out gz2 galaxy",
+    "published": "train",
+    "rows": 1430,
+    "set": "gz_desi",
+    "split": "dropped"
+   },
+   {
+    "note": "eval draw of gz_desi",
+    "published": "train",
+    "rows": 2000,
+    "set": "gz_desi",
+    "split": "eval"
+   },
+   {
+    "note": "eval draw of gz_hubble",
+    "published": "train",
+    "rows": 1,
+    "set": "gz_desi",
+    "split": "eval"
+   },
+   {
+    "note": "twin_of_gz2_val",
+    "published": "train",
+    "rows": 855,
+    "set": "gz_desi",
+    "split": "eval"
+   },
+   {
+    "note": "published train split",
+    "published": "train",
+    "rows": 315233,
+    "set": "gz_desi",
+    "split": "train"
+   },
+   {
+    "note": "twin of a gz2 training galaxy in a published test split",
+    "published": "test",
+    "rows": 3,
+    "set": "gz_hubble",
+    "split": "dropped"
+   },
+   {
+    "note": "published test split",
+    "published": "test",
+    "rows": 19287,
+    "set": "gz_hubble",
+    "split": "test"
+   },
+   {
+    "note": "twin_of_gz2_test",
+    "published": "test",
+    "rows": 1,
+    "set": "gz_hubble",
+    "split": "test"
+   },
+   {
+    "note": "same galaxy in a test split",
+    "published": "train",
+    "rows": 790,
+    "set": "gz_hubble",
+    "split": "dropped"
+   },
+   {
+    "note": "within 60 arcsec of a held-out gz2 galaxy",
+    "published": "train",
+    "rows": 161,
+    "set": "gz_hubble",
+    "split": "dropped"
+   },
+   {
+    "note": "eval draw of gz_candels",
+    "published": "train",
+    "rows": 53,
+    "set": "gz_hubble",
+    "split": "eval"
+   },
+   {
+    "note": "eval draw of gz_desi",
+    "published": "train",
+    "rows": 1,
+    "set": "gz_hubble",
+    "split": "eval"
+   },
+   {
+    "note": "eval draw of gz_hubble",
+    "published": "train",
+    "rows": 2008,
+    "set": "gz_hubble",
+    "split": "eval"
+   },
+   {
+    "note": "twin_of_gz2_test",
+    "published": "train",
+    "rows": 4,
+    "set": "gz_hubble",
+    "split": "test"
+   },
+   {
+    "note": "published train split",
+    "published": "train",
+    "rows": 74141,
+    "set": "gz_hubble",
+    "split": "train"
+   }
+  ],
+  "split_totals": {
+   "dropped": 2883,
+   "eval": 8975,
+   "test": 127591,
+   "train": 595685
+  },
+  "train_rows_per_set": {
+   "gz2": 170377,
+   "gz_candels": 35934,
+   "gz_desi": 315233,
+   "gz_hubble": 74141
+  }
+ },
+ "eval_groups_per_set": 2000,
+ "eval_salt": "galaxy eval draw, first and only",
+ "fingerprints": {
+  "all": "79b30b6e52edf3443a5821c4612612c1213a1fba8020cdffc001edfcec3e279f",
+  "set": {
+   "gz2": "b1ae7f3d61719211c3c8b9c531ee3455aa490175546758a5232232efb12a9293",
+   "gz_candels": "331a795d15b234a5c6a2d6bf3b93c7e1aca7e3f5a471b8eabad5220b85bb0d81",
+   "gz_desi": "e966e3f37affa96c0cf58a1841b2540c9d8514e8426ec8c8792bb21f698ad19a",
+   "gz_hubble": "50246342ba6a51c7f7fd798b757d24635f68a64e938b8380ef0b000daa39940c"
+  },
+  "split": {
+   "dropped": "c265a21f462bda4d7518055f80a45c6d63d4420cc4b75fa11b7cfa29a2448dfb",
+   "eval": "20e69a7136cd8a3efc4444e87910d1fe15e8a2db265f68e95bfa3cf497fc0cb8",
+   "test": "7c3b274fba95a1da7c7a94ed1baf84740abe8edc3cd8ba93f871375d26b56724",
+   "train": "0fce46f6c60836de3e5b232d4d83a754ad43f0fe16f059e8aa97bfb4072d2cd8"
+  }
+ },
+ "group_sizes": {
+  "1": 539339,
+  "2": 97673,
+  "3": 139,
+  "4": 8
+ },
+ "gz2_gz_desi_pairs_beyond_the_identity_radius": [
+  {
+   "gz2_row": "gz2_test",
+   "gz_desi_note": "published test split",
+   "gz_desi_published": "test",
+   "gz_desi_split": "test",
+   "pairs": 17,
+   "separation_arcsec": "3-5"
+  },
+  {
+   "gz2_row": "gz2_train",
+   "gz_desi_note": "published test split",
+   "gz_desi_published": "test",
+   "gz_desi_split": "test",
+   "pairs": 1,
+   "separation_arcsec": "3-5"
+  },
+  {
+   "gz2_row": "gz2_train",
+   "gz_desi_note": "eval draw of gz_desi",
+   "gz_desi_published": "train",
+   "gz_desi_split": "eval",
+   "pairs": 1,
+   "separation_arcsec": "3-5"
+  },
+  {
+   "gz2_row": "gz2_train",
+   "gz_desi_note": "published train split",
+   "gz_desi_published": "train",
+   "gz_desi_split": "train",
+   "pairs": 77,
+   "separation_arcsec": "3-5"
+  },
+  {
+   "gz2_row": "gz2_test",
+   "gz_desi_note": "published test split",
+   "gz_desi_published": "test",
+   "gz_desi_split": "test",
+   "pairs": 44,
+   "separation_arcsec": "5-10"
+  },
+  {
+   "gz2_row": "gz2_train",
+   "gz_desi_note": "published test split",
+   "gz_desi_published": "test",
+   "gz_desi_split": "test",
+   "pairs": 5,
+   "separation_arcsec": "5-10"
+  },
+  {
+   "gz2_row": "gz2_train",
+   "gz_desi_note": "within 60 arcsec of a held-out gz2 galaxy",
+   "gz_desi_published": "train",
+   "gz_desi_split": "dropped",
+   "pairs": 3,
+   "separation_arcsec": "5-10"
+  },
+  {
+   "gz2_row": "gz2_train",
+   "gz_desi_note": "eval draw of gz_desi",
+   "gz_desi_published": "train",
+   "gz_desi_split": "eval",
+   "pairs": 1,
+   "separation_arcsec": "5-10"
+  },
+  {
+   "gz2_row": "gz2_train",
+   "gz_desi_note": "published train split",
+   "gz_desi_published": "train",
+   "gz_desi_split": "train",
+   "pairs": 187,
+   "separation_arcsec": "5-10"
+  },
+  {
+   "gz2_row": "gz2_val",
+   "gz_desi_note": "within 60 arcsec of a held-out gz2 galaxy",
+   "gz_desi_published": "train",
+   "gz_desi_split": "dropped",
+   "pairs": 4,
+   "separation_arcsec": "5-10"
+  }
+ ],
+ "gz2_splits_fingerprint": "81f1a89d728db5ab",
+ "identity_arcsec": 3.0,
+ "identity_pairs": 98138,
+ "identity_space_arcsec": 0.5,
+ "largest_group_rows": 4,
+ "margin_arcsec": {
+  "buffer": 0.0014094243511948434,
+  "identity": 0.011222926519276921,
+  "identity_space": 0.0028767195950109015
+ },
+ "margin_arcsec_required": 0.001,
+ "pairs_by_separation_arcsec": {
+  "gz2|gz2": {
+   "0-0.1": 0,
+   "0.1-0.2": 0,
+   "0.2-0.5": 0,
+   "0.5-1": 0,
+   "1-2": 0,
+   "10-20": 0,
+   "2-3": 0,
+   "20-30": 481,
+   "3-5": 0,
+   "30-60": 2871,
+   "5-10": 0
+  },
+  "gz2|gz_candels": {
+   "0-0.1": 0,
+   "0.1-0.2": 0,
+   "0.2-0.5": 0,
+   "0.5-1": 0,
+   "1-2": 0,
+   "10-20": 0,
+   "2-3": 0,
+   "20-30": 6,
+   "3-5": 0,
+   "30-60": 59,
+   "5-10": 0
+  },
+  "gz2|gz_desi": {
+   "0-0.1": 68286,
+   "0.1-0.2": 18243,
+   "0.2-0.5": 6143,
+   "0.5-1": 1046,
+   "1-2": 260,
+   "10-20": 265,
+   "2-3": 72,
+   "20-30": 1395,
+   "3-5": 96,
+   "30-60": 7877,
+   "5-10": 244
+  },
+  "gz2|gz_hubble": {
+   "0-0.1": 5,
+   "0.1-0.2": 8,
+   "0.2-0.5": 6,
+   "0.5-1": 1,
+   "1-2": 3,
+   "10-20": 102,
+   "2-3": 0,
+   "20-30": 169,
+   "3-5": 3,
+   "30-60": 833,
+   "5-10": 17
+  },
+  "gz_candels|gz_candels": {
+   "0-0.1": 0,
+   "0.1-0.2": 0,
+   "0.2-0.5": 0,
+   "0.5-1": 0,
+   "1-2": 7262,
+   "10-20": 573471,
+   "2-3": 10814,
+   "20-30": 932060,
+   "3-5": 33335,
+   "30-60": 4813920,
+   "5-10": 147353
+  },
+  "gz_candels|gz_desi": {
+   "0-0.1": 0,
+   "0.1-0.2": 2,
+   "0.2-0.5": 1,
+   "0.5-1": 0,
+   "1-2": 0,
+   "10-20": 70,
+   "2-3": 0,
+   "20-30": 130,
+   "3-5": 6,
+   "30-60": 687,
+   "5-10": 15
+  },
+  "gz_candels|gz_hubble": {
+   "0-0.1": 2711,
+   "0.1-0.2": 299,
+   "0.2-0.5": 129,
+   "0.5-1": 86,
+   "1-2": 860,
+   "10-20": 85505,
+   "2-3": 1532,
+   "20-30": 141347,
+   "3-5": 4766,
+   "30-60": 759475,
+   "5-10": 21532
+  },
+  "gz_desi|gz_desi": {
+   "0-0.1": 0,
+   "0.1-0.2": 0,
+   "0.2-0.5": 0,
+   "0.5-1": 0,
+   "1-2": 0,
+   "10-20": 0,
+   "2-3": 0,
+   "20-30": 2826,
+   "3-5": 0,
+   "30-60": 14566,
+   "5-10": 0
+  },
+  "gz_desi|gz_hubble": {
+   "0-0.1": 28,
+   "0.1-0.2": 26,
+   "0.2-0.5": 24,
+   "0.5-1": 0,
+   "1-2": 5,
+   "10-20": 307,
+   "2-3": 0,
+   "20-30": 555,
+   "3-5": 9,
+   "30-60": 2876,
+   "5-10": 70
+  },
+  "gz_hubble|gz_hubble": {
+   "0-0.1": 840,
+   "0.1-0.2": 0,
+   "0.2-0.5": 0,
+   "0.5-1": 0,
+   "1-2": 1645,
+   "10-20": 182495,
+   "2-3": 3367,
+   "20-30": 295529,
+   "3-5": 10454,
+   "30-60": 1547085,
+   "5-10": 48033
+  }
+ },
+ "rows": 735134,
+ "rows_at_exactly_the_same_coordinates": [
+  {
+   "pairs": 840,
+   "pairs_across_published_train_and_test": 283,
+   "rows": 1348,
+   "set": "gz_hubble"
+  }
+ ],
+ "rows_without_position": 0,
+ "sets": {
+  "gz2": {
+   "dataset": "mwalmsley/gz2",
+   "files": {
+    "data/test-00000-of-00001.parquet": "0c592ae3a3b87ecfbf35ab6e4b853cb3b0fb16972559ea0f33ca894513024141",
+    "data/train-00000-of-00005.parquet": "8962d56718d0c0ac5f5cbff66faead1cbe67cc0f75f11a02657eb12d2698f184",
+    "data/train-00001-of-00005.parquet": "0b1a1bbbee4807b1f2b3fe986b7cdd7cccefed64188aa855d1683c86844a1780",
+    "data/train-00002-of-00005.parquet": "1dc31cceb82519906c0ce97fca06f3f7e6940225ec698adf8134102428f3f19f",
+    "data/train-00003-of-00005.parquet": "ffdc3db07b51f9f3804bff01890eb784595f2e87dd8f3fd88dfe7c5d9f9c6c60",
+    "data/train-00004-of-00005.parquet": "c47245c5b9426ce026357ceef5910ae206d3b5d4209b226157cc3e880416c01e"
+   },
+   "licence": "CC BY-NC-SA 4.0",
+   "revision": "7d1040db6ae5da099c710e3a6114349d846481d4"
+  },
+  "gz_candels": {
+   "dataset": "mwalmsley/gz_candels",
+   "files": {
+    "data/test-00000-of-00003.parquet": "77346b3f5b307b7f1879b197ad36a2743cb5f6c71dd6f3f2ff5c8dd512e571d3",
+    "data/test-00001-of-00003.parquet": "1ae90e6a5bbd787995b2973a0693688cced9b3596504a659a79b5b779f253727",
+    "data/test-00002-of-00003.parquet": "fe5131b5a76235dd0aa2310bdbaa0195ac3febf1008b093298cbf5e17784c10b",
+    "data/train-00000-of-00011.parquet": "a9cf38ddc2f5df4ef063e9926a6140b1e282bc8a23d77516b4d6ceb0bc6edbc7",
+    "data/train-00001-of-00011.parquet": "604428715971fa12bf91a4939241461cec78f5d93c6eff4689687adfc58cbd87",
+    "data/train-00002-of-00011.parquet": "14ebc5d49ec98cc4ddbbf27a5e5861ac2d54624354e1d30014ef2c38e4397614",
+    "data/train-00003-of-00011.parquet": "0a12c14968db4d3979701fb3703d7b0892bf8eb668b064cc14004205fc8838cb",
+    "data/train-00004-of-00011.parquet": "adcd62f6e66b8dd6c7e635ea761bcad972e5a7298bfc988fac354125e9f9c7a1",
+    "data/train-00005-of-00011.parquet": "671e06658fdec9837980d4c656520ae6be400098b398c8a6e9082ed9064dcb43",
+    "data/train-00006-of-00011.parquet": "26613f28630a8e641f2f0ecd27eda40e6ea6ee6db5843e9bbe16cad249ce43dd",
+    "data/train-00007-of-00011.parquet": "0eca1adb2fcd599666b008b3d5d72d4185b2052db2eb77e99a68820c2c8205b5",
+    "data/train-00008-of-00011.parquet": "a02e6245657fdbe0969b3b07c26a54d09f0cbe29ddbf7e6054077c6aa2127f42",
+    "data/train-00009-of-00011.parquet": "34490ccf4f5a9b88927aa8af34a2ce306ba448ecad028ba7f759377055af99e1",
+    "data/train-00010-of-00011.parquet": "b359b94e70326914563ec8df63458c4207c9a1c8340355ecd6a141db87203708"
+   },
+   "licence": "CC BY-NC-SA 4.0",
+   "revision": "a6b0897e4efc0b608a4c91d6886d979510d84838"
+  },
+  "gz_desi": {
+   "dataset": "mwalmsley/gz_desi",
+   "files": {
+    "data/test-00000-of-00008.parquet": "901d0c186a0f187c7553fc305adfffb5783f4ee6a08aff675eb2a0af01a0ca2d",
+    "data/test-00001-of-00008.parquet": "34264babc8e4807f494c473c31bce5eac25ed19c8d6d2c49f3063f9ed794d12d",
+    "data/test-00002-of-00008.parquet": "97d91b872bf74dc158cd824a2084524b1bc24f3c3bd645b0528facf4a6d74f9c",
+    "data/test-00003-of-00008.parquet": "4ef2d0b9e85bd7f3080093343efd265e539f14977267f7df6ee8cacf76350c74",
+    "data/test-00004-of-00008.parquet": "1bb3e2f0327a98165ae343e994d6c0b33083da0e760ebed229928a9cee59508b",
+    "data/test-00005-of-00008.parquet": "d68a1c29c38db70393dcca1b08f22f1a9d23f34e536e647b1deba23f2becc3d2",
+    "data/test-00006-of-00008.parquet": "872e03add3291d0aec729f7d9642b76ccee465efa513f73346ba4a6140dbefec",
+    "data/test-00007-of-00008.parquet": "36dbe92cf2cbbf5985eee11fd1c8a0fd883979f5a83111f324438bc5499f02b3",
+    "data/train-00000-of-00028.parquet": "db972d5d162696361e227ebeec95086dae899d68cc4d1b967b7b42bb2cf43f20",
+    "data/train-00001-of-00028.parquet": "240a06aa79401152f5120a58b0e0233f3c1a979333364adca73625b99ee47506",
+    "data/train-00002-of-00028.parquet": "9427fbd6362e4a4580c90775750614c4bd5116889141184381dcddca4eb3e5b7",
+    "data/train-00003-of-00028.parquet": "19ebf47907f39d8e5493ef0706fb21ef3e815c6d2c25e68c9e985375a834b89d",
+    "data/train-00004-of-00028.parquet": "e983a384a903976f104bd94d285dab0c4159b947d74368274347445e6deb8010",
+    "data/train-00005-of-00028.parquet": "8c4e1defb7e77222ea00d21fc270fb4a3e0d55f75df46b8ee294cbf6a6363273",
+    "data/train-00006-of-00028.parquet": "38704d91b457d458aefbbca9c2eaadfccf62a60bd87625c82389a1d46350a8cf",
+    "data/train-00007-of-00028.parquet": "8842c1019b0fe8ff58c6851479c8cb8fb5bacf394e991032755ab3f2b81c8616",
+    "data/train-00008-of-00028.parquet": "8144daa4dbffffad1f1eb326752ab4bb775637fa24d434ea17c095872e057aec",
+    "data/train-00009-of-00028.parquet": "136ca5c84af8b82c5c39d0852f26918dcd63ce851b149e0504f125761445035f",
+    "data/train-00010-of-00028.parquet": "e06062c6ad5096af73ef907ca9b911483b81f13c7a957e1981f2909e126feb54",
+    "data/train-00011-of-00028.parquet": "dd7281bff16742afbf0fbffbed381f612d0e8116abc751c5f2b210de9c4f6ddd",
+    "data/train-00012-of-00028.parquet": "d6818187c05c2dc2d3ab15f15e47000d48394437e6c6a94a54bcb18e80957bfd",
+    "data/train-00013-of-00028.parquet": "7058e32a52b54dac475f07b309768dd9ba2f7849be46d9c44a75e7f169000b2d",
+    "data/train-00014-of-00028.parquet": "ce33afcc3d2d5d8766dc884992c3d0f94160ac24d4d2d06e1e3d9c53b3e3d710",
+    "data/train-00015-of-00028.parquet": "0250c9d8513e7bbd30cccd4dc19744a61fb9fbeaaedc9456e6f796222a4cc5b7",
+    "data/train-00016-of-00028.parquet": "4253d968551865d2402ffb3b7ce92a649a1d2a8b3498055a274421fdbc8ea822",
+    "data/train-00017-of-00028.parquet": "a06f6d908a7907854cdd87b772a683a0dd7c1520bad636510ebef43116ad69af",
+    "data/train-00018-of-00028.parquet": "8f45319e167ca222aa1bb3e108bfa01c5089ca1df5489c739495f8d9b128ebc0",
+    "data/train-00019-of-00028.parquet": "bdaad27b880111b06a5c4b7e0992826c2d7f2d0c596546288974c210b897f60d",
+    "data/train-00020-of-00028.parquet": "e2b134db5afced6a7aca7855863fb6b399d94a2bfd28b6595a83a87e7c3ff58b",
+    "data/train-00021-of-00028.parquet": "45d4f03705b43ab323b50e4db51b6ff4028650fc7dac3fbba8bcf9631be2f0ae",
+    "data/train-00022-of-00028.parquet": "526b12e5d4a83aa6e4b6f3556765601e5fe5d25967732940e36dc2284e728dfb",
+    "data/train-00023-of-00028.parquet": "b71892ca693c219f160c79b9830e46ecdc36533b474e3c565044f7cb7f69f6f3",
+    "data/train-00024-of-00028.parquet": "f1aefe526755c4acc5183998f4586acaf6499a79fd341ba4842c56a3e7c00058",
+    "data/train-00025-of-00028.parquet": "fb0b14cb440ec3bf3f0ebe61355a6edcd71f238cc4bd66a6e358c1f757d9bf3e",
+    "data/train-00026-of-00028.parquet": "9afe2d7d0ab8b9f07ac9da5b99dd982257c69470c5b893fd9272264b727498d2",
+    "data/train-00027-of-00028.parquet": "dc9e4a55cf280e354dfc3af088d57b52cf7ef3bc50d1d85c044a5f8b615dc94b"
+   },
+   "licence": "CC BY-NC-SA 4.0",
+   "revision": "b7583bb2ac445e93c5447a08063acd7c1477fd13"
+  },
+  "gz_hubble": {
+   "dataset": "mwalmsley/gz_hubble",
+   "files": {
+    "data/test-00000-of-00002.parquet": "a5351931cdbb88c3ad095789da400327b5b9ed1fb2a2c5d0b9ce7799fae9421f",
+    "data/test-00001-of-00002.parquet": "7fce44e414d58205bf20e0ef71e881f609c9411dca48b5b09ab5e080eafb55b5",
+    "data/train-00000-of-00006.parquet": "85b8a8ad6d76fa6378dc58615c161bc6d44b41eff6e497f10ab5ac13c1964305",
+    "data/train-00001-of-00006.parquet": "2854be298b58c84e178f0cd4c473ae1b8cd27d2f34fbd090d02e13b3adcc9065",
+    "data/train-00002-of-00006.parquet": "a6bddae73898cd04f859c31df6416a537e979f8f701dad278f6a6150620ec2b8",
+    "data/train-00003-of-00006.parquet": "d178c589ee2145f1348466e799ea89596493a6a7fb9b7a4d3672ad100a4d1728",
+    "data/train-00004-of-00006.parquet": "09026cf16d4c2ead3de189af25acc2e41811cd118e174aeb0bdcac3c514b3bf6",
+    "data/train-00005-of-00006.parquet": "23ca36ae98307d1d509abc70fc0a12b8cb174c2ae43b61c107256421dd432715"
+   },
+   "licence": "CC BY-NC-SA 4.0",
+   "revision": "5e888fb1540543f9ad5723968f5c944a3de183dd"
+  }
+ },
+ "space_sets": [
+  "gz_hubble",
+  "gz_candels"
+ ]
+}
