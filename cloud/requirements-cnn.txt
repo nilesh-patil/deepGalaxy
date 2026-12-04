@@ -1,0 +1,22 @@
+# Extra packages for the model ladder (cnn/), on top of requirements.txt.
+# The ladder trains with Keras 3 on the JAX backend; the CUDA 13 build of JAX uses the NVIDIA
+# libraries that are already in the environment.
+jax==0.12.1
+jaxlib==0.12.1
+jax-cuda13-plugin==0.12.1
+jax-cuda13-pjrt==0.12.1
+nvidia-cuda-crt==13.5.37
+nvidia-cuda-nvcc==13.5.37
+nvidia-nvvm==13.5.37
+opt-einsum==3.4.0
+# KerasHub, for ImageNet-pretrained encoders that Keras Applications does not have (vision
+# transformers). Install this one line with --no-deps: its declared dependency tensorflow-text
+# would pull in TensorFlow, which image models do not need.
+keras-hub==0.34.0
+kagglehub==1.0.3
+kagglesdk==0.1.39
+requests==2.34.2
+certifi==2026.11.20
+charset-normalizer==3.5.3
+urllib3==2.8.0
+protobuf==7.36.2
