@@ -1,0 +1,387 @@
+# Environments and tasks for the Galaxy Zoo 2 experiment (vlm/, search/, baseline/, cnn/, encoders/, transformer/, cloud/).
+# Every package is pinned to the version the recorded runs used; pixi.lock holds the full resolution.
+#
+#   pixi run <task> ...            no GPU needed: data, split and scorer checks, scoring
+#   pixi run -e vlm <task> ...     the vision-language model jobs (PyTorch, transformers, PEFT) and the
+#                                  2018 baseline as it was recorded (Keras 3 on the PyTorch backend)
+#   pixi run -e jax <task> ...     Keras 3 on JAX with CUDA: the model ladder in cnn/
+#   pixi run -e search <task> ...  the driver side: prompt optimisation (DSPy, GEPA), the searches, the job drivers
+#   pixi run -e cloud <task> ...   the scripts that start, list and stop cloud VMs
+#
+# A task takes its arguments after its name, for example
+#   pixi run -e vlm train --config runs/x/config.yaml --out runs/x --train-seconds 1200 --val-n 300
+
+[workspace]
+name = "deepgalaxy"
+requires-pixi = ">=0.84.2"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64"]
+
+[dependencies]
+python = "3.12.*"
+
+# no GPU: data, splits, scorer
+[pypi-dependencies]
+numpy = "==2.5.5"
+pandas = "==3.1.2"
+pyarrow = "==26.0.1"
+pillow = "==13.0.0"
+pyyaml = "==6.0.4"
+huggingface-hub = "==2.6.0"
+
+[tasks]
+fetch-data = { cmd = "python -m vlm.prepare fetch", description = "download the dataset at the pinned revision" }
+check = { cmd = "python -m vlm.prepare check", description = "redraw the splits and compare split and scorer fingerprints with the recorded ones" }
+score = { cmd = "python -m vlm.score", description = "score a predictions file with the frozen scorer: <predictions.jsonl> <split> [n]" }
+fetch-extra = { cmd = "python -m extra.sets fetch", description = "download both published splits of the four sets at their pinned revisions and check the sha256 of every parquet file (of the other campaigns' test splits only ids and coordinates are ever read)" }
+verify-extra = { cmd = "python -m extra.sets verify", description = "hash the parquet files on this disk and compare with the pinned sha256" }
+build-manifest = { cmd = "python -m extra.manifest build", description = "split every row of the four sets by sky position (extra/manifest.py) and write extra/splits/manifest.json and the id lists" }
+check-manifest = { cmd = "python -m extra.manifest check", description = "build the splits again and compare with extra/splits; exit status 1 and a diff if anything differs. Run it from the lock: pixi run --frozen check-manifest" }
+tables = { cmd = "python -m search.tables", description = "rebuild results/tables (stages, candidates, ids read, models, the data of the two figures) from the records in results/jobs" }
+analysis = { cmd = "python -m search.analysis", description = "write the analysis tables (paired bootstrap of the full-test ranking, breakdown per final, search configs, loss curves, model table, the accepted column) into results/tables; reads results/jobs, results/predictions and the labels (GZ2_DIR)" }
+posttraining = { cmd = "python -m search.posttraining", description = "write results/tables/posttraining_choices.csv (what is chosen or fitted, from validation data only) and then results/tables/posttraining.csv (ensembles, question-tree consistency, recalibration and test-time augmentation on runs that already exist; rules in results/protocol_posttraining.md)" }
+approaches = { cmd = "python -m search.approaches", description = "write results/tables/approaches.csv (one row per approach, model and variant: RMSE on validation, the test subset and the full test split, top-answer accuracy and macro-F1, GPU-hours where the records can tell) and approach_summary.csv; reads results/ and the labels (GZ2_DIR)" }
+program-tables = { cmd = "python -m search.program_tables", description = "write results/tables/program_search.csv (every candidate of variants A and B), program_search_winners.csv (each search's winner with its marks, and for variant B its kept reading and final passes) and text_search_final.csv (the steps after each variant-B search: readings, GEPA, every pass of the final with its state) from results/jobs" }
+prompt-compare = { cmd = "python -m search.prompt_compare", description = "write results/tables/prompt_rows_full_test.csv (the prompt and program rows on the full test split) and results/tables/program_search_comparisons.csv (their paired comparisons with verdicts)" }
+cost-plan = { cmd = "python -m search.cost_plan", description = "write results/tables/cost_plan.csv (GPU-hours planned per step and model, each figure labelled measured, derived or guessed with the record it rests on; the seconds per image of each model's text route) and cost_plan_summary.csv (per section, per basis, the plan's total); reads results/ only" }
+reproduce = { cmd = "python -m search.reproduce", description = "rebuild every file of results/tables in a scratch folder from results/jobs, results/predictions and the dataset labels, and compare with the files in results/tables; exit status 1 and the list of differing files if any differs. No GPU, no weights. Run it from the lock: pixi run --frozen reproduce" }
+proposer-tables = { cmd = "python -m search.proposer_tables", description = "write results/tables/proposer_search.csv and proposer_search_comparisons.csv from results/" }
+analyses = { cmd = "python -m search.analyses", description = "the descriptions of the stored predictions under Revisions 1 and 2 of results/protocol_analyses.md: counting-noise floor (A1), leakage check (A5, needs GZ_EXTRA_DIR), error decomposition and calibration (A2), shared mistakes (A3), winner's curse on the validation pool (A4), errors in units of the counting noise (A6), scoring down the question tree (A7), a population check (A8); reads results/predictions, results/tables, results/jobs and the labels (GZ2_DIR). Not search.analysis, which writes the ranking and breakdown tables" }
+predictions = { cmd = "python -m search.predictions list", description = "list the prediction arrays kept under results/predictions (file, rows, stored type)" }
+
+# the vision-language model jobs
+[feature.vlm]
+platforms = ["linux-64"]
+
+[feature.vlm.activation.env]
+KERAS_BACKEND = "torch"
+
+[feature.vlm.pypi-dependencies]
+absl-py = "==2.5.1"
+accelerate = "==1.16.0"
+annotated-doc = "==0.0.7"
+annotated-types = "==0.8.0"
+anyio = "==4.16.0"
+bitsandbytes = "==0.50.2"
+click = "==8.5.1"
+cuda-bindings = "==13.5.0"
+cuda-pathfinder = "==1.9.1"
+cuda-toolkit = "==13.2.2"
+datasets = "==5.2.0"
+dill = "==0.4.1"
+docopt = "==0.6.2"
+einops = "==0.8.2"
+fastapi = "==0.165.2"
+filelock = "==4.3.3"
+fsspec = "==2026.9.0"
+h11 = "==0.16.0"
+h5py = "==3.16.0"
+hf-xet = "==1.8.0"
+httpcore2 = "==2.18.0"
+httpx2 = "==2.18.0"
+huggingface-hub = "==2.6.0"
+idna = "==3.21"
+imageio = "==2.38.2"
+jinja2 = "==3.1.6"
+keras = "==3.16.0"
+kernels = "==0.19.1"
+lazy-loader = "==0.6"
+markdown-it-py = "==4.3.0"
+markupsafe = "==3.0.4"
+mdurl = "==0.1.2"
+ml-dtypes = "==0.7.0"
+mpmath = "==1.3.0"
+multiprocess = "==0.70.19"
+namex = "==0.1.0"
+networkx = "==3.7"
+num2words = "==0.5.14"
+numpy = "==2.5.5"
+nvidia-cublas = "==13.4.1.3"
+nvidia-cuda-cccl = "==13.3.5.0.6"
+nvidia-cuda-cupti = "==13.2.86"
+nvidia-cuda-nvrtc = "==13.2.86"
+nvidia-cuda-runtime = "==13.2.86"
+nvidia-cudnn-cu13 = "==9.26.0.51"
+nvidia-cufft = "==12.2.0.57"
+nvidia-cufile = "==1.17.1.22"
+nvidia-cusolver = "==12.2.0.11"
+nvidia-cusparse = "==12.7.10.12"
+nvidia-cusparselt-cu13 = "==0.8.1"
+nvidia-nccl-cu13 = "==2.30.7"
+nvidia-nvjitlink = "==13.5.37"
+nvidia-nvshmem-cu13 = "==3.7.2"
+nvidia-nvtx = "==13.2.86"
+opentelemetry-api = "==1.46.1"
+optree = "==0.20.0"
+packaging = "==26.4"
+pandas = "==3.1.2"
+peft = "==0.22.0"
+pillow = "==13.0.0"
+psutil = "==7.2.2"
+pyarrow = "==26.0.1"
+pydantic = "==2.14.4"
+pydantic-core = "==2.50.5"
+pygments = "==2.21.0"
+python-dateutil = "==4.0.0"
+pyyaml = "==6.0.4"
+regex = "==2026.12.6"
+rich = "==15.0.0"
+safetensors = "==0.8.0"
+scikit-image = "==0.26.0"
+scipy = "==1.18.1"
+setuptools = "==84.2.1"
+shellingham = "==1.5.4"
+starlette = "==1.10.0"
+sympy = "==1.14.0"
+tifffile = "==2026.11.26"
+tokenizers = "==0.23.3"
+tomlkit = "==0.15.3"
+torch = "==2.15.0"
+torchvision = "==0.29.2"
+tqdm = "==4.70.1"
+transformers = "==5.26.0"
+triton = "==3.9.0"
+truststore = "==0.10.5"
+typer = "==0.29.3"
+typing-extensions = "==4.16.0"
+typing-inspection = "==0.4.5"
+tzdata = "==2026.6"
+uvicorn = "==0.55.0"
+xxhash = "==4.1.0"
+
+[feature.vlm.tasks]
+evaluate = { cmd = "python -m vlm.evaluate", description = "score a model as shipped, or a trained run, on a split" }
+train = { cmd = "python -m vlm.train_lora", description = "train one config (a search candidate or the long run) and score it on the validation subset" }
+serve = { cmd = "python -m vlm.serve", description = "serve one model state for the prompt optimiser" }
+train-requests = { cmd = "python -m vlm.train_requests", description = "variant B: train the text route on a program's recorded requests and target replies" }
+baseline-recorded = { cmd = "python -m baseline.train", description = "the 2018 DenseNet as recorded (Keras 3 on the PyTorch backend)" }
+baseline-rescore = { cmd = "python -m baseline.rescore", description = "score saved baseline weights, with or without fresh batch-norm statistics" }
+rerun = { cmd = "python -m search.rerun", description = "train or score a model job again from the records in results/: <job> o|d|candidate|final|b" }
+
+# Keras 3 on JAX
+[feature.jax]
+platforms = ["linux-64"]
+
+[feature.jax.activation.env]
+KERAS_BACKEND = "jax"
+
+[feature.jax.pypi-dependencies]
+absl-py = "==2.5.1"
+anyio = "==4.16.0"
+certifi = "==2026.11.20"
+charset-normalizer = "==3.5.3"
+click = "==8.5.1"
+datasets = "==5.2.0"
+dill = "==0.4.1"
+filelock = "==4.3.3"
+fsspec = "==2026.9.0"
+h11 = "==0.16.0"
+h5py = "==3.16.0"
+hf-xet = "==1.8.0"
+httpcore2 = "==2.18.0"
+httpx2 = "==2.18.0"
+huggingface-hub = "==2.6.0"
+idna = "==3.21"
+imageio = "==2.38.2"
+jax = "==0.12.1"
+jax-cuda13-pjrt = "==0.12.1"
+jax-cuda13-plugin = "==0.12.1"
+jaxlib = "==0.12.1"
+kagglehub = "==1.0.3"
+kagglesdk = "==0.1.39"
+keras = "==3.16.0"
+keras-hub = "==0.34.0"
+lazy-loader = "==0.6"
+markdown-it-py = "==4.3.0"
+mdurl = "==0.1.2"
+ml-dtypes = "==0.7.0"
+multiprocess = "==0.70.19"
+namex = "==0.1.0"
+networkx = "==3.7"
+numpy = "==2.5.5"
+nvidia-cublas = "==13.4.1.3"
+nvidia-cuda-cccl = "==13.3.5.0.6"
+nvidia-cuda-crt = "==13.5.37"
+nvidia-cuda-cupti = "==13.2.86"
+nvidia-cuda-nvcc = "==13.5.37"
+nvidia-cuda-nvrtc = "==13.2.86"
+nvidia-cuda-runtime = "==13.2.86"
+nvidia-cudnn-cu13 = "==9.26.0.51"
+nvidia-cufft = "==12.2.0.57"
+nvidia-cusolver = "==12.2.0.11"
+nvidia-cusparse = "==12.7.10.12"
+nvidia-nccl-cu13 = "==2.30.7"
+nvidia-nvjitlink = "==13.5.37"
+nvidia-nvshmem-cu13 = "==3.7.2"
+nvidia-nvvm = "==13.5.37"
+opt-einsum = "==3.4.0"
+optree = "==0.20.0"
+packaging = "==26.4"
+pandas = "==3.1.2"
+pillow = "==13.0.0"
+protobuf = "==7.36.2"
+pyarrow = "==26.0.1"
+pygments = "==2.21.0"
+python-dateutil = "==4.0.0"
+pyyaml = "==6.0.4"
+regex = "==2026.12.6"
+requests = "==2.34.2"
+rich = "==15.0.0"
+scikit-image = "==0.26.0"
+scipy = "==1.18.1"
+tifffile = "==2026.11.26"
+tokenizers = "==0.23.3"
+tqdm = "==4.70.1"
+truststore = "==0.10.5"
+typing-extensions = "==4.16.0"
+tzdata = "==2026.6"
+urllib3 = "==2.8.0"
+xxhash = "==4.1.0"
+
+[feature.jax.pypi-options.dependency-overrides]
+# KerasHub declares these for its text models; image models need neither, and the recorded runs had neither.
+tensorflow-text = { version = "*", env-markers = "sys_platform == 'never'" }
+sentencepiece = { version = "*", env-markers = "sys_platform == 'never'" }
+
+[feature.jax.tasks]
+harness = { cmd = "python -m cnn.harness", description = "train one model file of the ladder under the fixed budget and score it" }
+harness-transformer = { cmd = "python -m cnn.harness --arm transformer", description = "train one file of the formulation search under the fixed budget, check its layers and score it" }
+rerun-ladder = { cmd = "python -m search.rerun", description = "train a file of the two file searches, or an image-encoder config, again from the records in results/: <job> candidate|final|bestval|moredata (encoder jobs also: probe). On the shared loader: <job> bestval --shared, <job> moredata --data desi|all; add --steps N to replay a recorded run by its step count instead of the clock" }
+build-cache = { cmd = "python -m extra.cache", description = "decode the training images once into the uint8 cache the shared loader reads: --candidate results/jobs/<job>/shared_loader/candidate.py --data gz2|desi|all --out build/cache/<job>; --speed <folder> measures the disk" }
+baseline = { cmd = "python -m baseline.train", description = "the 2018 DenseNet on the JAX backend (same code as the recorded run, which used PyTorch)" }
+baseline-rescore-jax = { cmd = "python -m baseline.rescore", description = "score saved baseline weights on the JAX backend" }
+encoder-train = { cmd = "python -m encoders.run", description = "train one image-encoder config under the fixed budget and score it" }
+encoder-evaluate = { cmd = "python -m encoders.evaluate", description = "score a finished image-encoder run on a split" }
+
+# the driver side
+[feature.search]
+platforms = ["linux-64"]
+
+[feature.search.pypi-dependencies]
+absl-py = "==2.5.1"
+annotated-doc = "==0.0.7"
+annotated-types = "==0.8.0"
+anyio = "==4.16.0"
+attrs = "==26.1.0"
+cachetools = "==8.0.5"
+certifi = "==2026.11.20"
+charset-normalizer = "==3.5.3"
+click = "==8.5.1"
+cloudpickle = "==3.1.3"
+datasets = "==5.2.0"
+dill = "==0.4.1"
+diskcache = "==5.6.3"
+docopt = "==0.6.2"
+dspy = "==3.5.0"
+filelock = "==4.3.3"
+fsspec = "==2026.9.0"
+gepa = "==0.1.4"
+h11 = "==0.16.0"
+h5py = "==3.16.0"
+hf-xet = "==1.8.0"
+httpcore2 = "==2.18.0"
+httpx2 = "==2.18.0"
+huggingface-hub = "==2.6.0"
+idna = "==3.21"
+imageio = "==2.38.2"
+jinja2 = "==3.1.6"
+json-repair = "==0.64.10"
+jsonschema = "==4.26.0"
+jsonschema-specifications = "==2025.9.1"
+keras = "==3.16.0"
+kernels = "==0.19.1"
+lazy-loader = "==0.6"
+markdown-it-py = "==4.3.0"
+markupsafe = "==3.0.3"
+mdurl = "==0.1.2"
+ml-dtypes = "==0.7.0"
+mpmath = "==1.3.0"
+multiprocess = "==0.70.19"
+namex = "==0.1.0"
+networkx = "==3.7"
+num2words = "==0.5.14"
+numpy = "==2.5.5"
+optree = "==0.20.0"
+orjson = "==3.13.0"
+packaging = "==26.4"
+pandas = "==3.1.2"
+pillow = "==13.0.0"
+pyarrow = "==26.0.1"
+pydantic = "==2.14.4"
+pydantic-core = "==2.50.5"
+pygments = "==2.21.0"
+python-dateutil = "==4.0.0"
+pyyaml = "==6.0.4"
+referencing = "==0.37.0"
+regex = "==2026.12.6"
+requests = "==2.34.2"
+rich = "==15.0.0"
+rpds-py = "==2026.9.1"
+safetensors = "==0.8.0"
+scikit-image = "==0.26.0"
+scipy = "==1.18.1"
+setuptools = "==78.1.0"
+shellingham = "==1.5.4"
+sympy = "==1.14.0"
+tifffile = "==2026.11.26"
+tokenizers = "==0.23.3"
+tomlkit = "==0.15.3"
+torch = { version = "==2.15.0", index = "https://download.pytorch.org/whl/cpu" }
+torchvision = { version = "==0.29.2", index = "https://download.pytorch.org/whl/cpu" }
+tqdm = "==4.70.1"
+transformers = "==5.26.0"
+truststore = "==0.10.5"
+typer = "==0.29.3"
+typing-extensions = "==4.16.0"
+typing-inspection = "==0.4.5"
+tzdata = "==2026.6"
+urllib3 = "==2.8.0"
+xxhash = "==4.1.0"
+
+[feature.search.tasks]
+prompt-search = { cmd = "python -m search.prompt_gepa", description = "optimise the prompt of one served model state" }
+config-search = { cmd = "python -m search.batch_search", description = "the search over training configs, in generations" }
+ladder-search = { cmd = "python -m search.code_search", description = "the open model search of cnn/, in generations" }
+job = { cmd = "python -m search.run_job", description = "one model job end to end on cloud VMs" }
+ladder-job = { cmd = "python -m search.run_code_job", description = "the open model search end to end on cloud VMs" }
+formulation-search = { cmd = "python -m search.code_search --arm transformer", description = "the formulation search for a plain transformer (transformer/), in generations" }
+formulation-job = { cmd = "python -m search.run_code_job --arm transformer", description = "the formulation search end to end on cloud VMs" }
+adapt = { cmd = "python -m search.adapt", description = "the one adaptation of a file search's winning file to the shared loader (control and more-data runs): <job> propose|repair|check|request" }
+export = { cmd = "python -m search.export", description = "copy numbers, candidates, configs, prompts, training logs and (with GZ2_DIR set) the per-galaxy prediction arrays from runs/ into results/" }
+baseline-job = { cmd = "python -m baseline.run_on_vm", description = "the baseline end to end on a cloud VM" }
+program-search = { cmd = "python -m search.program_search", description = "the search over programs for one model, in generations: --job <job> (--synthetic for the stand-ins)" }
+proposer-gepa = { cmd = "python -m search.proposer_gepa", description = "optimise the instructions of the proposer program of a file search with dspy.GEPA on the states of the earlier search: --job cnn-search-dspy|tf-search-dspy (--rehearsal)" }
+proposer-search-job = { cmd = "python -m search.run_code_job --pixi --launch-sweep --own-vms-only --final bestval", description = "a file search drawn again end to end, then the best-validation run of its winner and its scoring: --job cnn-search-repeat (add --arm transformer for tf-search-*; add --instructions-file for the optimised proposer)" }
+program-run = { cmd = "python -m search.program_run", description = "one program candidate against a served model, or a saved program scored on a split (--score-saved)" }
+text-search = { cmd = "python -m search.text_search", description = "variant B: config and program of the text route searched together, for one model (--job <job>)" }
+program-score = { cmd = "python -m search.program_search --score-winner", description = "variant A, after the search: the saved winner scored once on a split (val, test_subset or test; the test splits need --winner-check <winner_check.json>; --parts N cuts a long pass into N id ranges on N VMs): pixi run -e search program-score <split> --job <job>" }
+text-two-hour = { cmd = "python -m search.text_search --two-hour", description = "variant B, after the search: the winner trained once for 2 hours with readings on the second 300, the best reading kept (--job <job>)" }
+text-gepa = { cmd = "python -m search.text_search --gepa", description = "variant B: dspy.GEPA once on the kept adapter, and the final rule (before or after GEPA) on the second 300 (--job <job>)" }
+text-final = { cmd = "python -m search.text_search --final", description = "variant B: the final scored on the validation pool, the test subset and the full test split, after its reading by hand (--job <job> --final-check <final_check.json>)" }
+text-final-cost = { cmd = "python -m search.text_search --final-cost", description = "variant B: final_cost.json, the GPU-hours of each step after the search, from the records and the cloud operations list (--job <job>; no VM)" }
+
+# cloud scripts
+[feature.cloud]
+platforms = ["linux-64"]
+
+[feature.cloud.dependencies]
+google-cloud-sdk = "594.*"
+
+[feature.cloud.tasks]
+vm-status = { cmd = "bash cloud/status.sh", description = "list the VMs of the group and their GPU-hours" }
+vm-stop = { cmd = "bash cloud/stop.sh", description = "stop or delete VMs of the group" }
+guard = { cmd = "bash cloud/guard.sh", description = "stop every VM of the group when the GPU-hour limit is reached" }
+
+# the tests of extra/ (synthetic catalogues and a tiny cache; no GPU, no images)
+[feature.test.pypi-dependencies]
+pytest = "==9.2.0"
+
+[feature.test.tasks]
+test = { cmd = "python -m pytest tests -q", description = "the tests of the splits and of the shared loader. Run it from the lock: pixi run --frozen -e test test" }
+
+[environments]
+test = ["test"]
+vlm = ["vlm"]
+jax = ["jax"]
+search = ["search"]
+cloud = ["cloud"]

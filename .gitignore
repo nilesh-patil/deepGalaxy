@@ -1,2 +1,6 @@
 ./ipynb_checkpoints
 *.pyc
+__pycache__/
+runs/
+.pixi/
+build/
