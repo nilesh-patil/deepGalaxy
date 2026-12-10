@@ -1,0 +1,16 @@
+model: siglip2-base
+route: head
+image_size: 192
+pool: own
+encoder: lora
+lora_rank: 128
+lora_layers: all
+lr: 0.0003
+head_lr: 0.001
+head_width: 512
+batch_size: 64
+grad_accum: 1
+augment: flip_rot
+warmup_steps: 50
+weight_decay: 0.2
+seed: 0
