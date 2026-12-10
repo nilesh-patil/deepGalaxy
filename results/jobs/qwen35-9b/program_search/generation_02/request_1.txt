@@ -1,0 +1,473 @@
+Find the DSPy program that gets the most out of one small vision-language model, as shipped (no training), at
+predicting Galaxy Zoo 2 vote fractions from galaxy images: write candidate program files whose predictions reach
+the lowest RMSE on 300 validation galaxies. Lower is better.
+
+THE TASK
+SDSS galaxy images (424x424 RGB). Volunteers answered up to ten questions per galaxy, 30 answers in all; the
+target is the fraction of volunteers choosing each answer (per question the fractions sum to 1). A question is
+asked only when an earlier answer leads to it (a decision tree: api.FOLLOW_UP), so for many galaxies some
+questions have no votes and are not scored. The score is the RMSE over every (galaxy, answer) cell that has a
+target, on 300 validation galaxies: a place without a value counts as 1/k (k answers of its question); values
+are clipped to [0, 1]; nothing is renormalised. Predicting the mean vote fraction of each answer scores about
+0.279 there. Next to every score two checks are shown: how many of the 9,000 values had no value, and the
+constant-answer score (the same predictions with each answer replaced by its mean over the 300). A program
+whose RMSE is within 0.002 of its constant-answer score says nothing about the individual galaxy.
+
+THE MODEL
+qwen3.5-9b, served by the harness behind a chat-completions endpoint: greedy decoding unless a call asks for
+sampled replies (with seeds the harness sets and records), at most 512 new tokens per call. Requests with
+several images (examples placed before the question) are taken where the model's processor takes them; where
+it does not, such a request is refused (a short trial shows it). The single call of the earlier DSPy prompt
+stage (the given first candidate, below) is the starting point.
+
+THE BUDGET
+A file first gets a short trial: its optimisation step for at most 240 s on 20 program-pool galaxies,
+then its program on those galaxies. Then its optimisation step gets 1200 s of wall clock from its start
+(the model is loaded already); at the limit it is stopped and the last program it handed over is the candidate
+(the program as written if it handed over none). Then the program is scored on the 300 in at most 1200 s:
+the endpoint batches up to 16 requests in flight, so a program of one call per galaxy takes a few minutes on the
+larger models and one of ten calls per galaxy ten times that. Longer is a failed candidate with no score. A
+crash in the optimisation step or while scoring is a failed candidate too.
+
+THE RULES (a file that breaks them is refused or disqualified)
+A candidate may change how the model is asked and how its replies are read: one call per question instead of
+30 numbers at once; walking the question tree; examples (a pool galaxy with its vote fractions written out)
+placed in the request, chosen by a DSPy optimiser; instructions written or rewritten by a DSPy optimiser (GEPA,
+MIPROv2, bootstrapped few-shot); reading the probabilities of answer tokens instead of written percentages;
+several sampled replies averaged; a different parser. Its optimisation step may use only the program pool
+(api.pool(): 2,000 training galaxies with images and labels); it has no other access to the data.
+Arithmetic on the model's outputs is limited to: turning percentages into fractions; the expected value over
+the probabilities of answer tokens; the plain mean of repeated replies or calls; dividing a question's values
+by their sum; clipping to [0, 1]; combining a parent question with its follow-ups only where that is needed to
+state what was asked (no reweighting).
+A candidate may not change weights (no training, no adapter, no gradient step); may not fit or carry numbers of
+its own (no fitted readout, no calibration, no table of typical values, no constant blended into an answer, no
+fallback number for an unparsed answer: a place without a value stays without one); may not read anything but
+what it is handed. The only things learned are instruction text and the choice of examples.
+The source check refuses, without running it, a file that imports anything but dspy, search.program_api and
+the standard-library modules __future__, collections, concurrent, copy, dataclasses, enum, functools, itertools, json, math, operator, random, re, string, textwrap, threading, time, typing; calls a fitting function; holds a literal list, tuple or dict of more
+than five numbers; opens files or the dataset; makes a language model of its own; names the validation or test
+splits or their files (or uses a string that is a split's name); or uses private parts (names with a leading
+underscore, other than its own self._x) of what it is handed. The winner's file is also read against the
+arithmetic rule by hand before it is scored on anything else; a winner that breaks a rule is disqualified.
+
+THE INTERFACE (search/program_api.py; `from search import program_api as api`)
+What a candidate of the search over programs is handed (rules: ``results/protocol_dspy_autoresearch.md``).
+
+A candidate file may import ``dspy``, this module (``from search import program_api as api``) and a short list
+of standard-library modules (``search/program_check.py``); nothing else. Everything it learns about the data
+comes from here.
+
+A candidate file holds
+
+* ``IDEA = "<one line>"``;
+* ``class Program(dspy.Module)`` whose ``__init__`` takes no argument besides ``self`` and whose
+  ``forward(self, image)`` takes one galaxy image (a ``dspy.Image``) and returns ``api.result(values)``
+  (a ``dspy.Prediction`` whose field ``fractions`` holds them): the 30 values in the order of ``api.ANSWERS``, each a number or ``api.NO_VALUE`` (``None``) where the
+  model's reply gave none. A place without a value is never filled by the program: the scorer puts 1/k there;
+* optionally ``def optimise(program)``: the optimisation step. It may run a DSPy optimiser (``dspy.GEPA``,
+  ``dspy.MIPROv2``, ``dspy.BootstrapFewShot`` ...) on ``api.pool()`` with ``api.metric``, using
+  ``api.proposer_lm()`` as the reflection or prompt model, and hands its current best program to the harness
+  with ``api.handover(program)`` whenever it likes; what it returns is handed over too. It has
+  ``api.time_left()`` seconds; at zero it is stopped and the last program handed over is the candidate.
+
+The model is reached through ``api.lm()`` (the harness's own endpoint, greedy unless a call asks for samples,
+at most 512 new tokens per call). The helpers ``api.ask``, ``api.ask_probabilities`` and ``api.ask_samples``
+send one predictor's request as one user turn: the image(s), then the instruction text (and any further
+input fields as ``name: value`` lines); examples a predictor holds go before it as user and assistant turns.
+A predictor called directly gets the same request inside ``with dspy.context(adapter=api.ImageAdapter())``.
+
+What is learned is instruction text and the choice of examples, nothing else: arithmetic on the replies is
+limited to turning percentages into fractions, the expected value over answer-token probabilities, plain
+means of repeated replies, dividing a question's values by their sum, clipping to [0, 1], and combining a
+parent question with its follow-ups only where needed to state what was asked. The helpers below do exactly
+these and leave a place without a value empty.
+
+Names (the whole interface; any other api.<name> is refused):
+  api.ANSWERS = (('smooth-or-featured', 'smooth'), ('smooth-or-featured', 'featured-or-disk'), ('smooth-or-featured', 'artifact'), ('disk-edge-on', 'yes'), ('disk-edge-on', 'no ...
+  api.FIRST_QUESTION = 'smooth-or-featured'
+  api.FOLLOW_UP = {('smooth-or-featured', 'smooth'): ('how-rounded',), ('smooth-or-featured', 'featured-or-disk'): ('disk-edge-on',), ('smooth-or-featured', 'artifact'): (), ('di ...
+  api.FORMAT_LINES = {'smooth-or-featured': 'smooth-or-featured: smooth=N featured-or-disk=N artifact=N', 'disk-edge-on': 'disk-edge-on: yes=N no=N', 'has-spiral-arms': 'has-spiral- ...
+  api.GalaxyVotes: The single call of the earlier prompt stages: an image in, the reply text out.
+  api.ImageAdapter: One user turn per request: the image input(s), then the instruction text, then any other input field as a ``name: value`` line. Each example a predictor holds comes first as a user turn of the same form and an assistant turn holding its answer. The whole reply is the value of the first output field.
+  api.MAX_NEW_TOKENS = 512
+  api.MAX_TOP_LOGPROBS = 20
+  api.NO_VALUE = None
+  api.N_VALUES = 30
+  api.QUESTIONS = {'smooth-or-featured': ('smooth', 'featured-or-disk', 'artifact'), 'disk-edge-on': ('yes', 'no'), 'has-spiral-arms': ('yes', 'no'), 'bar': ('yes', 'no'), 'bulge ...
+  api.SEED_INSTRUCTIONS = 'This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered ten questions about its shape. For each question, estimate what  ...
+  api.ask(predictor, image, **inputs) -> 'str': One greedy call of ``predictor`` on ``image`` (plus any other input fields); the reply text.
+  api.ask_probabilities(predictor, image, options, max_tokens: 'int' = 8, **inputs) -> 'dict': One greedy call that also returns the model's probabilities for the first written token of the reply.
+  api.ask_samples(predictor, image, n: 'int', temperature: 'float' = 0.7, **inputs) -> 'list[str]': ``n`` sampled replies of one request, with the seeds the harness sets (0, 1, ..., n - 1, recorded).
+  api.clip(vals: 'list') -> 'list': Values clipped to [0, 1]; places without a value stay without one.
+  api.galaxy_rmse(example, vals) -> 'float': The frozen scorer's RMSE for one galaxy (questions nobody was asked left out; a place without a value counts as 1/k, values clipped to [0, 1]).
+  api.handover(program) -> 'None': Give the harness the current best program. The last one handed over before the clock runs out is the candidate. Only its DSPy state is kept (instructions and examples); example galaxies are kept by id.
+  api.lm(): The model under test behind the harness's endpoint (a ``dspy`` language model). The harness has already made it the default (``dspy.configure(lm=...)``).
+  api.mean(replies: 'list') -> 'list': The plain mean, place by place, of several lists of values (repeated replies or calls), over the lists that have a value there; ``None`` where none has.
+  api.metric(gold, pred, trace=None, pred_name=None, pred_trace=None): ``1 - RMSE`` of one galaxy, with feedback naming the three worst questions and the unread values; a ``dspy.Prediction(score=..., feedback=...)`` (usable as a number: GEPA, MIPROv2, BootstrapFewShot).
+  api.normalise(vals: 'list') -> 'list': Each question's values divided by their sum, for questions whose values are all there and sum above 0.
+  api.parse(text: 'str') -> 'list': The standard parser of every earlier stage: a reply in the ten-line format -> 30 values, ``None`` where a line could not be read.
+  api.parse_question(text: 'str', question: 'str') -> 'list': The values of one question from a reply about that question alone ("smooth=80 featured-or-disk=15 artifact=5", with or without the question name in front); ``None`` for each value it could not read.
+  api.pool() -> 'list': The program pool: 2,000 galaxies of the training split (fewer in the short trial), each a ``dspy.Example`` with ``image`` (``dspy.Image``, the only input), ``galaxy_id``, ``fractions`` (30 vote fractions in the order of ``ANSWERS``, ``None`` for a question nobody was asked), ``votes`` (the number of volunteers per question, a dict), and ``answer`` (the fractions written as whole percentages in the ten-line format, questions nobody was asked left out). A fresh list of copies on every call.
+  api.proposer_lm(): The proposer as a ``dspy`` language model, for an optimiser's reflection or prompt model. Every call is counted and kept by the harness.
+  api.question_slice(question: 'str') -> 'slice': Where a question's answers sit among the 30 values.
+  api.result(vals) -> 'dspy.Prediction': What ``Program.forward`` returns: the 30 values, each a number or ``None``.
+  api.stored_prompt() -> 'str | None': The optimised prompt of the earlier DSPy prompt stage of this model (``results/jobs/<job>/prompts/d.txt``), as the harness hands it to every candidate of the model; ``None`` where there is none.
+  api.time_left() -> 'float': Seconds left of the optimisation step (infinite outside it).
+  api.values(per_question: 'dict') -> 'list': 30 values from ``{question: [k values]}``; questions not given stay without a value.
+  api.values_of(prediction) -> 'list': The 30 values a program returned (``api.result``: the field ``fractions``), for a metric.
+
+THE GIVEN FIRST CANDIDATE (search/programs/given_stage_d.py)
+```python
+"""The given first candidate of every model: the single call of the earlier DSPy prompt stage (stage d).
+
+One request per galaxy (the image, then the model's stored optimised prompt, ``results/jobs/<job>/prompts/d.txt``,
+handed in by the harness), the standard parser, no optimisation step. It measures the earlier stage inside this
+harness.
+"""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "The earlier DSPy prompt stage as it was: one call with the stored optimised prompt, the standard parser, no optimisation step."
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt()
+        if prompt is None:
+            raise RuntimeError("the harness handed no stored prompt for this model")
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        return api.result(api.parse(api.ask(self.predict, image)))
+```
+
+AN EXAMPLE FILE (search/programs/tree_fewshot.py), to show the interface (one call per question walking the tree, bootstrapped
+few-shot examples per question)
+```python
+"""An example candidate (shown to the proposer as an illustration of the interface): one call per question,
+walking the question tree, with examples chosen by bootstrapped few-shot on the program pool."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "One call per question, asked only where the tree reaches it; two bootstrapped examples per question from the pool."
+
+
+def instructions(question):
+    answers = ", ".join(api.QUESTIONS[question])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: "
+            f"'{question}' with the answers {answers}. Estimate what percentage of volunteers chose each answer. "
+            "Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding "
+            "up to 100:\n" + api.FORMAT_LINES[question])
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = api.parse_question(api.ask(self.ask[q], image), q)
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is None or v > 0:   # follow every answer the reply did not rule out
+                    todo += [f for f in api.FOLLOW_UP[(q, a)] if f not in asked]
+        return api.result(api.values(found))
+
+
+def optimise(program):
+    trainset = api.pool()[:40]
+    best = dspy.BootstrapFewShot(metric=api.metric, metric_threshold=0.7, max_bootstrapped_demos=2,
+                                 max_labeled_demos=0, max_rounds=1).compile(program, trainset=trainset)
+    api.handover(best)
+    return best
+```
+
+Every candidate so far, with its file:
+
+Candidate e69a20235c52 (round 1, generation 1): The earlier DSPy prompt stage as it was: one call with the stored optimised prompt, the standard parser, no optimisation step.
+-> validation RMSE 0.2920; values without a parsed answer 0 of 9000; constant-answer RMSE 0.2960; model calls while scoring 300, scoring took 852.8 s; optimisation step 0.0 s, the program as written (no optimisation step)
+```python
+"""The given first candidate of every model: the single call of the earlier DSPy prompt stage (stage d).
+
+One request per galaxy (the image, then the model's stored optimised prompt, ``results/jobs/<job>/prompts/d.txt``,
+handed in by the harness), the standard parser, no optimisation step. It measures the earlier stage inside this
+harness.
+"""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "The earlier DSPy prompt stage as it was: one call with the stored optimised prompt, the standard parser, no optimisation step."
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt()
+        if prompt is None:
+            raise RuntimeError("the harness handed no stored prompt for this model")
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        return api.result(api.parse(api.ask(self.predict, image)))
+```
+
+Candidate eb7a38bd7eb3 (round 2, generation 1): Per-question lettered multiple choice; vote fractions = answer-letter token probabilities (normalised per question), no optimisation.
+-> validation RMSE 0.4005; values without a parsed answer 0 of 9000; constant-answer RMSE 0.4096; model calls while scoring 3000, scoring took 570.7 s; optimisation step 0.0 s, the program as written (no optimisation step)
+```python
+"""One call per question, read from the model's probabilities instead of written percentages.
+
+Each of the ten questions is put to the model as a lettered multiple choice. The question says which earlier
+answer led to it, so the condition is stated. The model is asked which answer one randomly chosen volunteer
+picked. The probabilities of the answer letters, as the first token of the reply, are the predicted vote
+fractions. They are divided by their sum per question and clipped. The replies are only a few tokens long, so
+ten calls per galaxy stay cheap. There is no optimisation step.
+"""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Per-question lettered multiple choice; vote fractions = answer-letter token probabilities (normalised per question), no optimisation."
+
+LETTERS = "ABCDEFGHIJ"
+
+DESCRIBE = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded with no sign of a disk, does it show features or a disk, or is it a star / image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy (completely round, in between, or cigar-shaped)?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre, and if so what shape is it?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+    "merging": "Is the galaxy merging with another or disturbed (tidal debris)?",
+}
+
+
+def _parents():
+    found = {}
+    for (q, a), follow in api.FOLLOW_UP.items():
+        for f in follow:
+            found.setdefault(f, []).append((q, a))
+    return found
+
+
+PARENTS = _parents()
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    choices = "\n".join(f"{LETTERS[i]}) {a}" for i, a in enumerate(answers))
+    cond = ""
+    if question in PARENTS:
+        led = "; or ".join(f"'{a}' to '{q}'" for q, a in PARENTS[question])
+        cond = f"This question was only asked of volunteers who had answered {led}.\n"
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at "
+            f"it and answered the question '{question}': {DESCRIBE.get(question, question)}\n"
+            + cond +
+            "Think of one volunteer picked at random from those who answered. Which answer did that volunteer "
+            "choose? Volunteers often disagree, especially on faint or small galaxies.\n"
+            f"{choices}\n"
+            "Reply with the letter only.")
+
+
+def _numbers(reply, options):
+    probs = reply
+    if isinstance(reply, dict) and isinstance(reply.get("probabilities"), dict):
+        probs = reply["probabilities"]
+    if not isinstance(probs, dict):
+        return [None] * len(options)
+    out = []
+    for o in options:
+        p = probs.get(o)
+        out.append(float(p) if isinstance(p, (int, float)) and not isinstance(p, bool) else None)
+    return out
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def forward(self, image):
+        found = {}
+        for q in api.QUESTIONS:
+            options = list(LETTERS[:len(api.QUESTIONS[q])])
+            try:
+                reply = api.ask_probabilities(self.ask[q], image, options, max_tokens=4)
+            except Exception:
+                reply = None
+            found[q] = _numbers(reply, options)
+        return api.result(api.clip(api.normalise(api.values(found))))
+```
+
+Candidate 9e206419ba0e (round 3, generation 1): Single ten-line call; GEPA rewrites the stored prompt using api.metric feedback, budget sized to the clock.
+-> validation RMSE 0.2920; values without a parsed answer 0 of 9000; constant-answer RMSE 0.2960; model calls while scoring 300, scoring took 857.2 s; optimisation step 1200.1 s, the last program handed over (after 0.0 s)
+```python
+"""The single call of the earlier stage, with its instruction rewritten by GEPA.
+
+One request per galaxy: the image, then the instruction, read by the standard parser. The optimisation step
+starts from the stored optimised prompt. It runs dspy.GEPA on the program pool with api.metric, whose
+feedback names the worst questions and the unread values. The proposer model does the reflection. The
+metric-call budget is sized from the time left. The program as written is handed over first, so a stopped
+step still leaves a candidate.
+"""
+
+import random
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Single ten-line call; GEPA rewrites the stored prompt using api.metric feedback, budget sized to the clock."
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        return api.result(api.clip(api.parse(api.ask(self.predict, image))))
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    n_dev = min(40, max(4, len(pool) // 3))
+    devset = pool[:n_dev]
+    fitset = pool[n_dev:n_dev + 100]
+    budget = max(20, int(api.time_left() * 0.25))
+    try:
+        gepa = dspy.GEPA(
+            metric=api.metric,
+            max_metric_calls=budget,
+            reflection_lm=api.proposer_lm(),
+            reflection_minibatch_size=3,
+            candidate_selection_strategy="pareto",
+            num_threads=16,
+            track_stats=False,
+        )
+        best = gepa.compile(program, trainset=fitset, valset=devset)
+    except Exception:
+        return program
+    api.handover(best)
+    return best
+```
+
+Candidate d4e1339c69e0 (round 4, generation 1): Single ten-line call + 2 labelled pool galaxies (true fractions) as examples, picked by LabeledFewShot random search on api.metric.
+-> FAILED (too slow to score): scoring the 300 took longer than 1200.0 s
+```python
+"""The single call of the earlier stage with labelled pool galaxies as examples before the question.
+
+Each example is a pool galaxy's image followed by its true vote fractions, written as the pool's ten-line
+answer. The examples show the model the scale of real vote fractions and which questions go unasked. Each try
+takes one mostly-smooth and one mostly-featured galaxy from the pool and fills the predictor through
+dspy.LabeledFewShot. Every try is scored with dspy.Evaluate and api.metric on held-out pool galaxies, and the
+best program so far is handed over after each try. The search stops before the clock runs out.
+"""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Single ten-line call + 2 labelled pool galaxies (true fractions) as examples, picked by LabeledFewShot random search on api.metric."
+
+OUT = next(iter(api.GalaxyVotes.output_fields))
+SF = api.question_slice("smooth-or-featured")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        return api.result(api.clip(api.parse(api.ask(self.predict, image))))
+
+
+def as_demo(ex):
+    return dspy.Example(image=ex.image, galaxy_id=ex.galaxy_id, **{OUT: ex.answer}).with_inputs("image")
+
+
+def score_of(res):
+    s = getattr(res, "score", res)
+    try:
+        return float(s)
+    except Exception:
+        return float("-inf")
+
+
+def optimise(program):
+    api.handover(program)
+    pool = api.pool()
+    rng = random.Random(0)
+    rng.shuffle(pool)
+    n_dev = min(32, max(4, len(pool) // 2))
+    devset = [ex.with_inputs("image") for ex in pool[:n_dev]]
+    rest = pool[n_dev:]
+    smooth, featured = [], []
+    for ex in rest:
+        f = ex.fractions[SF]
+        if f[0] is None or f[1] is None:
+            continue
+        (smooth if f[0] >= f[1] else featured).append(ex)
+    if not smooth or not featured:
+        return program
+
+    evaluate = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16,
+                             display_progress=False, max_errors=10 * len(devset))
+    start = time.time()
+    best, best_score = program, score_of(evaluate(program))
+    last = time.time() - start
+    tries = 0
+    while tries < 15 and api.time_left() > 2.0 * last + 30:
+        tries += 1
+        picks = [rng.choice(smooth), rng.choice(featured)]
+        try:
+            cand = dspy.LabeledFewShot(k=2).compile(Program(), trainset=[as_demo(e) for e in picks])
+            start = time.time()
+            s = score_of(evaluate(cand))
+            last = max(last, time.time() - start)
+        except Exception:
+            continue
+        if s > best_score:
+            best, best_score = cand, s
+            api.handover(best)
+    return best
+```
+
+This is generation 2 of 5. Write exactly 4 new program files. They run at the same time and none
+of them sees the others' results, so spend them on 4 different directions (how the model is asked, how many
+calls, which optimiser, how replies are read), not on small variations of one idea. 12 more candidates can be
+tried after these, in later generations that will see these results.
+
+Each file must be complete and stand on its own, and must pass the source check and the short trial; a file
+that fails either can be repaired at most twice. Reply with 4 sections and nothing else, each of the form
+
+### Candidate <n>: <one line: what this file tries and why>
+Based on: <the id of the candidate above whose file you started from, or "new">
+```python
+<the complete file>
+```

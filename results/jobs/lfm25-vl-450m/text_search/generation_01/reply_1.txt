@@ -1,0 +1,292 @@
+### Candidate 1: One call per galaxy that writes all ten lines. Four sampled replies are averaged, so the mean approximates the trained model's expected vote share instead of its single most likely reply.
+Based on: new
+```python
+"""One request per galaxy asking for all ten questions in the ten-line format (the format the standard parser
+reads). The adapter is trained on every galaxy's full ten-line answer, so each training pair carries all 30
+targets at once and the 20 minutes of training see as many galaxies as possible.
+
+At scoring time the model is sampled four times at temperature 1.0 (seeds set by the harness). The replies are
+parsed, averaged place by place (plain mean), divided per question by their sum and clipped. A model trained
+with cross-entropy spreads its probability over nearby percentages, so the mean of samples is a better estimate
+of a vote fraction than the single greedy mode.
+"""
+
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Single ten-line call per galaxy, trained on full ten-line targets; four temperature-1 samples averaged (mean of the trained model's reply distribution instead of its mode)."
+
+CONFIG = {'lora_rank': 32, 'lr': 0.0003, 'augment': 'flip_rot90', 'warmup_steps': 30}
+
+N_SAMPLES = 4
+
+QUESTION_TEXT = {
+    "smooth-or-featured": "smooth and rounded, or featured / a disk, or a star or artifact",
+    "disk-edge-on": "is the disk seen edge-on",
+    "has-spiral-arms": "is there a spiral arm pattern",
+    "bar": "is there a bar through the centre",
+    "bulge-size": "how prominent is the central bulge",
+    "something-odd": "is there anything odd",
+    "how-rounded": "how rounded is the smooth galaxy",
+    "edge-on-bulge": "shape of the bulge of the edge-on disk",
+    "spiral-winding": "how tightly wound are the arms",
+    "spiral-arm-count": "how many spiral arms",
+}
+
+
+def instructions():
+    lines = [f"- {q} ({QUESTION_TEXT.get(q, q)})" for q in api.QUESTIONS]
+    fmt = "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered these "
+            "questions about it:\n" + "\n".join(lines) + "\nFor each question estimate what percentage of "
+            "volunteers chose each answer. Reply with exactly these ten lines, each N a whole number from 0 to "
+            "100, the numbers of a line adding up to 100:\n" + fmt)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.votes = dspy.Predict(api.GalaxyVotes.with_instructions(instructions()))
+
+    def forward(self, image):
+        try:
+            replies = api.ask_samples(self.votes, image, n=N_SAMPLES, temperature=1.0)
+        except Exception:
+            replies = []
+        parsed = [api.parse(r) for r in replies]
+        if not parsed:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.normalise(api.mean(parsed))))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it."""
+    values = fractions[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def line(question, fractions):
+    return question + ": " + " ".join(a + "=" + str(int(round(100 * v)))
+                                      for a, v in zip(api.QUESTIONS[question], shares(question, fractions)))
+
+
+def target_reply(request_text, fractions):
+    """The ten lines this program's single request asks for, one per question in the order of api.QUESTIONS,
+    each written "<question>: <answer>=N ..." with N the volunteers' percentage rounded to a whole number. A
+    question nobody was asked for this galaxy (its fractions are None) gets equal shares (100 split evenly,
+    rounded). The request text is not needed: every request of this program asks for the same ten lines."""
+    return "\n".join(line(q, fractions) for q in api.QUESTIONS)
+```
+
+### Candidate 2: Thirty one-token calls, one per answer. Each writes the answer's share as a digit 0–9, and the prediction is the expected value over the probabilities of those digit tokens, giving a continuous estimate from a distribution trained by cross-entropy over bins.
+Based on: new
+```python
+"""One request per (question, answer): 30 short requests per galaxy, all in parallel. Each asks for the share of
+volunteers who chose that answer as a single digit 0-9 (k/9 of the volunteers). The adapter is trained with the
+digit round(9 * fraction) as the target, which amounts to classifying over ten bins.
+
+At scoring time the program does not read the written digit. It reads the model's probabilities for the ten
+digit tokens and takes the expected value (probabilities taken over the ten digits). A question's values are
+then divided by their sum and clipped. Taking the expectation over a trained bin distribution avoids the
+quantisation and mode-seeking of greedy text.
+"""
+
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "30 one-token calls (one per answer) answering a 0-9 share digit; readout is the expected value over the digit-token probabilities, normalised per question."
+
+CONFIG = {'lora_rank': 16, 'lr': 0.0004, 'batch_size': 16, 'augment': 'flip_rot90'}
+
+DIGITS = [str(d) for d in range(10)]
+
+QUESTION_TEXT = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, with no sign of a disk, or does it show features or a disk, or is it a star or image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd about the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre, and if so what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def marker(question, answer):
+    return f"answer '{answer}' of question '{question}'"
+
+
+def instructions(question, answer):
+    answers = ", ".join(api.QUESTIONS[question])
+    text = QUESTION_TEXT.get(question, question.replace("-", " ") + "?")
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: "
+            f"'{text}' The answers were: {answers}. Estimate what share of the volunteers chose the "
+            f"{marker(question, answer)}. Reply with a single digit from 0 to 9: 0 means none of them, 9 means "
+            "all of them, each step is one ninth of the volunteers.")
+
+
+def key(question, answer):
+    return question + "|" + answer
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.rate = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q, a)))
+                     for q, a in api.ANSWERS}
+
+    def forward(self, image):
+        lm = api.lm()
+
+        def run(qa):
+            q, a = qa
+            with dspy.context(lm=lm):
+                try:
+                    probs = api.ask_probabilities(self.rate[key(q, a)], image, DIGITS, max_tokens=2)
+                except Exception:
+                    return qa, api.NO_VALUE
+            ps = [(int(o), float(probs.get(o) or 0.0)) for o in DIGITS]
+            total = sum(p for _, p in ps)
+            if total <= 0:
+                return qa, api.NO_VALUE
+            return qa, sum(d * p for d, p in ps) / (9 * total)
+
+        with ThreadPoolExecutor(max_workers=16) as ex:
+            got = dict(ex.map(run, list(api.ANSWERS)))
+        per_q = {q: [got[(q, a)] for a in api.QUESTIONS[q]] for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(per_q))))
+
+
+def target_reply(request_text, fractions):
+    """The single digit this program's request asks for. The request names one (question, answer) pair by the
+    phrase "answer '<answer>' of question '<question>'", and the digit is round(9 * share), where share is that
+    answer's vote fraction among the question's answers (clipped to [0, 1] and divided by the question's sum).
+    A question nobody was asked for this galaxy (its fractions are None) gets equal shares: the digit
+    round(9 / k), with k the question's number of answers. A request that names no pair (none here) gets the
+    digit of equal shares of the first question."""
+    found = None
+    for q, a in api.ANSWERS:
+        if marker(q, a) in request_text:
+            found = (q, a)
+            break
+    if found is None:
+        q = api.FIRST_QUESTION
+        return str(int(round(9 / len(api.QUESTIONS[q]))))
+    q, a = found
+    values = fractions[api.question_slice(q)]
+    k = len(api.QUESTIONS[q])
+    if any(v is None for v in values):
+        share = 1.0 / k
+    else:
+        values = [min(1.0, max(0.0, v)) for v in values]
+        total = sum(values)
+        share = values[api.QUESTIONS[q].index(a)] / total if total > 0 else 1.0 / k
+    return str(int(round(9 * share)))
+```
+
+### Candidate 3: Ten percentage calls, one per question, trained with a higher-capacity config. The vision tower is trained as well and the LoRA rank is larger, testing whether the small model's image features, not the prompt, are the bottleneck.
+Based on: given
+```python
+"""One call per question (all ten in parallel, since questions nobody was asked are not scored), each asking
+for one line of whole percentages. The request has no examples, so training pairs stay short.
+
+Unlike the given candidate, the config also trains the vision encoder (train_vision) and uses a larger LoRA rank
+and learning rate. With ten pairs per galaxy, each about one question, the adapter can learn image features
+specific to each question (arms, bars, edge-on disks) that a frozen 450M vision tower may not separate.
+"""
+
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Ten per-question percentage calls, adapter trained with the vision tower unfrozen and a larger LoRA (rank 32, lr 3e-4)."
+
+CONFIG = {'lora_rank': 32, 'lr': 0.0003, 'train_vision': True, 'batch_size': 8, 'augment': 'flip_rot90'}
+
+QUESTION_TEXT = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, with no sign of a disk, or does it show features or a disk, or is it a star or image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd about the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre, and if so what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def instructions(question):
+    answers = ", ".join(api.QUESTIONS[question])
+    text = QUESTION_TEXT.get(question, question.replace("-", " ") + "?")
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: "
+            f"'{text}' The answers were: {answers}. Look closely at this particular galaxy and estimate what "
+            "percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a "
+            "whole number from 0 to 100, the numbers adding up to 100:\n" + api.FORMAT_LINES[question])
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def forward(self, image):
+        lm = api.lm()
+        questions = list(api.QUESTIONS)
+
+        def run(q):
+            with dspy.context(lm=lm):
+                try:
+                    vals = api.parse_question(api.ask(self.ask[q], image), q)
+                except Exception:
+                    vals = [api.NO_VALUE] * len(api.QUESTIONS[q])
+            return q, vals
+
+        with ThreadPoolExecutor(max_workers=len(questions)) as ex:
+            found = dict(ex.map(run, questions))
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it."""
+    values = fractions[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def line(question, fractions):
+    return question + ": " + " ".join(a + "=" + str(int(round(100 * v)))
+                                      for a, v in zip(api.QUESTIONS[question], shares(question, fractions)))
+
+
+def target_reply(request_text, fractions):
+    """The one line each of this program's requests asks for. The question is the one whose answer format
+    (api.FORMAT_LINES) appears in the request, and the line is written "<question>: <answer>=N ..." with N the
+    volunteers' percentage rounded to a whole number. A question nobody was asked for this galaxy (its
+    fractions are None) gets equal shares (100 split evenly, rounded). A request that names no single question
+    (none here) gets the ten lines of all questions in the same form."""
+    named = [q for q in api.QUESTIONS if api.FORMAT_LINES[q] in request_text]
+    if len(named) == 1:
+        return line(named[0], fractions)
+    return "\n".join(line(q, fractions) for q in api.QUESTIONS)
+```

@@ -1,0 +1,20 @@
+model: qwen3.5-9b
+route: head
+prompt: Galaxy image.
+answer_format: named
+image_size: 192
+processor_kwargs: {}
+lora_rank: 16
+lora_layers: attn
+train_vision: true
+lr: 0.0003
+head_lr: 0.002
+head_width: 512
+batch_size: 8
+grad_accum: 1
+grad_checkpoint: true
+augment: flip_rot90
+warmup_steps: 50
+weight_decay: 0.0
+max_new_tokens: 256
+seed: 0

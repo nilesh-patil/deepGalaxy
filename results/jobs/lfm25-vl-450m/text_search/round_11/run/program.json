@@ -1,0 +1,579 @@
+{
+  "rate['smooth-or-featured|smooth']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (smooth, featured-or-disk, artifact). Volunteers choosing the answer 'smooth' of question 'smooth-or-featured', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['smooth-or-featured|featured-or-disk']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (smooth, featured-or-disk, artifact). Volunteers choosing the answer 'featured-or-disk' of question 'smooth-or-featured', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['smooth-or-featured|artifact']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (smooth, featured-or-disk, artifact). Volunteers choosing the answer 'artifact' of question 'smooth-or-featured', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['disk-edge-on|yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (yes, no). Volunteers choosing the answer 'yes' of question 'disk-edge-on', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['disk-edge-on|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (yes, no). Volunteers choosing the answer 'no' of question 'disk-edge-on', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['has-spiral-arms|yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (yes, no). Volunteers choosing the answer 'yes' of question 'has-spiral-arms', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['has-spiral-arms|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (yes, no). Volunteers choosing the answer 'no' of question 'has-spiral-arms', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['bar|yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (yes, no). Volunteers choosing the answer 'yes' of question 'bar', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['bar|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (yes, no). Volunteers choosing the answer 'no' of question 'bar', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['bulge-size|dominant']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (dominant, obvious, just-noticeable, no). Volunteers choosing the answer 'dominant' of question 'bulge-size', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['bulge-size|obvious']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (dominant, obvious, just-noticeable, no). Volunteers choosing the answer 'obvious' of question 'bulge-size', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['bulge-size|just-noticeable']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (dominant, obvious, just-noticeable, no). Volunteers choosing the answer 'just-noticeable' of question 'bulge-size', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['bulge-size|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (dominant, obvious, just-noticeable, no). Volunteers choosing the answer 'no' of question 'bulge-size', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['something-odd|yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (yes, no). Volunteers choosing the answer 'yes' of question 'something-odd', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['something-odd|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (yes, no). Volunteers choosing the answer 'no' of question 'something-odd', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['how-rounded|round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (round, in-between, cigar). Volunteers choosing the answer 'round' of question 'how-rounded', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['how-rounded|in-between']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (round, in-between, cigar). Volunteers choosing the answer 'in-between' of question 'how-rounded', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['how-rounded|cigar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (round, in-between, cigar). Volunteers choosing the answer 'cigar' of question 'how-rounded', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['bulge-shape|round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (round, boxy, no-bulge). Volunteers choosing the answer 'round' of question 'bulge-shape', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['bulge-shape|boxy']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (round, boxy, no-bulge). Volunteers choosing the answer 'boxy' of question 'bulge-shape', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['bulge-shape|no-bulge']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (round, boxy, no-bulge). Volunteers choosing the answer 'no-bulge' of question 'bulge-shape', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['spiral-winding|tight']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (tight, medium, loose). Volunteers choosing the answer 'tight' of question 'spiral-winding', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['spiral-winding|medium']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (tight, medium, loose). Volunteers choosing the answer 'medium' of question 'spiral-winding', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['spiral-winding|loose']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (tight, medium, loose). Volunteers choosing the answer 'loose' of question 'spiral-winding', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['spiral-arm-count|1']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (1, 2, 3, 4, more-than-4, cant-tell). Volunteers choosing the answer '1' of question 'spiral-arm-count', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['spiral-arm-count|2']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (1, 2, 3, 4, more-than-4, cant-tell). Volunteers choosing the answer '2' of question 'spiral-arm-count', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['spiral-arm-count|3']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (1, 2, 3, 4, more-than-4, cant-tell). Volunteers choosing the answer '3' of question 'spiral-arm-count', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['spiral-arm-count|4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (1, 2, 3, 4, more-than-4, cant-tell). Volunteers choosing the answer '4' of question 'spiral-arm-count', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['spiral-arm-count|more-than-4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (1, 2, 3, 4, more-than-4, cant-tell). Volunteers choosing the answer 'more-than-4' of question 'spiral-arm-count', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rate['spiral-arm-count|cant-tell']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo (1, 2, 3, 4, more-than-4, cant-tell). Volunteers choosing the answer 'cant-tell' of question 'spiral-arm-count', in ninths: one digit 0-9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

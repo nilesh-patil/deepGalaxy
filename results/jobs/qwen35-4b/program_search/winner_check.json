@@ -1,0 +1,23 @@
+{
+ "job": "qwen35-4b",
+ "candidate": "ff086c17cd70",
+ "round": 8,
+ "file_sha256": "ff086c17cd70e3f9e040cb3669c5c99dca27527c3257706a007c223f3d441628",
+ "program_sha256": "c057becc857c2eac9f70bdcb2e325fdd757ee4233fc3dac15f3210c1364ccdcd",
+ "passed": true,
+ "read_against": "results/protocol_dspy_autoresearch.md, 'What a candidate may do' and 'What a candidate may not do'",
+ "what_it_does": "Per galaxy: ten calls, one per question, each a lettered multiple choice; the model's first-token probabilities over the answer letters are the question's values, divided by their sum and clipped.",
+ "rules": {
+  "weights": "no training, adapter or gradient step; the served base model",
+  "numeric_parameters": "none; the file's numbers are the reply length and the sizes and seeds of its optimisation step",
+  "arithmetic": "probabilities of answer tokens read as the vote fractions, division of a question's values by their sum, clipping",
+  "data": "its GEPA runs take galaxies only from the program pool handed over by the harness (20 held out, 300 for reflection); ids_read shows 2,000 program-pool ids and the 300 validation ids of the harness's scoring, none of the test split or the test subset",
+  "what_was_learned": "instruction text only: GEPA rewrote five of the ten instructions (smooth-or-featured, disk-edge-on, bar, bulge-size, something-odd; 2,700 to 3,700 characters each, 31 proposer calls); no example is placed in a request"
+ },
+ "notes": [
+  "On the 300: 0.303591 against 0.305851 for the given stage-d program and 0.318860 for the best constant answer; every galaxy gets a different answer; mean correlation of an answer with the votes 0.275; no value unparsed; not marked collapsed.",
+  "6 of the 20 candidates failed, all as too slow to score.",
+  "Ten calls per galaxy: 2.942 s per galaxy on the 300 (882.6 s for 300). Expected for its scoring at that speed: validation pool and test subset 1.63 GPU-hours each, full test 15.36."
+ ],
+ "read_by": "read by hand before any scoring beyond the 300"
+}

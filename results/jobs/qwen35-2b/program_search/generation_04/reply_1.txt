@@ -1,0 +1,441 @@
+### Candidate 1: More and varied labelled example galaxies in the request. The best result so far comes from example galaxies, and its errors are mostly bias, so each set holds five or six examples that include a smooth, a featured and an edge-on galaxy.
+Based on: 1f2e40fa8465
+```python
+"""The single call of the earlier stage (stored prompt, ten-line format, standard parser) with five or six
+labelled pool galaxies placed before the question as user/assistant turns. Three or four labelled examples were
+the best so far, but the model's mean answers stayed far from the volunteers' (constant-answer RMSE 0.3004). So the
+example sets here are larger and are drawn to cover the main kinds of galaxy: one whose volunteers mostly said
+smooth, one mostly featured, one mostly edge-on disk, and the rest at random. Every third draw is fully random.
+Each set is made by dspy.LabeledFewShot and scored with api.metric on 48 held-out pool galaxies. The first set is
+handed over, then each set that beats it, for as long as the clock allows. Replies are divided per question by
+their sum and clipped."""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Stored single call plus 5-6 labelled example galaxies drawn to cover smooth / featured / edge-on kinds, sets chosen by random search on 48 pool galaxies."
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        return api.result(api.clip(api.normalise(api.parse(api.ask(self.predict, image)))))
+
+
+def as_demo(ex, out_name):
+    if out_name != "answer":
+        ex = ex.copy(**{out_name: ex.answer})
+    return ex.with_inputs("image")
+
+
+def score_of(result):
+    s = getattr(result, "score", result)
+    return float(s)
+
+
+def make_evaluate(valset):
+    try:
+        return dspy.Evaluate(devset=valset, metric=api.metric, num_threads=16, display_progress=False,
+                             max_errors=10 * len(valset) + 10)
+    except TypeError:
+        return dspy.Evaluate(devset=valset, metric=api.metric, num_threads=16, display_progress=False)
+
+
+def top_answer(ex, question):
+    if question not in api.QUESTIONS:
+        return None
+    fr = getattr(ex, "fractions", None)
+    if fr is None:
+        return None
+    vals = list(fr[api.question_slice(question)])
+    if not vals or any(v is None for v in vals):
+        return None
+    best = max(range(len(vals)), key=lambda i: vals[i])
+    return api.QUESTIONS[question][best]
+
+
+def kind(ex):
+    first = top_answer(ex, api.FIRST_QUESTION)
+    if first is None:
+        return "other"
+    names = api.QUESTIONS[api.FIRST_QUESTION]
+    if len(names) > 1 and first == names[1]:
+        edge = top_answer(ex, "disk-edge-on")
+        if edge is not None and edge == api.QUESTIONS["disk-edge-on"][0]:
+            return "edge-on"
+    return first
+
+
+def draw(rng, kinds, n, k, mixed):
+    chosen = []
+    if mixed:
+        names = api.QUESTIONS[api.FIRST_QUESTION]
+        wanted = [names[0]] + ([names[1]] if len(names) > 1 else []) + ["edge-on"]
+        for name in wanted:
+            idx = kinds.get(name) or []
+            if idx and len(chosen) < k:
+                chosen.append(rng.choice(idx))
+    rest = [i for i in range(n) if i not in chosen]
+    chosen += rng.sample(rest, max(0, min(k - len(chosen), len(rest))))
+    rng.shuffle(chosen)
+    return chosen
+
+
+def optimise(program):
+    api.handover(program)
+    out_name = list(api.GalaxyVotes.output_fields.keys())[0]
+    pool = [as_demo(ex, out_name) for ex in api.pool()]
+    random.Random(13).shuffle(pool)
+    n = len(pool)
+    short = api.time_left() < 600 or n < 100
+    if short:
+        valset, trainset = pool[:6], pool[6:]
+    else:
+        valset, trainset = pool[:48], pool[48:1048]
+    if len(trainset) < 5 or not valset:
+        return program
+    evaluate = make_evaluate(valset)
+
+    kinds = {}
+    for i, ex in enumerate(trainset):
+        try:
+            name = kind(ex)
+        except Exception:
+            name = "other"
+        kinds.setdefault(name, []).append(i)
+
+    rng = random.Random(17)
+    best, best_score, per_eval = program, None, None
+    i, failures = 0, 0
+    while failures < 5:
+        need = per_eval * 1.3 + 20.0 if per_eval else 30.0
+        if api.time_left() < need:
+            break
+        k = 6 if i % 2 == 0 else 5
+        mixed = i % 3 != 2
+        i += 1
+        idx = draw(rng, kinds, len(trainset), k, mixed)
+        if not idx:
+            break
+        try:
+            cand = dspy.LabeledFewShot(k=len(idx)).compile(program, trainset=[trainset[j] for j in idx],
+                                                           sample=False)
+        except Exception:
+            failures += 1
+            continue
+        t0 = time.time()
+        try:
+            s = score_of(evaluate(cand))
+        except Exception:
+            failures += 1
+            continue
+        dt = time.time() - t0
+        per_eval = dt if per_eval is None else max(per_eval, dt)
+        if best_score is None or s > best_score:
+            best, best_score = cand, s
+            api.handover(best)
+    return best
+```
+
+### Candidate 2: Five grouped calls per galaxy, sent in parallel. Each call asks about one branch of the tree, uses the real Galaxy Zoo wording, and says plainly that a follow-up's percentages are among the volunteers who were asked it. A likely source of the bias seen so far is the model mixing up conditional and overall shares.
+Based on: new
+```python
+"""Five calls per galaxy instead of one, all sent at once. Each call covers one branch of the question tree:
+smooth or featured with how rounded; edge-on with bulge shape; bar with bulge size; spiral arms with winding and
+arm count; anything odd. Each call gives the volunteers' own question wording and lists the answers. For a
+follow-up question it says which parent answer led to it (taken from api.FOLLOW_UP) and asks for the percentages
+among the volunteers who were asked it. These are the fractions that are scored, and a single ten-line call
+leaves that easy to misread. Replies are read line by line with the standard parsers, divided per question by
+their sum and clipped. A line that cannot be read stays without a value. No optimisation step: this measures the
+grouped, conditional framing alone, at about 1500 short calls for the 300 galaxies."""
+
+import concurrent.futures
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Five parallel per-branch calls with real Galaxy Zoo wording and explicit conditional framing of follow-ups (percentages among those asked); zero-shot, no optimisation."
+
+GROUPS = (
+    ("smooth-or-featured", "how-rounded"),
+    ("disk-edge-on", "bulge-shape"),
+    ("bar", "bulge-size"),
+    ("has-spiral-arms", "spiral-winding", "spiral-arm-count"),
+    ("something-odd",),
+)
+
+WORDING = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, with no sign of a disk? (smooth = a featureless glow; featured-or-disk = any disk, arms, bar or structure; artifact = a star or a bad image, which is rare)",
+    "how-rounded": "How rounded is the smooth galaxy? (completely round, in between, or cigar-shaped)",
+    "disk-edge-on": "Could this be a disk viewed edge-on, as a thin streak or needle?",
+    "bulge-shape": "Does the edge-on disk have a bulge at its centre, and if so what shape is it?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge, compared with the rest of the galaxy?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+    "something-odd": "Is there anything odd about the galaxy, such as a ring, a lens, a dust lane, a disturbance or a merger?",
+}
+
+
+def parents(question):
+    return [(pq, pa) for (pq, pa), follow in api.FOLLOW_UP.items() if question in follow]
+
+
+def condition(question):
+    ps = parents(question)
+    if not ps:
+        return "Every volunteer was asked this question."
+    led = " or ".join("'" + a + "' to '" + q + "'" for q, a in ps)
+    return ("Only the volunteers who had answered " + led + " were asked this question; give the percentages "
+            "among those volunteers, as if that earlier answer were true.")
+
+
+def make_groups():
+    out, seen = [], set()
+    for g in GROUPS:
+        g = tuple(q for q in g if q in api.QUESTIONS and q not in seen)
+        if g:
+            out.append(g)
+            seen.update(g)
+    for q in api.QUESTIONS:
+        if q not in seen:
+            out.append((q,))
+            seen.add(q)
+    return out
+
+
+def instruction(group):
+    parts = ["This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at "
+             "it and answered questions about its shape. They often disagreed, so the votes are usually split "
+             "between the answers. For each question below, estimate what percentage of the volunteers who were "
+             "asked it chose each answer."]
+    for q in group:
+        parts.append("- " + q + ": " + WORDING.get(q, "") + " The answers: " + ", ".join(api.QUESTIONS[q]) +
+                     ". " + condition(q))
+    parts.append("Answer with exactly these lines and nothing else, each N a whole number from 0 to 100, the "
+                 "numbers on each line adding up to 100:")
+    parts += [api.FORMAT_LINES[q] for q in group]
+    return "\n".join(parts)
+
+
+def read(text, question):
+    try:
+        vals = list(api.parse(text)[api.question_slice(question)])
+    except Exception:
+        vals = [api.NO_VALUE] * len(api.QUESTIONS[question])
+    if all(v is None for v in vals):
+        for line in text.splitlines():
+            if question in line:
+                try:
+                    got = list(api.parse_question(line, question))
+                except Exception:
+                    continue
+                if any(v is not None for v in got):
+                    return got
+    return vals
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.groups = make_groups()
+        self.ask = {"g" + str(i): dspy.Predict(api.GalaxyVotes.with_instructions(instruction(g)))
+                    for i, g in enumerate(self.groups)}
+
+    def call(self, i, image):
+        try:
+            return api.ask(self.ask["g" + str(i)], image) or ""
+        except Exception:
+            return ""
+
+    def forward(self, image):
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(self.groups)) as ex:
+            texts = list(ex.map(lambda i: self.call(i, image), range(len(self.groups))))
+        found = {}
+        for group, text in zip(self.groups, texts):
+            for q in group:
+                found[q] = read(text, q)
+        return api.result(api.clip(api.normalise(api.values(found))))
+```
+
+### Candidate 3: Two-stage optimisation of the single call. A short random search picks three labelled example galaxies, then DSPy's COPRO uses the proposer to rewrite the instruction with those examples in place, and the result is kept only if it scores better on held-out pool galaxies. Example sets have helped; instruction rewriting has not yet been tried on top of them.
+Based on: 1f2e40fa8465
+```python
+"""The single call (stored prompt as the starting instruction, ten-line format, standard parser) optimised in
+two stages. In the first stage, for about half the clock, sets of three labelled pool galaxies are made by
+dspy.LabeledFewShot and scored with api.metric on 32 held-out pool galaxies. The best set is handed over. In the
+second stage, dspy.COPRO, with the proposer as prompt model, writes and refines candidate instructions for that
+program with its examples kept. Its breadth and depth are sized to the clock, and candidates are scored on 24
+other pool galaxies. COPRO's pick is handed over only if it also beats the example-only program on the 32
+held-out galaxies. Replies are divided per question by their sum and clipped."""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Single call; random search picks 3 labelled example galaxies, then COPRO (proposer as prompt model) rewrites the instruction with the examples kept; kept only if it wins on held-out pool galaxies."
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        return api.result(api.clip(api.normalise(api.parse(api.ask(self.predict, image)))))
+
+
+def as_demo(ex, out_name):
+    if out_name != "answer":
+        ex = ex.copy(**{out_name: ex.answer})
+    return ex.with_inputs("image")
+
+
+def score_of(result):
+    s = getattr(result, "score", result)
+    return float(s)
+
+
+def make_evaluate(devset):
+    try:
+        return dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16, display_progress=False,
+                             max_errors=10 * len(devset) + 10)
+    except TypeError:
+        return dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16, display_progress=False)
+
+
+def make_copro(breadth, depth):
+    full = dict(prompt_model=api.proposer_lm(), metric=api.metric, breadth=breadth, depth=depth,
+                init_temperature=1.0, track_stats=False)
+    try:
+        return dspy.COPRO(**full)
+    except TypeError:
+        full.pop("track_stats", None)
+        full.pop("init_temperature", None)
+        return dspy.COPRO(**full)
+
+
+def optimise(program):
+    api.handover(program)
+    out_name = list(api.GalaxyVotes.output_fields.keys())[0]
+    pool = [as_demo(ex, out_name) for ex in api.pool()]
+    random.Random(23).shuffle(pool)
+    n = len(pool)
+    short = api.time_left() < 600 or n < 100
+    if short:
+        valset, copro_set, trainset = pool[:5], pool[5:10], pool[10:]
+    else:
+        valset, copro_set, trainset = pool[:32], pool[32:56], pool[56:856]
+    if len(trainset) < 3 or not valset or not copro_set:
+        return program
+    evaluate = make_evaluate(valset)
+
+    # Stage 1: labelled example sets, about half the clock.
+    stage_end = api.time_left() * 0.5
+    rng = random.Random(9)
+    best, best_score, per_eval, failures = None, None, None, 0
+    while failures < 5:
+        need = per_eval * 1.3 + 10.0 if per_eval else 20.0
+        if api.time_left() < need:
+            break
+        if best is not None and api.time_left() - need < stage_end:
+            break
+        subset = rng.sample(trainset, 3)
+        try:
+            cand = dspy.LabeledFewShot(k=3).compile(program, trainset=subset, sample=False)
+        except Exception:
+            failures += 1
+            continue
+        t0 = time.time()
+        try:
+            s = score_of(evaluate(cand))
+        except Exception:
+            failures += 1
+            continue
+        dt = time.time() - t0
+        per_eval = dt if per_eval is None else max(per_eval, dt)
+        if best_score is None or s > best_score:
+            best, best_score = cand, s
+            api.handover(best)
+    if best is None or per_eval is None:
+        return program
+
+    # Stage 2: COPRO rewrites the instruction, examples kept.
+    per_copro = per_eval * len(copro_set) / float(len(valset))
+    breadth = 2 if short else 4
+    budget = api.time_left() - per_eval * 1.3 - 30.0
+    depth = int(budget / (breadth * per_copro * 1.2 + 60.0))
+    depth = min(depth, 1 if short else 3)
+    if depth < 1:
+        return best
+    try:
+        copro = make_copro(breadth, depth)
+        tuned = copro.compile(best, trainset=copro_set,
+                              eval_kwargs=dict(num_threads=16, display_progress=False))
+    except Exception:
+        return best
+    if api.time_left() < per_eval * 1.2 + 10.0:
+        return best
+    try:
+        s = score_of(evaluate(tuned))
+    except Exception:
+        return best
+    if s > best_score:
+        api.handover(tuned)
+        return tuned
+    return best
+```
+
+### Candidate 4: One call per galaxy that first writes a one-sentence description of what it sees, then the ten lines. Every single-call program so far collapsed to near-constant answers, and describing the image first may tie the numbers to this galaxy; the prompt also states that follow-up shares are among the volunteers who were asked.
+Based on: e69a20235c52
+```python
+"""One call per galaxy, as in the earlier stage, but the model is asked to look before it answers. It first writes
+one short sentence on what it can see: the overall shape, whether it looks smooth or shows a disk, spiral arms, a
+bar, a bulge, or anything unusual, and how clear the image is. Then it writes the ten answer lines. The stored
+optimised prompt is kept as the base, and the two-step request is added after it. The added text also says that a
+follow-up question's percentages are among the volunteers who were asked it, and that the votes are usually
+split. The standard parser reads the ten lines from anywhere in the reply. Each question's values are divided by
+their sum and clipped. No optimisation step: this measures describe-then-answer alone."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Single call that first writes a one-sentence description of the visible features, then the ten lines (describe-then-answer), with conditional framing of follow-ups; no optimisation."
+
+
+def instruction():
+    base = api.stored_prompt() or api.SEED_INSTRUCTIONS
+    lines = "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+    return (base + "\n\nWork in two steps. First write one short sentence, at most 30 words, describing what you "
+            "can see in this image: its overall shape, whether it looks like a smooth glow or shows a disk, spiral "
+            "arms, a bar or a central bulge, anything unusual, and how clear the image is. Then, using what you "
+            "described, write the ten answer lines, one per line, in exactly this format, each N a whole number "
+            "from 0 to 100 and the numbers on each line adding up to 100:\n" + lines + "\nFor a follow-up "
+            "question, give the percentages among the volunteers who were asked it, as if the earlier answer that "
+            "leads to it were true. Volunteers often disagree, so the votes are usually split between the answers. "
+            "Write nothing after the ten lines.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(instruction()))
+
+    def forward(self, image):
+        return api.result(api.clip(api.normalise(api.parse(api.ask(self.predict, image)))))
+```

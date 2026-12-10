@@ -1,0 +1,29 @@
+{
+ "job": "qwen35-4b",
+ "variant": "B",
+ "candidate": "85a813f64eea",
+ "round": 18,
+ "file_sha256": "85a813f64eea3c9e9f60c2a390f9b0780962eea6bcfde4cffa85ed7e093130b9",
+ "passed": true,
+ "final_program": "after GEPA (two of its ten instructions were rewritten by the prompt optimisation: the requests for disk-edge-on and for bar)",
+ "read_against": "results/protocol_dspy_autoresearch.md, 'Variant B' (what is searched, the 2-hour run, one more prompt optimisation and the final) and the rules of variant A it refers to",
+ "what_it_does": "Config: text route, 320 px, LoRA rank 32, lr 4e-4, batch 2 with 4 accumulation steps, flip and 90-degree rotations. Program: ten requests per galaxy, one per question; each request lists all ten questions in an order rotated so that its own question comes first and asks for ten letters, each letter naming a split of the votes from a fixed grid (eleven splits for two answers, fifteen for three, ten for four, six for six); the reading is the probability of the first answer token over the letters of its own question, and the value of each answer is the probability-weighted mean of the grid's shares; values are divided per question by their sum and clipped. Target reply for training: the ten letters of the splits nearest to the galaxy's vote fractions (largest-remainder rounding), '-' where nobody was asked the question.",
+ "rules": {
+  "output_path": "token probabilities of the split letters only; no regression head, no other output path",
+  "numeric_parameters": "none fitted or carried by the program: the numbers in the file are the config and the fixed grid of splits (all ways of dividing 10, 4, 2 or 1 equal parts among the answers)",
+  "fallback": "a request with no letter probability gives no value (not a number)",
+  "arithmetic": "probability-weighted mean of the grid's shares, division of a question's values by their sum, clipping",
+  "target_reply": "a fixed function of the request text (the order of the questions listed in it) and the galaxy's vote fractions, nothing else; says what it writes for a question nobody was asked. It is used in training only; the adapter was trained before the prompt optimisation, on the instructions as the file writes them.",
+  "data": "training on the training split with the validation pool excluded (recording: 170,377 galaxies, 1,737.1 s, outside the clock); GEPA on the program pool; ids_read of the scoring: the second 300 (300 distinct ids, all in the validation pool), 0 of the test split or test subset",
+  "two_hour_run": "7,200 s; 3 readings by the rule (3.986 s per galaxy on the 300); second 300: 0.2691, 0.2279, 0.2112; kept reading 3, the lowest; no reading collapsed",
+  "gepa": "ran in full (9 instructions proposed, 9 proposer calls); two were kept. Before and after on the second 300, same galaxies: 0.21117902125539667 and 0.21104185585218826; by the rule (after not worse) the final is the program after GEPA. The difference of 0.00014 is of the size two scoring passes of one program differ by.",
+  "instructions_after_gepa": "read in full. Both rewritten instructions (about 6,600 characters each, 1,400 before) keep the letter tables exactly as the program's grid and keep their own question first in the list, so the first answer token still belongs to the question the program reads it for. They add a description of the question tree, advice on reading the image, and remarks drawn from program-pool galaxies the optimiser saw, some with their vote shares (for example '77% yes', 'Default to H (0/0/100/0) or F'). These are instruction text read by the model; the program applies none of these numbers. The protocol allows learned instruction text and forbids numbers fitted or carried by the program; this is reported here so that a reader can judge it."
+ },
+ "notes": [
+  "This is the one variant-B final in which the prompt optimisation changed the program. 'The kept adapter with the other of the two programs' (the program before GEPA) is therefore a different program and is scored on the validation pool as the protocol says.",
+  "This search was reopened: rounds 13 to 20 ran late; the winner (round 18) is one of them; the winner before reopening keeps its rows marked superseded.",
+  "The program after GEPA is slower: 1,603.1 s for the 300 galaxies of the second 300, 5.34 s per galaxy, against 3.986 before. At that speed the validation pool and the test subset take about 3.0 GPU-hours each and the full test about 27.9, over the 25 GPU-hours allowed for one full-test pass without asking: the final stops by itself before the full test if the speed measured on the test subset confirms it.",
+  "The winner was chosen on the first 300 as the best of 20 (0.23232 there). Neither that nor the second-300 figure is a result; the validation pool, the test subset and the full test are."
+ ],
+ "read_by": "read by hand before any scoring beyond the second 300"
+}

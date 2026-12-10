@@ -1,0 +1,28 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape; a later question was asked only of volunteers whose earlier answer led to it. Reply with exactly ten lines, one per question in the order below. On each line, write for each answer (in the order given) how many of the volunteers asked chose it, as one digit from 0 (none) to 9 (all), separated by spaces. Write - alone on the line of a question nobody would have been asked. Write nothing else. Questions and answers:\nsmooth-or-featured: smooth featured-or-disk artifact\ndisk-edge-on: yes no\nhas-spiral-arms: yes no\nbar: yes no\nbulge-size: dominant obvious just-noticeable no\nsomething-odd: yes no\nhow-rounded: round in-between cigar\nbulge-shape: round boxy no-bulge\nspiral-winding: tight medium loose\nspiral-arm-count: 1 2 3 4 more-than-4 cant-tell",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

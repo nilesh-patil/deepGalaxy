@@ -1,0 +1,30 @@
+{
+ "call": 26,
+ "key": "15d2469a3dfd66a4801e",
+ "state": "cnn-search generation 2",
+ "instructions_sha256": "04242e5c8ef3bf0e",
+ "reply_chars": 7542,
+ "value": 0.7683799663400938,
+ "r": 0.19459502538920584,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 54016,
+ "gpu_seconds": 348.3,
+ "reached_training": true,
+ "file": "calls/call_026.py",
+ "file_sha256": "9e4347ce1224407c",
+ "declared": {
+  "idea": "rung 2: swap the 2018 plain convnet for ImageNet-pretrained ConvNeXtTiny on the unchanged 2018 pipeline (75 px, CLAHE, masked MSE), AdamW fine-tuning with warm-up and cosine",
+  "category": "architecture",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: keras.applications ConvNeXtTiny imagenet",
+  "input_px": "75",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 3",
+ "train_seconds": 262.0,
+ "params": 27843198,
+ "val_pool_rmse_2000": 0.1946041937489189,
+ "n_scored": 1700,
+ "feedback": "value 0.7684; r = 0.1946 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 54016 images in its 300 s"
+}

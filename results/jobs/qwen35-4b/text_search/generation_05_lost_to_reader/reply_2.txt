@@ -1,0 +1,731 @@
+### Candidate 1: Grid-split letters with an extra "Z = nobody was asked" letter, read over the grid letters only, so the readout is conditioned on the question being asked
+Every scored run sat at or above the mean-fraction baseline of 0.279. Their constant-answer scores (0.285 to 0.313) show the mean of the predictions is itself miscalibrated. The cause: for a question nobody was asked, every earlier target wrote equal shares. The model then learned a mixture of the true shares and 1/k, and the scorer never sees that mixture. Here the target for an unasked question is "Z". The question's values are the expected value over the grid letters alone, divided by their sum. That is the model's estimate of the split given that the question was asked, which is what the scorer measures. The config is the one that gave the best scored run so far (320 px).
+
+Based on: c1f2d7ebe007
+```python
+"""One call per question (all ten asked). Each short request lists a lettered grid of splits of the votes over
+the question's answers (yes/no in 10% steps, three answers in 25% steps, four in thirds, six one whole share
+each) and one more letter, Z, meaning that nobody was asked this question for this galaxy. The model replies
+with one letter. The question's values are the expected value of the written percentages over the model's
+first-token probabilities of the grid letters only (Z is not read), divided by their sum and clipped.
+
+Training target: the grid split reached from the true shares by fixed systematic rounding (unbiased on average)
+where the question was asked, and Z where it was not. Earlier files trained equal shares for unasked questions,
+so the letter probabilities learned a mixture of the real split and 1/k, which the scorer never asks for. Their
+constant-answer scores (0.285-0.313, against 0.279 for the true means) show that bias. With Z taking the
+unasked mass, the grid letters, renormalised, estimate the split given that the question was asked: the
+quantity scored. Config of the best scored run (320 px, rank 32, lr 3e-4, batch 2 x 4)."""
+
+import math
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Grid-split letters plus a 'Z = nobody was asked' letter, readout over grid letters only: the probabilities become conditional on the question being asked (fixes the 1/k-mixture bias every run had); 320 px."
+
+CONFIG = {'image_size': 320, 'lora_rank': 32, 'lr': 0.0003, 'batch_size': 2, 'grad_accum': 4,
+          'augment': 'flip_rot90'}
+
+LETTERS = string.ascii_uppercase
+NOT_ASKED = "Z"
+QUESTION_RE = re.compile(r"Question: ([a-z-]+)\.")
+MASK = 0xFFFFFFFF
+
+PARENTS = {}
+for parent_answer, follow_ups in api.FOLLOW_UP.items():
+    for follow_up in follow_ups:
+        PARENTS.setdefault(follow_up, []).append(parent_answer)
+
+HINTS = {
+    "smooth-or-featured": "Smooth and round, featured or a disk, or a star/artifact?",
+    "disk-edge-on": "Is it a disk seen edge-on?",
+    "has-spiral-arms": "Any spiral arms?",
+    "bar": "A bar through the centre?",
+    "bulge-size": "How prominent is the central bulge?",
+    "something-odd": "Anything odd (ring, lens, merger, dust lane, irregular)?",
+    "how-rounded": "How rounded: completely, in between, or cigar-shaped?",
+    "bulge-shape": "Shape of the bulge of the edge-on disk?",
+    "spiral-winding": "How tightly wound are the arms?",
+    "spiral-arm-count": "How many spiral arms?",
+}
+
+
+def units(k):
+    """How many equal parts the votes of a k-answer question are split into (at most 20 splits)."""
+    if k == 2:
+        return 10
+    if k == 3:
+        return 4
+    if k == 4:
+        return 3
+    return 1
+
+
+def compositions(n, k):
+    """All ways of writing n as k ordered non-negative whole numbers, the first answer's share falling."""
+    if k == 1:
+        return [(n,)]
+    out = []
+    for first in range(n, -1, -1):
+        for rest in compositions(n - first, k - 1):
+            out.append((first,) + rest)
+    return out
+
+
+GRID = {q: compositions(units(len(a)), len(a)) for q, a in api.QUESTIONS.items()}
+
+
+def percent(count, n):
+    return int(round(100 * count / n))
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    n = units(len(answers))
+    lines = [f"SDSS galaxy image. Galaxy Zoo volunteers were asked about it; they often disagree. "
+             f"Question: {question}. {HINTS[question]}"]
+    if PARENTS.get(question):
+        lines.append("Asked only after " + " or ".join(f"{q}={a}" for q, a in PARENTS[question]) + ".")
+    lines.append("Answers: " + " / ".join(answers) + ". Closest split of the votes of the volunteers asked "
+                 "(percent per answer, same order):")
+    lines.append(" ".join(letter + "=" + "/".join(str(percent(c, n)) for c in comp)
+                          for letter, comp in zip(LETTERS, GRID[question])))
+    lines.append(NOT_ASKED + "=nobody was asked this question for this galaxy")
+    lines.append("Reply with one letter.")
+    return "\n".join(lines)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, q, image):
+        k = len(api.QUESTIONS[q])
+        n = units(k)
+        grid = GRID[q]
+        letters = list(LETTERS[:len(grid)])
+        probs = api.ask_probabilities(self.ask[q], image, letters, max_tokens=2)
+        sums = [0.0] * k
+        seen = False
+        for letter, comp in zip(letters, grid):
+            p = probs.get(letter)
+            if p is None:
+                continue
+            seen = True
+            for j, c in enumerate(comp):
+                sums[j] += p * percent(c, n) / 100.0
+        return sums if seen else [None] * k
+
+    def forward(self, image):
+        found = {q: self.read(q, image) for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def question_shares(question, fractions):
+    """The volunteers' shares of one question (clipped, divided by their sum); None when nobody was asked it
+    (fractions None) or the shares sum to 0."""
+    values = fractions[api.question_slice(question)]
+    if any(v is None for v in values):
+        return None
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else None
+
+
+def ten_lines(fractions):
+    out = []
+    for q, answers in api.QUESTIONS.items():
+        shares = question_shares(q, fractions) or [1.0 / len(answers)] * len(answers)
+        out.append(q + ": " + " ".join(a + "=" + str(int(round(100 * s))) for a, s in zip(answers, shares)))
+    return "\n".join(out)
+
+
+def fixed_offset(text):
+    """A number in [0, 1) that is a fixed function of ``text``: the 32-bit FNV-1a hash of its UTF-8 bytes,
+    passed through the murmur3 32-bit finaliser, divided by 2**32."""
+    h = 2166136261
+    for b in text.encode("utf-8"):
+        h ^= b
+        h = (h * 16777619) & MASK
+    h ^= h >> 16
+    h = (h * 0x85EBCA6B) & MASK
+    h ^= h >> 13
+    h = (h * 0xC2B2AE35) & MASK
+    h ^= h >> 16
+    return h / 4294967296.0
+
+
+def grid_letter(q, shares, fractions):
+    k = len(shares)
+    n = units(k)
+    u = fixed_offset(q + "|" + repr([None if v is None else round(v, 6) for v in fractions]))
+    counts, prev, cum = [], 0, 0.0
+    for j, s in enumerate(shares):
+        cum += s
+        edge = n if j == k - 1 else min(n, max(prev, int(math.floor(n * cum + u))))
+        counts.append(edge - prev)
+        prev = edge
+    return LETTERS[GRID[q].index(tuple(counts))]
+
+
+def target_reply(request_text, fractions):
+    """A request about one question (told by its text "Question: <name>.") gets one capital letter. Where the
+    question was asked for this galaxy it is the grid split reached from the volunteers' shares by systematic
+    rounding: the cumulative shares times the number of parts, each boundary rounded down after adding one
+    offset u in [0, 1), u a fixed hash of the question name and the galaxy's fractions written out (so the letter
+    is a fixed function of the arguments and on average equals the shares). For a question nobody was asked for
+    this galaxy (fractions None, or shares summing to 0) it is the letter Z. A request of no known question gets
+    the ten lines "<question>: <answer>=N ..." (whole percentages, equal shares where nobody was asked)."""
+    m = QUESTION_RE.search(request_text)
+    if m is None or m.group(1) not in api.QUESTIONS:
+        return ten_lines(fractions)
+    q = m.group(1)
+    shares = question_shares(q, fractions)
+    if shares is None:
+        return NOT_ASKED
+    return grid_letter(q, shares, fractions)
+```
+
+### Candidate 2: One drawn volunteer's answer letter (calibrated cross-entropy, no quantisation) with the "Z = nobody was asked" letter, read over the answer letters only
+This uses a different target. Cross-entropy on single-volunteer draws is minimised exactly at the vote shares, so it has no grid rounding. The Z letter absorbs unasked questions, so the renormalised answer letters estimate the shares given that the question was asked. The earlier single-draw run (1a848f8706f2) used lr 1e-3 and trained equal shares on unasked questions. Its constant-answer score of 0.313 shows it was badly miscalibrated. Here: a moderate lr of 3e-4, 320 px, and the batch shape already proven at 320 px.
+
+Based on: 1a848f8706f2
+```python
+"""One call per question (all ten asked). Each request is a short lettered multiple choice of the question's
+answers plus a letter Z meaning that nobody was asked this question for this galaxy. The model replies with the
+letter of one randomly picked volunteer's answer, or Z. The question's values are the model's first-token
+probabilities of the answer letters only (Z is not read), divided by their sum and clipped.
+
+The target is one volunteer's answer drawn in the volunteers' shares (a fixed hash of the question and the
+fractions), or Z where the question was not asked. Cross-entropy on such draws is minimised when P(letter) =
+P(asked) x share and P(Z) = P(not asked). The answer letters renormalised are therefore the shares given that
+the question was asked: the quantity scored. There is no grid quantisation. The earlier single-draw run trained
+equal shares on unasked questions and used lr 1e-3, and its constant-answer score (0.313) showed a badly
+miscalibrated mean. Here lr is 3e-4 at 320 px with batch 4 x 2 (the shape that trained at 320 px before)."""
+
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "One drawn volunteer's letter (calibrated CE, no grid) plus 'Z = nobody was asked', readout over answer letters only (conditional on asked); 320 px, lr 3e-4."
+
+CONFIG = {'image_size': 320, 'lora_rank': 32, 'lr': 0.0003, 'batch_size': 4, 'grad_accum': 2,
+          'augment': 'flip_rot90'}
+
+LETTERS = string.ascii_uppercase
+NOT_ASKED = "Z"
+QUESTION_RE = re.compile(r"Question: ([a-z-]+)\.")
+MASK = 0xFFFFFFFF
+
+PARENTS = {}
+for parent_answer, follow_ups in api.FOLLOW_UP.items():
+    for follow_up in follow_ups:
+        PARENTS.setdefault(follow_up, []).append(parent_answer)
+
+HINTS = {
+    "smooth-or-featured": "Smooth and round, featured or a disk, or a star/artifact?",
+    "disk-edge-on": "Is it a disk seen edge-on?",
+    "has-spiral-arms": "Any spiral arms?",
+    "bar": "A bar through the centre?",
+    "bulge-size": "How prominent is the central bulge?",
+    "something-odd": "Anything odd (ring, lens, merger, dust lane, irregular)?",
+    "how-rounded": "How rounded: completely, in between, or cigar-shaped?",
+    "bulge-shape": "Shape of the bulge of the edge-on disk?",
+    "spiral-winding": "How tightly wound are the arms?",
+    "spiral-arm-count": "How many spiral arms?",
+}
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    lines = [f"SDSS galaxy image. Galaxy Zoo volunteers were asked about it; they often disagree. "
+             f"Question: {question}. {HINTS[question]}"]
+    if PARENTS.get(question):
+        lines.append("Asked only after " + " or ".join(f"{q}={a}" for q, a in PARENTS[question]) + ".")
+    lines.append(" ".join(f"{letter}) {answer}" for letter, answer in zip(LETTERS, answers))
+                 + f" {NOT_ASKED}) nobody was asked this question for this galaxy")
+    lines.append("Reply with only the letter of the answer of one volunteer picked at random among those asked, "
+                 f"or {NOT_ASKED} if nobody was asked.")
+    return "\n".join(lines)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def forward(self, image):
+        found = {}
+        for q, answers in api.QUESTIONS.items():
+            letters = list(LETTERS[:len(answers)])
+            probs = api.ask_probabilities(self.ask[q], image, letters, max_tokens=2)
+            found[q] = [probs.get(letter) for letter in letters]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def question_shares(question, fractions):
+    """The volunteers' shares of one question (clipped, divided by their sum); None when nobody was asked it
+    (fractions None) or the shares sum to 0."""
+    values = fractions[api.question_slice(question)]
+    if any(v is None for v in values):
+        return None
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else None
+
+
+def ten_lines(fractions):
+    out = []
+    for q, answers in api.QUESTIONS.items():
+        shares = question_shares(q, fractions) or [1.0 / len(answers)] * len(answers)
+        out.append(q + ": " + " ".join(a + "=" + str(int(round(100 * s))) for a, s in zip(answers, shares)))
+    return "\n".join(out)
+
+
+def fixed_offset(text):
+    """A number in [0, 1) that is a fixed function of ``text``: the 32-bit FNV-1a hash of its UTF-8 bytes,
+    passed through the murmur3 32-bit finaliser, divided by 2**32."""
+    h = 2166136261
+    for b in text.encode("utf-8"):
+        h ^= b
+        h = (h * 16777619) & MASK
+    h ^= h >> 16
+    h = (h * 0x85EBCA6B) & MASK
+    h ^= h >> 13
+    h = (h * 0xC2B2AE35) & MASK
+    h ^= h >> 16
+    return h / 4294967296.0
+
+
+def draw(shares, u):
+    total = 0.0
+    for i, s in enumerate(shares):
+        total += s
+        if u < total:
+            return i
+    return len(shares) - 1
+
+
+def target_reply(request_text, fractions):
+    """A request about one question (told by its text "Question: <name>.") gets one capital letter. Where the
+    question was asked for this galaxy it is the answer of one volunteer drawn in the volunteers' shares, using
+    u = a fixed hash of the question name and the galaxy's fractions written out (the same arguments always give
+    the same letter; over many galaxies the letters come out in the volunteers' proportions). For a question
+    nobody was asked for this galaxy (fractions None, or shares summing to 0) it is the letter Z. A request of no
+    known question gets the ten lines "<question>: <answer>=N ..." (whole percentages, equal shares where nobody
+    was asked)."""
+    m = QUESTION_RE.search(request_text)
+    if m is None or m.group(1) not in api.QUESTIONS:
+        return ten_lines(fractions)
+    q = m.group(1)
+    shares = question_shares(q, fractions)
+    if shares is None:
+        return NOT_ASKED
+    key = q + "|" + repr([None if v is None else round(v, 6) for v in fractions])
+    return LETTERS[draw(shares, fixed_offset(key))]
+```
+
+### Candidate 3: Grid letters with the "Z = nobody was asked" letter at 448 px (about the native 424 px) with gradient checkpointing
+This is the resolution direction. Every run so far used 384 px or less, except the ten-line text run. The small central galaxy may lose the morphology volunteers saw. Here the image stays near native size. Gradient checkpointing keeps batch 2 within the L4: the given file ran out of memory at this size without checkpointing. It uses the calibrated Z target, so even if it collapses it should land near the 0.279 mean.
+
+Based on: c1f2d7ebe007
+```python
+"""One call per question (all ten asked). Each short request lists a lettered grid of splits of the votes
+(yes/no in 10% steps, three answers in 25% steps, four in thirds, six one whole share each) and a letter Z
+meaning that nobody was asked this question for this galaxy. The model replies with one letter. The question's
+values are the expected value of the written percentages over the first-token probabilities of the grid letters
+only (Z not read), divided by their sum and clipped. The target is the systematically rounded grid split where
+the question was asked and Z where it was not. The renormalised grid letters are then conditional on the
+question being asked, which removes the 1/k-mixture bias of every earlier run.
+
+This file tests resolution. Every scored run used 384 px or less except the ten-line text run. The galaxy sits
+small in the middle of a 424 px frame, and arms, bars and bulges may vanish when shrunk. Here the image is
+448 px, about native. Gradient checkpointing keeps batch 2 within memory (the given file ran out of memory at
+448 px without it)."""
+
+import math
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Grid-split letters + 'Z = nobody was asked' (conditional readout) at near-native 448 px with gradient checkpointing: does resolution carry the morphology signal?"
+
+CONFIG = {'image_size': 448, 'lora_rank': 32, 'lr': 0.0003, 'batch_size': 2, 'grad_accum': 4,
+          'grad_checkpoint': True, 'augment': 'flip_rot90'}
+
+LETTERS = string.ascii_uppercase
+NOT_ASKED = "Z"
+QUESTION_RE = re.compile(r"Question: ([a-z-]+)\.")
+MASK = 0xFFFFFFFF
+
+PARENTS = {}
+for parent_answer, follow_ups in api.FOLLOW_UP.items():
+    for follow_up in follow_ups:
+        PARENTS.setdefault(follow_up, []).append(parent_answer)
+
+HINTS = {
+    "smooth-or-featured": "Smooth and round, featured or a disk, or a star/artifact?",
+    "disk-edge-on": "Is it a disk seen edge-on?",
+    "has-spiral-arms": "Any spiral arms?",
+    "bar": "A bar through the centre?",
+    "bulge-size": "How prominent is the central bulge?",
+    "something-odd": "Anything odd (ring, lens, merger, dust lane, irregular)?",
+    "how-rounded": "How rounded: completely, in between, or cigar-shaped?",
+    "bulge-shape": "Shape of the bulge of the edge-on disk?",
+    "spiral-winding": "How tightly wound are the arms?",
+    "spiral-arm-count": "How many spiral arms?",
+}
+
+
+def units(k):
+    """How many equal parts the votes of a k-answer question are split into (at most 20 splits)."""
+    if k == 2:
+        return 10
+    if k == 3:
+        return 4
+    if k == 4:
+        return 3
+    return 1
+
+
+def compositions(n, k):
+    """All ways of writing n as k ordered non-negative whole numbers, the first answer's share falling."""
+    if k == 1:
+        return [(n,)]
+    out = []
+    for first in range(n, -1, -1):
+        for rest in compositions(n - first, k - 1):
+            out.append((first,) + rest)
+    return out
+
+
+GRID = {q: compositions(units(len(a)), len(a)) for q, a in api.QUESTIONS.items()}
+
+
+def percent(count, n):
+    return int(round(100 * count / n))
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    n = units(len(answers))
+    lines = [f"SDSS galaxy image. Galaxy Zoo volunteers were asked about it; they often disagree. "
+             f"Question: {question}. {HINTS[question]}"]
+    if PARENTS.get(question):
+        lines.append("Asked only after " + " or ".join(f"{q}={a}" for q, a in PARENTS[question]) + ".")
+    lines.append("Answers: " + " / ".join(answers) + ". Closest split of the votes of the volunteers asked "
+                 "(percent per answer, same order):")
+    lines.append(" ".join(letter + "=" + "/".join(str(percent(c, n)) for c in comp)
+                          for letter, comp in zip(LETTERS, GRID[question])))
+    lines.append(NOT_ASKED + "=nobody was asked this question for this galaxy")
+    lines.append("Reply with one letter.")
+    return "\n".join(lines)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, q, image):
+        k = len(api.QUESTIONS[q])
+        n = units(k)
+        grid = GRID[q]
+        letters = list(LETTERS[:len(grid)])
+        probs = api.ask_probabilities(self.ask[q], image, letters, max_tokens=2)
+        sums = [0.0] * k
+        seen = False
+        for letter, comp in zip(letters, grid):
+            p = probs.get(letter)
+            if p is None:
+                continue
+            seen = True
+            for j, c in enumerate(comp):
+                sums[j] += p * percent(c, n) / 100.0
+        return sums if seen else [None] * k
+
+    def forward(self, image):
+        found = {q: self.read(q, image) for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def question_shares(question, fractions):
+    """The volunteers' shares of one question (clipped, divided by their sum); None when nobody was asked it
+    (fractions None) or the shares sum to 0."""
+    values = fractions[api.question_slice(question)]
+    if any(v is None for v in values):
+        return None
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else None
+
+
+def ten_lines(fractions):
+    out = []
+    for q, answers in api.QUESTIONS.items():
+        shares = question_shares(q, fractions) or [1.0 / len(answers)] * len(answers)
+        out.append(q + ": " + " ".join(a + "=" + str(int(round(100 * s))) for a, s in zip(answers, shares)))
+    return "\n".join(out)
+
+
+def fixed_offset(text):
+    """A number in [0, 1) that is a fixed function of ``text``: the 32-bit FNV-1a hash of its UTF-8 bytes,
+    passed through the murmur3 32-bit finaliser, divided by 2**32."""
+    h = 2166136261
+    for b in text.encode("utf-8"):
+        h ^= b
+        h = (h * 16777619) & MASK
+    h ^= h >> 16
+    h = (h * 0x85EBCA6B) & MASK
+    h ^= h >> 13
+    h = (h * 0xC2B2AE35) & MASK
+    h ^= h >> 16
+    return h / 4294967296.0
+
+
+def grid_letter(q, shares, fractions):
+    k = len(shares)
+    n = units(k)
+    u = fixed_offset(q + "|" + repr([None if v is None else round(v, 6) for v in fractions]))
+    counts, prev, cum = [], 0, 0.0
+    for j, s in enumerate(shares):
+        cum += s
+        edge = n if j == k - 1 else min(n, max(prev, int(math.floor(n * cum + u))))
+        counts.append(edge - prev)
+        prev = edge
+    return LETTERS[GRID[q].index(tuple(counts))]
+
+
+def target_reply(request_text, fractions):
+    """A request about one question (told by its text "Question: <name>.") gets one capital letter. Where the
+    question was asked for this galaxy it is the grid split reached from the volunteers' shares by systematic
+    rounding: the cumulative shares times the number of parts, each boundary rounded down after adding one
+    offset u in [0, 1), u a fixed hash of the question name and the galaxy's fractions written out (a fixed
+    function of the arguments, equal to the shares on average). For a question nobody was asked for this galaxy
+    (fractions None, or shares summing to 0) it is the letter Z. A request of no known question gets the ten
+    lines "<question>: <answer>=N ..." (whole percentages, equal shares where nobody was asked)."""
+    m = QUESTION_RE.search(request_text)
+    if m is None or m.group(1) not in api.QUESTIONS:
+        return ten_lines(fractions)
+    q = m.group(1)
+    shares = question_shares(q, fractions)
+    if shares is None:
+        return NOT_ASKED
+    return grid_letter(q, shares, fractions)
+```
+
+### Candidate 4: Walk the question tree (a follow-up is asked only where its parent's read value is above 0), so training pairs come only from questions actually reached; grid letters with Z; 256 px, batch 4
+This changes the number of calls and which training pairs exist. During training the stand-in's one-hot letter gives a parent split of 0 exactly where nobody chose that answer. Those unasked follow-ups then produce no pairs at all. That leaves about half as many pairs per galaxy, so roughly twice as many galaxies pass through the adapter in 1200 s, and every pair is about a question that was really asked. While scoring, the trained model's soft probabilities follow every branch, so every scored question gets a value. If the stand-in gives no probabilities, every question is followed, and Z still keeps the readout calibrated. The config is a smaller, faster 256 px image at batch 4 with lr 4e-4.
+
+Based on: c1f2d7ebe007
+```python
+"""One call per question, walking the question tree. smooth-or-featured is always asked. A follow-up is asked
+where some parent answer that leads to it has a value above 0 (or no value). Each request lists a lettered grid
+of splits of the votes (yes/no in 10% steps, three answers in 25% steps, four in thirds, six one whole share
+each) and a letter Z meaning that nobody was asked this question for this galaxy. The question's values are the
+expected value of the written percentages over the first-token probabilities of the grid letters only (Z not
+read), divided by their sum and clipped. The target is the systematically rounded grid split where asked and Z
+where not.
+
+Why walk the tree. In training, the stand-in's letter is one grid split, so a parent answer nobody chose has
+the value 0 exactly, and its follow-ups make no training pair. Unasked questions, which earlier files trained
+toward equal shares, mostly drop out. Each galaxy gives about half as many pairs, so about twice as many
+galaxies reach the adapter in 1200 s. In scoring, the trained model's soft letter probabilities give every
+parent answer some value, so every question the scorer reads is asked. If the stand-in gives no probabilities,
+every branch is followed (a missing value is followed), and Z still keeps the readout conditional on being
+asked. Smaller 256 px image, batch 4 x 2, lr 4e-4 for throughput."""
+
+import math
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Tree walk (follow-ups only where the parent's read value > 0): training pairs only on questions actually reached, ~2x galaxies per 1200 s; grid letters + Z conditional readout; 256 px, batch 4."
+
+CONFIG = {'image_size': 256, 'lora_rank': 32, 'lr': 0.0004, 'batch_size': 4, 'grad_accum': 2,
+          'warmup_steps': 30, 'augment': 'flip_rot90'}
+
+LETTERS = string.ascii_uppercase
+NOT_ASKED = "Z"
+QUESTION_RE = re.compile(r"Question: ([a-z-]+)\.")
+MASK = 0xFFFFFFFF
+
+PARENTS = {}
+for parent_answer, follow_ups in api.FOLLOW_UP.items():
+    for follow_up in follow_ups:
+        PARENTS.setdefault(follow_up, []).append(parent_answer)
+
+HINTS = {
+    "smooth-or-featured": "Smooth and round, featured or a disk, or a star/artifact?",
+    "disk-edge-on": "Is it a disk seen edge-on?",
+    "has-spiral-arms": "Any spiral arms?",
+    "bar": "A bar through the centre?",
+    "bulge-size": "How prominent is the central bulge?",
+    "something-odd": "Anything odd (ring, lens, merger, dust lane, irregular)?",
+    "how-rounded": "How rounded: completely, in between, or cigar-shaped?",
+    "bulge-shape": "Shape of the bulge of the edge-on disk?",
+    "spiral-winding": "How tightly wound are the arms?",
+    "spiral-arm-count": "How many spiral arms?",
+}
+
+
+def units(k):
+    """How many equal parts the votes of a k-answer question are split into (at most 20 splits)."""
+    if k == 2:
+        return 10
+    if k == 3:
+        return 4
+    if k == 4:
+        return 3
+    return 1
+
+
+def compositions(n, k):
+    """All ways of writing n as k ordered non-negative whole numbers, the first answer's share falling."""
+    if k == 1:
+        return [(n,)]
+    out = []
+    for first in range(n, -1, -1):
+        for rest in compositions(n - first, k - 1):
+            out.append((first,) + rest)
+    return out
+
+
+GRID = {q: compositions(units(len(a)), len(a)) for q, a in api.QUESTIONS.items()}
+
+
+def percent(count, n):
+    return int(round(100 * count / n))
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    n = units(len(answers))
+    lines = [f"SDSS galaxy image. Galaxy Zoo volunteers were asked about it; they often disagree. "
+             f"Question: {question}. {HINTS[question]}"]
+    if PARENTS.get(question):
+        lines.append("Asked only after " + " or ".join(f"{q}={a}" for q, a in PARENTS[question]) + ".")
+    lines.append("Answers: " + " / ".join(answers) + ". Closest split of the votes of the volunteers asked "
+                 "(percent per answer, same order):")
+    lines.append(" ".join(letter + "=" + "/".join(str(percent(c, n)) for c in comp)
+                          for letter, comp in zip(LETTERS, GRID[question])))
+    lines.append(NOT_ASKED + "=nobody was asked this question for this galaxy")
+    lines.append("Reply with one letter.")
+    return "\n".join(lines)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, q, image):
+        k = len(api.QUESTIONS[q])
+        n = units(k)
+        grid = GRID[q]
+        letters = list(LETTERS[:len(grid)])
+        probs = api.ask_probabilities(self.ask[q], image, letters, max_tokens=2)
+        sums = [0.0] * k
+        seen = False
+        for letter, comp in zip(letters, grid):
+            p = probs.get(letter)
+            if p is None:
+                continue
+            seen = True
+            for j, c in enumerate(comp):
+                sums[j] += p * percent(c, n) / 100.0
+        return sums if seen else [None] * k
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = self.read(q, image)
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is None or v > 0:
+                    todo += [f for f in api.FOLLOW_UP[(q, a)] if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def question_shares(question, fractions):
+    """The volunteers' shares of one question (clipped, divided by their sum); None when nobody was asked it
+    (fractions None) or the shares sum to 0."""
+    values = fractions[api.question_slice(question)]
+    if any(v is None for v in values):
+        return None
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else None
+
+
+def ten_lines(fractions):
+    out = []
+    for q, answers in api.QUESTIONS.items():
+        shares = question_shares(q, fractions) or [1.0 / len(answers)] * len(answers)
+        out.append(q + ": " + " ".join(a + "=" + str(int(round(100 * s))) for a, s in zip(answers, shares)))
+    return "\n".join(out)
+
+
+def fixed_offset(text):
+    """A number in [0, 1) that is a fixed function of ``text``: the 32-bit FNV-1a hash of its UTF-8 bytes,
+    passed through the murmur3 32-bit finaliser, divided by 2**32."""
+    h = 2166136261
+    for b in text.encode("utf-8"):
+        h ^= b
+        h = (h * 16777619) & MASK
+    h ^= h >> 16
+    h = (h * 0x85EBCA6B) & MASK
+    h ^= h >> 13
+    h = (h * 0xC2B2AE35) & MASK
+    h ^= h >> 16
+    return h / 4294967296.0
+
+
+def grid_letter(q, shares, fractions):
+    k = len(shares)
+    n = units(k)
+    u = fixed_offset(q + "|" + repr([None if v is None else round(v, 6) for v in fractions]))
+    counts, prev, cum = [], 0, 0.0
+    for j, s in enumerate(shares):
+        cum += s
+        edge = n if j == k - 1 else min(n, max(prev, int(math.floor(n * cum + u))))
+        counts.append(edge - prev)
+        prev = edge
+    return LETTERS[GRID[q].index(tuple(counts))]
+
+
+def target_reply(request_text, fractions):
+    """A request about one question (told by its text "Question: <name>.") gets one capital letter. Where the
+    question was asked for this galaxy it is the grid split reached from the volunteers' shares by systematic
+    rounding: the cumulative shares times the number of parts, each boundary rounded down after adding one
+    offset u in [0, 1), u a fixed hash of the question name and the galaxy's fractions written out (a fixed
+    function of the arguments, equal to the shares on average). An answer with share 0 always gets 0 parts, so
+    the tree walk of the program does not reach follow-ups nobody was led to. For a question nobody was asked
+    for this galaxy (fractions None, or shares summing to 0) it is the letter Z. A request of no known question
+    gets the ten lines "<question>: <answer>=N ..." (whole percentages, equal shares where nobody was asked)."""
+    m = QUESTION_RE.search(request_text)
+    if m is None or m.group(1) not in api.QUESTIONS:
+        return ten_lines(fractions)
+    q = m.group(1)
+    shares = question_shares(q, fractions)
+    if shares is None:
+        return NOT_ASKED
+    return grid_letter(q, shares, fractions)
+```

@@ -1,0 +1,641 @@
+### Candidate 1: Per-answer "how many of 9 volunteers" digit requests, read as the expected value over digit-token probabilities, with a scoring-clock guard
+This retests the cheap probability readout with one fix. Earlier probability candidates capped replies at 1–2 tokens and lost half or more of their values. Here each call gets the default 8 tokens, so the first written digit can be read. The tree is walked along every answer with a real share.
+
+Based on: e19d052c4e033
+```python
+"""One short request per answer, asked only where the tree reaches it. Each request asks how many of 9 imagined
+volunteers chose that answer and wants a single digit; the value read is the expected value over the model's
+probabilities for the digit tokens 0-9 (first written token, with room for 8 new tokens so that the first written
+token is really produced; the earlier digit candidate allowed only one token and lost most of its values). Each
+question's values are divided by their sum and clipped. The tree is followed along every answer with at least a
+fifth of the question's share (and the leading one). A guard on the scoring clock (inactive during the optimisation
+step) walks only the leading answer and skips the six-way question once scoring runs long, and stops asking near
+the limit, so the program cannot run out of time. No optimisation step."""
+
+import math
+import threading
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Per-answer 'how many of 9 volunteers' digit requests (8-token room) read as expected value over digit-token probabilities, normalised per question, tree followed along every answer with a real share, scoring-clock guard."
+
+DIGITS = [str(d) for d in range(10)]
+FOLLOW_SHARE = 0.2
+LEAN_AFTER = 750.0
+STOP_AFTER = 1140.0
+GAP = 120.0
+
+LOCK = threading.Lock()
+CLOCK = {"start": None, "last": None}
+
+DESCRIBE = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded with no sign of a disk, does it have features "
+                          "or a disk, or is the image a star or artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge, compared with the rest of the galaxy?",
+    "how-rounded": "How rounded is it?",
+    "bulge-shape": "Does the galaxy have a bulge at its centre? If so, what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+    "something-odd": "Is there anything odd about the galaxy?",
+}
+
+
+def scoring_elapsed():
+    """Seconds since the current scoring run began; 0 during the optimisation step."""
+    try:
+        left = api.time_left()
+    except Exception:
+        left = math.inf
+    if math.isfinite(left):
+        return 0.0
+    now = time.time()
+    with LOCK:
+        if CLOCK["start"] is None or now - CLOCK["last"] > GAP:
+            CLOCK["start"] = now
+        CLOCK["last"] = now
+        return now - CLOCK["start"]
+
+
+def instruction(question, answer):
+    text = DESCRIBE.get(question, f"the Galaxy Zoo question '{question}'.")
+    answers = ", ".join(api.QUESTIONS[question])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. "
+            f"The volunteers were asked: {text} The possible answers were: {answers}. "
+            "Volunteers often disagree with each other, especially when the galaxy is small or faint. "
+            f"Imagine 9 volunteers looked at this image. How many of the 9 answered '{answer}'? "
+            "Reply with a single digit from 0 to 9 and nothing else.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {}
+        for q, answers in api.QUESTIONS.items():
+            for a in answers:
+                self.ask[f"{q}:{a}"] = dspy.Predict(api.GalaxyVotes.with_instructions(instruction(q, a)))
+
+    def expected(self, question, answer, image):
+        try:
+            probs = api.ask_probabilities(self.ask[f"{question}:{answer}"], image, DIGITS, max_tokens=8)
+        except Exception:
+            return api.NO_VALUE
+        if not probs:
+            return api.NO_VALUE
+        total, weight = 0.0, 0.0
+        for d in DIGITS:
+            p = probs.get(d)
+            if p is None:
+                continue
+            p = float(p)
+            total += int(d) * p
+            weight += p
+        if weight <= 0:
+            return api.NO_VALUE
+        return total / weight
+
+    def forward(self, image):
+        elapsed = scoring_elapsed()
+        if elapsed > STOP_AFTER:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        lean = elapsed > LEAN_AFTER
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            answers = api.QUESTIONS[q]
+            if lean and len(answers) > 4:
+                continue
+            vals = [self.expected(q, a, image) for a in answers]
+            if any(v is None for v in vals):
+                follow = [] if lean else list(answers)
+            else:
+                found[q] = vals
+                total = sum(vals)
+                best = max(range(len(answers)), key=lambda i: vals[i])
+                if lean or total <= 0:
+                    follow = [answers[best]]
+                else:
+                    follow = [a for a, v in zip(answers, vals) if v / total >= FOLLOW_SHARE]
+                    if answers[best] not in follow:
+                        follow.append(answers[best])
+            for a in follow:
+                todo += [f for f in api.FOLLOW_UP.get((q, a), ()) if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+```
+
+### Candidate 2: Three differently framed ten-line calls averaged, GEPA-refined, with the number of calls per galaxy cut by a scoring-clock guard
+The best candidate so far (two framings, 0.2933) only just finished inside the time limit. This adds a third framing (spread votes on faint images) for more averaging. A guard on the scoring clock drops to two calls, then one, so it cannot run out of time.
+
+Based on: 519c1aa867ee
+```python
+"""Up to three greedy requests per galaxy with different framings (a direct estimate, an imagined crowd of glancing
+volunteers, a framing stressing how spread the votes on small faint images are), each reply ten lines of whole
+percentages (capped at 300 tokens) read with api.parse and divided per question by its sum; the readings are
+averaged place by place (api.mean), divided by their sum again and clipped. A guard on the scoring clock (inactive
+during the optimisation step) uses three calls early in scoring, two later and one near the end, and stops asking
+just before the limit, so the program always finishes. The optimisation step hands over the zero-shot program, then
+runs dspy.GEPA in timed rounds over the three instructions, handing over after each round."""
+
+import math
+import random
+import threading
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Plain mean of three differently framed ten-line calls (direct, glancing crowd, spread-votes), GEPA-refined; calls per galaxy cut by a scoring-clock guard so it always finishes."
+
+MAX_REPLY = 300
+N_DEV = 16
+N_TRAIN = 300
+RESERVE = 40
+ROUND_SECONDS = 450
+THREE_UNTIL = 300.0
+TWO_UNTIL = 850.0
+STOP_AFTER = 1140.0
+GAP = 120.0
+
+LOCK = threading.Lock()
+CLOCK = {"start": None, "last": None}
+
+DESCRIBE = {
+    "smooth-or-featured": "is the galaxy simply smooth and rounded with no sign of a disk, does it have features "
+                          "or a disk, or is the image a star or artifact?",
+    "disk-edge-on": "could this be a disk viewed edge-on?",
+    "has-spiral-arms": "is there any sign of a spiral arm pattern?",
+    "bar": "is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "how prominent is the central bulge, compared with the rest of the galaxy?",
+    "how-rounded": "how rounded is it?",
+    "bulge-shape": "does the galaxy have a bulge at its centre? If so, what shape?",
+    "spiral-winding": "how tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "how many spiral arms are there?",
+    "something-odd": "is there anything odd about the galaxy?",
+}
+
+
+def scoring_elapsed():
+    """Seconds since the current scoring run began; 0 during the optimisation step."""
+    try:
+        left = api.time_left()
+    except Exception:
+        left = math.inf
+    if math.isfinite(left):
+        return 0.0
+    now = time.time()
+    with LOCK:
+        if CLOCK["start"] is None or now - CLOCK["last"] > GAP:
+            CLOCK["start"] = now
+        CLOCK["last"] = now
+        return now - CLOCK["start"]
+
+
+def tail():
+    meaning = "\n".join(f"- {q}: {DESCRIBE.get(q, q)}" for q in api.QUESTIONS)
+    lines = "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+    return ("The questions:\n" + meaning + "\nReply with exactly these ten lines and nothing else, each N a whole "
+            "number from 0 to 100, the numbers on each line adding up to 100:\n" + lines)
+
+
+DIRECT = ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered up to ten "
+          "questions about it. For every question, estimate what percentage of the volunteers who were asked it "
+          "chose each answer for this particular galaxy, judging from the image. Volunteers seldom all agree: "
+          "unless the image is very clear, give the less likely answers a real share too. ")
+
+CROWD = ("This is an image of a galaxy from the Sloan Digital Sky Survey, exactly as it was shown on the Galaxy Zoo "
+         "website. Picture a crowd of volunteers, most of them not astronomers, each looking at this small image "
+         "for a few seconds and clicking an answer to each question they are asked. Think about how unsure such a "
+         "crowd would be about this particular image, how faint or small it looks and which details only some of "
+         "them would notice, and write how their clicks split, as percentages, for every question. ")
+
+SPREAD = ("This is a small, low-resolution Sloan Digital Sky Survey image of a galaxy, as Galaxy Zoo volunteers saw "
+          "it. Many of these images are faint or tiny, and then the volunteers' answers are spread over several "
+          "options; only a feature that is plainly visible wins a large majority. Look at how clearly each feature "
+          "shows in this image and, for every question, write the share of the volunteers who chose each answer, "
+          "keeping the split as wide as the evidence in the image is weak. ")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.direct = dspy.Predict(api.GalaxyVotes.with_instructions(DIRECT + tail()), max_tokens=MAX_REPLY)
+        self.crowd = dspy.Predict(api.GalaxyVotes.with_instructions(CROWD + tail()), max_tokens=MAX_REPLY)
+        self.spread = dspy.Predict(api.GalaxyVotes.with_instructions(SPREAD + tail()), max_tokens=MAX_REPLY)
+
+    def forward(self, image):
+        elapsed = scoring_elapsed()
+        if elapsed > STOP_AFTER:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        if elapsed < THREE_UNTIL:
+            n_calls = 3
+        elif elapsed < TWO_UNTIL:
+            n_calls = 2
+        else:
+            n_calls = 1
+        readings = []
+        for predictor in (self.direct, self.crowd, self.spread)[:n_calls]:
+            try:
+                reply = api.ask(predictor, image)
+            except Exception:
+                continue
+            readings.append(api.normalise(api.parse(reply or "")))
+        if not readings:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.normalise(api.mean(readings))))
+
+
+def score_metric(gold, pred, trace=None):
+    return float(api.metric(gold, pred))
+
+
+def evaluate(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=score_metric, num_threads=16,
+                              display_progress=False, max_errors=len(devset) + 1)
+    result = evaluator(program)
+    value = getattr(result, "score", result)
+    if isinstance(value, (tuple, list)):
+        value = value[0]
+    return float(value)
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    n_dev = min(N_DEV, max(4, len(pool) // 2))
+    devset, rest = pool[:n_dev], pool[n_dev:]
+    if len(rest) < 3:
+        return program
+
+    start = time.time()
+    try:
+        evaluate(program, devset)
+    except Exception:
+        return program
+    per_galaxy = max((time.time() - start) / n_dev, 0.05)
+
+    best, rnd = program, 0
+    while True:
+        span = min(api.time_left() - RESERVE, ROUND_SECONDS)
+        if span < 60:
+            break
+        budget = int(span / (0.9 * per_galaxy + 1.0))
+        if budget < 2 * n_dev + 10:
+            break
+        rnd += 1
+        trainset = list(rest)
+        random.Random(rnd).shuffle(trainset)
+        trainset = trainset[:N_TRAIN]
+        try:
+            gepa = dspy.GEPA(metric=api.metric, reflection_lm=api.proposer_lm(), max_metric_calls=budget,
+                             reflection_minibatch_size=3, num_threads=16, track_stats=False, seed=rnd)
+            best = gepa.compile(best, trainset=trainset, valset=devset)
+        except Exception:
+            break
+        api.handover(best)
+    return best
+```
+
+### Candidate 3: Hybrid reading: one written ten-line "crowd" call averaged with lettered-option token probabilities per question along the tree
+This mixes two ways of reading the model: written percentages and answer-token probabilities. The token reading gets 8 tokens of room, unlike the earlier 2-token attempt. Where the probability reading is missing, the written reading stands alone. A clock guard drops the probability calls if scoring runs long.
+
+Based on: new
+```python
+"""Two kinds of reading per galaxy, averaged place by place. (1) One greedy request with the 'imagined crowd'
+framing for the ten lines of whole percentages (capped at 300 tokens), read with api.parse and divided per question
+by its sum. (2) One short request per question reached in the tree, listing the answers as lettered options and
+asking which a randomly chosen volunteer clicked; the model's probabilities for the option letters (first written
+token, room for 8 new tokens) are the reading, divided by their sum. The tree is followed along every answer with
+at least 15% in either reading, and the leading one. The two readings are averaged with api.mean (a place one of
+them lacks takes the other), divided per question by the sum and clipped. A scoring-clock guard (inactive outside
+scoring) drops the letter requests late in scoring and stops near the limit. No optimisation step."""
+
+import math
+import threading
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Mean of a written ten-line 'crowd' reply and lettered-option token probabilities per question along the tree (8-token room); two readings of different kinds, clock-guarded."
+
+MAX_REPLY = 300
+LETTERS = "ABCDEFGH"
+FOLLOW_SHARE = 0.15
+PROBS_UNTIL = 880.0
+STOP_AFTER = 1140.0
+GAP = 120.0
+
+LOCK = threading.Lock()
+CLOCK = {"start": None, "last": None}
+
+DESCRIBE = {
+    "smooth-or-featured": "is the galaxy simply smooth and rounded with no sign of a disk, does it have features "
+                          "or a disk, or is the image a star or artifact?",
+    "disk-edge-on": "could this be a disk viewed edge-on?",
+    "has-spiral-arms": "is there any sign of a spiral arm pattern?",
+    "bar": "is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "how prominent is the central bulge, compared with the rest of the galaxy?",
+    "how-rounded": "how rounded is it?",
+    "bulge-shape": "does the galaxy have a bulge at its centre? If so, what shape?",
+    "spiral-winding": "how tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "how many spiral arms are there?",
+    "something-odd": "is there anything odd about the galaxy?",
+}
+
+
+def scoring_elapsed():
+    """Seconds since the current scoring run began; 0 during the optimisation step."""
+    try:
+        left = api.time_left()
+    except Exception:
+        left = math.inf
+    if math.isfinite(left):
+        return 0.0
+    now = time.time()
+    with LOCK:
+        if CLOCK["start"] is None or now - CLOCK["last"] > GAP:
+            CLOCK["start"] = now
+        CLOCK["last"] = now
+        return now - CLOCK["start"]
+
+
+def crowd_instructions():
+    meaning = "\n".join(f"- {q}: {DESCRIBE.get(q, q)}" for q in api.QUESTIONS)
+    lines = "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey, exactly as it was shown on the Galaxy "
+            "Zoo website. Picture a crowd of volunteers, most of them not astronomers, each looking at this small "
+            "image for a few seconds and clicking an answer to each question they are asked. Think about how unsure "
+            "such a crowd would be about this particular image, how faint or small it looks and which details only "
+            "some of them would notice, and write how their clicks split, as percentages, for every question.\n"
+            "The questions:\n" + meaning + "\nReply with exactly these ten lines and nothing else, each N a whole "
+            "number from 0 to 100, the numbers on each line adding up to 100:\n" + lines)
+
+
+def letter_instructions(question):
+    answers = api.QUESTIONS[question]
+    options = "\n".join(f"{LETTERS[i]}) {a}" for i, a in enumerate(answers))
+    text = DESCRIBE.get(question, f"the Galaxy Zoo question '{question}'")
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers, "
+            "most of them not astronomers, who looked at it for a few seconds. They were asked: "
+            f"{text}\nOptions:\n{options}\n"
+            "Which option did a randomly chosen volunteer click for this image? Answer with the single letter only.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.crowd = dspy.Predict(api.GalaxyVotes.with_instructions(crowd_instructions()), max_tokens=MAX_REPLY)
+        self.letter = {q: dspy.Predict(api.GalaxyVotes.with_instructions(letter_instructions(q)))
+                       for q in api.QUESTIONS}
+
+    def letter_reading(self, question, image):
+        answers = api.QUESTIONS[question]
+        options = [LETTERS[i] for i in range(len(answers))]
+        try:
+            probs = api.ask_probabilities(self.letter[question], image, options, max_tokens=8)
+        except Exception:
+            return [api.NO_VALUE] * len(answers)
+        if not probs:
+            return [api.NO_VALUE] * len(answers)
+        out = []
+        for o in options:
+            p = probs.get(o)
+            out.append(None if p is None else float(p))
+        return out
+
+    def walk(self, image, written):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            answers = api.QUESTIONS[q]
+            vals = self.letter_reading(q, image)
+            follow = set()
+            if all(v is not None for v in vals):
+                found[q] = vals
+                total = sum(vals)
+                best = max(range(len(answers)), key=lambda i: vals[i])
+                follow.add(answers[best])
+                if total > 0:
+                    follow.update(a for a, v in zip(answers, vals) if v / total >= FOLLOW_SHARE)
+            if written is not None:
+                w = written[api.question_slice(q)]
+                follow.update(a for a, v in zip(answers, w) if v is not None and v >= FOLLOW_SHARE)
+            if not follow:
+                follow = set(answers)
+            for a in answers:
+                if a in follow:
+                    todo += [f for f in api.FOLLOW_UP.get((q, a), ()) if f not in asked]
+        return api.values(found)
+
+    def forward(self, image):
+        elapsed = scoring_elapsed()
+        if elapsed > STOP_AFTER:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        readings, written = [], None
+        try:
+            reply = api.ask(self.crowd, image)
+            written = api.normalise(api.parse(reply or ""))
+            readings.append(written)
+        except Exception:
+            written = None
+        if elapsed < PROBS_UNTIL:
+            readings.append(api.normalise(self.walk(image, written)))
+        if not readings:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.normalise(api.mean(readings))))
+```
+
+### Candidate 4: Two-framing ten-line mean whose instructions are searched by zero-shot MIPROv2 instead of GEPA, with a clock guard
+This keeps the program shape of the current best and changes the optimiser. MIPROv2 proposes instruction sets and picks one by Bayesian search on minibatches from the pool. A guard on the scoring clock removes the time-out risk the earlier two-call run nearly hit.
+
+Based on: 519c1aa867ee
+```python
+"""Two greedy requests per galaxy with different framings (direct estimate, imagined crowd of glancing volunteers),
+each reply ten lines of whole percentages (capped at 300 tokens), read with api.parse, divided per question by its
+sum, averaged place by place (api.mean), divided again and clipped. A scoring-clock guard (inactive during the
+optimisation step) drops to one request late in scoring and stops near the limit, so the program always finishes.
+The optimisation step hands over the zero-shot program, then searches both instructions with zero-shot dspy.MIPROv2
+(proposer as prompt model, no demos, minibatch trials sized from a timed evaluation on pool galaxies); if MIPROv2
+cannot run, dspy.COPRO is tried while time allows."""
+
+import math
+import random
+import threading
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Two-framing ten-line mean (direct + glancing crowd) with both instructions searched by zero-shot MIPROv2 (COPRO fallback); scoring-clock guard keeps it inside the limit."
+
+MAX_REPLY = 300
+N_DEV = 16
+N_TRAIN = 200
+N_CANDIDATES = 6
+MINIBATCH = 8
+TWO_UNTIL = 950.0
+STOP_AFTER = 1140.0
+GAP = 120.0
+
+LOCK = threading.Lock()
+CLOCK = {"start": None, "last": None}
+
+DESCRIBE = {
+    "smooth-or-featured": "is the galaxy simply smooth and rounded with no sign of a disk, does it have features "
+                          "or a disk, or is the image a star or artifact?",
+    "disk-edge-on": "could this be a disk viewed edge-on?",
+    "has-spiral-arms": "is there any sign of a spiral arm pattern?",
+    "bar": "is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "how prominent is the central bulge, compared with the rest of the galaxy?",
+    "how-rounded": "how rounded is it?",
+    "bulge-shape": "does the galaxy have a bulge at its centre? If so, what shape?",
+    "spiral-winding": "how tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "how many spiral arms are there?",
+    "something-odd": "is there anything odd about the galaxy?",
+}
+
+
+def scoring_elapsed():
+    """Seconds since the current scoring run began; 0 during the optimisation step."""
+    try:
+        left = api.time_left()
+    except Exception:
+        left = math.inf
+    if math.isfinite(left):
+        return 0.0
+    now = time.time()
+    with LOCK:
+        if CLOCK["start"] is None or now - CLOCK["last"] > GAP:
+            CLOCK["start"] = now
+        CLOCK["last"] = now
+        return now - CLOCK["start"]
+
+
+def tail():
+    meaning = "\n".join(f"- {q}: {DESCRIBE.get(q, q)}" for q in api.QUESTIONS)
+    lines = "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+    return ("The questions:\n" + meaning + "\nReply with exactly these ten lines and nothing else, each N a whole "
+            "number from 0 to 100, the numbers on each line adding up to 100:\n" + lines)
+
+
+DIRECT = ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered up to ten "
+          "questions about it. For every question, estimate what percentage of the volunteers who were asked it "
+          "chose each answer for this particular galaxy, judging from the image. Volunteers seldom all agree: "
+          "unless the image is very clear, give the less likely answers a real share too. ")
+
+CROWD = ("This is an image of a galaxy from the Sloan Digital Sky Survey, exactly as it was shown on the Galaxy Zoo "
+         "website. Picture a crowd of volunteers, most of them not astronomers, each looking at this small image "
+         "for a few seconds and clicking an answer to each question they are asked. Think about how unsure such a "
+         "crowd would be about this particular image, how faint or small it looks and which details only some of "
+         "them would notice, and write how their clicks split, as percentages, for every question. ")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.direct = dspy.Predict(api.GalaxyVotes.with_instructions(DIRECT + tail()), max_tokens=MAX_REPLY)
+        self.crowd = dspy.Predict(api.GalaxyVotes.with_instructions(CROWD + tail()), max_tokens=MAX_REPLY)
+
+    def forward(self, image):
+        elapsed = scoring_elapsed()
+        if elapsed > STOP_AFTER:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        predictors = (self.direct, self.crowd) if elapsed < TWO_UNTIL else (self.crowd,)
+        readings = []
+        for predictor in predictors:
+            try:
+                reply = api.ask(predictor, image)
+            except Exception:
+                continue
+            readings.append(api.normalise(api.parse(reply or "")))
+        if not readings:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.normalise(api.mean(readings))))
+
+
+def score_metric(gold, pred, trace=None):
+    return float(api.metric(gold, pred))
+
+
+def evaluate(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=score_metric, num_threads=16,
+                              display_progress=False, max_errors=len(devset) + 1)
+    result = evaluator(program)
+    value = getattr(result, "score", result)
+    if isinstance(value, (tuple, list)):
+        value = value[0]
+    return float(value)
+
+
+def run_mipro(program, trainset, devset, n_trials, minibatch):
+    tele = dspy.MIPROv2(metric=score_metric, prompt_model=api.proposer_lm(), task_model=api.lm(), auto=None,
+                        num_candidates=N_CANDIDATES, num_threads=16, max_bootstrapped_demos=0,
+                        max_labeled_demos=0, init_temperature=1.0, verbose=False, seed=0)
+    kwargs = dict(trainset=trainset, valset=devset, num_trials=n_trials, minibatch=True,
+                  minibatch_size=minibatch, minibatch_full_eval_steps=4, program_aware_proposer=False,
+                  data_aware_proposer=False, tip_aware_proposer=True, fewshot_aware_proposer=False)
+    try:
+        return tele.compile(program, requires_permission_to_run=False, **kwargs)
+    except TypeError:
+        return tele.compile(program, **kwargs)
+
+
+def run_copro(program, devset):
+    tele = dspy.COPRO(prompt_model=api.proposer_lm(), metric=score_metric, breadth=3, depth=2,
+                      init_temperature=1.0)
+    return tele.compile(program, trainset=devset[:MINIBATCH],
+                        eval_kwargs=dict(num_threads=16, display_progress=False))
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    n_dev = min(N_DEV, max(4, len(pool) // 2))
+    devset, trainset = pool[:n_dev], pool[n_dev:n_dev + N_TRAIN]
+    if len(trainset) < 3:
+        return program
+
+    start = time.time()
+    try:
+        evaluate(program, devset)
+    except Exception:
+        return program
+    t_full = time.time() - start
+
+    minibatch = min(MINIBATCH, n_dev)
+    t_trial = max(t_full * minibatch / n_dev, 0.6 * t_full) + 2.0
+    per_trial = t_trial + t_full / 4.0
+    left = api.time_left() - 180.0
+    n_trials = int(0.8 * left / per_trial) if left > 0 else 0
+    if n_trials < 4:
+        return program
+    n_trials = min(n_trials, 40)
+
+    try:
+        best = run_mipro(program, trainset, devset, n_trials, minibatch)
+    except Exception:
+        if api.time_left() < 6 * t_full + 120:
+            return program
+        try:
+            best = run_copro(program, devset)
+        except Exception:
+            return program
+    api.handover(best)
+    return best
+```

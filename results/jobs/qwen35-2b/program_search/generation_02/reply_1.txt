@@ -1,0 +1,256 @@
+### Candidate 1: Read answer-letter probabilities instead of written numbers, one short call per question, walking the tree level by level and skipping branches the model rules out. This gives graded fractions from the model's own uncertainty without long decoding.
+Based on: new
+```python
+"""One short call per question: the answers are listed as lettered options and the model replies with one letter.
+Each answer's value is the model's probability for its letter, the expected value over the answer tokens. Each
+question's values are then divided by their sum and clipped. The tree is walked level by level, and the calls of a
+level run in parallel. A follow-up is asked only where its parent answer's probability is not negligible, which
+keeps the number of calls per galaxy low. There is no optimisation step."""
+
+import concurrent.futures
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Answer-letter probabilities (expected value over answer tokens), one 1-token call per question, tree walked level by level with negligible branches skipped; no optimisation."
+
+LETTERS = "ABCDEFGHIJ"
+FOLLOW_AT = 0.1
+
+HINTS = {
+    "smooth-or-featured": "Smooth means a featureless rounded or elliptical glow; featured-or-disk means any visible disk, spiral arms, bar or other structure; artifact means a star, a satellite trail or a bad image.",
+    "disk-edge-on": "Yes if the disk is seen exactly side-on as a thin streak or needle.",
+    "has-spiral-arms": "Yes if any spiral arm pattern is visible, even a faint one.",
+    "bar": "Yes if a straight elongated bar crosses the centre of the galaxy.",
+    "bulge-size": "How large and bright the central bulge is compared with the disk.",
+    "something-odd": "Yes for rings, lenses, tidal tails, mergers, dust lanes or irregular shapes.",
+    "how-rounded": "Completely round, in between, or elongated like a cigar.",
+    "bulge-shape": "The shape of the central bulge of a disk seen edge-on.",
+    "spiral-winding": "How tightly the spiral arms wrap around the centre.",
+    "spiral-arm-count": "How many distinct spiral arms are visible.",
+}
+
+
+def instruction(question):
+    lines = [LETTERS[i] + ") " + a for i, a in enumerate(api.QUESTIONS[question])]
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the "
+            f"question '{question}'. {HINTS.get(question, '')}\nThe possible answers were:\n" + "\n".join(lines) +
+            "\nMany volunteers looked at this image and they often disagreed. Which answer did most of them choose? "
+            "Reply with the single letter of that answer and nothing else.")
+
+
+def flat(probs):
+    if isinstance(probs, dict):
+        for name in ("probabilities", "probs"):
+            inner = probs.get(name)
+            if isinstance(inner, dict):
+                return inner
+        return probs
+    return {}
+
+
+def lookup(probs, token):
+    for key in (token, " " + token):
+        p = probs.get(key)
+        if isinstance(p, (int, float)):
+            return float(p)
+    return api.NO_VALUE
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instruction(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        options = list(LETTERS[:len(api.QUESTIONS[question])])
+        probs = flat(api.ask_probabilities(self.ask[question], image, options, max_tokens=2))
+        return [lookup(probs, t) for t in options]
+
+    def forward(self, image):
+        found, asked, level = {}, set(), [api.FIRST_QUESTION]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+            while level:
+                asked.update(level)
+                got = list(ex.map(lambda q: self.read(q, image), level))
+                nxt = []
+                for q, vals in zip(level, got):
+                    found[q] = vals
+                    for a, v in zip(api.QUESTIONS[q], vals):
+                        if v is None or v >= FOLLOW_AT:
+                            for f in api.FOLLOW_UP.get((q, a), ()):
+                                if f not in asked and f not in nxt:
+                                    nxt.append(f)
+                level = nxt
+        return api.result(api.clip(api.normalise(api.values(found))))
+```
+
+### Candidate 2: GEPA rewrites the single stored-prompt call from the metric's per-question feedback. It stays at one call per galaxy, so the scoring time is safe, and the reflection can correct the model's systematic bias that made the stage-d prompt collapse to a constant.
+Based on: e69a20235c52
+```python
+"""The single call of the earlier stage (stored prompt, ten-line format, standard parser), with its instruction
+rewritten by GEPA. The proposer reflects on the metric's feedback (the worst questions, the unread values) on
+pool minibatches. The number of metric calls is sized to the clock from a timed first evaluation, so that GEPA
+finishes and hands over before the limit. Replies are divided per question by their sum and clipped."""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Single stored-prompt call (one call per galaxy) whose instruction GEPA rewrites from the metric's per-question feedback, budget sized to the clock."
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        return api.result(api.clip(api.normalise(api.parse(api.ask(self.predict, image)))))
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(2).shuffle(pool)
+    n = len(pool)
+    short = api.time_left() < 600 or n < 100
+    if short:
+        valset, trainset = pool[:6], pool[6:]
+    else:
+        valset, trainset = pool[:24], pool[24:424]
+    try:
+        start = time.time()
+        dspy.Evaluate(devset=valset, metric=api.metric, num_threads=16, display_progress=False)(program)
+        lat = max(2.0, time.time() - start)
+        per_iter = 3.0 * lat + 40.0
+        budget = api.time_left() * 0.6 - lat
+        iters = int(budget / per_iter)
+        if iters < 1:
+            return program
+        mb = 4
+        calls = len(valset) + iters * 2 * mb + (iters // 2 + 1) * len(valset)
+        gepa = dspy.GEPA(metric=api.metric, reflection_lm=api.proposer_lm(), max_metric_calls=calls,
+                         reflection_minibatch_size=mb, num_threads=16, track_stats=False, seed=0)
+        best = gepa.compile(program, trainset=trainset, valset=valset)
+    except Exception:
+        return program
+    api.handover(best)
+    return best
+```
+
+### Candidate 3: Average three sampled replies of the single stored-prompt call. The mean of repeated replies softens the small model's overconfident single numbers toward graded fractions; this costs about 3× decoding and still fits the clock.
+Based on: e69a20235c52
+```python
+"""The stored single-call prompt, sampled three times (the harness's seeds 0, 1, 2) instead of once greedily. Each
+reply is parsed with the standard parser, the replies are averaged place by place (the plain mean over the
+replies that gave a value), and each question is divided by its sum and clipped. There is no optimisation step,
+so this measures what averaging repeated replies alone does."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Stored single-call prompt, three sampled replies (T=0.9) averaged place by place, per-question normalised; the mean of repeats softens overconfident answers."
+
+N_SAMPLES = 3
+TEMPERATURE = 0.9
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        prompt = prompt + "\nReply with the ten lines only, with no other text."
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        replies = api.ask_samples(self.predict, image, N_SAMPLES, temperature=TEMPERATURE)
+        parsed = [api.parse(r) for r in replies]
+        if not parsed:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.normalise(api.mean(parsed))))
+```
+
+### Candidate 4: MIPROv2 searches jointly over proposed instructions and sets of up to four labelled example galaxies for the single call. It extends the one setup that has beaten the stored prompt (labelled demos), and adds an instruction search with minibatch trials sized to the clock.
+Based on: 1dc95a2bc97a
+```python
+"""The single call (stored prompt, ten-line format, standard parser) optimised by MIPROv2. The proposer writes
+candidate instructions (not data-, program- or demo-aware, so no images reach it). Candidate sets of up to four
+labelled pool galaxies are drawn. A Bayesian search over instruction and example-set pairs runs on minibatches,
+with the number of trials sized to the clock. Replies are divided per question by their sum and clipped."""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Single call; MIPROv2 jointly picks a proposer-written instruction and up to four labelled example galaxies, minibatch trials sized to the clock."
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        return api.result(api.clip(api.normalise(api.parse(api.ask(self.predict, image)))))
+
+
+def as_demo(ex, out_name):
+    if out_name != "answer":
+        ex = ex.copy(**{out_name: ex.answer})
+    return ex.with_inputs("image")
+
+
+def run_compile(tp, program, trainset, valset, trials, mb):
+    kwargs = dict(trainset=trainset, valset=valset, num_trials=trials, minibatch=True, minibatch_size=mb,
+                  minibatch_full_eval_steps=4, program_aware_proposer=False, data_aware_proposer=False,
+                  fewshot_aware_proposer=False, requires_permission_to_run=False)
+    try:
+        return tp.compile(program, **kwargs)
+    except TypeError:
+        kwargs.pop("requires_permission_to_run", None)
+        return tp.compile(program, **kwargs)
+
+
+def optimise(program):
+    api.handover(program)
+    out_name = list(api.GalaxyVotes.output_fields.keys())[0]
+    pool = [as_demo(ex, out_name) for ex in api.pool()]
+    random.Random(4).shuffle(pool)
+    n = len(pool)
+    short = api.time_left() < 600 or n < 100
+    try:
+        if short:
+            valset, trainset = pool[:6], pool[6:]
+            trials, mb, cands = 2, 4, 2
+        else:
+            valset, trainset = pool[:40], pool[40:440]
+            start = time.time()
+            dspy.Evaluate(devset=valset[:16], metric=api.metric, num_threads=16, display_progress=False)(program)
+            lat = max(2.0, time.time() - start) * 1.6
+            full = lat * len(valset) / 16.0
+            budget = api.time_left() * 0.6 - 120.0 - full
+            trials = int(budget / (lat + full / 4.0))
+            if trials < 2:
+                return program
+            trials = min(trials, 20)
+            mb, cands = 16, 5
+        tp = dspy.MIPROv2(metric=api.metric, prompt_model=api.proposer_lm(), task_model=api.lm(), auto=None,
+                          num_candidates=cands, max_bootstrapped_demos=0, max_labeled_demos=4, num_threads=16,
+                          init_temperature=1.0, verbose=False, track_stats=False, seed=0)
+        best = run_compile(tp, program, trainset, valset, trials, mb)
+    except Exception:
+        return program
+    api.handover(best)
+    return best
+```

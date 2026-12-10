@@ -1,0 +1,646 @@
+### Candidate 1: GEPA rewrites ten per-question instructions for the rotated letter-probability readout, with plain-language base rates written into the instructions
+This keeps the readout that showed real per-galaxy signal (0.3401 against a 0.3456 constant) and lets GEPA work on the instructions, which helped the digit readout by about 0.015. The lettered answer list moves into an input field, so each question has one instruction and the ten instructions are shared across answer orders. GEPA's metric-call budget is set from the measured throughput.
+
+Based on: ebc7e5ffbf91
+```python
+"""One short multiple-choice call per (question, answer order). The answers are rotated so that every answer
+sits behind every letter (every second rotation for the six-answer question). Each call's letter-token
+probabilities are mapped back to the answers and divided by their sum. The plain mean is taken over the
+rotations, then each question's values are divided by their sum and clipped.
+
+Each question has one predictor. Its instruction describes the question in plain words, including how rarely
+volunteers pick some answers. The lettered answer list of each rotation is passed as an extra input field
+("choices"), so the same instruction serves every order. GEPA rewrites the ten instructions, with the proposer
+as reflection model. Its metric-call budget is set from the measured throughput of the program. The program as
+written is handed over first."""
+
+import random
+import string
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Rotated letter-probability multiple choice with one shared instruction per question (choices as an input field), base-rate wording, and GEPA rewriting the ten instructions on a throughput-sized budget."
+
+LETTERS = string.ascii_uppercase
+
+HINTS = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, with no sign of a disk, or does it show features "
+                          "or a disk? Small, faint or fuzzy galaxies usually look smooth to volunteers. Almost no "
+                          "galaxy is called a star or image artifact.",
+    "disk-edge-on": "Could this be a disk viewed edge-on? Volunteers say yes only when the galaxy is a thin, flat "
+                    "streak seen from the side.",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern? Faint or small disks often show no visible arms.",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy? Most disk galaxies show no clear "
+           "bar; yes means a straight, elongated bar crossing the centre.",
+    "bulge-size": "How prominent is the central bulge, compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd about the galaxy, such as a ring, lens, dust lane, irregular shape, "
+                     "merger or disturbance? Most galaxies have nothing odd.",
+    "how-rounded": "How rounded is the smooth galaxy: completely round, in between, or cigar-shaped (long and thin)?",
+    "bulge-shape": "Does the edge-on galaxy have a bulge at its centre, and if so what shape is it?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there? In small images the number is often hard to tell.",
+}
+
+DESC = {
+    "smooth-or-featured": {"smooth": "smooth and rounded, no sign of a disk or features",
+                           "featured-or-disk": "shows features or a disk",
+                           "artifact": "a star or an image artifact, not a galaxy"},
+    "disk-edge-on": {"yes": "a disk seen exactly edge-on", "no": "not edge-on"},
+    "has-spiral-arms": {"yes": "spiral arms are visible", "no": "no spiral arms"},
+    "bar": {"yes": "a bar through the centre", "no": "no bar"},
+    "bulge-size": {"no": "no bulge", "no-bulge": "no bulge", "just-noticeable": "a just noticeable bulge",
+                   "obvious": "an obvious bulge", "dominant": "a dominant bulge"},
+    "something-odd": {"yes": "something odd is present", "no": "nothing odd"},
+    "how-rounded": {"round": "completely round", "completely-round": "completely round",
+                    "in-between": "in between round and cigar-shaped", "cigar-shaped": "cigar-shaped, long and thin"},
+    "bulge-shape": {"round": "a rounded bulge", "rounded": "a rounded bulge", "boxy": "a boxy bulge",
+                    "no-bulge": "no bulge", "none": "no bulge"},
+    "spiral-winding": {"tight": "tightly wound arms", "medium": "medium wound arms", "loose": "loosely wound arms"},
+    "spiral-arm-count": {"1": "one arm", "2": "two arms", "3": "three arms", "4": "four arms",
+                         "more-than-4": "more than four arms", "cant-tell": "the number of arms cannot be told"},
+}
+
+
+def describe(question, answer):
+    return DESC.get(question, {}).get(answer, answer)
+
+
+def context_of(question):
+    parents = [(q, a) for (q, a), follow in api.FOLLOW_UP.items() if question in follow]
+    if not parents:
+        return "Every volunteer was asked this question."
+    said = " or ".join(f"'{describe(q, a)}' to the question '{q}'" for q, a in parents)
+    return f"This question was asked only of volunteers who had answered {said}."
+
+
+def rotations(question):
+    k = len(api.QUESTIONS[question])
+    step = 2 if k > 4 else 1
+    return list(range(0, k, step))
+
+
+def order_of(question, r):
+    answers = list(api.QUESTIONS[question])
+    return answers[r:] + answers[:r]
+
+
+def choices_of(question, r):
+    return "; ".join(f"{LETTERS[i]}) {b} ({describe(question, b)})" for i, b in enumerate(order_of(question, r)))
+
+
+def instruction(question):
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: "
+            f"{HINTS.get(question, question)} {context_of(question)}\n"
+            "The possible answers are listed below under 'choices', each behind a capital letter. "
+            "Look closely at this particular image. Which answer did most of those volunteers choose? "
+            "Reply with the single capital letter of that answer and nothing else.")
+
+
+def signature(question):
+    return api.GalaxyVotes.with_instructions(instruction(question)).append(
+        "choices", dspy.InputField(desc="the possible answers, each behind a capital letter"), type_=str)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(signature(q)) for q in api.QUESTIONS}
+        self.jobs = [(q, r) for q in api.QUESTIONS for r in rotations(q)]
+        self.parallel = True
+
+    def one(self, lm, job, image):
+        q, r = job
+        order = order_of(q, r)
+        letters = list(LETTERS[:len(order)])
+        if lm is None:
+            probs = api.ask_probabilities(self.ask[q], image, letters, max_tokens=2, choices=choices_of(q, r))
+        else:
+            with dspy.context(lm=lm):
+                probs = api.ask_probabilities(self.ask[q], image, letters, max_tokens=2, choices=choices_of(q, r))
+        if not isinstance(probs, dict):
+            probs = {}
+        by_answer = {b: probs.get(letter) for letter, b in zip(letters, order)}
+        raw = [by_answer[b] for b in api.QUESTIONS[q]]
+        return list(api.normalise(api.values({q: raw}))[api.question_slice(q)])
+
+    def forward(self, image):
+        if self.parallel:
+            lm = api.lm()
+            with ThreadPoolExecutor(max_workers=8) as ex:
+                got = list(ex.map(lambda job: self.one(lm, job, image), self.jobs))
+        else:
+            got = [self.one(None, job, image) for job in self.jobs]
+        per_q = {}
+        for (q, r), vals in zip(self.jobs, got):
+            per_q.setdefault(q, []).append(list(vals))
+        found = {q: api.mean(lists) for q, lists in per_q.items()}
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def closeness(gold, pred, trace=None):
+    return 1.0 - api.galaxy_rmse(gold, api.values_of(pred))
+
+
+def optimise(program):
+    api.handover(program)
+    try:
+        pool = api.pool()
+        random.Random(0).shuffle(pool)
+        if len(pool) < 8:
+            return program
+        n_check = min(24, len(pool) // 2)
+        check, learn = pool[:n_check], pool[n_check:n_check + 200]
+
+        # GEPA reads the predictor traces from the calling thread, so the calls run in sequence here.
+        program.parallel = False
+        probe = learn[:min(16, len(learn))]
+        t0 = time.time()
+        dspy.Evaluate(devset=probe, metric=closeness, num_threads=16, display_progress=False,
+                      display_table=False, max_errors=100000)(program)
+        rate = len(probe) / max(time.time() - t0, 1.0)
+
+        budget = int(api.time_left() * 0.45 * rate)
+        budget = min(budget, 2000)
+        if budget < 2 * n_check + 20:
+            program.parallel = True
+            return program
+
+        gepa = dspy.GEPA(
+            metric=api.metric,
+            reflection_lm=api.proposer_lm(),
+            max_metric_calls=budget,
+            reflection_minibatch_size=4,
+            candidate_selection_strategy="pareto",
+            num_threads=16,
+            track_stats=False,
+            seed=0,
+        )
+        best = gepa.compile(program, trainset=learn, valset=check)
+        best.parallel = True
+        program.parallel = True
+        api.handover(best)
+        return best
+    except Exception:
+        program.parallel = True
+        api.handover(program)
+        return program
+```
+
+### Candidate 2: Contrastive labelled examples inside the rotated letter calls for the first question (one clearly smooth and one clearly featured pool galaxy, each answered with its majority letter), chosen by timed search
+The first question is scored on every galaxy, and this small model may lack a visual reference for what volunteers call smooth or featured in SDSS images. Two contrasting labelled images could give it one. The other questions keep the rotated letter readout with base-rate wording.
+
+Based on: ebc7e5ffbf91
+```python
+"""One short multiple-choice call per (question, answer order). The answers are rotated so that every answer
+sits behind every letter (every second rotation for the six-answer question). The letter-token probabilities are
+mapped back to the answers and divided by their sum. The plain mean is taken over the rotations, then each
+question's values are divided by their sum and clipped.
+
+The first question's predictors may hold two labelled pool galaxies as examples: one clearly smooth and one
+clearly featured. Each example is the image followed by the letter of the answer most of its volunteers chose,
+in that rotation's lettering. A timed search tries pairs drawn from the clearest pool galaxies of each side. Each
+pair is scored on the first question over a held-out slice of the pool, and every improvement is handed over."""
+
+import random
+import string
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Rotated letter-probability multiple choice; the first question's calls hold a contrastive pair of labelled pool galaxies (clear smooth, clear featured, majority letter) chosen by timed search."
+
+LETTERS = string.ascii_uppercase
+
+HINTS = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, with no sign of a disk, or does it show features "
+                          "or a disk? Small, faint or fuzzy galaxies usually look smooth to volunteers. Almost no "
+                          "galaxy is called a star or image artifact.",
+    "disk-edge-on": "Could this be a disk viewed edge-on? Volunteers say yes only when the galaxy is a thin, flat "
+                    "streak seen from the side.",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern? Faint or small disks often show no visible arms.",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy? Most disk galaxies show no clear "
+           "bar; yes means a straight, elongated bar crossing the centre.",
+    "bulge-size": "How prominent is the central bulge, compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd about the galaxy, such as a ring, lens, dust lane, irregular shape, "
+                     "merger or disturbance? Most galaxies have nothing odd.",
+    "how-rounded": "How rounded is the smooth galaxy: completely round, in between, or cigar-shaped (long and thin)?",
+    "bulge-shape": "Does the edge-on galaxy have a bulge at its centre, and if so what shape is it?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there? In small images the number is often hard to tell.",
+}
+
+DESC = {
+    "smooth-or-featured": {"smooth": "smooth and rounded, no sign of a disk or features",
+                           "featured-or-disk": "shows features or a disk",
+                           "artifact": "a star or an image artifact, not a galaxy"},
+    "disk-edge-on": {"yes": "a disk seen exactly edge-on", "no": "not edge-on"},
+    "has-spiral-arms": {"yes": "spiral arms are visible", "no": "no spiral arms"},
+    "bar": {"yes": "a bar through the centre", "no": "no bar"},
+    "bulge-size": {"no": "no bulge", "no-bulge": "no bulge", "just-noticeable": "a just noticeable bulge",
+                   "obvious": "an obvious bulge", "dominant": "a dominant bulge"},
+    "something-odd": {"yes": "something odd is present", "no": "nothing odd"},
+    "how-rounded": {"round": "completely round", "completely-round": "completely round",
+                    "in-between": "in between round and cigar-shaped", "cigar-shaped": "cigar-shaped, long and thin"},
+    "bulge-shape": {"round": "a rounded bulge", "rounded": "a rounded bulge", "boxy": "a boxy bulge",
+                    "no-bulge": "no bulge", "none": "no bulge"},
+    "spiral-winding": {"tight": "tightly wound arms", "medium": "medium wound arms", "loose": "loosely wound arms"},
+    "spiral-arm-count": {"1": "one arm", "2": "two arms", "3": "three arms", "4": "four arms",
+                         "more-than-4": "more than four arms", "cant-tell": "the number of arms cannot be told"},
+}
+
+
+def output_name():
+    try:
+        return next(iter(api.GalaxyVotes.output_fields))
+    except Exception:
+        return "answer"
+
+
+OUT = output_name()
+
+
+def describe(question, answer):
+    return DESC.get(question, {}).get(answer, answer)
+
+
+def context_of(question):
+    parents = [(q, a) for (q, a), follow in api.FOLLOW_UP.items() if question in follow]
+    if not parents:
+        return "Every volunteer was asked this question."
+    said = " or ".join(f"'{describe(q, a)}' to the question '{q}'" for q, a in parents)
+    return f"This question was asked only of volunteers who had answered {said}."
+
+
+def rotations(question):
+    k = len(api.QUESTIONS[question])
+    step = 2 if k > 4 else 1
+    return list(range(0, k, step))
+
+
+def order_of(question, r):
+    answers = list(api.QUESTIONS[question])
+    return answers[r:] + answers[:r]
+
+
+def instruction(question, r):
+    order = order_of(question, r)
+    lines = "\n".join(f"{LETTERS[i]}) {b} ({describe(question, b)})" for i, b in enumerate(order))
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: "
+            f"{HINTS.get(question, question)} {context_of(question)}\nThe possible answers were:\n{lines}\n"
+            "Look closely at this particular image. Which answer did most of those volunteers choose? "
+            "Reply with the single capital letter of that answer and nothing else.")
+
+
+def key_of(question, r):
+    return f"{question}/{r}"
+
+
+def majority_letter(example, question, r):
+    vals = example.fractions[api.question_slice(question)]
+    if any(v is None for v in vals):
+        return None
+    answers = list(api.QUESTIONS[question])
+    top = max(range(len(answers)), key=lambda i: vals[i])
+    return LETTERS[order_of(question, r).index(answers[top])]
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.jobs = [(q, r) for q in api.QUESTIONS for r in rotations(q)]
+        self.ask = {key_of(q, r): dspy.Predict(api.GalaxyVotes.with_instructions(instruction(q, r)))
+                    for q, r in self.jobs}
+
+    def one(self, lm, job, image):
+        q, r = job
+        order = order_of(q, r)
+        letters = list(LETTERS[:len(order)])
+        with dspy.context(lm=lm):
+            probs = api.ask_probabilities(self.ask[key_of(q, r)], image, letters, max_tokens=2)
+        if not isinstance(probs, dict):
+            probs = {}
+        by_answer = {b: probs.get(letter) for letter, b in zip(letters, order)}
+        raw = [by_answer[b] for b in api.QUESTIONS[q]]
+        return list(api.normalise(api.values({q: raw}))[api.question_slice(q)])
+
+    def question_values(self, lm, question, image):
+        got = [self.one(lm, (question, r), image) for r in rotations(question)]
+        return list(api.normalise(api.values({question: api.mean(got)}))[api.question_slice(question)])
+
+    def forward(self, image):
+        lm = api.lm()
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            got = list(ex.map(lambda job: self.one(lm, job, image), self.jobs))
+        per_q = {}
+        for (q, r), vals in zip(self.jobs, got):
+            per_q.setdefault(q, []).append(list(vals))
+        found = {q: api.mean(lists) for q, lists in per_q.items()}
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def optimise(program):
+    api.handover(program)
+    best = program
+    try:
+        pool = api.pool()
+        rng = random.Random(0)
+        rng.shuffle(pool)
+        if len(pool) < 8:
+            return best
+        first = api.FIRST_QUESTION
+        sl = api.question_slice(first)
+        n_held = min(48, len(pool) // 2)
+        held, rest = pool[:n_held], pool[n_held:]
+        usable = [e for e in rest if all(v is not None for v in e.fractions[sl])]
+        if len(usable) < 2:
+            return best
+        quarter = max(1, len(usable) // 4)
+        smooth_side = sorted(usable, key=lambda e: e.fractions[sl][1] - e.fractions[sl][0])[:quarter]
+        featured_side = sorted(usable, key=lambda e: e.fractions[sl][0] - e.fractions[sl][1])[:quarter]
+        lm = api.lm()
+
+        def score(prog):
+            def err(e):
+                full = [api.NO_VALUE] * api.N_VALUES
+                full[sl] = prog.question_values(lm, first, e.image)
+                return api.galaxy_rmse(e, full)
+            with ThreadPoolExecutor(max_workers=16) as ex:
+                errs = list(ex.map(err, held))
+            return sum(errs) / len(errs)
+
+        t0 = time.time()
+        best_err = score(program)
+        per_eval = time.time() - t0 + 5.0
+
+        while api.time_left() > 1.5 * per_eval + 15:
+            chosen = [rng.choice(smooth_side), rng.choice(featured_side)]
+            rng.shuffle(chosen)
+            if chosen[0].galaxy_id == chosen[1].galaxy_id:
+                chosen = chosen[:1]
+            cand = program.deepcopy()
+            for r in rotations(first):
+                demos = []
+                for e in chosen:
+                    letter = majority_letter(e, first, r)
+                    if letter is not None:
+                        demos.append(e.copy(**{OUT: letter}))
+                cand.ask[key_of(first, r)].demos = demos
+            t1 = time.time()
+            s = score(cand)
+            per_eval = max(per_eval, time.time() - t1 + 5.0)
+            if s < best_err:
+                best_err, best = s, cand
+                api.handover(best)
+    except Exception:
+        pass
+    api.handover(best)
+    return best
+```
+
+### Candidate 3: The stored-prompt ten-line call read as the plain mean of five sampled replies
+This tests whether averaging sampled replies breaks the greedy collapse to one constant and pulls the extreme written percentages toward less extreme values. It costs one ten-line call per sample, so scoring should fit the time limit.
+
+Based on: e69a20235c52
+```python
+"""One request per galaxy with the stored optimised prompt (the ten-line percentage format). Five sampled
+replies are drawn at temperature 1.0, with the seeds the harness sets. Each reply is read with the standard
+parser and its question values divided by their sum. The plain mean is taken place by place over the replies
+that gave a value, then each question's values are divided by their sum and clipped. Greedy decoding of this
+prompt gives the same numbers for every galaxy. Averaging sampled replies keeps whatever the image moves in the
+model's reply distribution and softens extreme percentages. There is no optimisation step."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Stored-prompt ten-line call, five sampled replies at temperature 1.0 each parsed and normalised, plain mean per place; no optimiser."
+
+N_SAMPLES = 5
+TEMPERATURE = 1.0
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        replies = api.ask_samples(self.predict, image, n=N_SAMPLES, temperature=TEMPERATURE)
+        read = [api.normalise(api.parse(r)) for r in (replies or []) if isinstance(r, str)]
+        if not read:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.normalise(api.mean(read))))
+```
+
+### Candidate 4: The plain mean of two calls: the rotated letter-probability readout and a ten-line written call with one labelled example chosen by search
+The letter readout carries per-galaxy signal but its levels are off, while the written call has better levels but no signal. Their errors may partly cancel in the mean. The search caches the letter values of the held-out galaxies once, so each example tried costs only the written call.
+
+Based on: fa61c2aa2a0 and ebc7e5ffbf91
+```python
+"""Two kinds of call per galaxy, combined by a plain mean place by place.
+(1) The rotated letter-probability multiple choice: one short call per (question, answer order), with
+letter-token probabilities mapped back to the answers, divided by their sum, and averaged over the rotations.
+(2) One ten-line written call with the stored optimised prompt, read with the standard parser and normalised per
+question.
+The mean of the two value lists (over the lists that have a value at a place) is divided by its sum per question
+and clipped.
+
+The ten-line call may hold one labelled pool galaxy as an example (its image and its true percentages in the
+ten-line format). A timed search picks it on a held-out slice of the pool. The letter values of the held-out
+galaxies are computed once and cached, so each example tried costs only the ten-line calls. Every improvement is
+handed over."""
+
+import random
+import string
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Plain mean of the rotated letter-probability readout and a ten-line written call holding one labelled pool galaxy chosen by timed search (letter values cached)."
+
+LETTERS = string.ascii_uppercase
+
+HINTS = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, with no sign of a disk, or does it show features "
+                          "or a disk? Small, faint or fuzzy galaxies usually look smooth to volunteers. Almost no "
+                          "galaxy is called a star or image artifact.",
+    "disk-edge-on": "Could this be a disk viewed edge-on? Volunteers say yes only when the galaxy is a thin, flat "
+                    "streak seen from the side.",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern? Faint or small disks often show no visible arms.",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy? Most disk galaxies show no clear "
+           "bar; yes means a straight, elongated bar crossing the centre.",
+    "bulge-size": "How prominent is the central bulge, compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd about the galaxy, such as a ring, lens, dust lane, irregular shape, "
+                     "merger or disturbance? Most galaxies have nothing odd.",
+    "how-rounded": "How rounded is the smooth galaxy: completely round, in between, or cigar-shaped (long and thin)?",
+    "bulge-shape": "Does the edge-on galaxy have a bulge at its centre, and if so what shape is it?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there? In small images the number is often hard to tell.",
+}
+
+DESC = {
+    "smooth-or-featured": {"smooth": "smooth and rounded, no sign of a disk or features",
+                           "featured-or-disk": "shows features or a disk",
+                           "artifact": "a star or an image artifact, not a galaxy"},
+    "disk-edge-on": {"yes": "a disk seen exactly edge-on", "no": "not edge-on"},
+    "has-spiral-arms": {"yes": "spiral arms are visible", "no": "no spiral arms"},
+    "bar": {"yes": "a bar through the centre", "no": "no bar"},
+    "bulge-size": {"no": "no bulge", "no-bulge": "no bulge", "just-noticeable": "a just noticeable bulge",
+                   "obvious": "an obvious bulge", "dominant": "a dominant bulge"},
+    "something-odd": {"yes": "something odd is present", "no": "nothing odd"},
+    "how-rounded": {"round": "completely round", "completely-round": "completely round",
+                    "in-between": "in between round and cigar-shaped", "cigar-shaped": "cigar-shaped, long and thin"},
+    "bulge-shape": {"round": "a rounded bulge", "rounded": "a rounded bulge", "boxy": "a boxy bulge",
+                    "no-bulge": "no bulge", "none": "no bulge"},
+    "spiral-winding": {"tight": "tightly wound arms", "medium": "medium wound arms", "loose": "loosely wound arms"},
+    "spiral-arm-count": {"1": "one arm", "2": "two arms", "3": "three arms", "4": "four arms",
+                         "more-than-4": "more than four arms", "cant-tell": "the number of arms cannot be told"},
+}
+
+
+def output_name():
+    try:
+        return next(iter(api.GalaxyVotes.output_fields))
+    except Exception:
+        return "answer"
+
+
+OUT = output_name()
+
+
+def describe(question, answer):
+    return DESC.get(question, {}).get(answer, answer)
+
+
+def context_of(question):
+    parents = [(q, a) for (q, a), follow in api.FOLLOW_UP.items() if question in follow]
+    if not parents:
+        return "Every volunteer was asked this question."
+    said = " or ".join(f"'{describe(q, a)}' to the question '{q}'" for q, a in parents)
+    return f"This question was asked only of volunteers who had answered {said}."
+
+
+def rotations(question):
+    k = len(api.QUESTIONS[question])
+    step = 2 if k > 4 else 1
+    return list(range(0, k, step))
+
+
+def order_of(question, r):
+    answers = list(api.QUESTIONS[question])
+    return answers[r:] + answers[:r]
+
+
+def instruction(question, r):
+    order = order_of(question, r)
+    lines = "\n".join(f"{LETTERS[i]}) {b} ({describe(question, b)})" for i, b in enumerate(order))
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: "
+            f"{HINTS.get(question, question)} {context_of(question)}\nThe possible answers were:\n{lines}\n"
+            "Look closely at this particular image. Which answer did most of those volunteers choose? "
+            "Reply with the single capital letter of that answer and nothing else.")
+
+
+def key_of(question, r):
+    return f"{question}/{r}"
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.jobs = [(q, r) for q in api.QUESTIONS for r in rotations(q)]
+        self.ask = {key_of(q, r): dspy.Predict(api.GalaxyVotes.with_instructions(instruction(q, r)))
+                    for q, r in self.jobs}
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.lines = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def one(self, lm, job, image):
+        q, r = job
+        order = order_of(q, r)
+        letters = list(LETTERS[:len(order)])
+        with dspy.context(lm=lm):
+            probs = api.ask_probabilities(self.ask[key_of(q, r)], image, letters, max_tokens=2)
+        if not isinstance(probs, dict):
+            probs = {}
+        by_answer = {b: probs.get(letter) for letter, b in zip(letters, order)}
+        raw = [by_answer[b] for b in api.QUESTIONS[q]]
+        return list(api.normalise(api.values({q: raw}))[api.question_slice(q)])
+
+    def combine(self, got):
+        per_q = {}
+        for (q, r), vals in zip(self.jobs, got):
+            per_q.setdefault(q, []).append(list(vals))
+        found = {q: api.mean(lists) for q, lists in per_q.items()}
+        return api.normalise(api.values(found))
+
+    def letter_values(self, lm, image):
+        return self.combine([self.one(lm, job, image) for job in self.jobs])
+
+    def line_values(self, lm, image):
+        with dspy.context(lm=lm):
+            reply = api.ask(self.lines, image)
+        return api.normalise(api.parse(reply if isinstance(reply, str) else ""))
+
+    def forward(self, image):
+        lm = api.lm()
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            line_job = ex.submit(self.line_values, lm, image)
+            got = list(ex.map(lambda job: self.one(lm, job, image), self.jobs))
+            lines = line_job.result()
+        letters = self.combine(got)
+        return api.result(api.clip(api.normalise(api.mean([letters, lines]))))
+
+
+def optimise(program):
+    api.handover(program)
+    best = program
+    try:
+        pool = api.pool()
+        rng = random.Random(0)
+        rng.shuffle(pool)
+        if len(pool) < 8:
+            return best
+        n_held = min(40, len(pool) // 2)
+        held, rest = pool[:n_held], pool[n_held:]
+        full = [e for e in rest if all(v is not None for v in e.fractions)] or rest
+        lm = api.lm()
+
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            cached = list(ex.map(lambda e: program.letter_values(lm, e.image), held))
+
+        def score(prog):
+            with ThreadPoolExecutor(max_workers=16) as ex:
+                lines = list(ex.map(lambda e: prog.line_values(lm, e.image), held))
+            errs = [api.galaxy_rmse(e, api.clip(api.normalise(api.mean([c, l]))))
+                    for e, c, l in zip(held, cached, lines)]
+            return sum(errs) / len(errs)
+
+        t0 = time.time()
+        best_err = score(program)
+        per_eval = 2.0 * (time.time() - t0) + 5.0
+
+        while api.time_left() > 1.5 * per_eval + 15:
+            chosen = rng.choice(full)
+            cand = program.deepcopy()
+            cand.lines.demos = [chosen.copy(**{OUT: chosen.answer})]
+            t1 = time.time()
+            s = score(cand)
+            per_eval = max(per_eval, time.time() - t1 + 5.0)
+            if s < best_err:
+                best_err, best = s, cand
+                api.handover(best)
+    except Exception:
+        pass
+    api.handover(best)
+    return best
+```

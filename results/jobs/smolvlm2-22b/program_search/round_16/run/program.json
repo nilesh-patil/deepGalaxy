@@ -1,0 +1,28 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as Galaxy Zoo volunteers saw it: small and a little blurry, centred in the frame. Imagine that ten Galaxy Zoo volunteers looked at it and were asked each of the questions below, as a tree: the first question is about everything, and each later question is about galaxies whose earlier answers lead to it. For every question, say how many of the ten volunteers would choose each answer. Give a split for every question, even one that only a few volunteers would reach. Volunteers often disagree when a feature is faint, small or ambiguous, so a few of the ten usually choose a different answer from the rest.\n\nThe questions:\n1. smooth-or-featured - answers in this order: smooth, featured-or-disk, artifact\n2. disk-edge-on - answers in this order: yes, no\n3. has-spiral-arms - answers in this order: yes, no\n4. bar - answers in this order: yes, no\n5. bulge-size - answers in this order: dominant, obvious, just-noticeable, no\n6. something-odd - answers in this order: yes, no\n7. how-rounded - answers in this order: round, in-between, cigar\n8. bulge-shape - answers in this order: round, boxy, no-bulge\n9. spiral-winding - answers in this order: tight, medium, loose\n10. spiral-arm-count - answers in this order: 1, 2, 3, 4, more-than-4, cant-tell\n\nReply with exactly 10 lines and nothing else. Line n starts with the question number n and a colon, then how many of the ten volunteers chose each of that question's answers in the order listed, whole numbers from 0 to 10 separated by single spaces, adding up to 10. The first line has the form: 1: N N N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

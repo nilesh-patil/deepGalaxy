@@ -1,0 +1,31 @@
+{
+ "call": 82,
+ "key": "b61689484e58e8438b4a",
+ "state": "tf-search generation 1",
+ "instructions_sha256": "60db75d663ad36d9",
+ "reply_chars": 14070,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "not run: budget (60 runs reached training)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_082.py",
+ "file_sha256": "bbb3017a0dac1164",
+ "declared": {
+  "idea": "polar grid: 128 radii x 128 angles of a 144 px disc around the centre, so rotation = cyclic roll along angle; random roll+reversal aug, shifted patches, rest as best",
+  "category": "tokenisation",
+  "family": "transformer",
+  "pretrained": "none",
+  "input_px": "144",
+  "loss": "cross-entropy per asked question between its softmax and the vote fractions, mean over asked questions",
+  "formulation_input": "half-res image resampled on a polar grid (128 radii to 72 px x 128 angles), plus 4 half-patch diagonal shifts (angle cyclic), 8x8 patches of 16, one Dense, learned positions",
+  "formulation_output": "one softmax per question from the mean of the 64 output tokens, trained with cross-entropy against the vote fractions of asked questions",
+  "output_rule": "the per-question softmax probabilities are the vote fractions, averaged over 8 test views (4 angle rolls x reversal)",
+  "tokens_per_image": "64",
+  "sequence_length": "64"
+ },
+ "not_run_budget": true,
+ "feedback": "value 0.0000; failure: not run: budget (60 runs reached training)"
+}

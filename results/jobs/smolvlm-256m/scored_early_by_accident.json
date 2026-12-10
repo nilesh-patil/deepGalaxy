@@ -1,0 +1,51 @@
+{
+ "label": "scored early by accident: a driver restart ended the search before its last run and the best run so far was scored on the test subset; not a result of the experiment, never shown to the proposer, used in no decision",
+ "runs_in_search_at_that_point": 5,
+ "numbers": {
+  "f20_val_rmse": 0.1873296092189553,
+  "f20_route": "head",
+  "f20_round": 3,
+  "f_rounds_run": 5,
+  "f_rounds_text": 1,
+  "f_rounds_head": 4,
+  "f_generation_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "f_workers": [
+   "first"
+  ],
+  "f_final_vm": "first",
+  "b_beside": "w2",
+  "b_on": "the best text-route round of the search (round 1, val 0.3596)",
+  "b_text_round": 1,
+  "f20_test_rmse": 0.185383810430648,
+  "f20_test_n": 2000,
+  "f20_test_unparsed": 0,
+  "f20_test_checks": {
+   "rmse": 0.1854,
+   "rmse_constant": 0.2763,
+   "mean_answer_correlation": 0.6136,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  }
+ },
+ "failed_stages": {
+  "f search": "stopped early after 5 runs, see f/log_generations.txt",
+  "collect smolvlm-256m-w3": "Command '['tar', 'xzf', '-', '-C', '~/projects/deepGalaxy/runs/smolvlm-256m/vm', '--strip-components=1']' returned non-zero exit status 2."
+ },
+ "checks": {
+  "premature_f20_test": {
+   "rmse": 0.18538389037672634,
+   "rmse_constant": 0.2762836902273128,
+   "mean_answer_correlation": 0.6136397046032207,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  }
+ }
+}

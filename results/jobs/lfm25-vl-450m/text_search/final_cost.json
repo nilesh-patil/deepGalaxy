@@ -1,0 +1,85 @@
+{
+ "job": "lfm25-vl-450m",
+ "steps": [
+  {
+   "step": "recording (2-hour run)",
+   "seconds": 1800.0,
+   "gpu_hours": 0.5
+  },
+  {
+   "step": "training (2-hour run)",
+   "seconds": 7200.7,
+   "gpu_hours": 2.0
+  },
+  {
+   "step": "reading 1 (second 300)",
+   "seconds": 682.6,
+   "gpu_hours": 0.19
+  },
+  {
+   "step": "reading 2 (second 300)",
+   "seconds": 688.6,
+   "gpu_hours": 0.191
+  },
+  {
+   "step": "reading 3 (second 300)",
+   "seconds": 674.8,
+   "gpu_hours": 0.187
+  },
+  {
+   "step": "reading 4 (second 300)",
+   "seconds": 682.1,
+   "gpu_hours": 0.189
+  },
+  {
+   "step": "reading 5 (second 300)",
+   "seconds": 680.6,
+   "gpu_hours": 0.189
+  },
+  {
+   "step": "GEPA (optimise and score after)",
+   "seconds": 1149.6,
+   "gpu_hours": 0.319,
+   "metric_calls_limit": 600,
+   "model_calls": {
+    "trial": 0,
+    "optimise": 5200,
+    "score": 7800
+   },
+   "reflection_calls": 0,
+   "reflection_calls_refused": 0
+  },
+  {
+   "step": "final scoring final_val",
+   "seconds": 4548.3,
+   "gpu_hours": 1.263,
+   "n": 2000,
+   "parts": 1
+  },
+  {
+   "step": "final scoring final_test_subset",
+   "seconds": 4597.3,
+   "gpu_hours": 1.277,
+   "n": 2000,
+   "parts": 1
+  },
+  {
+   "step": "final scoring final_test",
+   "seconds": 11277.6,
+   "gpu_hours": 3.133,
+   "n": 18797,
+   "parts": 4
+  },
+  {
+   "step": "final scoring other_val",
+   "seconds": null,
+   "gpu_hours": null,
+   "n": null,
+   "parts": 0
+  }
+ ],
+ "gpu_hours_of_steps": 9.438,
+ "vm_uptime_gpu_hours": 26.955,
+ "vms": 4,
+ "basis": "steps: their own measured seconds (one L4 each); VM uptime: every VM of the job's final steps from the cloud's operation history after the 2-hour run's start mark (set-up, model loads, copies and idle time included)"
+}

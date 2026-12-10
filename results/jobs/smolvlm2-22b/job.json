@@ -1,0 +1,316 @@
+{
+ "job": "smolvlm2-22b",
+ "model": "smolvlm2-2.2b",
+ "state": "done",
+ "failed_stages": {},
+ "state_note": null,
+ "numbers": {
+  "o_val_rmse": 0.3673182101866778,
+  "o_val_unparsed": 8586,
+  "d_val_rmse": 0.31514278321164724,
+  "d_val_unparsed": 99,
+  "o_test_rmse": 0.36730542788010256,
+  "o_test_n": 2000,
+  "o_test_unparsed": 57360,
+  "o_test_checks": {
+   "rmse": 0.3673,
+   "rmse_constant": 0.3585,
+   "mean_answer_correlation": -0.0035,
+   "answers_never_changing": 0,
+   "share_identical": 0.9465,
+   "n": 2000
+  },
+  "d_test_rmse": 0.3069562880153928,
+  "d_test_n": 2000,
+  "d_test_unparsed": 639,
+  "d_test_checks": {
+   "rmse": 0.307,
+   "rmse_constant": 0.3055,
+   "mean_answer_correlation": 0.0029,
+   "answers_never_changing": 27,
+   "share_identical": 0.8935,
+   "n": 2000
+  },
+  "f20_val_rmse": 0.18846917773380478,
+  "f20_route": "head",
+  "f20_round": 13,
+  "f_rounds_run": 20,
+  "f_rounds_text": 1,
+  "f_rounds_head": 17,
+  "f_generation_sizes": [
+   1,
+   1,
+   3,
+   3,
+   3,
+   4,
+   4,
+   1
+  ],
+  "f_workers": [
+   "reused-from-qwen35-4b",
+   "first",
+   "w2",
+   "w3"
+  ],
+  "f_final_vm": "w2",
+  "b_beside": "first",
+  "b_on": "the best text-route round of the search (round 1, val 0.3524)",
+  "b_text_round": 1,
+  "f20_test_rmse": 0.18682650655333094,
+  "f20_test_n": 2000,
+  "f20_test_unparsed": 0,
+  "f20_test_checks": {
+   "rmse": 0.1868,
+   "rmse_constant": 0.2763,
+   "mean_answer_correlation": 0.6032,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "b_val_rmse_before": 0.35220827443112995,
+  "b_val_rmse": 0.31765672743525314,
+  "b_val_unparsed": 0,
+  "f_val_rmse": 0.18095770652108642,
+  "f_route": "head",
+  "f_train_seconds": 7200.5,
+  "f_images_seen": 77072,
+  "f_val_checks": {
+   "rmse": 0.18095770652108642,
+   "rmse_constant": 0.27874601827975654,
+   "mean_answer_correlation": 0.6418678015613649,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_ids_read": {
+   "train": {
+    "images_opened": 77272,
+    "distinct_ids": 77272,
+    "in_validation_pool": 0,
+    "in_official_test_split": 0,
+    "in_test_subset": 0,
+    "sha256_of_sorted_ids": "6ff203e99f416fa9"
+   },
+   "val": {
+    "images_opened": 300,
+    "distinct_ids": 300,
+    "in_validation_pool": 300,
+    "in_official_test_split": 0,
+    "in_test_subset": 0,
+    "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+   }
+  },
+  "f_test_rmse": 0.17700148077777159,
+  "f_test_n": 2000,
+  "f_test_unparsed": 0,
+  "f_test_checks": {
+   "rmse": 0.177,
+   "rmse_constant": 0.2764,
+   "mean_answer_correlation": 0.6509,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_full_test_rmse": 0.17909255640156815,
+  "f_full_test_n": 18797,
+  "f_full_test_unparsed": 0,
+  "f_full_test_checks": {
+   "rmse": 0.1791,
+   "rmse_constant": 0.2775,
+   "mean_answer_correlation": 0.644,
+   "answers_never_changing": 0,
+   "share_identical": 0.0001,
+   "n": 18797
+  },
+  "b_test_rmse": 0.31620568487349276,
+  "b_test_n": 2000,
+  "b_test_unparsed": 0,
+  "b_test_checks": {
+   "rmse": 0.3162,
+   "rmse_constant": 0.3159,
+   "mean_answer_correlation": 0.004,
+   "answers_never_changing": 2,
+   "share_identical": 0.864,
+   "n": 2000
+  },
+  "o_full_test_rmse": 0.3667359742426949,
+  "o_full_test_n": 18797,
+  "o_full_test_unparsed": 537768,
+  "o_full_test_checks": {
+   "rmse": 0.3667,
+   "rmse_constant": 0.3573,
+   "mean_answer_correlation": -0.002,
+   "answers_never_changing": 0,
+   "share_identical": 0.9437,
+   "n": 18797
+  },
+  "o_full_test_seconds_per_image": 1.7479,
+  "d_full_test_rmse": 0.3085962538970793,
+  "d_full_test_n": 18797,
+  "d_full_test_unparsed": 6468,
+  "d_full_test_checks": {
+   "rmse": 0.3086,
+   "rmse_constant": 0.3071,
+   "mean_answer_correlation": 0.0031,
+   "answers_never_changing": 27,
+   "share_identical": 0.8853,
+   "n": 18797
+  },
+  "d_full_test_seconds_per_image": 2.868,
+  "b_full_test_rmse": 0.31859458514001204,
+  "b_full_test_n": 18797,
+  "b_full_test_unparsed": 0,
+  "b_full_test_checks": {
+   "rmse": 0.3186,
+   "rmse_constant": 0.3181,
+   "mean_answer_correlation": 0.0064,
+   "answers_never_changing": 0,
+   "share_identical": 0.8613,
+   "n": 18797
+  },
+  "b_full_test_seconds_per_image": 3.3602,
+  "p_val_pool_rmse": 0.2997626704937339,
+  "p_test_rmse": 0.2972456120142164,
+  "p_full_test_rmse": 0.2995715152725692,
+  "p_full_test_n": 18797,
+  "p_full_test_unparsed": 16,
+  "p_full_test_checks": {
+   "rmse": 0.2996,
+   "rmse_constant": 0.2995,
+   "mean_answer_correlation": 0.0044,
+   "answers_never_changing": 1,
+   "share_identical": 0.9994,
+   "n": 18797
+  },
+  "p_full_test_seconds_per_image": 0.5353,
+  "t_val_pool_rmse": 0.2763104580450969,
+  "t_test_rmse": 0.275387366656822,
+  "t_full_test_rmse": 0.2768328804894664,
+  "t_full_test_n": 18797,
+  "t_full_test_unparsed": 0,
+  "t_full_test_checks": {
+   "rmse": 0.2768,
+   "rmse_constant": 0.278,
+   "mean_answer_correlation": 0.0818,
+   "answers_never_changing": 0,
+   "share_identical": 0.0001,
+   "n": 18797
+  },
+  "t_full_test_seconds_per_image": 1.0692
+ },
+ "checks": {
+  "o_val": {
+   "rmse": 0.3673182101866778,
+   "rmse_constant": 0.3569755488729816,
+   "mean_answer_correlation": -0.01267940101768375,
+   "answers_never_changing": 0,
+   "share_identical": 0.9433333333333334,
+   "n": 300
+  },
+  "d_val": {
+   "rmse": 0.31514278321164724,
+   "rmse_constant": 0.3131328613089881,
+   "mean_answer_correlation": -0.0041685870116318,
+   "answers_never_changing": 27,
+   "share_identical": 0.89,
+   "n": 300
+  },
+  "o_test": {
+   "rmse": 0.36730542788010256,
+   "rmse_constant": 0.358509629553593,
+   "mean_answer_correlation": -0.0034673128610078767,
+   "answers_never_changing": 0,
+   "share_identical": 0.9465,
+   "n": 2000
+  },
+  "d_test": {
+   "rmse": 0.3069562880153928,
+   "rmse_constant": 0.3054839663169726,
+   "mean_answer_correlation": 0.0028910320795595594,
+   "answers_never_changing": 27,
+   "share_identical": 0.8935,
+   "n": 2000
+  },
+  "f20_test": {
+   "rmse": 0.18682651014998478,
+   "rmse_constant": 0.2763449668483214,
+   "mean_answer_correlation": 0.6032167805661292,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "bseed_val": {
+   "rmse": 0.35220827443112995,
+   "rmse_constant": 0.3186770227785673,
+   "mean_answer_correlation": 0.0576863701854451,
+   "answers_never_changing": 20,
+   "share_identical": 0.32,
+   "n": 300
+  },
+  "b_val": {
+   "rmse": 0.31765672743525314,
+   "rmse_constant": 0.31692786564882935,
+   "mean_answer_correlation": 0.0008079666131447546,
+   "answers_never_changing": 2,
+   "share_identical": 0.8666666666666667,
+   "n": 300
+  },
+  "f_test": {
+   "rmse": 0.17700137016472006,
+   "rmse_constant": 0.2764257521191435,
+   "mean_answer_correlation": 0.6508975971693367,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_full_test": {
+   "rmse": 0.17909250816837452,
+   "rmse_constant": 0.27754921800440374,
+   "mean_answer_correlation": 0.6440025337004219,
+   "answers_never_changing": 0,
+   "share_identical": 5.319997872000851e-05,
+   "n": 18797
+  },
+  "b_test": {
+   "rmse": 0.31620568487349276,
+   "rmse_constant": 0.3159121271132211,
+   "mean_answer_correlation": 0.004036117342925052,
+   "answers_never_changing": 2,
+   "share_identical": 0.864,
+   "n": 2000
+  },
+  "f_val": {
+   "rmse": 0.1809571511116031,
+   "rmse_constant": 0.2787460265250199,
+   "mean_answer_correlation": 0.6418738503179069,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  }
+ },
+ "data": {
+  "dataset": "mwalmsley/gz2",
+  "revision": "7d1040db6ae5da099c710e3a6114349d846481d4"
+ },
+ "seeds": {
+  "validation_pool": 20180402,
+  "test_subset": 20180403,
+  "prompt_examples": 7
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "search_runs": 20,
+ "best_round": 13,
+ "kind": "model job",
+ "framework": "PyTorch (transformers, PEFT)",
+ "model_repo": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+ "model_revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+ "four_bit": false,
+ "model_params": 2247000000,
+ "model_params_source": "safetensors metadata of the model repository, to the nearest million",
+ "final_environment": "pixi vlm 129f2261f8ef",
+ "later_stages": {},
+ "later_run_folders": {},
+ "environment": "pixi (lock hash in each record)"
+}

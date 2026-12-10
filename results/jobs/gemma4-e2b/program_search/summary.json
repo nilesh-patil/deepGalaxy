@@ -1,0 +1,109 @@
+{
+ "model": "gemma-4-e2b",
+ "complete": true,
+ "rounds_run": 20,
+ "generation_sizes": [
+  4,
+  4,
+  4,
+  4,
+  4
+ ],
+ "winner_round": 13,
+ "winner_candidate": "21c1cf2a40c9",
+ "winner_val_rmse": 0.2884794051973309,
+ "winner_is_given": false,
+ "given_val_rmse": 0.3126126442374907,
+ "best_after_each_candidate": [
+  0.3126126442374907,
+  0.3126126442374907,
+  0.3126126442374907,
+  0.3126126442374907,
+  0.3126126442374907,
+  0.3126126442374907,
+  0.3126126442374907,
+  0.3126126442374907,
+  0.31148117209996673,
+  0.31148117209996673,
+  0.31148117209996673,
+  0.2932695027802683,
+  0.2884794051973309,
+  0.2884794051973309,
+  0.2884794051973309,
+  0.2884794051973309,
+  0.2884794051973309,
+  0.2884794051973309,
+  0.2884794051973309,
+  0.2884794051973309
+ ],
+ "failed_by_reason": {
+  "too slow to score": 5,
+  "endpoint": 1
+ },
+ "repairs": 3,
+ "limits": {
+  "trial_seconds": 240,
+  "trial_n": 20,
+  "optimise_seconds": 1200,
+  "score_seconds": 1200,
+  "val_n": 300
+ },
+ "synthetic": false,
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "proposer": "reflection-a",
+ "environment": "locked pixi environments (vlm, search) on the VMs",
+ "winner_seconds_per_image": 3.499,
+ "given_seconds_per_image": 2.001,
+ "workers": [
+  [
+   "first",
+   "asia-southeast1-a"
+  ],
+  [
+   "w2",
+   "asia-east1-a"
+  ],
+  [
+   "w3",
+   "asia-east1-a"
+  ],
+  [
+   "w4",
+   "asia-east1-a"
+  ],
+  [
+   "first",
+   "asia-southeast1-a"
+  ],
+  [
+   "w2",
+   "asia-southeast1-a"
+  ],
+  [
+   "w3",
+   "asia-southeast1-a"
+  ],
+  [
+   "w4",
+   "asia-southeast1-a"
+  ]
+ ],
+ "reopened": true,
+ "winner_changed": true,
+ "winner_before_reopening": {
+  "round": 12,
+  "candidate": "519c1aa867ee",
+  "val_rmse": 0.2932695027802683
+ },
+ "rounds_ran_late": [
+  13,
+  14,
+  15,
+  16
+ ],
+ "rounds_lost_to_reader": 4,
+ "reopened_pool_vm_hours": 3.243
+}

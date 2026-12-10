@@ -1,0 +1,28 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Look at the galaxy in the centre of the image. Ignore small sharp stars and separate neighbour galaxies. For each question, write the percentage of volunteers who chose each answer.\n\nMost galaxies are a smooth yellowish glow. Start from the usual values below. Change a number only when you clearly see its cue, and then make the line add to 100 again. Write one set of numbers per line.\n\nUsual values:\n- smooth-or-featured: smooth=86 featured-or-disk=10 artifact=4\n- disk-edge-on: yes=5 no=95\n- has-spiral-arms: yes=20 no=80\n- bar: yes=10 no=90\n- bulge-size: dominant=10 obvious=60 just-noticeable=25 no=5\n- something-odd: yes=10 no=90\n- how-rounded: round=35 in-between=60 cigar=5\n- bulge-shape: round=90 boxy=5 no-bulge=5\n- spiral-winding: tight=50 medium=35 loose=15\n- spiral-arm-count: 1=5 2=25 3=2 4=1 more-than-4=5 cant-tell=62\n\nCues:\n- Long thin streak or needle (edge-on disk): smooth near 58, featured near 40; edge-on yes near 90; how-rounded cigar near 80, in-between near 20, round 0.\n- Clearly visible spiral arms: smooth near 25, featured near 73; spiral yes near 90; arm-count 2 near 60, cant-tell near 25.\n- Straight bar across the centre: bar yes near 60.\n- Nearly perfect circle: how-rounded round near 85, in-between near 15.\n- Slightly oval, not round: how-rounded round near 10, in-between near 85.\n- Very bright core filling most of the galaxy: bulge-size dominant near 40, obvious near 50.\n- Faint, flat glow with no bright centre: bulge-size just-noticeable near 60, no near 30.\n- Ring, tidal tail, merger, or messy irregular shape: something-odd yes near 50.\n- Wide open arms: winding loose near 50. Tightly wrapped arms: tight near 75.\n\nRules:\n- Each number is a whole number from 0 to 100.\n- Every line adds up to exactly 100.\n- Write numbers only, never words in their place.\n- Each line begins with its question name and a colon, and holds only the answers shown for that question.\n\nReply with exactly these ten lines in this order, replacing each N, and nothing else:\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+ "split": "test",
+ "galaxies": 18797,
+ "vms": 4,
+ "asked_for": 4,
+ "parts": [
+  {
+   "part": 1,
+   "ids": [
+    0,
+    4699
+   ],
+   "state": "done",
+   "worker": "first",
+   "error": null,
+   "score_seconds": 27908.1,
+   "wall_seconds": 28007,
+   "reused": false
+  },
+  {
+   "part": 2,
+   "ids": [
+    4699,
+    9398
+   ],
+   "state": "done",
+   "worker": "w2",
+   "error": null,
+   "score_seconds": 20329.0,
+   "wall_seconds": 20562,
+   "reused": false
+  },
+  {
+   "part": 3,
+   "ids": [
+    9398,
+    14098
+   ],
+   "state": "done",
+   "worker": "w3",
+   "error": null,
+   "score_seconds": 29268.8,
+   "wall_seconds": 29508,
+   "reused": false
+  },
+  {
+   "part": 4,
+   "ids": [
+    14098,
+    18797
+   ],
+   "state": "done",
+   "worker": "w4",
+   "error": null,
+   "score_seconds": 20219.2,
+   "wall_seconds": 20454,
+   "reused": false
+  }
+ ]
+}

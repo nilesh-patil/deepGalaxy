@@ -1,0 +1,31 @@
+{
+ "call": 79,
+ "key": "3da662b648b9cb2aaab9",
+ "state": "tf-search generation 5",
+ "instructions_sha256": "60db75d663ad36d9",
+ "reply_chars": 12495,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "not run: budget (60 runs reached training)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_079.py",
+ "file_sha256": "4a3c44908d113860",
+ "declared": {
+  "idea": "polar tokenisation: the galaxy resampled on a 128 radius x 128 angle grid about its centre, so a rotation is a cyclic roll along the angle axis; random roll + mirror in training, 8 views at test",
+  "category": "tokenisation",
+  "family": "transformer",
+  "pretrained": "none",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions",
+  "formulation_input": "half-res image sampled on a polar grid (128 radii out to 80 px x 128 angles, 4x angular anti-aliasing), random angle roll and mirror in training; 8x8 grid of 16x16 polar patches, linear embedding, learned positions",
+  "formulation_output": "30 independent sigmoid outputs (one per answer) read from the mean of the 64 output tokens; masked MSE against the vote fractions",
+  "output_rule": "the 30 sigmoid values averaged over 8 polar views (angle rolls of 0/90/180/270 deg, each with and without mirror) are the 30 vote fractions; nothing renormalised",
+  "tokens_per_image": "64",
+  "sequence_length": "64"
+ },
+ "not_run_budget": true,
+ "feedback": "value 0.0000; failure: not run: budget (60 runs reached training)"
+}

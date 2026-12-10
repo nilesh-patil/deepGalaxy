@@ -1,0 +1,60 @@
+{"event": "created", "worker": "first", "zone": "asia-southeast1-a", "tries": 1, "seconds_to_ready": 89, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "push_seconds": 10.3, "setup_seconds": 63.4}
+{"event": "base endpoint started", "worker": "first", "model_load_seconds": 104.4}
+{"event": "joined a running generation", "worker": "w3", "generation": 1}
+{"event": "joined a running generation", "worker": "w4", "generation": 1}
+{"event": "prepared", "worker": "w3", "push_seconds": 18.7, "setup_seconds": 68.9}
+{"event": "prepared", "worker": "w4", "push_seconds": 11.6, "setup_seconds": 70.5}
+{"event": "base endpoint started", "worker": "w3", "model_load_seconds": 105.4}
+{"event": "base endpoint started", "worker": "w4", "model_load_seconds": 118.8}
+{"event": "joined a running generation", "worker": "w2", "generation": 1}
+{"event": "prepared", "worker": "w2", "push_seconds": 17.2, "setup_seconds": 84.1}
+{"event": "base endpoint started", "worker": "w2", "model_load_seconds": 124.5}
+{"event": "base endpoint started", "worker": "w2", "model_load_seconds": 42.0}
+{"event": "base endpoint started", "worker": "w3", "model_load_seconds": 43.2}
+{"event": "base endpoint started", "worker": "w4", "model_load_seconds": 42.7}
+{"event": "base endpoint started", "worker": "first", "model_load_seconds": 44.8}
+{"event": "deleted when the search stopped", "worker": "first"}
+{"event": "deleted when the search stopped", "worker": "w2"}
+{"event": "deleted when the search stopped", "worker": "w3"}
+{"event": "deleted when the search stopped", "worker": "w4"}
+{"event": "created", "worker": "first", "zone": "asia-southeast1-a", "tries": 1, "seconds_to_ready": 89, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "push_seconds": 8.4, "setup_seconds": 63.9}
+{"event": "base endpoint started", "worker": "first", "model_load_seconds": 105.8}
+{"event": "joined a running generation", "worker": "w2", "generation": 3}
+{"event": "joined a running generation", "worker": "w3", "generation": 3}
+{"event": "joined a running generation", "worker": "w4", "generation": 3}
+{"event": "prepared", "worker": "w3", "push_seconds": 15.7, "setup_seconds": 76.1}
+{"event": "prepared", "worker": "w4", "push_seconds": 15.3, "setup_seconds": 76.6}
+{"event": "prepared", "worker": "w2", "push_seconds": 15.6, "setup_seconds": 78.5}
+{"event": "base endpoint started", "worker": "w4", "model_load_seconds": 117.8}
+{"event": "base endpoint started", "worker": "w2", "model_load_seconds": 119.7}
+{"event": "base endpoint started", "worker": "w3", "model_load_seconds": 121.7}
+{"event": "base endpoint started", "worker": "w4", "model_load_seconds": 27.8}
+{"event": "base endpoint started", "worker": "w2", "model_load_seconds": 38.2}
+{"event": "base endpoint started", "worker": "first", "model_load_seconds": 40.6}
+{"event": "base endpoint started", "worker": "w3", "model_load_seconds": 39.0}
+{"event": "base endpoint started", "worker": "w3", "model_load_seconds": 36.0}
+{"event": "base endpoint started", "worker": "w4", "model_load_seconds": 35.6}
+{"event": "base endpoint started", "worker": "w2", "model_load_seconds": 37.2}
+{"event": "base endpoint started", "worker": "first", "model_load_seconds": 37.5}
+{"event": "deleted when the search stopped", "worker": "first"}
+{"event": "deleted when the search stopped", "worker": "w2"}
+{"event": "deleted when the search stopped", "worker": "w3"}
+{"event": "deleted when the search stopped", "worker": "w4"}
+{"event": "created", "worker": "first", "zone": "asia-southeast1-a", "tries": 1, "seconds_to_ready": 107, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "push_seconds": 9.9, "setup_seconds": 66.7}
+{"event": "base endpoint started", "worker": "first", "model_load_seconds": 95.7}
+{"event": "deleted when the search stopped", "worker": "first"}
+{"event": "created", "worker": "first", "zone": "asia-southeast1-a", "tries": 1, "seconds_to_ready": 78, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "push_seconds": 7.6, "setup_seconds": 63.7}
+{"event": "deleted when the search stopped", "worker": "first"}
+{"event": "created", "worker": "first", "zone": "us-central1-a", "tries": 1, "seconds_to_ready": 42, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "push_seconds": 3.3, "setup_seconds": 61.9}
+{"event": "deleted when the search stopped", "worker": "first"}
+{"event": "created", "worker": "first", "zone": "asia-southeast1-a", "tries": 1, "seconds_to_ready": 71, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "push_seconds": 7.7, "setup_seconds": 64.9}
+{"event": "prepared", "worker": "w3", "push_seconds": 8.2, "setup_seconds": 11.9}
+{"event": "prepared", "worker": "w2", "push_seconds": 8.9, "setup_seconds": 12.6}
+{"event": "prepared", "worker": "w4", "push_seconds": 9.1, "setup_seconds": 11.5}
+{"event": "deleted when the search stopped", "worker": "first"}

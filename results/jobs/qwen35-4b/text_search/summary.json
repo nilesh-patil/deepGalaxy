@@ -1,0 +1,122 @@
+{
+ "model": "qwen3.5-4b",
+ "complete": true,
+ "rounds_run": 20,
+ "generation_sizes": [
+  4,
+  4,
+  4,
+  4,
+  4
+ ],
+ "winner_round": 18,
+ "winner_candidate": "85a813f64eea",
+ "winner_val_rmse": 0.23231591235285035,
+ "winner_is_given": false,
+ "given_val_rmse": null,
+ "best_after_each_candidate": [
+  null,
+  0.28795941811846665,
+  0.2830010181901583,
+  0.2830010181901583,
+  0.2830010181901583,
+  0.2830010181901583,
+  0.2830010181901583,
+  0.2830010181901583,
+  0.2830010181901583,
+  0.2830010181901583,
+  0.2830010181901583,
+  0.2830010181901583,
+  0.2830010181901583,
+  0.2830010181901583,
+  0.2830010181901583,
+  0.2830010181901583,
+  0.28139339273669717,
+  0.23231591235285035,
+  0.23231591235285035,
+  0.23231591235285035
+ ],
+ "failed_by_reason": {
+  "out of GPU memory in training": 4,
+  "too slow to score": 2
+ },
+ "repairs": 3,
+ "limits": {
+  "trial_seconds": 240,
+  "trial_n": 20,
+  "optimise_seconds": 0,
+  "score_seconds": 1200,
+  "val_n": 300,
+  "train_seconds": 1200,
+  "record_n": 20000,
+  "record_seconds": 300
+ },
+ "synthetic": false,
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "proposer": "reflection-a",
+ "environment": "candidate code: locked pixi search environment; training and the endpoint: the environment of the model's stage b (runs/<job>/environment.txt)",
+ "winner_seconds_per_image": 3.986,
+ "given_seconds_per_image": null,
+ "workers": [
+  [
+   "first",
+   "asia-southeast1-b"
+  ],
+  [
+   "w2",
+   "asia-southeast1-a"
+  ],
+  [
+   "w3",
+   "asia-southeast1-a"
+  ],
+  [
+   "w4",
+   "asia-southeast1-a"
+  ]
+ ],
+ "variant": "B",
+ "given": {
+  "program": "the winning program of variant A, as saved",
+  "from": "runs/qwen35-4b/text_search/given_a",
+  "state": "runs/qwen35-4b/text_search/given_a/program.json",
+  "config": {
+   "image_size": 448,
+   "processor_kwargs": {},
+   "lora_rank": 16,
+   "lora_layers": "all",
+   "train_vision": false,
+   "lr": 0.0002,
+   "batch_size": 2,
+   "grad_accum": 4,
+   "grad_checkpoint": false,
+   "augment": "flip_rot90",
+   "warmup_steps": 20,
+   "weight_decay": 0.0,
+   "seed": 0
+  },
+  "config_from": "the config of round 1 of the config search (stage b's round)"
+ },
+ "reopened": true,
+ "winner_changed": true,
+ "winner_before_reopening": {
+  "round": 3,
+  "candidate": "c1f2d7ebe007",
+  "val_rmse": 0.2830010181901583
+ },
+ "rounds_ran_late": [
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "rounds_lost_to_reader": 8,
+ "reopened_pool_vm_hours": 6.653
+}

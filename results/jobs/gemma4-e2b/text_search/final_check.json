@@ -1,0 +1,28 @@
+{
+ "job": "gemma4-e2b",
+ "variant": "B",
+ "passed": true,
+ "read_against": "results/protocol_dspy_autoresearch.md, 'Variant B' (what is searched, the 2-hour run, one more prompt optimisation and the final) and the rules of variant A it refers to",
+ "read_by": "read by hand before any scoring beyond the second 300",
+ "candidate": "5dbc1684d087",
+ "round": 20,
+ "file_sha256": "5dbc1684d08726e92dba8c3b085ec8fc5e5d5de3534b655b68756dfdaeac310f",
+ "final_program": "before GEPA (GEPA rewrote the instructions of two of the twenty requests, 'bar' and 'how-rounded' in forward order; that program scored higher on the second 300 and is the other program, shown on the validation pool only)",
+ "what_it_does": "Config: text route, language-model LoRA only (rank 8, lr 3e-4, batch 2 with 4 accumulation steps), 256 px, flips and 90-degree rotations. Program: walks the question tree; each question is asked twice, answers lettered forward and reversed; the reading is the probability of each answer letter; each order divided by its sum, the two averaged; follow-ups asked where a parent answer has a value above zero; division by the sum and clipping. Target reply: one letter, the answer of one imagined volunteer drawn from the galaxy's shares by a fixed hash (the reversed order uses the opposite draw); equal shares where nobody was asked.",
+ "rules": {
+  "output_path": "token probabilities of the answer letters only; no regression head",
+  "numeric_parameters": "none fitted or carried in the final program: its instructions are the short ones written in the file; the hash constants are those of a standard hash",
+  "fallback": "a reading without probabilities gives no value",
+  "arithmetic": "division by the sum, the plain mean of the two letter orders, clipping",
+  "target_reply": "a fixed function of the request text and the galaxy's vote fractions",
+  "data": "recording stopped at its 30-minute limit with 155,743 galaxies of the training split (written in the record); scoring ids are the second 300 (hash checked by hand), none of the test split or subset; GEPA on the program pool",
+  "two_hour_run": "7,200 s; 4 readings by the rule (2.917 s per galaxy); second 300: 0.2727, 0.2612, 0.2357, 0.2293; kept reading 4, the lowest and the last",
+  "gepa": "600 metric calls, 10 proposer calls; two instructions rewritten (3,497 and 2,761 characters, with usual percentage ranges in words); before 0.2293083584266388, after 0.229381212141842 on the same galaxies; after is higher, so by the rule the final is the program before GEPA"
+ },
+ "notes": [
+  "The other program (after GEPA) carries instruction text that names usual percentages for kinds of galaxies; it is not the final and is scored on the validation pool only, as the protocol says.",
+  "The kept reading is the last one and the curve was still falling.",
+  "0.2530 on the first 300 is the best of 20 candidates, 0.2293 on the second 300 the best of 4 readings; neither is a result.",
+  "Expected scoring at 2.917 s per galaxy: about 20.4 GPU-hours in all, full test 15.2 (under the 25-hour guard; split)."
+ ]
+}

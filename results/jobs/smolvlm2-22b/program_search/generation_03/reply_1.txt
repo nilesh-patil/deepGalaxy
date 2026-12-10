@@ -1,0 +1,441 @@
+### Candidate 1: One Yes/No call per answer of smooth-or-featured, with P(Yes) divided across the three answers, plus one Yes/No call for edge-on (4 one-token calls). Per-answer normalisation cancels the model's yes-bias, which made the letter readouts collapse.
+Based on: c2881700dfbd
+```python
+"""Four one-token calls per galaxy, each a plain Yes/No question.
+
+For smooth-or-featured there is one call per answer. The calls ask whether the galaxy is smooth, whether it shows
+features or a disk, and whether it is a star or artifact. Each call's probability of "Yes" is read, and the
+three are divided by their sum. For disk-edge-on, one call asks whether the galaxy is a disk seen edge-on. Its
+probabilities of "Yes" and "No" are the two values, divided by their sum. The other questions are left without
+a value. There is no optimisation step.
+
+Why: the lettered readouts collapsed to a constant. The model put nearly all its probability on one letter
+whatever the image was. A Yes/No question about one visible property is the form a small VLM handles best. If
+the model says "Yes" too readily, it does so to all three answers, and dividing by their sum removes that. What
+is left is how the image moves the model's confidence between the three descriptions."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("One Yes/No call per answer of smooth-or-featured (P(Yes) of each, divided by their sum) and one Yes/No "
+        "call for disk-edge-on (P(Yes), P(No) divided by their sum); four one-token calls; no optimisation.")
+
+YES_NO = ["Yes", "No"]
+
+PREAMBLE = ("This is an image of a galaxy from the Sloan Digital Sky Survey, as Galaxy Zoo volunteers saw it: "
+            "small and a little blurry, centred in the frame. ")
+
+TAIL = "\nAnswer with one word: Yes or No."
+
+ASKED = {
+    "smooth": "Look at the object in the centre. Is it simply a smooth galaxy: a featureless, fuzzy round or oval "
+              "glow that fades out evenly from a bright centre, with no disk, spiral arms, bar, clumps, ring or "
+              "dust lane?",
+    "featured": "Look at the object in the centre. Does this galaxy show any features or a disk: spiral arms, a "
+                "bar, a flat disk (perhaps seen edge-on as a thin streak), clumps, a ring or a dark dust lane?",
+    "artifact": "Look at the object in the centre. Is it not a galaxy at all: a bright star with spikes, a "
+                "satellite or meteor trail, or a broken, striped or wrongly coloured image?",
+    "edge": "Look at the galaxy in the centre. Is it a flat disk seen exactly edge-on: a thin streak, needle or "
+            "narrow lens shape seen from the side?",
+}
+
+
+def make(name):
+    return dspy.Predict(api.GalaxyVotes.with_instructions(PREAMBLE + ASKED[name] + TAIL))
+
+
+def read(probs, token):
+    if not isinstance(probs, dict):
+        return api.NO_VALUE
+    v = probs.get(token)
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return float(v)
+    return api.NO_VALUE
+
+
+def yes(predictor, image):
+    return read(api.ask_probabilities(predictor, image, YES_NO, max_tokens=1), "Yes")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.smooth = make("smooth")
+        self.featured = make("featured")
+        self.artifact = make("artifact")
+        self.edge = make("edge")
+
+    def forward(self, image):
+        sf = [yes(self.smooth, image), yes(self.featured, image), yes(self.artifact, image)]
+        probs = api.ask_probabilities(self.edge, image, YES_NO, max_tokens=1)
+        edge = [read(probs, "Yes"), read(probs, "No")]
+        vals = api.values({"smooth-or-featured": sf, "disk-edge-on": edge})
+        return api.result(api.clip(api.normalise(vals)))
+```
+
+### Candidate 2: Lettered multiple choice asked twice with the answer order swapped, taking the plain mean of the letter probabilities (4 one-token calls). Swapping the order cancels the positional letter bias behind the earlier constant collapse.
+Based on: c2881700dfbd
+```python
+"""Four one-token calls per galaxy, each a lettered multiple choice.
+
+smooth-or-featured is asked twice: once with smooth as A and featured-or-disk as B, once with the two swapped.
+artifact stays C both times. disk-edge-on is asked twice: yes as A then B. Each call's letter probabilities are
+mapped back to the answers they stood for, and each question's values are divided by their sum. The two calls of
+a question are then averaged place by place (the plain mean of repeated calls). The other questions are left
+without a value. There is no optimisation step.
+
+Why: the earlier letter readouts collapsed to a constant because the model favours one letter position whatever
+the image is. When each answer sits at each position once, that position preference averages out. Only the part
+of the probabilities that moves with the image, and with what the options say, remains. At worst this lands near
+an even split, the same as an unscored place, instead of a confident wrong constant."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Lettered multiple choice for smooth-or-featured and disk-edge-on, each asked twice with the answer order "
+        "swapped; plain mean of the letter probabilities over the two orders (4 one-token calls); no optimisation.")
+
+LETTERS = "ABCDEFGHIJ"
+
+PLAN = (
+    ("smooth-or-featured", ("smooth", "featured-or-disk", "artifact")),
+    ("smooth-or-featured", ("featured-or-disk", "smooth", "artifact")),
+    ("disk-edge-on", ("yes", "no")),
+    ("disk-edge-on", ("no", "yes")),
+)
+
+WORDING = {
+    "smooth-or-featured": "Is the galaxy simply smooth, does it show features or a disk, or is it not a galaxy "
+                          "at all?",
+    "disk-edge-on": "Could this be a disk viewed exactly edge-on?",
+}
+
+DESCRIBED = {
+    ("smooth-or-featured", "smooth"): "smooth: a featureless, fuzzy round or oval glow fading out from a bright "
+                                      "centre, with no disk, arms, bar or clumps",
+    ("smooth-or-featured", "featured-or-disk"): "features or a disk: spiral arms, a bar, a flat disk, clumps, a "
+                                                "ring or a dust lane",
+    ("smooth-or-featured", "artifact"): "star or artifact: a star, a satellite trail or a broken image, not a "
+                                        "galaxy",
+    ("disk-edge-on", "yes"): "yes: a flat disk seen from the side, a thin streak, needle or narrow lens shape",
+    ("disk-edge-on", "no"): "no: not edge-on; the galaxy's round or oval face can be seen",
+}
+
+
+def instructions(question, order):
+    options = "\n".join(LETTERS[i] + ") " + DESCRIBED[(question, a)] for i, a in enumerate(order))
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey, as Galaxy Zoo volunteers saw it. "
+            "The volunteers were asked: " + WORDING[question] + "\nThe possible answers were:\n" + options + "\n"
+            "Which answer would most volunteers choose for this galaxy? Reply with the letter of that answer only.")
+
+
+def read(probs, letter):
+    if not isinstance(probs, dict):
+        return api.NO_VALUE
+    v = probs.get(letter)
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return float(v)
+    return api.NO_VALUE
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.asks = [dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q, order))) for q, order in PLAN]
+
+    def forward(self, image):
+        lists = []
+        for (q, order), predictor in zip(PLAN, self.asks):
+            letters = [LETTERS[i] for i in range(len(order))]
+            probs = api.ask_probabilities(predictor, image, letters, max_tokens=1)
+            by_answer = {a: read(probs, LETTERS[i]) for i, a in enumerate(order)}
+            vals = [by_answer.get(a, api.NO_VALUE) for a in api.QUESTIONS[q]]
+            lists.append(api.normalise(api.values({q: vals})))
+        return api.result(api.clip(api.mean(lists)))
+```
+
+### Candidate 3: A graded readout: for each answer, "how many of five volunteers would choose this" as one digit (0 to 5), with the fraction taken as the expected value over the digit-token probabilities (4 one-token calls). This gives soft values directly instead of a near-certain top choice.
+Based on: new
+```python
+"""Four one-token calls per galaxy. Each asks about one answer: imagine five Galaxy Zoo volunteers looked at this
+image; how many of them would give this answer? The reply is one digit from 0 to 5. The instruction says each
+digit stands for a share: 0 is 0%, 1 is 20%, and so on up to 5, which is 100%. The value of the answer is the
+expected value of that share over the model's probabilities of the six digit tokens, turned into a fraction.
+
+The answers asked about are smooth and featured-or-disk (smooth-or-featured), and yes and no (disk-edge-on). The
+two disk-edge-on values are divided by their sum. artifact and the other questions are left without a value.
+There is no optimisation step.
+
+Why: a choice question makes a small model put nearly all its probability on one option, so the readout comes
+out 0 or 1. A count asks directly for a split. The expected value over the digits gives a graded number that can
+sit anywhere between 0 and 1 and move with the image."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Per answer, 'how many of five volunteers would choose this' as one digit 0-5; the fraction is the "
+        "expected value over the digit-token probabilities (4 one-token calls); no optimisation.")
+
+LEVELS = 6
+DIGITS = [str(d) for d in range(LEVELS)]
+PERCENT = {str(d): 20 * d for d in range(LEVELS)}
+
+WORDING = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, with no sign of a disk; does it show features "
+                          "or a disk; or is it a star or artifact?",
+    "disk-edge-on": "Could this be a disk viewed exactly edge-on?",
+}
+
+DESCRIBED = {
+    ("smooth-or-featured", "smooth"): "'smooth' (a featureless, fuzzy round or oval glow fading out from a bright "
+                                      "centre, with no disk, spiral arms, bar or clumps)",
+    ("smooth-or-featured", "featured-or-disk"): "'features or disk' (spiral arms, a bar, a flat disk, clumps, a "
+                                                "ring or a dust lane can be seen)",
+    ("disk-edge-on", "yes"): "'yes, edge-on' (a flat disk seen from the side: a thin streak, needle or narrow lens "
+                             "shape)",
+    ("disk-edge-on", "no"): "'no, not edge-on' (the galaxy's round or oval face can be seen)",
+}
+
+ASKED = (
+    ("smooth-or-featured", "smooth"),
+    ("smooth-or-featured", "featured-or-disk"),
+    ("disk-edge-on", "yes"),
+    ("disk-edge-on", "no"),
+)
+
+
+def instructions(question, answer):
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey, as Galaxy Zoo volunteers saw it: "
+            "small and a little blurry. Imagine five volunteers looked at this image and were asked: "
+            + WORDING[question] + "\nHow many of the five would answer " + DESCRIBED[(question, answer)] + "? "
+            "Volunteers often disagree when a feature is faint, small or unclear. "
+            "Reply with one digit from 0 to 5: 0 means none of them (0%), 1 means 20%, 2 means 40%, 3 means 60%, "
+            "4 means 80%, 5 means all of them (100%).")
+
+
+def read(probs, token):
+    if not isinstance(probs, dict):
+        return api.NO_VALUE
+    v = probs.get(token)
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return float(v)
+    return api.NO_VALUE
+
+
+def expected_fraction(probs):
+    total = 0.0
+    weighted = 0.0
+    for d in DIGITS:
+        p = read(probs, d)
+        if p is None:
+            continue
+        total += p
+        weighted += p * PERCENT[d]
+    if total <= 0:
+        return api.NO_VALUE
+    return weighted / total / 100.0
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.asks = [dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q, a))) for q, a in ASKED]
+
+    def forward(self, image):
+        found = {q: [api.NO_VALUE] * len(api.QUESTIONS[q]) for q, _ in ASKED}
+        for (q, a), predictor in zip(ASKED, self.asks):
+            probs = api.ask_probabilities(predictor, image, DIGITS, max_tokens=1)
+            found[q][list(api.QUESTIONS[q]).index(a)] = expected_fraction(probs)
+        return api.result(api.clip(api.normalise(api.values(found))))
+```
+
+### Candidate 4: The per-answer Yes/No program of candidate 1, with its four instructions rewritten by GEPA, using a text-only proposer that sees the replies, the metric feedback and the true percentages. The unoptimised program is handed over first, so this one isolates the optimiser's contribution.
+Based on: 31d7a3c7aac3
+```python
+"""Four one-token Yes/No calls per galaxy. There is one call per smooth-or-featured answer: is it smooth, does it
+show features or a disk, is it a star or artifact. Their P(Yes) values are divided by their sum. One more call
+asks whether the galaxy is a disk seen edge-on; its P(Yes) and P(No) are divided by their sum. The other
+questions are left without a value.
+
+dspy.GEPA rewrites the four instructions on the program pool with a text-only proposer. The proposer sees the
+current instruction, what "Yes" stands for, the model's replies, the metric feedback and the volunteers' true
+percentages. It never sees the images. It is asked to make the model's confidence in "Yes" follow how volunteers
+split. The Yes/No reply line is appended to every rewritten instruction, so the readout cannot break. The
+unoptimised program is handed over first. GEPA then runs in short rounds on fresh pool galaxies, judged on the
+same held-out pool galaxies, with a handover after every round."""
+
+import random
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("GEPA (text-only proposer, true percentages in the feedback) rewrites the instructions of four one-token "
+        "Yes/No calls: P(Yes) per smooth-or-featured answer divided by their sum, plus disk-edge-on Yes/No; "
+        "handover after every round.")
+
+YES_NO = ["Yes", "No"]
+
+TAIL = "\nAnswer with one word: Yes or No."
+
+PREAMBLE = ("This is an image of a galaxy from the Sloan Digital Sky Survey, as Galaxy Zoo volunteers saw it: "
+            "small and a little blurry, centred in the frame. ")
+
+START = {
+    "smooth": PREAMBLE + "Look at the object in the centre. Is it simply a smooth galaxy: a featureless, fuzzy "
+                         "round or oval glow that fades out evenly from a bright centre, with no disk, spiral arms, "
+                         "bar, clumps, ring or dust lane?",
+    "featured": PREAMBLE + "Look at the object in the centre. Does this galaxy show any features or a disk: "
+                           "spiral arms, a bar, a flat disk (perhaps seen edge-on as a thin streak), clumps, a "
+                           "ring or a dark dust lane?",
+    "artifact": PREAMBLE + "Look at the object in the centre. Is it not a galaxy at all: a bright star with "
+                           "spikes, a satellite or meteor trail, or a broken, striped or wrongly coloured image?",
+    "edge": PREAMBLE + "Look at the galaxy in the centre. Is it a flat disk seen exactly edge-on: a thin streak, "
+                       "needle or narrow lens shape seen from the side?",
+}
+
+MEANING = {
+    "smooth": "Galaxy Zoo question smooth-or-featured; 'Yes' stands for the answer 'smooth'. Its P(Yes) is divided "
+              "by the sum of the P(Yes) of the three answers smooth, featured-or-disk and artifact.",
+    "featured": "Galaxy Zoo question smooth-or-featured; 'Yes' stands for the answer 'featured-or-disk'. Its P(Yes) "
+                "is divided by the sum of the P(Yes) of the three answers smooth, featured-or-disk and artifact.",
+    "artifact": "Galaxy Zoo question smooth-or-featured; 'Yes' stands for the answer 'artifact' (star or bad "
+                "image). Its P(Yes) is divided by the sum of the P(Yes) of the three answers.",
+    "edge": "Galaxy Zoo question disk-edge-on; P(Yes) is the share answering 'yes, edge-on' and P(No) the share "
+            "answering 'no'.",
+}
+
+
+def complete(text):
+    text = str(text or "").strip()
+    if TAIL.strip() not in text:
+        text = text + TAIL
+    return text
+
+
+def make(name):
+    return dspy.Predict(api.GalaxyVotes.with_instructions(complete(START[name])))
+
+
+def read(probs, token):
+    if not isinstance(probs, dict):
+        return api.NO_VALUE
+    v = probs.get(token)
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return float(v)
+    return api.NO_VALUE
+
+
+def yes(predictor, image):
+    return read(api.ask_probabilities(predictor, image, YES_NO, max_tokens=1), "Yes")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.smooth = make("smooth")
+        self.featured = make("featured")
+        self.artifact = make("artifact")
+        self.edge = make("edge")
+
+    def forward(self, image):
+        sf = [yes(self.smooth, image), yes(self.featured, image), yes(self.artifact, image)]
+        probs = api.ask_probabilities(self.edge, image, YES_NO, max_tokens=1)
+        edge = [read(probs, "Yes"), read(probs, "No")]
+        vals = api.values({"smooth-or-featured": sf, "disk-edge-on": edge})
+        return api.result(api.clip(api.normalise(vals)))
+
+
+class Rewrite(dspy.Signature):
+    """You write the instruction for a small vision-language model (about 2 billion parameters). It looks at one
+    SDSS galaxy image and answers one Yes/No question with a single word. Its probability of 'Yes' is read as the
+    share of Galaxy Zoo volunteers who chose one answer, as explained in 'meaning'. A good instruction makes the
+    model's confidence in 'Yes' follow how volunteers split their votes. It is confident where nearly all
+    volunteers agree and hesitant where the galaxy is faint, small or ambiguous. Describe concretely what the
+    answer looks like in a small, blurry survey image, and which galaxies are borderline. You see the current
+    instruction and some of the model's replies, with the scoring feedback and the volunteers' true percentages.
+    Write an improved instruction, short and concrete, still asking a question to be answered Yes or No about
+    the same answer. Do not add the reply line; it is appended automatically."""
+
+    meaning: str = dspy.InputField(desc="what 'Yes' stands for and how its probability is read")
+    current_instruction: str = dspy.InputField()
+    examples: str = dspy.InputField(desc="the model's replies with feedback and the volunteers' true percentages")
+    new_instruction: str = dspy.OutputField(desc="the complete new instruction text and nothing else")
+
+
+def describe(i, item):
+    outputs = item.get("Generated Outputs", "") if isinstance(item, dict) else ""
+    if isinstance(outputs, dict):
+        outputs = "\n".join(str(v) for v in outputs.values())
+    feedback = item.get("Feedback", "") if isinstance(item, dict) else ""
+    return ("Example " + str(i + 1) + "\nModel reply:\n" + str(outputs)[:400]
+            + "\nFeedback:\n" + str(feedback)[:1500])
+
+
+def component_of(name):
+    for key in sorted(START, key=len, reverse=True):
+        if key in str(name):
+            return key
+    return None
+
+
+class TextProposer:
+    def __init__(self):
+        self.rewrite = dspy.Predict(Rewrite)
+
+    def __call__(self, candidate, reflective_dataset, components_to_update):
+        out = {}
+        for name in components_to_update:
+            key = component_of(name)
+            if key is None:
+                out[name] = candidate[name]
+                continue
+            items = list(reflective_dataset.get(name, []))[:6]
+            shown = "\n\n".join(describe(i, it) for i, it in enumerate(items))
+            try:
+                with dspy.context(lm=api.proposer_lm(), adapter=dspy.ChatAdapter()):
+                    r = self.rewrite(meaning=MEANING[key], current_instruction=candidate[name], examples=shown)
+                text = str(getattr(r, "new_instruction", "") or "").strip()
+            except Exception:
+                text = ""
+            out[name] = complete(text) if text else candidate[name]
+        return out
+
+
+def feedback_metric(gold, pred, trace=None, pred_name=None, pred_trace=None):
+    m = api.metric(gold, pred, trace, pred_name, pred_trace)
+    score = getattr(m, "score", None)
+    score = float(m) if score is None else float(score)
+    fb = str(getattr(m, "feedback", "") or "")
+    fb = fb + "\nThe volunteers' true percentages:\n" + str(gold.answer)
+    return dspy.Prediction(score=score, feedback=fb)
+
+
+def optimise(program):
+    api.handover(program)
+    pool = api.pool()
+    random.Random(7).shuffle(pool)
+    n_held = min(32, max(4, len(pool) // 3))
+    held, rest = pool[:n_held], pool[n_held:]
+    if not rest:
+        return program
+    best = program
+    proposer = TextProposer()
+    rnd = 0
+    while api.time_left() > 120:
+        extra = 120 if api.time_left() > 400 else 40
+        chosen = random.Random(100 + rnd).sample(rest, min(60, len(rest)))
+        try:
+            gepa = dspy.GEPA(metric=feedback_metric, max_metric_calls=n_held + extra,
+                             reflection_lm=api.proposer_lm(), instruction_proposer=proposer,
+                             reflection_minibatch_size=6, num_threads=16, track_stats=False)
+            best = gepa.compile(best, trainset=chosen, valset=held)
+            api.handover(best)
+        except Exception:
+            break
+        rnd += 1
+    return best
+```

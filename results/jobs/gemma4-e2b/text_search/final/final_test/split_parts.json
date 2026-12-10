@@ -1,0 +1,48 @@
+{
+ "split": "test",
+ "galaxies": 18797,
+ "vms": 4,
+ "asked_for": 4,
+ "parts": [
+  {
+   "part": 1,
+   "ids": [
+    0,
+    4699
+   ],
+   "state": "done",
+   "score_seconds": 17081.6,
+   "wall_seconds": 17171
+  },
+  {
+   "part": 2,
+   "ids": [
+    4699,
+    9398
+   ],
+   "state": "done",
+   "score_seconds": 15579.9,
+   "wall_seconds": 15841
+  },
+  {
+   "part": 3,
+   "ids": [
+    9398,
+    14098
+   ],
+   "state": "done",
+   "score_seconds": 17083.5,
+   "wall_seconds": 17350
+  },
+  {
+   "part": 4,
+   "ids": [
+    14098,
+    18797
+   ],
+   "state": "done",
+   "score_seconds": 18763.3,
+   "wall_seconds": 19024
+  }
+ ]
+}

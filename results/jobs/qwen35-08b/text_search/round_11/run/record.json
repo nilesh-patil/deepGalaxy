@@ -1,0 +1,112 @@
+{
+ "job": "qwen35-08b",
+ "served_name": "qwen3.5-0.8b@tb-41f6108b3541-r11",
+ "candidate": "41f6108b3541",
+ "idea": "Retry of single greedy ten-line percentage regression (never scored: SSH failure) with a short prompt and 320 px for more steps; all 30 exact targets per step.",
+ "has_optimise": false,
+ "optimisers": [],
+ "stored_prompt_sha256": "97dc60343f883a90",
+ "limits": {
+  "trial_n": 20,
+  "trial_seconds": 240.0,
+  "optimise_seconds": 0.0,
+  "score_seconds": 1200.0,
+  "val_n": 300
+ },
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "scorer": "fec35226a697c964",
+ "synthetic": false,
+ "splits": "81f1a89d728db5ab",
+ "program_pool_sha256": "bf699c946fa4162f9851b3b194e925a669401bb3bbd796536c7c4927c8b6830e",
+ "optimise": {
+  "ran": false,
+  "limit_seconds": 0.0,
+  "program_scored": "variant B: no optimisation step during the search; the program as written"
+ },
+ "val": {
+  "rmse": 0.2609457188869879,
+  "rmse_votes10": 0.19924823333980793,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.10578780295918715,
+   "disk-edge-on": 0.1731744967431301,
+   "has-spiral-arms": 0.2789878934121935,
+   "bar": 0.3015428779851624,
+   "bulge-size": 0.28391748638020325,
+   "something-odd": 0.1441473520004961,
+   "how-rounded": 0.20932595470255855,
+   "bulge-shape": 0.37792556668387595,
+   "spiral-winding": 0.3554574369473469,
+   "spiral-arm-count": 0.3049164568809316
+  },
+  "n_galaxies": 300,
+  "n_cells": 7329,
+  "n_cells_votes10": 3976,
+  "n_missing": 2464,
+  "n_galaxies_with_missing": 280,
+  "scorer_version": 1
+ },
+ "val_checks": {
+  "rmse": 0.2609457188869879,
+  "rmse_constant": 0.28954409190098157,
+  "mean_answer_correlation": 0.40216691735672383,
+  "answers_never_changing": 0,
+  "share_identical": 0.03666666666666667,
+  "n": 300
+ },
+ "val_unparsed": 2464,
+ "val_constant_rmse": 0.28954409190098157,
+ "val_collapsed": false,
+ "state": "done",
+ "failure": null,
+ "error": null,
+ "seconds": {
+  "optimise": 0.0,
+  "score": 202.1
+ },
+ "model_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 300
+ },
+ "proposer_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 0
+ },
+ "sampled_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 0
+ },
+ "sample_seeds": {
+  "trial": [],
+  "optimise": [],
+  "score": []
+ },
+ "refused_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 0
+ },
+ "ids_read": {
+  "val": {
+   "images_opened": 300,
+   "distinct_ids": 300,
+   "in_validation_pool": 300,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+  },
+  "program_pool": {
+   "images_opened": 2000,
+   "distinct_ids": 2000,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "d191b70a119a9cb2"
+  }
+ }
+}

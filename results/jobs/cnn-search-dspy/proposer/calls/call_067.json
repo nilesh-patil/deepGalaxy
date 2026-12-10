@@ -1,0 +1,29 @@
+{
+ "call": 67,
+ "key": "4a9ba94aa2219e830905",
+ "state": "cnn-search generation 9",
+ "instructions_sha256": "f872ce44896c661d",
+ "reply_chars": 12289,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "the trial run could not be made: no answer from the trial VM twice: used\r\n\nRecommendation: To check for possible causes of SSH connectivity issues and get\nrecommendations, rerun the ssh command with the --troubleshoot option.\n\ngcloud compute ssh trial VM 1   --troubleshoot\n\nOr, to investigate an IAP tunneling issue:\n\ngcloud compute ssh trial VM 1   --troubleshoot --tunnel-through-iap\n\nERROR: (gcloud.compute.ssh) [/usr/bin/ssh] exited with return code [255].\n",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": true,
+ "file": "calls/call_067.py",
+ "file_sha256": "7ca99fa530507d84",
+ "declared": {
+  "idea": "Dirichlet-multinomial likelihood of the vote counts per question (alpha = 1 + 99 sigmoid, unasked questions drop out) instead of masked MSE, on the best ConvNeXtTiny 160 px tight-crop recipe with layer-wise LR decay, EMA and 96-view TTA",
+  "category": "loss",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "Dirichlet-multinomial negative log-likelihood of the vote counts, summed over questions (alpha = 1 + 99 sigmoid, prediction alpha / sum alpha)"
+ },
+ "vm_slot": null,
+ "train_seconds": null,
+ "params": null,
+ "val_pool_rmse_2000": null,
+ "feedback": "value 0.0000; failure: the trial run could not be made: no answer from the trial VM twice: used\r\n\nRecommendation: To check for possible causes of SSH connectivity issues and get\nrecommendations, rerun the ssh command with the --troubleshoot option.\n\ngcloud compute ssh trial VM 1   --troubleshoot\n\nOr, to investigate an IAP tunneling issue:\n\ngcloud compute ssh trial VM 1   --troubleshoot --tunnel-through-iap\n\nERROR: (gcloud.compute.ssh) [/usr/bin/ssh] exited with return code [255].\n"
+}

@@ -1,0 +1,264 @@
+{
+ "job": "enc-dinov3",
+ "model": "dinov3-base",
+ "state": "partial",
+ "failed_stages": {
+  "collect enc-dinov3-w3": "Command '['tar', 'xzf', '-', '-C', '~/projects/deepGalaxy/runs/enc-dinov3/vm', '--strip-components=1']' returned non-zero exit status 2.",
+  "collect enc-dinov3-w4": "Command '['tar', 'xzf', '-', '-C', '~/projects/deepGalaxy/runs/enc-dinov3/vm', '--strip-components=1']' returned non-zero exit status 2."
+ },
+ "state_note": "the two failed copies are of workers that never came up (the zones withdrew them while they were being made); they ran nothing and hold no record",
+ "numbers": {
+  "linear_probe_val_rmse": 0.20233317047764762,
+  "linear_probe_val_checks": {
+   "rmse": 0.20233317047764762,
+   "rmse_constant": 0.27885179309141317,
+   "mean_answer_correlation": 0.5645095576369218,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "linear_probe_train_seconds": 1180.2,
+  "linear_probe_images_seen": 385728,
+  "linear_probe_trainable_params": 410654,
+  "linear_probe_ids_read": {
+   "train": {
+    "images_opened": 387182,
+    "distinct_ids": 170377,
+    "in_validation_pool": 0,
+    "in_official_test_split": 0,
+    "in_test_subset": 0,
+    "sha256_of_sorted_ids": "9946d76e7b99aa0d"
+   },
+   "val": {
+    "images_opened": 300,
+    "distinct_ids": 300,
+    "in_validation_pool": 300,
+    "in_official_test_split": 0,
+    "in_test_subset": 0,
+    "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+   }
+  },
+  "linear_probe_note": "frozen encoder, only the regression head is trained: a probe of the published features, not a model as shipped (an image encoder gives no answer without a trained head). The head has one hidden layer, as in every other run.",
+  "pretrained": "dinov3_vit_base_lvd1689m (KerasHub preset: DINOv3 ViT-B/16, LVD-1689M web images, self-supervised)",
+  "encoder_params": 85660416,
+  "linear_probe_test_rmse": 0.1997966925586712,
+  "linear_probe_test_n": 2000,
+  "linear_probe_test_unparsed": 0,
+  "linear_probe_test_checks": {
+   "rmse": 0.1998,
+   "rmse_constant": 0.2762,
+   "mean_answer_correlation": 0.5712,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f20_val_rmse": 0.17909111453392684,
+  "f20_route": "head",
+  "f20_round": 14,
+  "f_rounds_run": 20,
+  "f_rounds_text": 0,
+  "f_rounds_head": 20,
+  "f_generation_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3
+  ],
+  "f_workers": [
+   "first",
+   "w2",
+   "reused-from-qwen35-4b"
+  ],
+  "f_final_vm": "reused-from-qwen35-4b",
+  "f20_test_rmse": 0.17652600370916519,
+  "f20_test_n": 2000,
+  "f20_test_unparsed": 0,
+  "f20_test_checks": {
+   "rmse": 0.1765,
+   "rmse_constant": 0.2763,
+   "mean_answer_correlation": 0.6548,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_val_rmse": 0.19431568732223625,
+  "f_route": "head",
+  "f_train_seconds": 7181.1,
+  "f_images_seen": 798912,
+  "f_val_checks": {
+   "rmse": 0.19431568732223625,
+   "rmse_constant": 0.27873630475662464,
+   "mean_answer_correlation": 0.5746101995550317,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_ids_read": {
+   "train": {
+    "images_opened": 800384,
+    "distinct_ids": 170377,
+    "in_validation_pool": 0,
+    "in_official_test_split": 0,
+    "in_test_subset": 0,
+    "sha256_of_sorted_ids": "9946d76e7b99aa0d"
+   },
+   "val": {
+    "images_opened": 300,
+    "distinct_ids": 300,
+    "in_validation_pool": 300,
+    "in_official_test_split": 0,
+    "in_test_subset": 0,
+    "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+   }
+  },
+  "f_test_rmse": 0.19232692218792585,
+  "f_test_n": 2000,
+  "f_test_unparsed": 0,
+  "f_test_checks": {
+   "rmse": 0.1923,
+   "rmse_constant": 0.2762,
+   "mean_answer_correlation": 0.5902,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_full_test_rmse": 0.1935832512606032,
+  "f_full_test_n": 18797,
+  "f_full_test_unparsed": 0,
+  "f_full_test_checks": {
+   "rmse": 0.1936,
+   "rmse_constant": 0.2774,
+   "mean_answer_correlation": 0.5893,
+   "answers_never_changing": 0,
+   "share_identical": 0.0001,
+   "n": 18797
+  },
+  "first_vm": "reused-from-enc-siglip2 from search run 1 on: no zone had a GPU for a new VM",
+  "f_bestval_kept_val_rmse": 0.17720679707263465,
+  "f_bestval_kept_val_checks": {
+   "rmse": 0.17720679707263465,
+   "rmse_constant": 0.2785796165012657,
+   "mean_answer_correlation": 0.6689534612878614,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_bestval_kept_valpool_rmse": 0.17439655416277108,
+  "f_bestval_kept_valpool_checks": {
+   "rmse": 0.17439655416277108,
+   "rmse_constant": 0.27708495707928754,
+   "mean_answer_correlation": 0.6786139313467114,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_kept_test_rmse": 0.1727447795836498,
+  "f_bestval_kept_test_checks": {
+   "rmse": 0.1727447795836498,
+   "rmse_constant": 0.2763522302233952,
+   "mean_answer_correlation": 0.6717002321178577,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_kept_full_test_rmse": 0.17491078947047972,
+  "f_bestval_kept_full_test_checks": {
+   "rmse": 0.17491078947047972,
+   "rmse_constant": 0.27746510232878807,
+   "mean_answer_correlation": 0.6701367196841425,
+   "answers_never_changing": 0,
+   "share_identical": 5.319997872000851e-05,
+   "n": 18797
+  },
+  "f_bestval_kept_reading": 24,
+  "f_bestval_kept_minute": 119.68,
+  "f_bestval_kept_images_seen": 779968,
+  "f_bestval_last_val_rmse": 0.17720679707263465,
+  "f_bestval_last_val_checks": {
+   "rmse": 0.17720679707263465,
+   "rmse_constant": 0.2785796165012657,
+   "mean_answer_correlation": 0.6689534612878614,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_bestval_last_valpool_rmse": 0.17439655416277108,
+  "f_bestval_last_valpool_checks": {
+   "rmse": 0.17439655416277108,
+   "rmse_constant": 0.27708495707928754,
+   "mean_answer_correlation": 0.6786139313467114,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_last_test_rmse": 0.1727447795836498,
+  "f_bestval_last_test_checks": {
+   "rmse": 0.1727447795836498,
+   "rmse_constant": 0.2763522302233952,
+   "mean_answer_correlation": 0.6717002321178577,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_last_full_test_rmse": 0.17491078947047972,
+  "f_bestval_last_full_test_checks": {
+   "rmse": 0.17491078947047972,
+   "rmse_constant": 0.27746510232878807,
+   "mean_answer_correlation": 0.6701367196841425,
+   "answers_never_changing": 0,
+   "share_identical": 5.319997872000851e-05,
+   "n": 18797
+  },
+  "f_bestval_last_reading": 24,
+  "f_bestval_last_minute": 119.68,
+  "f_bestval_last_images_seen": 779968,
+  "f_bestval_images_seen": 779968,
+  "f_bestval_train_seconds": 7181.0,
+  "f_bestval_steps": 12187,
+  "f_bestval_params": 86071070,
+  "f_bestval_readings": 24,
+  "f_bestval_seconds_copying_inside_clock": 5.39,
+  "f_bestval_seconds_scoring_val_subset_after_clock": 55.7,
+  "f_bestval_seconds_scoring_rest_of_pool_after_clock": 270.5,
+  "f_bestval_images_per_second": 108.6,
+  "f_bestval_images_per_second_after_first_step": 109.6,
+  "f_bestval_images_seen_per_set": {
+   "gz2": 779968
+  },
+  "f_bestval_passes_over_gz2_train": 4.5779,
+  "f_bestval_seed": 0,
+  "f_bestval_input_code": "the winning file's own input code",
+  "f_bestval_training_data": "Galaxy Zoo 2 training split (170,377 images)",
+  "f_bestval_note": "decided after the first finals' test scores were seen; the kept weights are chosen inside the run on validation data only (the pool of 2,000)"
+ },
+ "checks": {},
+ "data": {
+  "dataset": "mwalmsley/gz2",
+  "revision": "7d1040db6ae5da099c710e3a6114349d846481d4"
+ },
+ "seeds": {
+  "validation_pool": 20180402,
+  "test_subset": 20180403
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "search_runs": 20,
+ "best_round": 14,
+ "kind": "image encoder with a regression head",
+ "framework": "Keras 3 on JAX (KerasHub weights)",
+ "final_environment": "pixi jax 129f2261f8ef",
+ "later_stages": {
+  "f_bestval": "bestval"
+ },
+ "later_run_folders": {
+  "f_bestval": "runs/enc-dinov3/f_bestval"
+ },
+ "environment": "pixi (lock hash in each record)"
+}

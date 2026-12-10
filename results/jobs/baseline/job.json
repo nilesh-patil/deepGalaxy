@@ -1,0 +1,105 @@
+{
+ "job": "baseline",
+ "model": "densenet-2018-port",
+ "state": "done",
+ "failed_stages": {},
+ "state_note": null,
+ "numbers": {
+  "same_weights_val_rmse_no_dropout_jax": 0.20237927386549026,
+  "same_weights_val_rmse_no_dropout_torch": 0.20238173497115428,
+  "same_weights_val_rmse_50_passes_jax": 0.2025196355805182,
+  "same_weights_val_rmse_50_passes_torch": 0.20258402113553484,
+  "as_trained_best_val_rmse": 0.20260441123928005,
+  "as_trained_best_test_rmse": 0.20155103822970372,
+  "as_trained_best_test_n": 2000,
+  "as_trained_best_full_test_rmse": 0.20314067417279563,
+  "as_trained_best_full_test_n": 18797,
+  "as_trained_final_val_rmse": 0.20663646161195937,
+  "as_trained_final_test_rmse": 0.20560787084881615,
+  "as_trained_final_test_n": 2000,
+  "as_trained_final_full_test_note": "not scored (the training run scored the full test split with the selected weights only)",
+  "as_trained_best_step": 29282,
+  "final_step": 32616,
+  "train_seconds": 24000.2,
+  "images_seen": 2087424,
+  "passes_over_train": 12.25,
+  "params": 5766440,
+  "mc_passes": 50,
+  "recomputed_bn_best_val_rmse": 0.1969161679674075,
+  "recomputed_bn_best_val_checks": {
+   "rmse": 0.1969161679674075,
+   "rmse_constant": 0.27914629541213737,
+   "mean_answer_correlation": 0.577328115066804,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "recomputed_bn_best_test_rmse": 0.1964870866159977,
+  "recomputed_bn_best_test_n": 2000,
+  "recomputed_bn_best_test_checks": {
+   "rmse": 0.1964870866159977,
+   "rmse_constant": 0.2769464358403096,
+   "mean_answer_correlation": 0.5776564094300596,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "recomputed_bn_best_full_test_rmse": 0.19797050783841855,
+  "recomputed_bn_best_full_test_n": 18797,
+  "recomputed_bn_best_full_test_checks": {
+   "rmse": 0.19797050783841855,
+   "rmse_constant": 0.27803871373755823,
+   "mean_answer_correlation": 0.5705328508605056,
+   "answers_never_changing": 0,
+   "share_identical": 5.319997872000851e-05,
+   "n": 18797
+  },
+  "recomputed_bn_final_val_rmse": 0.20005659619497204,
+  "recomputed_bn_final_val_checks": {
+   "rmse": 0.20005659619497204,
+   "rmse_constant": 0.27885940054781766,
+   "mean_answer_correlation": 0.5590825406136496,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "recomputed_bn_final_test_rmse": 0.19754200743778755,
+  "recomputed_bn_final_test_n": 2000,
+  "recomputed_bn_final_test_checks": {
+   "rmse": 0.19754200743778755,
+   "rmse_constant": 0.27677977428394557,
+   "mean_answer_correlation": 0.5772916473462228,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "recomputed_bn_final_full_test_rmse": 0.19929236319412091,
+  "recomputed_bn_final_full_test_n": 18797,
+  "recomputed_bn_final_full_test_checks": {
+   "rmse": 0.19929236319412091,
+   "rmse_constant": 0.2778656939790505,
+   "mean_answer_correlation": 0.5673762565107452,
+   "answers_never_changing": 0,
+   "share_identical": 5.319997872000851e-05,
+   "n": 18797
+  }
+ },
+ "checks": {},
+ "data": {
+  "dataset": "mwalmsley/gz2",
+  "revision": "7d1040db6ae5da099c710e3a6114349d846481d4"
+ },
+ "seeds": {
+  "validation_pool": 20180402,
+  "test_subset": 20180403
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "search_runs": 0,
+ "best_round": null,
+ "kind": "2018 DenseNet, retrained",
+ "framework": "Keras 3 on the PyTorch backend as recorded; the saved weights scored on JAX and on PyTorch",
+ "later_stages": {},
+ "later_run_folders": {},
+ "environment": "pre-pixi (cloud/requirements.txt)"
+}

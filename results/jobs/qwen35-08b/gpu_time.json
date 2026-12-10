@@ -1,0 +1,36 @@
+{
+ "vm_hours": {
+  "what": "hours the VMs created under this job's name were running, from each start to each stop, all stages of the job together (set-up, prompt optimisation, search runs, the two-hour run, scoring, waiting); VMs were handed from job to job, so this is not the time of this job alone",
+  "vms": [
+   {
+    "vm": "first",
+    "starts": 1,
+    "hours": 8.914
+   },
+   {
+    "vm": "w2",
+    "starts": 1,
+    "hours": 10.304
+   },
+   {
+    "vm": "w3",
+    "starts": 2,
+    "hours": 4.454
+   },
+   {
+    "vm": "w4",
+    "starts": 1,
+    "hours": 3.8
+   }
+  ],
+  "total_hours": 27.472,
+  "also_ran_on_vms_of": [],
+  "its_vms_also_ran": [
+   "cnn-search",
+   "enc-siglip2",
+   "lfm25-vl-16b",
+   "lfm25-vl-450m"
+  ]
+ },
+ "later_runs": {}
+}

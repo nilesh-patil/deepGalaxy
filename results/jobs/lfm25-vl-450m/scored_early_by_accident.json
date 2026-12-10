@@ -1,0 +1,56 @@
+{
+ "label": "scored early by accident: a driver restart ended the search before its last run and the best run so far was scored on the test subset; not a result of the experiment, never shown to the proposer, used in no decision",
+ "runs_in_search_at_that_point": 9,
+ "numbers": {
+  "f20_val_rmse": 0.18770875198696024,
+  "f20_route": "head",
+  "f20_round": 9,
+  "f_rounds_run": 9,
+  "f_rounds_text": 1,
+  "f_rounds_head": 8,
+  "f_generation_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "f_workers": [
+   "first"
+  ],
+  "f_final_vm": "first",
+  "b_beside": "w2",
+  "b_on": "the best text-route round of the search (round 1, val 0.2802)",
+  "b_text_round": 1,
+  "f20_test_rmse": 0.18659786352884272,
+  "f20_test_n": 2000,
+  "f20_test_unparsed": 0,
+  "f20_test_checks": {
+   "rmse": 0.1866,
+   "rmse_constant": 0.2764,
+   "mean_answer_correlation": 0.6067,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  }
+ },
+ "failed_stages": {
+  "f search": "stopped early after 9 runs, see f/log_generations.txt",
+  "collect lfm25-vl-450m-w3": "Command '['tar', 'xzf', '-', '-C', '~/projects/deepGalaxy/runs/lfm25-vl-450m/vm', '--strip-components=1']' returned non-zero exit status 2.",
+  "collect lfm25-vl-450m-w4": "Command '['tar', 'xzf', '-', '-C', '~/projects/deepGalaxy/runs/lfm25-vl-450m/vm', '--strip-components=1']' returned non-zero exit status 2."
+ },
+ "checks": {
+  "premature_f20_test": {
+   "rmse": 0.18659796401524825,
+   "rmse_constant": 0.27635715440825903,
+   "mean_answer_correlation": 0.6066710103029694,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  }
+ }
+}

@@ -1,0 +1,23 @@
+model: gemma-4-e2b
+route: head
+prompt: 'Galaxy Zoo 2 classification. Examine this galaxy image and assess: smooth
+  vs features/disk; edge-on disk; bar; spiral arms; bulge prominence; roundness of
+  smooth galaxy; anything odd; bulge shape of edge-on disk; spiral arm winding tightness;
+  number of spiral arms. Summarize the morphology.'
+answer_format: named
+image_size: 256
+processor_kwargs: {}
+lora_rank: 16
+lora_layers: all
+train_vision: false
+lr: 0.0002
+head_lr: 0.001
+head_width: 512
+batch_size: 4
+grad_accum: 2
+grad_checkpoint: false
+augment: flip_rot90
+warmup_steps: 20
+weight_decay: 0.0
+max_new_tokens: 256
+seed: 0

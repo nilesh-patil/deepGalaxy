@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: smooth-or-featured] Volunteers were asked: \"Is the galaxy simply smooth and rounded, with no sign of a disk?\" Options:\nA: smooth (no features, no disk)\nB: features or disk\nC: star, artifact or bad image\nX: no volunteer's earlier answers led to this question\nReply with the letters of four volunteers, picked at random, separated by spaces, then ' | ' and the percentage of all volunteers who chose each letter (A=N B=N C=N). If the question was not asked, reply X alone.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: disk-edge-on] Volunteers were asked: \"Could this be a disk viewed edge-on?\" Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letters of four volunteers, picked at random, separated by spaces, then ' | ' and the percentage of all volunteers who chose each letter (A=N B=N). If the question was not asked, reply X alone.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: has-spiral-arms] Volunteers were asked: \"Is there any sign of a spiral arm pattern?\" Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letters of four volunteers, picked at random, separated by spaces, then ' | ' and the percentage of all volunteers who chose each letter (A=N B=N). If the question was not asked, reply X alone.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bar] Volunteers were asked: \"Is there a sign of a bar feature through the centre of the galaxy?\" Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letters of four volunteers, picked at random, separated by spaces, then ' | ' and the percentage of all volunteers who chose each letter (A=N B=N). If the question was not asked, reply X alone.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-size] Volunteers were asked: \"How prominent is the central bulge, compared with the rest of the galaxy?\" Options:\nA: dominant bulge\nB: obvious bulge\nC: just noticeable bulge\nD: no\nX: no volunteer's earlier answers led to this question\nReply with the letters of four volunteers, picked at random, separated by spaces, then ' | ' and the percentage of all volunteers who chose each letter (A=N B=N C=N D=N). If the question was not asked, reply X alone.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: something-odd] Volunteers were asked: \"Is there anything odd about the galaxy (a ring, lens, disturbance, merger, dust lane)?\" Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letters of four volunteers, picked at random, separated by spaces, then ' | ' and the percentage of all volunteers who chose each letter (A=N B=N). If the question was not asked, reply X alone.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: how-rounded] Volunteers were asked: \"How rounded is the smooth galaxy?\" Options:\nA: completely round / rounded\nB: in between round and cigar\nC: cigar-shaped, very elongated\nX: no volunteer's earlier answers led to this question\nReply with the letters of four volunteers, picked at random, separated by spaces, then ' | ' and the percentage of all volunteers who chose each letter (A=N B=N C=N). If the question was not asked, reply X alone.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-shape] Volunteers were asked: \"Does the edge-on galaxy have a bulge at its centre? If so, what shape?\" Options:\nA: completely round / rounded\nB: boxy bulge\nC: no bulge\nX: no volunteer's earlier answers led to this question\nReply with the letters of four volunteers, picked at random, separated by spaces, then ' | ' and the percentage of all volunteers who chose each letter (A=N B=N C=N). If the question was not asked, reply X alone.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-winding] Volunteers were asked: \"How tightly wound do the spiral arms appear?\" Options:\nA: tightly wound\nB: medium winding\nC: loosely wound\nX: no volunteer's earlier answers led to this question\nReply with the letters of four volunteers, picked at random, separated by spaces, then ' | ' and the percentage of all volunteers who chose each letter (A=N B=N C=N). If the question was not asked, reply X alone.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-arm-count] Volunteers were asked: \"How many spiral arms are there?\" Options:\nA: 1\nB: 2\nC: 3\nD: 4\nE: more than four\nF: can't tell\nX: no volunteer's earlier answers led to this question\nReply with the letters of four volunteers, picked at random, separated by spaces, then ' | ' and the percentage of all volunteers who chose each letter (A=N B=N C=N D=N E=N F=N). If the question was not asked, reply X alone.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{"event": "created", "worker": "first", "zone": "asia-northeast3-a", "tries": 1, "seconds_to_ready": 45, "provisioning": "standard"}
+{"event": "prepared", "worker": "w3", "gpu": "NVIDIA L4, 1934 MiB, 23034 MiB", "push_seconds": 8.9, "setup_seconds": 65.1, "model_load_seconds": 51.0}
+{"event": "prepared", "worker": "w2", "gpu": "NVIDIA L4, 1934 MiB, 23034 MiB", "push_seconds": 8.9, "setup_seconds": 67.6, "model_load_seconds": 52.3}
+{"event": "prepared", "worker": "w4", "gpu": "NVIDIA L4, 1934 MiB, 23034 MiB", "push_seconds": 9.4, "setup_seconds": 67.4, "model_load_seconds": 51.5}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 1934 MiB, 23034 MiB", "push_seconds": 7.7, "setup_seconds": 68.5, "model_load_seconds": 61.0}
+{"event": "deleted after the search", "worker": "w2"}
+{"event": "deleted after the search", "worker": "w3"}
+{"event": "deleted after the search", "worker": "w4"}
+{"event": "snapshot deleted after the search", "snapshot": "first-disk", "by": "hand (the running driver predates that step)"}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 1934 MiB, 23034 MiB", "push_seconds": 8.4, "setup_seconds": 10.7, "model_load_seconds": 42.4}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 6808 MiB, 23034 MiB", "push_seconds": 11.3, "setup_seconds": 15.6, "endpoint_found_seconds": 16.0}
+{"event": "prepared", "worker": "w3", "gpu": "NVIDIA L4, 1934 MiB, 23034 MiB", "push_seconds": 16.9, "setup_seconds": 15.3, "model_load_seconds": 52.7}
+{"event": "deleted after its part of a split pass", "worker": "w2"}
+{"event": "deleted after its part of a split pass", "worker": "w3"}
+{"event": "deleted after its part of a split pass", "worker": "w4"}
+{"event": "created", "worker": "first", "zone": "us-central1-a", "tries": 1, "seconds_to_ready": 42, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 1934 MiB, 23034 MiB", "push_seconds": 5.9, "setup_seconds": 84.6, "model_load_seconds": 43.2}
+{"event": "prepared", "worker": "w3", "gpu": "NVIDIA L4, 1934 MiB, 23034 MiB", "push_seconds": 10.4, "setup_seconds": 65.1, "model_load_seconds": 59.2}
+{"event": "prepared", "worker": "w2", "gpu": "NVIDIA L4, 1934 MiB, 23034 MiB", "push_seconds": 9.6, "setup_seconds": 67.5, "model_load_seconds": 59.9}
+{"event": "deleted after its part of a split pass", "worker": "w2"}
+{"event": "deleted after its part of a split pass", "worker": "w3"}

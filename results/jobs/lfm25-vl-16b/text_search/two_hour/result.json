@@ -1,0 +1,94 @@
+{
+ "winner_round": 17,
+ "winner_candidate": "bf0af60ccf2f",
+ "seconds_per_galaxy": 1.9096666666666666,
+ "readings": 6,
+ "readings_by_rule": 6,
+ "train_seconds": 7200,
+ "recording": {
+  "galaxies": 74603,
+  "pairs": 2238090,
+  "seconds": 1800.0,
+  "stopped_at_time": true,
+  "limit_galaxies": "the whole training split",
+  "limit_seconds": 1800.0
+ },
+ "readings_scored": [
+  {
+   "reading": 1,
+   "state": "done",
+   "n": 300,
+   "ids_sha256": "a3e3e02d73664555",
+   "rmse": 0.24332040216916365,
+   "unparsed": 0,
+   "constant_rmse": 0.292301661498373,
+   "collapsed": false,
+   "seconds_score": 580.9
+  },
+  {
+   "reading": 2,
+   "state": "done",
+   "n": 300,
+   "ids_sha256": "a3e3e02d73664555",
+   "rmse": 0.22828354112753477,
+   "unparsed": 0,
+   "constant_rmse": 0.2901717801645705,
+   "collapsed": false,
+   "seconds_score": 577.8
+  },
+  {
+   "reading": 3,
+   "state": "done",
+   "n": 300,
+   "ids_sha256": "a3e3e02d73664555",
+   "rmse": 0.21721825538574374,
+   "unparsed": 0,
+   "constant_rmse": 0.2860665929188829,
+   "collapsed": false,
+   "seconds_score": 601.7
+  },
+  {
+   "reading": 4,
+   "state": "done",
+   "n": 300,
+   "ids_sha256": "a3e3e02d73664555",
+   "rmse": 0.2138233107066822,
+   "unparsed": 0,
+   "constant_rmse": 0.28525747375773003,
+   "collapsed": false,
+   "seconds_score": 576.8
+  },
+  {
+   "reading": 5,
+   "state": "done",
+   "n": 300,
+   "ids_sha256": "a3e3e02d73664555",
+   "rmse": 0.20805163932853504,
+   "unparsed": 0,
+   "constant_rmse": 0.2841922539066049,
+   "collapsed": false,
+   "seconds_score": 588.4
+  },
+  {
+   "reading": 6,
+   "state": "done",
+   "n": 300,
+   "ids_sha256": "a3e3e02d73664555",
+   "rmse": 0.20766611032277163,
+   "unparsed": 0,
+   "constant_rmse": 0.28434637135771906,
+   "collapsed": false,
+   "seconds_score": 598.3
+  }
+ ],
+ "kept_reading": 6,
+ "kept_rmse_second_300": 0.20766611032277163,
+ "kept_adapter_sha256": {
+  "adapter/README.md": "6d68ffc8656894f2aee5f757451731a319d3a54790a9b016dd684ac66c52a151",
+  "adapter/adapter_config.json": "4bb9b89b0dcf2f6d2ca31a7ab2c49c2116ae6d35d9c7eabfc30abda5c8405b43",
+  "adapter/adapter_model.safetensors": "a82cfc8ba7692d0b1dcdd55f55193f5c6e73cadb300a0d4ff5e97511f182705f"
+ },
+ "kept_adapter_on_vm": "runs/first/text_search/two_hour/train/reading_06",
+ "worker": "first",
+ "state_rel": null
+}

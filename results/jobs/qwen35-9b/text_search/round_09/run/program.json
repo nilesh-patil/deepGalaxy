@@ -1,0 +1,579 @@
+{
+  "ask['smooth-or-featured/smooth']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: smooth-or-featured/smooth.\nGalaxy Zoo volunteers were asked 'smooth or featured' with the answers smooth, featured-or-disk, artifact. What share of them chose 'smooth'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured/featured-or-disk']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: smooth-or-featured/featured-or-disk.\nGalaxy Zoo volunteers were asked 'smooth or featured' with the answers smooth, featured-or-disk, artifact. What share of them chose 'featured-or-disk'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured/artifact']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: smooth-or-featured/artifact.\nGalaxy Zoo volunteers were asked 'smooth or featured' with the answers smooth, featured-or-disk, artifact. What share of them chose 'artifact'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on/yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: disk-edge-on/yes.\nGalaxy Zoo volunteers were asked 'disk edge on' with the answers yes, no. What share of them chose 'yes'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: disk-edge-on/no.\nGalaxy Zoo volunteers were asked 'disk edge on' with the answers yes, no. What share of them chose 'no'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms/yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: has-spiral-arms/yes.\nGalaxy Zoo volunteers were asked 'has spiral arms' with the answers yes, no. What share of them chose 'yes'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: has-spiral-arms/no.\nGalaxy Zoo volunteers were asked 'has spiral arms' with the answers yes, no. What share of them chose 'no'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar/yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: bar/yes.\nGalaxy Zoo volunteers were asked 'bar' with the answers yes, no. What share of them chose 'yes'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: bar/no.\nGalaxy Zoo volunteers were asked 'bar' with the answers yes, no. What share of them chose 'no'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size/dominant']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: bulge-size/dominant.\nGalaxy Zoo volunteers were asked 'bulge size' with the answers dominant, obvious, just-noticeable, no. What share of them chose 'dominant'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size/obvious']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: bulge-size/obvious.\nGalaxy Zoo volunteers were asked 'bulge size' with the answers dominant, obvious, just-noticeable, no. What share of them chose 'obvious'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size/just-noticeable']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: bulge-size/just-noticeable.\nGalaxy Zoo volunteers were asked 'bulge size' with the answers dominant, obvious, just-noticeable, no. What share of them chose 'just-noticeable'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: bulge-size/no.\nGalaxy Zoo volunteers were asked 'bulge size' with the answers dominant, obvious, just-noticeable, no. What share of them chose 'no'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd/yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: something-odd/yes.\nGalaxy Zoo volunteers were asked 'something odd' with the answers yes, no. What share of them chose 'yes'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: something-odd/no.\nGalaxy Zoo volunteers were asked 'something odd' with the answers yes, no. What share of them chose 'no'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded/round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: how-rounded/round.\nGalaxy Zoo volunteers were asked 'how rounded' with the answers round, in-between, cigar. What share of them chose 'round'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded/in-between']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: how-rounded/in-between.\nGalaxy Zoo volunteers were asked 'how rounded' with the answers round, in-between, cigar. What share of them chose 'in-between'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded/cigar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: how-rounded/cigar.\nGalaxy Zoo volunteers were asked 'how rounded' with the answers round, in-between, cigar. What share of them chose 'cigar'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape/round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: bulge-shape/round.\nGalaxy Zoo volunteers were asked 'bulge shape' with the answers round, boxy, no-bulge. What share of them chose 'round'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape/boxy']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: bulge-shape/boxy.\nGalaxy Zoo volunteers were asked 'bulge shape' with the answers round, boxy, no-bulge. What share of them chose 'boxy'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape/no-bulge']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: bulge-shape/no-bulge.\nGalaxy Zoo volunteers were asked 'bulge shape' with the answers round, boxy, no-bulge. What share of them chose 'no-bulge'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding/tight']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: spiral-winding/tight.\nGalaxy Zoo volunteers were asked 'spiral winding' with the answers tight, medium, loose. What share of them chose 'tight'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding/medium']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: spiral-winding/medium.\nGalaxy Zoo volunteers were asked 'spiral winding' with the answers tight, medium, loose. What share of them chose 'medium'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding/loose']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: spiral-winding/loose.\nGalaxy Zoo volunteers were asked 'spiral winding' with the answers tight, medium, loose. What share of them chose 'loose'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/1']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: spiral-arm-count/1.\nGalaxy Zoo volunteers were asked 'spiral arm count' with the answers 1, 2, 3, 4, more-than-4, cant-tell. What share of them chose '1'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/2']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: spiral-arm-count/2.\nGalaxy Zoo volunteers were asked 'spiral arm count' with the answers 1, 2, 3, 4, more-than-4, cant-tell. What share of them chose '2'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/3']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: spiral-arm-count/3.\nGalaxy Zoo volunteers were asked 'spiral arm count' with the answers 1, 2, 3, 4, more-than-4, cant-tell. What share of them chose '3'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: spiral-arm-count/4.\nGalaxy Zoo volunteers were asked 'spiral arm count' with the answers 1, 2, 3, 4, more-than-4, cant-tell. What share of them chose '4'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/more-than-4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: spiral-arm-count/more-than-4.\nGalaxy Zoo volunteers were asked 'spiral arm count' with the answers 1, 2, 3, 4, more-than-4, cant-tell. What share of them chose 'more-than-4'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/cant-tell']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Answer id: spiral-arm-count/cant-tell.\nGalaxy Zoo volunteers were asked 'spiral arm count' with the answers 1, 2, 3, 4, more-than-4, cant-tell. What share of them chose 'cant-tell'? Reply with one letter only, the share in tenths (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "call": 12,
+ "key": "ee7de3ab6abc1a2bfa71",
+ "state": "cnn-search generation 1",
+ "instructions_sha256": "31d24969a4bffbd0",
+ "reply_chars": 8815,
+ "value": 0.9358465605692255,
+ "r": 0.176812258191455,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 175040,
+ "gpu_seconds": 356.9,
+ "reached_training": true,
+ "file": "calls/call_012.py",
+ "file_sha256": "5ba4b516675b90c1",
+ "declared": {
+  "idea": "ImageNet-pretrained ConvNeXtTiny at 160 px replaces the 2018 convnet (same masked MSE), fast PIL loader, 8-way flip/rot TTA",
+  "category": "architecture",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: keras.applications ConvNeXtTiny weights='imagenet'",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (30 sigmoid outputs), unasked cells masked"
+ },
+ "vm_slot": "trial VM 1",
+ "train_seconds": 285.1,
+ "params": 27844734,
+ "val_pool_rmse_2000": 0.17703740412657454,
+ "n_scored": 1700,
+ "feedback": "value 0.9358; r = 0.1768 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 175040 images in its 300 s"
+}

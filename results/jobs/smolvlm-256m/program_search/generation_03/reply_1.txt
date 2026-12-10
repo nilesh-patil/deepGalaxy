@@ -1,0 +1,317 @@
+### Candidate 1: One ten-line call with an explicit format, plus one fully labelled pool galaxy as the example. The example is picked by a long LabeledFewShot(k=1) search scored on a pool slice. Complete examples teach the format, which should cut the unread lines. A well-chosen example may also pull the small model's numbers toward realistic vote shares.
+Based on: 733fdebcd707
+```python
+"""One call per galaxy in the ten-line format, with an explicit instruction that lists every line to fill in.
+The predictor holds one example: a pool galaxy whose ten questions were all asked, with its vote fractions
+written out as whole percentages in the full ten-line format. dspy.LabeledFewShot(k=1) proposes a different pool
+galaxy each round from a fresh shuffle. Each proposal is scored with api.metric on a held-out pool slice and kept
+if it beats the best so far and the projected scoring time stays safe. The best program is handed over after
+every improvement. Replies are read with the standard parser, then each question is divided by its sum and the
+values are clipped."""
+
+import math
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Explicit ten-line single call plus one fully labelled pool galaxy as example, chosen by a long "
+        "LabeledFewShot(k=1) search scored on a pool slice; per-question normalised.")
+
+OUT = list(api.GalaxyVotes.output_fields.keys())[0]
+FORMAT = "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+INSTRUCTIONS = ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered "
+                "ten questions about its shape. For each question, estimate what percentage of volunteers chose "
+                "each answer. Reply with exactly the ten lines below and nothing else, in this order, replacing "
+                "every N with a whole number from 0 to 100; the numbers on each line add up to 100.\n" + FORMAT)
+MAX_PROJECTED_S = 1000.0
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(INSTRUCTIONS))
+
+    def forward(self, image):
+        try:
+            vals = api.parse(api.ask(self.predict, image))
+        except Exception:
+            vals = [api.NO_VALUE] * api.N_VALUES
+        return api.result(api.clip(api.normalise(vals)))
+
+
+def complete(ex):
+    return bool(ex.get("answer")) and all(v is not None for v in list(ex.fractions))
+
+
+def score(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16, display_progress=False)
+    result = evaluator(program)
+    return float(getattr(result, "score", result))
+
+
+def optimise(program):
+    pool = api.pool()
+    random.Random(0).shuffle(pool)
+    n_dev = min(20, max(4, len(pool) // 3))
+    devset = [ex.with_inputs("image") for ex in pool[:n_dev]]
+    rest = pool[n_dev:]
+    chosen = [ex for ex in rest if complete(ex)] or [ex for ex in rest if ex.get("answer")]
+    demos = [ex.copy(**{OUT: ex.answer}).with_inputs("image") for ex in chosen]
+    waves_dev = max(math.ceil(len(devset) / 16), 1)
+    waves_full = math.ceil(300 / 16)
+
+    best = program
+    t0 = time.time()
+    try:
+        best_score = score(program, devset)
+    except Exception:
+        best_score = float("-inf")
+    round_time = max(time.time() - t0, 1.0)
+    api.handover(best)
+
+    r = 0
+    while demos and api.time_left() > 1.5 * round_time + 20:
+        r += 1
+        sample = list(demos)
+        random.Random(r).shuffle(sample)
+        t1 = time.time()
+        try:
+            cand = dspy.LabeledFewShot(k=1).compile(program.deepcopy(), trainset=sample[:1])
+            s = score(cand, devset)
+        except Exception:
+            continue
+        took = max(time.time() - t1, 1.0)
+        round_time = max(round_time, took)
+        projected = took * waves_full / waves_dev
+        if s > best_score and projected < MAX_PROJECTED_S:
+            best, best_score = cand, s
+            api.handover(best)
+    api.handover(best)
+    return best
+```
+
+### Candidate 2: The stored single-call prompt, with three sampled replies per galaxy averaged place by place. The mean pulls noisy extreme values toward the model's centre. It also fills lines that one reply left unread. This measures sampling alone against the 0.3393 baseline.
+Based on: e69a20235c52
+```python
+"""The stored single-call prompt of the earlier stage, but each galaxy gets three sampled replies (temperature
+0.7, seeds set by the harness) instead of one greedy reply. Each reply is read with the standard parser. The
+values are the plain mean, place by place, over the replies that gave one. A line any reply could read is
+therefore filled, and single extreme guesses are softened. Then each question is divided by its sum and clipped.
+No optimisation step."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Stored single-call prompt, three sampled replies per galaxy averaged place by place (fills unread lines, "
+        "softens extremes); per-question normalised; no optimisation step.")
+
+N_SAMPLES = 3
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        try:
+            replies = api.ask_samples(self.predict, image, n=N_SAMPLES, temperature=0.7)
+        except Exception:
+            replies = []
+        parsed = [api.parse(t) for t in replies if isinstance(t, str)]
+        vals = api.mean(parsed) if parsed else [api.NO_VALUE] * api.N_VALUES
+        return api.result(api.clip(api.normalise(vals)))
+```
+
+### Candidate 3: A different optimiser. MIPROv2 runs in zero-shot mode: the proposer drafts instruction candidates, and a Bayesian search picks among them on pool minibatches. It starts from an explicit ten-line instruction, and the result is kept only if it beats the base program on a held-out pool slice.
+Based on: ef72ead65cc2
+```python
+"""One call per galaxy in the ten-line format, starting from an explicit instruction that lists every line. In
+its optimisation step, dspy.MIPROv2 in zero-shot mode (no examples) has the proposer model write instruction
+candidates, then searches among them on pool minibatches with api.metric. The number of trials is sized from the
+measured speed so the run fits the clock. The base program is handed over first. MIPROv2's program is handed
+over only if it beats the base on a separate held-out pool slice. Replies are read with the standard parser,
+then normalised per question and clipped."""
+
+import math
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("MIPROv2 zero-shot instruction search (proposer-written instructions, Bayesian selection on pool "
+        "minibatches) from an explicit ten-line instruction; kept only if better on a held-out pool slice.")
+
+FORMAT = "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+INSTRUCTIONS = ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered "
+                "ten questions about its shape. For each question, estimate what percentage of volunteers chose "
+                "each answer. Reply with exactly the ten lines below and nothing else, in this order, replacing "
+                "every N with a whole number from 0 to 100; the numbers on each line add up to 100.\n" + FORMAT)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(INSTRUCTIONS))
+
+    def forward(self, image):
+        try:
+            vals = api.parse(api.ask(self.predict, image))
+        except Exception:
+            vals = [api.NO_VALUE] * api.N_VALUES
+        return api.result(api.clip(api.normalise(vals)))
+
+
+def score(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16, display_progress=False)
+    result = evaluator(program)
+    return float(getattr(result, "score", result))
+
+
+def run_mipro(program, trainset, valset, num_trials, n_cand, minibatch_size):
+    full = dict(trainset=trainset, valset=valset, num_trials=num_trials, max_bootstrapped_demos=0,
+                max_labeled_demos=0, minibatch=True, minibatch_size=minibatch_size,
+                minibatch_full_eval_steps=5, program_aware_proposer=True, data_aware_proposer=False,
+                tip_aware_proposer=True, fewshot_aware_proposer=False)
+    attempts = [dict(full, requires_permission_to_run=False), full,
+                dict(trainset=trainset, valset=valset, num_trials=num_trials, max_bootstrapped_demos=0,
+                     max_labeled_demos=0, minibatch_size=minibatch_size, data_aware_proposer=False,
+                     fewshot_aware_proposer=False)]
+    last = None
+    for kwargs in attempts:
+        mipro = dspy.MIPROv2(metric=api.metric, prompt_model=api.proposer_lm(), task_model=api.lm(), auto=None,
+                             num_candidates=n_cand, num_threads=16, seed=0)
+        try:
+            return mipro.compile(program.deepcopy(), **kwargs)
+        except TypeError as err:
+            last = err
+            continue
+    raise last if last else RuntimeError("MIPROv2 did not run")
+
+
+def optimise(program):
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(3).shuffle(pool)
+    n_hold = min(30, max(4, len(pool) // 4))
+    hold, rest = pool[:n_hold], pool[n_hold:]
+    n_val = min(40, max(4, len(rest) // 2))
+    valset = rest[:n_val]
+    trainset = rest[n_val:n_val + 200] or list(valset)
+
+    best = program
+    t0 = time.time()
+    try:
+        best_score = score(program, hold)
+    except Exception:
+        best_score = float("-inf")
+    wave = max((time.time() - t0) / max(math.ceil(len(hold) / 16), 1), 1.0)
+    api.handover(best)
+
+    budget = api.time_left() - 2.0 * wave * math.ceil(len(hold) / 16) - 150
+    if budget <= 0:
+        return best
+    minibatch_size = min(12, len(valset))
+    full_waves = math.ceil(len(valset) / 16)
+    trial_waves = math.ceil(minibatch_size / 16)
+    num_trials = int((budget / wave - full_waves) / (trial_waves + full_waves / 5.0))
+    num_trials = max(3, min(30, num_trials))
+    n_cand = max(3, min(10, num_trials // 2))
+
+    try:
+        cand = run_mipro(program, trainset, valset, num_trials, n_cand, minibatch_size)
+    except Exception:
+        api.handover(best)
+        return best
+    if api.time_left() > wave * math.ceil(len(hold) / 16) + 10:
+        try:
+            s = score(cand, hold)
+        except Exception:
+            s = float("-inf")
+        if s > best_score:
+            best, best_score = cand, s
+    api.handover(best)
+    return best
+```
+
+### Candidate 4: Read the expected value over digit tokens instead of written numbers or one-word answers. Each call asks the model for one answer's vote share as a single digit (0 = none, 1 = about 10 %, … 9 = 90 % or more), and the value is the probability-weighted percentage. That should give soft values instead of the peaked ones of f75. Nine calls cover the four upper questions; the rest are left empty, which keeps scoring time safe.
+Based on: f75e1c9fa93d
+```python
+"""One short greedy call per answer for the four upper questions of the tree (smooth-or-featured, disk-edge-on,
+has-spiral-arms, bar): nine calls per galaxy. Each call asks what share of volunteers gave one answer, as a
+single digit where the digit d stands for 10*d percent. The program reads the model's probabilities for the
+first token over the ten digits. The value is the expected percentage over those probabilities, turned into a
+fraction. Each question's values are then divided by their sum and clipped. An expected value over a spread of
+digits is soft by nature, unlike the first-token probability of an answer word, which a small model puts almost
+entirely on one word. Questions not asked stay without a value. No optimisation step."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Per-answer share asked as one digit (d = 10*d percent); value = expected percentage over the digit-token "
+        "probabilities; nine calls for the four upper questions, normalised per question; no optimisation step.")
+
+DIGITS = [str(d) for d in range(10)]
+
+QUESTION_TEXT = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, does it show features or a disk, or is it a star or image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+}
+
+ANSWER_TEXT = {
+    ("smooth-or-featured", "smooth"): "smooth and rounded, with no features",
+    ("smooth-or-featured", "featured-or-disk"): "showing features or a disk",
+    ("smooth-or-featured", "artifact"): "a star or image artifact, not a galaxy",
+    ("disk-edge-on", "yes"): "yes, a disk seen edge-on",
+    ("disk-edge-on", "no"): "no, not seen edge-on",
+    ("has-spiral-arms", "yes"): "yes, spiral arms are visible",
+    ("has-spiral-arms", "no"): "no spiral arms",
+    ("bar", "yes"): "yes, there is a bar",
+    ("bar", "no"): "no bar",
+}
+
+ASKED = [(q, a) for q in QUESTION_TEXT for a in api.QUESTIONS[q]]
+
+
+def instructions(question, answer):
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: "
+            f"{QUESTION_TEXT[question]} What share of the volunteers answered: {ANSWER_TEXT[(question, answer)]}? "
+            "Answer with a single digit from 0 to 9: 0 means none of them, 1 means about 10 percent, 2 about 20 "
+            "percent, and so on up to 9 for 90 percent or more.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.asks = [dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q, a))) for q, a in ASKED]
+
+    def share(self, predictor, image):
+        try:
+            probs = api.ask_probabilities(predictor, image, DIGITS, max_tokens=2) or {}
+        except Exception:
+            return api.NO_VALUE
+        num, den = 0.0, 0.0
+        for d in DIGITS:
+            p = probs.get(d)
+            if isinstance(p, (int, float)) and p > 0:
+                num += p * 10 * int(d)
+                den += p
+        if den <= 0:
+            return api.NO_VALUE
+        return (num / den) / 100.0
+
+    def forward(self, image):
+        found = {q: [] for q in QUESTION_TEXT}
+        for (q, a), predictor in zip(ASKED, self.asks):
+            found[q].append(self.share(predictor, image))
+        return api.result(api.clip(api.normalise(api.values(found))))
+```

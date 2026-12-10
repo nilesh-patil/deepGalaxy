@@ -1,0 +1,30 @@
+{
+ "call": 17,
+ "key": "86a59c10050a1adeed5e",
+ "state": "cnn-search generation 9",
+ "instructions_sha256": "31d24969a4bffbd0",
+ "reply_chars": 9281,
+ "value": 0.6728257378432678,
+ "r": 0.2047416376609932,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 63936,
+ "gpu_seconds": 297.1,
+ "reached_training": true,
+ "file": "calls/call_017.py",
+ "file_sha256": "1c1da5b505ccaf23",
+ "declared": {
+  "idea": "ImageNet-pretrained EfficientNetV2S instead of ConvNeXtTiny on the best 160 px tight-crop rung (same masked MSE, weight average incl. batch-norm statistics, dihedral TTA): the EfficientNetV2 baseline done properly",
+  "category": "architecture",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: EfficientNetV2S (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 2",
+ "train_seconds": 225.6,
+ "params": 20372350,
+ "val_pool_rmse_2000": 0.20430311857768052,
+ "n_scored": 1700,
+ "feedback": "value 0.6728; r = 0.2047 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 63936 images in its 300 s"
+}

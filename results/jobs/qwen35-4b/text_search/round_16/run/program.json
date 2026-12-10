@@ -1,0 +1,28 @@
+{
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it; a follow-up was asked only of volunteers whose earlier answer led to it. For each question write one capital letter coding the split of the votes over its answers: A puts all votes on the first answer, later letters move votes to later answers.\nQuestions, in this order:\n1 smooth-or-featured: smooth / featured-or-disk / artifact\n2 disk-edge-on: yes / no\n3 has-spiral-arms: yes / no\n4 bar: yes / no\n5 bulge-size: dominant / obvious / just-noticeable / no\n6 something-odd: yes / no\n7 how-rounded: round / in-between / cigar\n8 bulge-shape: round / boxy / no-bulge\n9 spiral-winding: tight / medium / loose\n10 spiral-arm-count: 1 / 2 / 3 / 4 / more-than-4 / cant-tell\nReply with exactly ten capital letters separated by single spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

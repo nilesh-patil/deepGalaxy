@@ -1,0 +1,100 @@
+{
+ "job": "qwen35-08b",
+ "steps": [
+  {
+   "step": "recording (2-hour run)",
+   "seconds": 1763.6,
+   "gpu_hours": 0.49
+  },
+  {
+   "step": "training (2-hour run)",
+   "seconds": 7200.8,
+   "gpu_hours": 2.0
+  },
+  {
+   "step": "reading 1 (second 300)",
+   "seconds": 202.1,
+   "gpu_hours": 0.056
+  },
+  {
+   "step": "reading 2 (second 300)",
+   "seconds": 201.9,
+   "gpu_hours": 0.056
+  },
+  {
+   "step": "reading 3 (second 300)",
+   "seconds": 205.5,
+   "gpu_hours": 0.057
+  },
+  {
+   "step": "reading 4 (second 300)",
+   "seconds": 201.1,
+   "gpu_hours": 0.056
+  },
+  {
+   "step": "reading 5 (second 300)",
+   "seconds": 201.2,
+   "gpu_hours": 0.056
+  },
+  {
+   "step": "reading 6 (second 300)",
+   "seconds": 198.7,
+   "gpu_hours": 0.055
+  },
+  {
+   "step": "reading 7 (second 300)",
+   "seconds": 199.0,
+   "gpu_hours": 0.055
+  },
+  {
+   "step": "reading 8 (second 300)",
+   "seconds": 206.9,
+   "gpu_hours": 0.057
+  },
+  {
+   "step": "GEPA (optimise and score after)",
+   "seconds": 3017.0,
+   "gpu_hours": 0.838,
+   "metric_calls_limit": 600,
+   "model_calls": {
+    "trial": 0,
+    "optimise": 12000,
+    "score": 6000
+   },
+   "reflection_calls": 25,
+   "reflection_calls_refused": 0
+  },
+  {
+   "step": "final scoring final_val",
+   "seconds": 2302.1,
+   "gpu_hours": 0.639,
+   "n": 2000,
+   "parts": 1
+  },
+  {
+   "step": "final scoring final_test_subset",
+   "seconds": 3640.6,
+   "gpu_hours": 1.011,
+   "n": 2000,
+   "parts": 1
+  },
+  {
+   "step": "final scoring final_test",
+   "seconds": 27608.2,
+   "gpu_hours": 7.669,
+   "n": 18797,
+   "parts": 2
+  },
+  {
+   "step": "final scoring other_val",
+   "seconds": 2728.3,
+   "gpu_hours": 0.758,
+   "n": 2000,
+   "parts": 1
+  }
+ ],
+ "gpu_hours_of_steps": 13.853,
+ "vm_uptime_gpu_hours": 22.694,
+ "vms": 2,
+ "basis": "steps: their own measured seconds (one L4 each); VM uptime: every VM of the job's final steps from the cloud's operation history after the 2-hour run's start mark (set-up, model loads, copies and idle time included)"
+}

@@ -1,0 +1,16 @@
+{
+ "split": "test",
+ "galaxies": 18797,
+ "from": "final_test_subset",
+ "seconds_per_galaxy_measured": 4.2959,
+ "seconds_per_galaxy_planned": 2.1237,
+ "load_seconds": 300,
+ "expected_full_test_gpu_hours_measured": 22.514,
+ "guard_gpu_hours": 25.0,
+ "within_guard": true,
+ "accepted_over_the_guard": false,
+ "accepted_up_to_gpu_hours": 40.0,
+ "held_by_file": false,
+ "stopped": false,
+ "reasons": []
+}

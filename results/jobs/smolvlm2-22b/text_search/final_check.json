@@ -1,0 +1,29 @@
+{
+ "job": "smolvlm2-22b",
+ "variant": "B",
+ "candidate": "95cc983f0d01",
+ "round": 15,
+ "file_sha256": "95cc983f0d01051a4173994e30795ca1575caf3a0e240326d481f51f42d5ca03",
+ "passed": true,
+ "final_program": "after GEPA (its instructions are those of the program before: GEPA kept no new instruction)",
+ "read_against": "results/protocol_dspy_autoresearch.md, 'Variant B' (what is searched, the 2-hour run, one more prompt optimisation and the final) and the rules of variant A it refers to",
+ "what_it_does": "Config: text route, longest image edge 384 px, LoRA rank 32 on all layers, vision tower not trained, lr 5e-4, 60 warm-up steps, batch 16, flip and 90-degree rotations. Program: thirty short calls per galaxy, one per answer, walked along the question tree; each call asks how many of the volunteers chose that answer on a scale of one digit, 0 to 9, or '-' if nobody was asked; the reading is the expected digit over the probabilities of the first answer token (one new token), divided by 9; follow-up questions are asked where a question gave any value; values are clipped, divided per question by their sum, clipped. Target reply for training: the digit round(9 x share) of the named answer, '-' where nobody was asked the question.",
+ "rules": {
+  "output_path": "token probabilities of the ten digits only; no regression head, no other output path",
+  "numeric_parameters": "none fitted or carried: the numbers in the file are the config and the scale of nine",
+  "fallback": "a call that fails or gives no digit probability gives no value (not a number); if the first answer of a question has no value the whole question has none",
+  "arithmetic": "expected digit divided by nine, clipping, division of a question's values by their sum, clipping",
+  "target_reply": "a fixed function of the request text (the marker naming question and answer) and the galaxy's vote fractions, nothing else; says what it writes for a question nobody was asked",
+  "data": "training on the training split with the validation pool excluded; the recording of target replies stopped at its time limit of 1,800 s with 85,166 galaxies recorded (outside the training clock), so the 2-hour run trained on those; GEPA on the program pool; ids_read of the scoring: the second 300 (300 distinct ids, all in the validation pool), 0 of the test split or test subset",
+  "two_hour_run": "7,200 s; 7 readings by the rule (1.502 s per galaxy on the 300); second 300: reading 1 failed to score, reading 2 0.3409 with 5,308 unparsed values, readings 3 to 7 0.3003, 0.2888, 0.2850, 0.2805, 0.2794; kept reading 7, the lowest",
+  "gepa": "ran in full (12 proposer calls); no proposed instruction was kept; before and after on the second 300 are the same galaxies and the same program, 0.2794098976313871 and 0.2793401194649324 (two scoring passes of one program); by the rule the final is the program after GEPA"
+ },
+ "collapsed": "THE KEPT READING IS COLLAPSED TO A CONSTANT: readings 3 to 7 each score within 0.002 of the RMSE of the constant equal to the per-answer mean of their own predictions (kept reading 0.2794 against 0.2804). By the hashed rule (lowest RMSE on the second 300) it is the kept reading and stays the final; it is marked collapsed in the tables, with the only non-collapsed reading (reading 2, 0.3409 on the second 300) beside it as information, not as a replacement.",
+ "notes": [
+  "The same file scored 0.23148608364368004 on the first 300 as a 20-minute candidate (round 15, the search's winner); after two hours of training at the same settings its readings from the third on answer nearly the same for every galaxy. Neither figure is a result; the validation pool, the test subset and the full test are.",
+  "The record of the GEPA step lists 2,000 program-pool images opened: the harness hands the whole pool to the step; none are validation or test galaxies.",
+  "Because GEPA changed nothing, 'the kept adapter with the other of the two programs' is the same program; its validation-pool row repeats the final's and is marked so.",
+  "Expected scoring at 1.50 s per galaxy: about 10.7 GPU-hours in all, full test about 7.8 (under the 25-hour guard)."
+ ],
+ "read_by": "read by hand before any scoring beyond the second 300"
+}

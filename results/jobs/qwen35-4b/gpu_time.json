@@ -1,0 +1,37 @@
+{
+ "vm_hours": {
+  "what": "hours the VMs created under this job's name were running, from each start to each stop, all stages of the job together (set-up, prompt optimisation, search runs, the two-hour run, scoring, waiting); VMs were handed from job to job, so this is not the time of this job alone",
+  "vms": [
+   {
+    "vm": "first",
+    "starts": 2,
+    "hours": 20.185
+   },
+   {
+    "vm": "w2",
+    "starts": 1,
+    "hours": 6.819
+   },
+   {
+    "vm": "w3",
+    "starts": 1,
+    "hours": 4.004
+   },
+   {
+    "vm": "w4",
+    "starts": 1,
+    "hours": 6.227
+   }
+  ],
+  "total_hours": 37.235,
+  "also_ran_on_vms_of": [],
+  "its_vms_also_ran": [
+   "cnn-search",
+   "enc-dinov3",
+   "gemma4-e2b",
+   "qwen35-2b",
+   "smolvlm2-22b"
+  ]
+ },
+ "later_runs": {}
+}

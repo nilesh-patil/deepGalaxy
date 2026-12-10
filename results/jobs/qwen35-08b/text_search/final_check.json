@@ -1,0 +1,27 @@
+{
+ "job": "qwen35-08b",
+ "variant": "B",
+ "passed": true,
+ "read_against": "results/protocol_dspy_autoresearch.md, 'Variant B' (what is searched, the 2-hour run, one more prompt optimisation and the final) and the rules of variant A it refers to",
+ "read_by": "read by hand before any scoring beyond the second 300",
+ "candidate": "5ea7aee6f300",
+ "round": 18,
+ "file_sha256": "5ea7aee6f300708203abecdc049e533dd8b7cc018e1d123124fa5856e469938a",
+ "final_program": "before GEPA (GEPA kept no new instruction: the two programs have the same instructions; the second scoring came out 0.00001 higher, the run-to-run difference of the served model)",
+ "what_it_does": "Config: text route, language-model LoRA only (rank 16, lr 2e-4, batch 16), 256 px, flips and 90-degree rotations. Program: one instruction for every request, the question and its lettered answers handed in as input fields; walks the question tree, each question asked twice (answers lettered in order and reversed); the reading is the probability of each answer letter as first token; each call divided by its sum, the two averaged; follow-ups where a parent answer has a value above zero; division by the sum and clipping. Target reply: the letter one imagined volunteer chose (drawn from the galaxy's shares by a fixed hash), then a line with the percentage of every letter; equal shares where nobody was asked.",
+ "rules": {
+  "output_path": "token probabilities of the answer letters only; the percentages line of the target is training signal and is not read at scoring; no regression head",
+  "numeric_parameters": "none fitted or carried; the hash constants are those of a standard hash",
+  "fallback": "an unread place stays without a value",
+  "arithmetic": "division by the sum, the plain mean of the two letter orders, clipping",
+  "target_reply": "a fixed function of the request text and the galaxy's vote fractions",
+  "data": "recording of the whole training split without the validation pool (170,377 galaxies, 1,763.6 s); scoring ids are the second 300 (hash checked by hand), none of the test split or subset; GEPA on the program pool",
+  "two_hour_run": "7,200 s; 8 readings by the rule (0.663 s per galaxy); second 300: 0.2338, 0.2231, 0.2188, 0.2152, 0.2123, 0.2098, 0.2080, 0.2065; kept reading 8, the lowest and the last",
+  "gepa": "600 metric calls, 25 proposer calls, no instruction kept; before 0.20651749345556192, after 0.2065308049140964 on the same galaxies; after is higher, so by the rule the final is the program before GEPA (the same program)"
+ },
+ "notes": [
+  "The kept reading is the last one and the curve was still falling.",
+  "0.2163 on the first 300 is the best of 20 candidates, 0.2065 on the second 300 the best of 8 readings; neither is a result.",
+  "Expected scoring at 0.663 s per galaxy: about 4.9 GPU-hours in all, full test 3.5; the other program is the same program."
+ ]
+}

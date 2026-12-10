@@ -1,0 +1,31 @@
+{
+ "call": 76,
+ "key": "828f8d91c434c54ca719",
+ "state": "tf-search generation 6",
+ "instructions_sha256": "fc93afa392d7d0e6",
+ "reply_chars": 11596,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "not run: budget (60 runs reached training)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_076.py",
+ "file_sha256": "7568d515145716b3",
+ "declared": {
+  "idea": "the best file with a tighter, sharper view: the central 192 px resampled to 128 px (scale 1/1.5) instead of the central 256 px at half resolution, so the same 64 shifted-patch tokens show the galaxy at 1.33x the detail and less sky",
+  "category": "tokenisation",
+  "family": "transformer",
+  "pretrained": "none",
+  "input_px": "128",
+  "loss": "mean squared error on the vote fractions of asked questions",
+  "formulation_input": "central 192 px of the image resampled to 128 px (antialiased bilinear, RGB, pixel/255), random dihedral transform in training, concatenated with 4 copies shifted 8 px along the diagonals (15 channels), cut into an 8x8 grid of 16 px patches; each flattened 3840-number patch is layer-normalised and li",
+  "formulation_output": "30 independent sigmoid outputs (one per answer) read from the mean of the 64 output tokens; masked MSE against the vote fractions",
+  "output_rule": "the 30 sigmoid values averaged over the 8 dihedral views (4 rotations x flip) of the image are the 30 vote fractions; nothing is renormalised within a question",
+  "tokens_per_image": "64",
+  "sequence_length": "64"
+ },
+ "not_run_budget": true,
+ "feedback": "value 0.0000; failure: not run: budget (60 runs reached training)"
+}

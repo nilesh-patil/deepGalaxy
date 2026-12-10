@@ -1,0 +1,39 @@
+{
+ "generations": [
+  4
+ ],
+ "rounds": [
+  13,
+  14,
+  15,
+  16
+ ],
+ "reply": "generation_04_lost_to_reader/reply_1.txt",
+ "reply_sha256": "5eae316f2c4975f3cc8035e75ab34becde751b7bbb6d161568ac18fde86520d4",
+ "files": [
+  "21c1cf2a40c9",
+  "929dc328f710",
+  "48a1c2d8055b",
+  "de453c2e3863"
+ ],
+ "read_with": "the tolerant reading (text allowed between a heading and its file), files in the order written",
+ "later_rows_kept": [
+  17,
+  18,
+  19,
+  20
+ ],
+ "winner_before": {
+  "round": 12,
+  "candidate": "519c1aa867ee",
+  "val_rmse": 0.2932695027802683
+ },
+ "state": "done",
+ "winner_after": {
+  "round": 13,
+  "candidate": "21c1cf2a40c9",
+  "val_rmse": 0.2884794051973309
+ },
+ "winner_changed": true,
+ "pool_vm_hours": 3.243
+}

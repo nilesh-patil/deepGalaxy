@@ -1,0 +1,6 @@
+{
+ "every_seconds": 300,
+ "weights_in": null,
+ "state_in": null,
+ "why": "the file trains the model itself with train_on_batch (AdamW, no use_ema) and keeps no other copy or average of the weights, so the model's variables are the weights at every step."
+}

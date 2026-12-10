@@ -1,0 +1,30 @@
+{
+ "call": 8,
+ "key": "c6878b84ba46bdcbd7c1",
+ "state": "cnn-search generation 8",
+ "instructions_sha256": "31d24969a4bffbd0",
+ "reply_chars": 8755,
+ "value": 0.8822562917230377,
+ "r": 0.18250284549540854,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 104896,
+ "gpu_seconds": 327.1,
+ "reached_training": true,
+ "file": "calls/call_008.py",
+ "file_sha256": "5741e38f0e1218d0",
+ "declared": {
+  "idea": "DeiT-Small (distilled) vision transformer fed the tight 50% central crop decoded at full resolution (224 px, ~native) instead of the 83% half-resolution crop",
+  "category": "data",
+  "family": "transformer",
+  "pretrained": "imagenet: deit_small_distilled_patch16_224_imagenet (keras_hub DeiTBackbone)",
+  "input_px": "224",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 1",
+ "train_seconds": 249.5,
+ "params": 21703326,
+ "val_pool_rmse_2000": 0.18296617626840955,
+ "n_scored": 1700,
+ "feedback": "value 0.8823; r = 0.1825 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 104896 images in its 300 s"
+}

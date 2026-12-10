@@ -1,0 +1,28 @@
+{
+ "split": "test",
+ "first_start": {
+  "what": "first start: the pass split in 4 parts; only part 3 finished; set-up failed on the first VM and -w2, part 4 failed on -w4; those three VMs stayed up without scoring until the pass ended",
+  "vm_hours": {
+   "first": 8.681,
+   "w2": 8.298,
+   "w3": 8.431,
+   "w4": 8.26
+  },
+  "basis": "first VM from the placement decision (scored_full_test_placement.json) to its stop; the clones from their start to their stop in runs/gpu_ledger.json; the cloud operations list agrees",
+  "idle_vm_hours": 24.83,
+  "idle_basis": "the first VM, -w2 and -w4 from the moment all four parts had started to their stops",
+  "total_vm_hours": 33.67
+ },
+ "second_start": {
+  "what": "parts 1, 2 and 4 on three fresh VMs, part 3 reused",
+  "vms": [
+   "first",
+   "w2",
+   "w3"
+  ],
+  "vm_hours": 27.891,
+  "exit_code": 0,
+  "state": "done"
+ },
+ "total_vm_hours_both_starts": 61.561
+}

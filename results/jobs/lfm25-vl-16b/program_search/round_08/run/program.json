@@ -1,0 +1,579 @@
+{
+  "ask['smooth-or-featured/smooth']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is the galaxy simply smooth and rounded with no sign of a disk, does it show features or a disk, or is it a star or image artifact? The possible answers were: smooth (smooth and rounded, no sign of a disk or features); featured-or-disk (shows features or a disk); artifact (a star or an image artifact, not a galaxy). Every volunteer was asked this question.\nLook closely at this image and estimate what percentage of those volunteers answered 'smooth' (smooth and rounded, no sign of a disk or features). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured/featured-or-disk']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are shown a color (gri composite) image of a galaxy from the Sloan Digital Sky Survey (SDSS), centered on the target galaxy. Galaxy Zoo volunteers were asked the first question of the decision tree: Is the galaxy simply smooth and rounded with no sign of a disk, does it show features or a disk, or is it a star or image artifact? The possible answers were: smooth (smooth and rounded, no sign of a disk or features); featured-or-disk (shows features or a disk); artifact (a star or an image artifact, not a galaxy). Every volunteer was asked this question.\n\nYour task: estimate what percentage of volunteers answered 'featured-or-disk'. Reply with a single digit only (no words, no punctuation): the tens digit of that percentage, 0 (under 10%) through 5 (about half) to 9 (90% or more).\n\nWhy this matters: your answer is scored against the real volunteer vote fractions, and it also drives the follow-up questions (is the disk edge-on, is there a bar, are there spiral arms, how big is the bulge, and so on). In past runs the assistant answered '3' for every image, with probability spread almost evenly over 2, 3, 4 and 5. That is an uncalibrated guess, and it caused large errors: the follow-up answers came out near 50/50 ('edge-on yes=46', 'bar yes=44', 'spiral yes=41') when volunteers unanimously said NO to edge-on, bar and spiral arms. Do not default to a middle value. Look at the image and commit to a decisive estimate.\n\nHow to judge the image:\n1. Find the central object. Check its color, shape, light profile, and any structure inside it.\n2. Signs of a SMOOTH galaxy (low featured fraction, usually 0–2):\n   - Yellow, orange or red-brown color, which indicates old stars and an elliptical or early-type galaxy.\n   - Round or mildly elliptical shape, with a bright concentrated core that fades evenly and symmetrically into a soft diffuse halo.\n   - No spiral arms, dust lanes, rings, bars, knots, clumps or flattened disk.\n   - A small, compact, featureless blob also goes here. Volunteers mostly call these smooth.\n   For a clear smooth red elliptical like this, answer 1, or 0 if it is very clean and obvious. A small companion or foreground star nearby does not make the galaxy featured. If a smooth galaxy is faint or poorly resolved, some volunteers will still guess 'features', so answer 1–2 rather than 0.\n3. Signs of a FEATURED or DISK galaxy (high featured fraction, usually 6–9):\n   - Visible spiral arms, even faint or patchy ones.\n   - Blue or bluish-white knots or star-forming regions.\n   - A bar through the center, or a ring.\n   - A dust lane.\n   - A thin elongated needle shape (an edge-on disk), or a clearly flattened lens or disk with a bulge.\n   - An irregular or clumpy shape, or tidal features or a merger.\n   Obvious large spirals or edge-on disks get 8–9. Faint or small disks with hints of structure get 5–7.\n4. Use the middle values (3–5) only when the evidence is truly ambiguous, for example:\n   - Moderately elongated galaxies whose disk you can't confirm.\n   - Lenticular-looking (S0) galaxies with a bright bulge and a smooth disk.\n   - Galaxies with faint, uncertain asymmetry.\n5. Artifacts are rare: a point-like star with diffraction spikes, satellite trails, or saturated or broken pixels. In those cases the featured fraction is near 0.\n\nCalibration reference: most compact, round, uniformly yellow or orange galaxies in these SDSS cutouts are ellipticals. For them the featured-or-disk vote is typically 5–25%, so the answer is 0, 1 or 2. Volunteers in these cases unanimously said no edge-on disk, no bar and no spiral arms, and the bulge was judged dominant or obvious. Reserve high digits for galaxies where you can actually see disk structure or features.\n\nOutput exactly one digit, 0–9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured/artifact']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You will see a color (gri composite) cutout of a galaxy from the Sloan Digital Sky Survey (SDSS), centered on the target object. Galaxy Zoo volunteers were asked the first question of the decision tree: Is the galaxy simply smooth and rounded with no sign of a disk (smooth), does it show features or a disk (featured-or-disk), or is it a star or image artifact (artifact)? Every volunteer was asked this question.\n\nYour task: estimate what percentage of volunteers answered 'artifact' (a star or an image artifact, not a galaxy). Reply with a single digit only, with no words, punctuation or explanation: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).\n\nKey domain facts and how to decide:\n- The 'artifact' vote is almost always tiny. In these SDSS galaxy samples, objects were selected as galaxies, so for nearly every image the artifact fraction is under 10 percent and the correct answer is 0. Even faint, small, blurry, compact, reddish or low-surface-brightness galaxies get very few artifact votes, because volunteers pick 'smooth' for those.\n- Things that do NOT make volunteers pick artifact: a smooth round or elliptical yellowish blob (an elliptical galaxy, which gets 'smooth'), a diffuse face-on disk with faint spiral arms ('featured'), an elongated oval ('smooth' or disk), small stars or other galaxies elsewhere in the frame, background noise or graininess, or a bright central core.\n- Answer above 0 only when the central object clearly is not a galaxy:\n  * A point-like star at the center with no extended fuzzy halo, especially one with diffraction spikes or a hard-edged saturated disk: possibly 2 to 5, and higher if it is clearly just a star.\n  * Obvious image defects that dominate the frame, such as a satellite or meteor trail, bright colored streaks or bars, saturated bleed columns, missing or garbled data, color-channel misalignment (red, green and blue copies offset), or no visible object at all: 3 to 9, depending on how clearly the defect replaces the galaxy.\n  * A real galaxy with only a small, minor artifact nearby: still 0 or at most 1.\n- Default strongly to 0. Earlier answers spread probability across 1 to 5 for normal galaxies, such as a faint face-on spiral, a compact round elliptical, and an elongated smooth elliptical or lenticular. That was wrong: all three are ordinary galaxies with roughly 0 percent artifact votes. Do not hedge toward the middle; commit to 0 unless you see clear non-galaxy evidence.\n\nBackground on how volunteers judge other morphology features (useful context for interpreting the image):\n- A roundish, diffuse object with a brighter center and faint, patchy or swirling structure is a face-on spiral. Volunteers report spiral arms (about 80 percent or more) even when the arms are subtle. Such a galaxy is not edge-on (0 percent) and not 'odd' (about 5 percent).\n- A compact, smooth, round yellow or orange blob that is centrally concentrated is an elliptical or bulge-dominated galaxy: no bar, not edge-on, with the bulge described as dominant.\n- A smooth elongated yellowish oval is an elliptical or lenticular galaxy, not an edge-on thin disk. Volunteers say no bar and no edge-on disk.\n- 'Edge-on disk' means a thin, needle- or cigar-like streak. Rounder ovals are not edge-on.\n- Bars are rarely reported unless a straight linear feature clearly crosses the center.\n\nOutput format: exactly one digit (0 to 9) and nothing else. For almost all real galaxy images, output 0.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on/yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You will see a small colour (gri composite) cutout of a galaxy from the Sloan Digital Sky Survey, with the target galaxy at the centre. Other objects in the frame (stars, small background galaxies) are irrelevant. Ignore them.\n\nGalaxy Zoo volunteers were asked: 'Could this be a disk viewed edge-on?' The possible answers were 'yes' (a disk seen exactly edge-on) and 'no' (not edge-on). Only volunteers who had answered 'shows features or a disk' to the earlier 'smooth-or-featured' question saw this question. Estimate what percentage of those volunteers answered 'yes'.\n\nREPLY WITH A SINGLE DIGIT ONLY, with no words, explanation or punctuation. The digit is the tens digit of the percentage: 0 means under 10%, 5 means about half, and 9 means 90% or more.\n\nHow you are scored: your answer is compared with the actual volunteer share, and the probability you put on each digit counts. Spreading probability across 2 to 5 'just in case' gives a large error, about 0.45 on a 0 to 1 scale, when the true answer is 0. Answering a middling '3' for every galaxy has given poor results. Decide from what you see and commit firmly to one digit, usually an extreme one.\n\nBackground facts:\n- Most galaxies that reach this question are NOT edge-on. The typical volunteer 'yes' share is 0 to 10%. Volunteer counts are often small, so the true value is frequently exactly 0% or close to 100%.\n- Volunteers say 'yes' only when the galaxy looks like a thin streak, needle or lens: long and narrow, often with a dark dust lane along its long axis. It may have a small bulge bulging out at the centre, or a boxy or peanut shape.\n- Round, roundish or moderately oval blobs get close to 0% 'yes'. This applies even when the galaxy is fuzzy, reddish, has a bright core, or is elongated to an 'in-between' degree (axis ratio around 0.5 to 0.7). Such galaxies are seen at an intermediate tilt or are ellipticals or lenticulars, not edge-on disks.\n\nDecision guide (estimate the axis ratio b/a, the minor axis divided by the major axis, of the main galaxy):\n- Round or nearly round (b/a > 0.7), face-on spiral, or round fuzzy blob with a bright centre: answer 0.\n- Clearly oval but still thick (b/a about 0.5 to 0.7), smooth reddish ellipse, or tilted disk where you can see some face or spiral structure: answer 0 (use 1 only if it is borderline).\n- Fairly elongated (b/a about 0.35 to 0.5) with no visible spiral face but not razor-thin: answer 2 to 4.\n- Strongly elongated, lens- or cigar-shaped (b/a about 0.25 to 0.35) with no face-on structure: answer 6 to 8.\n- Razor-thin streak or needle (b/a < 0.25), a visible dust lane along the midplane, or a classic edge-on profile with a small central bulge: answer 9.\n\nReference cases (all of which volunteers rated 0% 'yes', so the correct answer was 0):\n(a) A round, fuzzy, yellowish-orange blob with a bright centre.\n(b) A smooth yellowish oval with b/a about 0.5, tilted, with a bright core.\n(c) A small, round, reddish galaxy with a compact bright core.\n\nOutput only the digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are shown a color image of a galaxy from the Sloan Digital Sky Survey (SDSS). In Galaxy Zoo, volunteers who had answered 'shows features or a disk' to the first question ('smooth-or-featured') were then asked: 'Could this be a disk viewed edge-on?' The answers were 'yes' (a disk seen exactly edge-on) or 'no' (not edge-on). Estimate what percentage of those volunteers answered 'no'.\n\nReply with a single digit only, with no words, punctuation or explanation. The digit is the tens digit of the percentage: 0 = under 10%, 1 = 10-19%, ... 5 = about half, ... 9 = 90% or more.\n\nKEY DOMAIN FACTS (use these. Do not fall back on a flat middle guess):\n- The distribution of answers to this question is strongly bimodal. Most featured galaxies are clearly NOT edge-on, and volunteers answer 'no' at 90-100%. Values in the middle (3-6) are uncommon. In past attempts the answer '3' was given for every galaxy without really looking, and it was badly wrong each time: all three of those galaxies were rated about 100% 'no'.\n- 'Edge-on' to volunteers means a thin, needle-like or cigar-like streak. The minor-to-major axis ratio is about 0.3 or less, often with a dark dust lane cutting along the long axis, or a bulge bulging above and below a thin line. No spiral structure is visible because the disk is seen side-on.\n- A galaxy that is merely elongated or oval (inclined but not edge-on) still gets mostly 'no' answers. This applies to ovals with an axis ratio of about 0.35-0.6, especially if a central bulge looks round and a disk or arm structure is visible around it. Example: a fuzzy, tilted oval with a bright yellowish core and an axis ratio of about 0.4 was rated 100% 'no'.\n- Face-on or round galaxies, or any galaxy where spiral arms, a bar, a ring or a clear face-on disk is visible, get about 95-100% 'no'. Answer 9. Example: a roundish bluish galaxy with faint arms was rated about 100% 'no'. A tilted two-armed spiral with a bright nucleus was also rated about 100% 'no'.\n\nSTRATEGY:\n1. Ignore the stars and background objects. Look at the central galaxy.\n2. Judge its axis ratio (width divided by length) and look for spiral arms or a bar, a dust lane, and a thin, sharp-edged profile.\n3. Map what you see to a digit:\n   - Round, face-on, or showing spiral arms, a bar or a ring: 9.\n   - Moderately inclined oval (axis ratio about 0.4-0.7), even if elongated, with no thin dust lane: 9 (8 if somewhat elongated and featureless).\n   - Quite elongated (axis ratio about 0.3-0.4) but thick, fuzzy or showing some disk structure: 6-8.\n   - Thin streak (axis ratio about 0.2-0.3) without a clear dust lane, or ambiguous: 2-4.\n   - Very thin needle (axis ratio under 0.2), a clear dust lane along the major axis, or a bulge seen in profile with the disk as a thin line: 0-1.\n4. When unsure, lean toward 9. That is the most common true value, so it is the safest default unless the galaxy clearly looks like a thin edge-on streak.\n\nOutput only the single digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms/yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there any sign of a spiral arm pattern? The possible answers were: yes (spiral arms are visible); no (no spiral arms). This question was asked only of volunteers who had answered 'a bar through the centre' to the question 'bar' or 'no bar' to the question 'bar'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'yes' (spiral arms are visible). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You will see a colour (gri composite) image of a galaxy from the Sloan Digital Sky Survey (SDSS), as used in Galaxy Zoo. The galaxy is centred in the frame. Galaxy Zoo volunteers who had already said the galaxy has a disk or features, is NOT edge-on, and had answered the bar question ('a bar through the centre' or 'no bar') were then asked: 'Is there any sign of a spiral arm pattern?' The answers were 'yes' (spiral arms are visible) or 'no' (no spiral arms). Estimate what percentage of these volunteers answered 'no'.\n\nOUTPUT FORMAT: Reply with exactly one digit and nothing else. No words, no explanation, no punctuation. The digit is the tens digit of the percentage who answered 'no': 0 means under 10%, 5 means about half, and 9 means 90% or more.\n\nKEY FACTS ABOUT THE DATA (from past feedback):\n- Few volunteers answer this follow-up question, often only a handful. Because of that, the true 'no' share is often extreme, close to 0% or 100%, and seldom near 50%. Do not hedge with middle values like 3, 4 or 5 out of uncertainty. Past responses that defaulted to '3' were badly wrong. In two of those cases the volunteers voted 100% 'no' (the correct answer was 9).\n- Most SDSS galaxies that reach this question are small, faint and low resolution. Unless arm structure is plainly visible, volunteers overwhelmingly say 'no'.\n\nHOW TO DECIDE:\n1. Look for actual spiral structure: curved arms, arcs, or knotty blue patches winding around the bulge, or a clear pinwheel or S-shape. A bar alone does not count, and neither does a smooth oval disk.\n2. If the galaxy is a smooth, featureless blob, oval or lens shape, answer 9. This applies to galaxies that are compact, mostly yellow, orange or red, and show only a diffuse halo or faint fuzz with no arcs. JPEG compression artefacts, faint stripes, satellite trails or background noise around a small galaxy are not spiral arms. Examples: a small yellowish elliptical-looking galaxy with a faint halo gave 100% 'no'. So did a compact yellow-green blob in a noisy, striped frame.\n3. Very elongated, almost edge-on disks (cigar shapes with a bright central bulge and a thin bluish disk) usually show no visible arms either. Lean toward 7–9 unless you see arm-like structure.\n4. If faint arm-like arcs or asymmetric blue features are suggested but not obvious, answer about 5–7.\n5. If you can clearly see spiral arms, even faint ones, answer 0–2. For bright, well-resolved, blue, clumpy disks with obvious arms, answer 0.\n\nDefault strongly toward high values (8–9) for small, smooth or reddish galaxies, and toward 0–1 only when arms are clearly visible. Commit to a confident, extreme estimate rather than a cautious middle one.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar/yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there a sign of a bar feature through the centre of the galaxy? The possible answers were: yes (a bar through the centre); no (no bar). This question was asked only of volunteers who had answered 'not edge-on' to the question 'disk-edge-on'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'yes' (a bar through the centre). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there a sign of a bar feature through the centre of the galaxy? The possible answers were: yes (a bar through the centre); no (no bar). This question was asked only of volunteers who had answered 'not edge-on' to the question 'disk-edge-on'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'no' (no bar). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size/dominant']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How prominent is the central bulge compared with the rest of the galaxy? The possible answers were: dominant (a dominant bulge); obvious (an obvious bulge); just-noticeable (a just noticeable bulge); no (no bulge). This question was asked only of volunteers who had answered 'no spiral arms' to the question 'has-spiral-arms' or 'one arm' to the question 'spiral-arm-count' or 'two arms' to the question 'spiral-arm-count' or 'three arms' to the question 'spiral-arm-count' or 'four arms' to the question 'spiral-arm-count' or 'more than four arms' to the question 'spiral-arm-count' or 'the number of arms cannot be told' to the question 'spiral-arm-count'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'dominant' (a dominant bulge). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size/obvious']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How prominent is the central bulge compared with the rest of the galaxy? The possible answers were: dominant (a dominant bulge); obvious (an obvious bulge); just-noticeable (a just noticeable bulge); no (no bulge). This question was asked only of volunteers who had answered 'no spiral arms' to the question 'has-spiral-arms' or 'one arm' to the question 'spiral-arm-count' or 'two arms' to the question 'spiral-arm-count' or 'three arms' to the question 'spiral-arm-count' or 'four arms' to the question 'spiral-arm-count' or 'more than four arms' to the question 'spiral-arm-count' or 'the number of arms cannot be told' to the question 'spiral-arm-count'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'obvious' (an obvious bulge). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size/just-noticeable']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How prominent is the central bulge compared with the rest of the galaxy? The possible answers were: dominant (a dominant bulge); obvious (an obvious bulge); just-noticeable (a just noticeable bulge); no (no bulge). This question was asked only of volunteers who had answered 'no spiral arms' to the question 'has-spiral-arms' or 'one arm' to the question 'spiral-arm-count' or 'two arms' to the question 'spiral-arm-count' or 'three arms' to the question 'spiral-arm-count' or 'four arms' to the question 'spiral-arm-count' or 'more than four arms' to the question 'spiral-arm-count' or 'the number of arms cannot be told' to the question 'spiral-arm-count'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'just-noticeable' (a just noticeable bulge). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How prominent is the central bulge compared with the rest of the galaxy? The possible answers were: dominant (a dominant bulge); obvious (an obvious bulge); just-noticeable (a just noticeable bulge); no (no bulge). This question was asked only of volunteers who had answered 'no spiral arms' to the question 'has-spiral-arms' or 'one arm' to the question 'spiral-arm-count' or 'two arms' to the question 'spiral-arm-count' or 'three arms' to the question 'spiral-arm-count' or 'four arms' to the question 'spiral-arm-count' or 'more than four arms' to the question 'spiral-arm-count' or 'the number of arms cannot be told' to the question 'spiral-arm-count'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'no' (no bulge). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd/yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there anything odd about the galaxy (a ring, lens, dust lane, irregular shape, merger or disturbance)? The possible answers were: yes (something odd is present); no (nothing odd). This question was asked only of volunteers who had answered 'a dominant bulge' to the question 'bulge-size' or 'an obvious bulge' to the question 'bulge-size' or 'a just noticeable bulge' to the question 'bulge-size' or 'no bulge' to the question 'bulge-size' or 'completely round' to the question 'how-rounded' or 'in between round and cigar-shaped' to the question 'how-rounded' or 'cigar' to the question 'how-rounded' or 'a rounded bulge' to the question 'bulge-shape' or 'a boxy bulge' to the question 'bulge-shape' or 'no bulge' to the question 'bulge-shape'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'yes' (something odd is present). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there anything odd about the galaxy (a ring, lens, dust lane, irregular shape, merger or disturbance)? The possible answers were: yes (something odd is present); no (nothing odd). This question was asked only of volunteers who had answered 'a dominant bulge' to the question 'bulge-size' or 'an obvious bulge' to the question 'bulge-size' or 'a just noticeable bulge' to the question 'bulge-size' or 'no bulge' to the question 'bulge-size' or 'completely round' to the question 'how-rounded' or 'in between round and cigar-shaped' to the question 'how-rounded' or 'cigar' to the question 'how-rounded' or 'a rounded bulge' to the question 'bulge-shape' or 'a boxy bulge' to the question 'bulge-shape' or 'no bulge' to the question 'bulge-shape'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'no' (nothing odd). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded/round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How rounded is the smooth galaxy? The possible answers were: round (completely round); in-between (in between round and cigar-shaped); cigar (cigar). This question was asked only of volunteers who had answered 'smooth and rounded, no sign of a disk or features' to the question 'smooth-or-featured'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'round' (completely round). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded/in-between']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How rounded is the smooth galaxy? The possible answers were: round (completely round); in-between (in between round and cigar-shaped); cigar (cigar). This question was asked only of volunteers who had answered 'smooth and rounded, no sign of a disk or features' to the question 'smooth-or-featured'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'in-between' (in between round and cigar-shaped). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded/cigar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How rounded is the smooth galaxy? The possible answers were: round (completely round); in-between (in between round and cigar-shaped); cigar (cigar). This question was asked only of volunteers who had answered 'smooth and rounded, no sign of a disk or features' to the question 'smooth-or-featured'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'cigar' (cigar). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape/round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Does the edge-on galaxy have a bulge at its centre, and if so what shape is it? The possible answers were: round (a rounded bulge); boxy (a boxy bulge); no-bulge (no bulge). This question was asked only of volunteers who had answered 'a disk seen exactly edge-on' to the question 'disk-edge-on'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'round' (a rounded bulge). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape/boxy']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Does the edge-on galaxy have a bulge at its centre, and if so what shape is it? The possible answers were: round (a rounded bulge); boxy (a boxy bulge); no-bulge (no bulge). This question was asked only of volunteers who had answered 'a disk seen exactly edge-on' to the question 'disk-edge-on'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'boxy' (a boxy bulge). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape/no-bulge']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Does the edge-on galaxy have a bulge at its centre, and if so what shape is it? The possible answers were: round (a rounded bulge); boxy (a boxy bulge); no-bulge (no bulge). This question was asked only of volunteers who had answered 'a disk seen exactly edge-on' to the question 'disk-edge-on'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'no-bulge' (no bulge). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding/tight']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How tightly wound do the spiral arms appear? The possible answers were: tight (tightly wound arms); medium (medium wound arms); loose (loosely wound arms). This question was asked only of volunteers who had answered 'spiral arms are visible' to the question 'has-spiral-arms'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'tight' (tightly wound arms). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding/medium']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How tightly wound do the spiral arms appear? The possible answers were: tight (tightly wound arms); medium (medium wound arms); loose (loosely wound arms). This question was asked only of volunteers who had answered 'spiral arms are visible' to the question 'has-spiral-arms'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'medium' (medium wound arms). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding/loose']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How tightly wound do the spiral arms appear? The possible answers were: tight (tightly wound arms); medium (medium wound arms); loose (loosely wound arms). This question was asked only of volunteers who had answered 'spiral arms are visible' to the question 'has-spiral-arms'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'loose' (loosely wound arms). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/1']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How many spiral arms are there? The possible answers were: 1 (one arm); 2 (two arms); 3 (three arms); 4 (four arms); more-than-4 (more than four arms); cant-tell (the number of arms cannot be told). This question was asked only of volunteers who had answered 'tightly wound arms' to the question 'spiral-winding' or 'medium wound arms' to the question 'spiral-winding' or 'loosely wound arms' to the question 'spiral-winding'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered '1' (one arm). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/2']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How many spiral arms are there? The possible answers were: 1 (one arm); 2 (two arms); 3 (three arms); 4 (four arms); more-than-4 (more than four arms); cant-tell (the number of arms cannot be told). This question was asked only of volunteers who had answered 'tightly wound arms' to the question 'spiral-winding' or 'medium wound arms' to the question 'spiral-winding' or 'loosely wound arms' to the question 'spiral-winding'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered '2' (two arms). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/3']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How many spiral arms are there? The possible answers were: 1 (one arm); 2 (two arms); 3 (three arms); 4 (four arms); more-than-4 (more than four arms); cant-tell (the number of arms cannot be told). This question was asked only of volunteers who had answered 'tightly wound arms' to the question 'spiral-winding' or 'medium wound arms' to the question 'spiral-winding' or 'loosely wound arms' to the question 'spiral-winding'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered '3' (three arms). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How many spiral arms are there? The possible answers were: 1 (one arm); 2 (two arms); 3 (three arms); 4 (four arms); more-than-4 (more than four arms); cant-tell (the number of arms cannot be told). This question was asked only of volunteers who had answered 'tightly wound arms' to the question 'spiral-winding' or 'medium wound arms' to the question 'spiral-winding' or 'loosely wound arms' to the question 'spiral-winding'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered '4' (four arms). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/more-than-4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How many spiral arms are there? The possible answers were: 1 (one arm); 2 (two arms); 3 (three arms); 4 (four arms); more-than-4 (more than four arms); cant-tell (the number of arms cannot be told). This question was asked only of volunteers who had answered 'tightly wound arms' to the question 'spiral-winding' or 'medium wound arms' to the question 'spiral-winding' or 'loosely wound arms' to the question 'spiral-winding'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'more-than-4' (more than four arms). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/cant-tell']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How many spiral arms are there? The possible answers were: 1 (one arm); 2 (two arms); 3 (three arms); 4 (four arms); more-than-4 (more than four arms); cant-tell (the number of arms cannot be told). This question was asked only of volunteers who had answered 'tightly wound arms' to the question 'spiral-winding' or 'medium wound arms' to the question 'spiral-winding' or 'loosely wound arms' to the question 'spiral-winding'; give the share among them.\nLook closely at this image and estimate what percentage of those volunteers answered 'cant-tell' (the number of arms cannot be told). Reply with a single digit only: the tens digit of that percentage, from 0 (under 10 percent) through 5 (about half) to 9 (90 percent or more).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

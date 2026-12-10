@@ -1,0 +1,24 @@
+{
+ "job": "qwen35-08b",
+ "candidate": "d450f338b262",
+ "round": 19,
+ "file_sha256": "d450f338b262398aac21f0fc051efd23140dbb2de06c0874338908c3d91ee974",
+ "program_sha256": "82a4f1e09353dbc02a44ee115f97db9a84a8901043f401319c01f16a39b9a526",
+ "passed": true,
+ "read_against": "results/protocol_dspy_autoresearch.md, 'What a candidate may do' and 'What a candidate may not do'",
+ "what_it_does": "Per galaxy: one greedy call with the stored stage-d prompt (30 values, standard parser, each question divided by its sum), and for the questions at the top of the tree whose answers fit in 20 calls one yes/no call per answer, read as the expected value over the yes/no answer tokens and divided by the question's sum. The two readings are averaged place by place (plain mean over the readings that have a value), each question is divided by its sum again, values are clipped to [0, 1]. Places no call read stay without a value.",
+ "rules": {
+  "weights": "no training, adapter or gradient step; the model is the served base model",
+  "numeric_parameters": "none fitted or carried: the only numbers in the file are the limit of 20 answer calls, the yes/no scale (1 and 0) for the expected value, and the sizes and seed of its optimisation step; no readout, calibration, table of typical values, blended constant or fallback number",
+  "arithmetic": "expected value over answer-token probabilities; plain mean of two calls; division of a question's values by their sum; clipping. All on the allowed list. The mean is unweighted.",
+  "data": "its optimisation step takes galaxies only from the program pool handed over by the harness (8 held out, 60 for GEPA, shuffled with seed 0); the record's ids_read shows 2,000 program-pool ids, 300 validation ids for the harness's scoring, none of the test split or the test subset",
+  "what_was_learned": "instruction text only: GEPA rewrote the instructions of three of the yes/no predictors (how-rounded, disk-edge-on, something-odd); no examples are placed in a request (demos empty in program.json)"
+ },
+ "notes": [
+  "The rewritten instructions contain percentages and fractions as written advice (for instance that volunteers' votes are often 100 to 0). They are text shown to the model, not numbers the program computes with.",
+  "Two question texts in the file use names the harness does not have (edge-on-bulge, merging); those entries are never used, and for the questions without an entry (something-odd, bulge-shape) the question's own name is shown instead.",
+  "On the 300 the harness marks this program collapsed: RMSE 0.284182 against 0.285405 for the best constant answer, mean correlation of an answer with the votes 0.095. It is the winner by the rule (lowest RMSE on the 300) and is reported with that mark.",
+  "It makes 21 model calls per galaxy: 2.437 s per galaxy on the 300 (731.2 s for 300), against 0.5377 s for the stage-d prompt on the full test. Expected for its scoring at that speed: validation pool and test subset 1.35 GPU-hours each, full test 12.72."
+ ],
+ "read_by": "read by hand before any scoring beyond the 300"
+}

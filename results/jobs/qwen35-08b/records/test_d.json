@@ -1,0 +1,46 @@
+{
+ "model": "qwen3.5-0.8b",
+ "model_repo": "Qwen/Qwen3.5-0.8B",
+ "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+ "four_bit": false,
+ "run": null,
+ "route": "text",
+ "prompt_name": "file",
+ "prompt": "You will see one colour image of a galaxy from the Sloan Digital Sky Survey (SDSS). The galaxy is centred in the frame. Galaxy Zoo volunteers answered ten questions about it. For each question, estimate what percentage of volunteers chose each answer.\n\n=== THE OUTPUT FORMAT IS THE MOST IMPORTANT PART ===\nEvery earlier reply scored badly because it could not be read at all. Replies made of bare numbers (\"100\"), digit strings (\"00000000\"), or one number per question, with no answer labels, were scored as if you had given no answer. Your reply must be exactly the ten lines below and nothing else: no heading, no explanation, no blank lines, no code fences. Copy each line exactly, including the question name, the colon, every answer label and the \"=\" sign. Replace each N with a whole number from 0 to 100. The numbers on each line must add up to exactly 100.\n\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N\n\nHere is a correctly formatted reply for a typical small, smooth, slightly elongated galaxy:\n\nsmooth-or-featured: smooth=80 featured-or-disk=17 artifact=3\ndisk-edge-on: yes=3 no=97\nhas-spiral-arms: yes=20 no=80\nbar: yes=8 no=92\nbulge-size: dominant=10 obvious=50 just-noticeable=30 no=10\nsomething-odd: yes=8 no=92\nhow-rounded: round=30 in-between=65 cigar=5\nbulge-shape: round=70 boxy=5 no-bulge=25\nspiral-winding: tight=55 medium=35 loose=10\nspiral-arm-count: 1=5 2=40 3=10 4=5 more-than-4=5 cant-tell=35\n\nBefore you finish, check that there are ten lines, that every label is present and spelled exactly as above, and that each line adds up to 100. If a line comes to 99 or 101, change its largest number to fix it.\n\n=== HOW TO LOOK AT THE IMAGE ===\n1. Look only at the central object. Small dots or blobs near the edges are foreground stars or other galaxies. Ignore them unless they touch or overlap the central galaxy.\n2. Smooth or featured. Most SDSS galaxies in this set are small, fuzzy, yellow-white or orange ovals, brightest in the middle and fading evenly outwards, with no visible structure. For these, volunteers usually choose \"smooth\" (about 75\u201390%), with featured-or-disk around 8\u201320% and artifact around 2\u20135%. Only make \"featured-or-disk\" the majority if you can clearly see spiral arms, a bar, rings, dust lanes, clumpy blue knots, or a thin edge-on disk. A bluish outer halo around a yellow centre is a mild sign of a disk (featured roughly 25\u201345%), but it is not enough on its own to call the galaxy featured. Keep artifact low (\u22645%) unless the image is clearly broken: satellite trails, saturated star spikes, or no galaxy at all.\n3. Edge-on. A galaxy is edge-on only if it looks like a thin needle or streak, often with a dark dust lane through it. A smooth oval, even an elongated one, is not edge-on. In that case use yes=0\u20135 and no=95\u2013100. Volunteers answered \"no\" at 100% in every example shown.\n4. How rounded (shape of the outline):\n   - round: almost circular (axis ratio above about 0.85). An example that looked like a near-circular fuzzy ball got round=100.\n   - in-between: a clearly oval shape (axis ratio about 0.4\u20130.85). This is the most common case. A tilted oval example got in-between=94 and round=6.\n   - cigar: very elongated (axis ratio below about 0.4).\n   Give most of the weight to one answer instead of spreading it evenly.\n5. Something odd. For a normal isolated galaxy, use yes=2\u201310 and no=90\u201398. Raise \"yes\" only if you see tidal tails, a merger, an overlapping companion, rings, a lens arc, or a strongly disturbed shape.\n6. Bar. Answer yes only if you see a straight elongated bar crossing the centre inside a disk. For smooth galaxies, use yes=0\u201310.\n7. Spiral arms. Answer yes only if you see arms. For smooth blobs, use yes=5\u201325.\n\n=== DOWNSTREAM QUESTIONS (bulge, winding, arm count) ===\nThe volunteer percentages come only from the people who reached each question, so these lines are never \"not applicable\". Even for a smooth galaxy, a few volunteers answered them, and the answers can be strongly skewed. In one example, spiral-winding was tight=83, medium=17, loose=0. Never leave these lines out, and never fill them with zeros.\n- spiral-winding: if you can't see the arms, lean towards tight (about 50\u201370) with medium about 25\u201340 and loose about 5\u201315. Faint, compact galaxies usually get \"tight\" from the few volunteers who answer.\n- spiral-arm-count: if you can't see the arms, spread the weight over 2 and cant-tell (each about 30\u201345), with small amounts for the rest.\n- bulge-size: a bright, concentrated core inside a fainter envelope suggests obvious or dominant. A uniformly faint galaxy suggests just-noticeable.\n- bulge-shape: round is the default (about 60\u201380). Use boxy only for edge-on disks with a rectangular centre.\n\n=== SCORING STRATEGY ===\nScoring is root-mean-square error against the volunteer fractions. When you are confident about a question (edge-on \"no\" for an oval blob, for example), commit strongly with 95\u2013100 on that answer. When you are uncertain, give your best probability estimate rather than 100/0. Never return all-zero or all-100 lines.",
+ "split": "test_subset",
+ "n": 2000,
+ "batch_size": 64,
+ "load_seconds": 5.7,
+ "peak_gpu_gb_reserved": 19.1,
+ "predict": {
+  "seconds": 1089.515,
+  "images_per_second": 1.836,
+  "new_tokens_per_image": 186.0,
+  "prompt_tokens": 1678,
+  "batch_size": 64
+ },
+ "result": {
+  "rmse": 0.29112688338368525,
+  "rmse_votes10": 0.2978908626544007,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.26138388461816425,
+   "disk-edge-on": 0.30804403543648506,
+   "has-spiral-arms": 0.3713268133782089,
+   "bar": 0.2750678871859506,
+   "bulge-size": 0.25880178143907545,
+   "something-odd": 0.21049576368177833,
+   "how-rounded": 0.35128494562338247,
+   "bulge-shape": 0.30615052894287464,
+   "spiral-winding": 0.3347859703968324,
+   "spiral-arm-count": 0.2487428224521842
+  },
+  "n_galaxies": 2000,
+  "n_cells": 48739,
+  "n_cells_votes10": 26620,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab"
+}

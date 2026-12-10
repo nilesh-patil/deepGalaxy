@@ -1,0 +1,455 @@
+### Candidate 1: Stored prompt plus hand-written qualitative calibration notes (no numbers), chosen on pool galaxies by api.metric, with a latency guard. The stored call's main fault is bias (constant-answer 0.296 against 0.279 for the means), and this targets it while keeping the reasoning reply that beat every answer-only variant.
+Based on: e69a20235c52
+```python
+"""The stored single call with hand-written calibration notes appended; the best variant on the pool is kept.
+
+The stored prompt's single call is the best program so far (0.2920), but its constant-answer score (0.2960)
+is well above the score of the plain mean vote fractions (0.279). Most of its error is therefore bias:
+splits that are too one-sided, and wrong base rates. Answer-only rewrites lost the model's reasoning and
+scored worse. Here the stored prompt is kept whole, and short notes in words (no numbers) are appended:
+* how split real votes are;
+* which answers volunteers rarely choose;
+* how follow-up questions count only the volunteers who reached them.
+
+The optimisation step hands over the stored program. It scores it and each appended variant with
+dspy.Evaluate and api.metric on the same pool galaxies. It hands over a variant only if it scores better and
+its measured latency stays close to the stored call's, which is known to fit the scoring clock. Replies are
+read by the standard parser, then each question is divided by its sum and clipped.
+"""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Stored prompt + appended qualitative calibration notes (spread of votes, rare answers, follow-up meaning), variant chosen on pool by api.metric with latency guard."
+
+SPREAD = (
+    "\n\nCalibration note. Your numbers are compared with the real share of volunteers who chose each answer. "
+    "Galaxy Zoo volunteers are many ordinary people looking at small, often blurry images, and they rarely all "
+    "agree: even for a clear-cut galaxy a minority usually picks another answer, and for a faint or small galaxy "
+    "the votes are spread widely. Give one answer all the votes only when the image leaves no doubt at all; when "
+    "you are unsure between answers, give them similar shares."
+)
+
+PRIORS = (
+    "\n\nWhat volunteers usually answer. 'artifact' is rare; it gets many votes only for a star, a satellite "
+    "trail or a broken image. Most galaxies are not seen edge-on. Most disk galaxies show no clear bar, so 'no' "
+    "usually gets the larger share for the bar question. Small, faint or distant galaxies look smooth to most "
+    "volunteers even when they are disks. Mergers and strong disturbances are rare, so the answer saying there "
+    "is none usually leads. A follow-up question counts only the volunteers who reached it: they had already "
+    "seen the feature that led there, so their split leans toward it (volunteers asked about spiral arms had "
+    "mostly seen a disk)."
+)
+
+
+def base_prompt():
+    return api.stored_prompt() or api.SEED_INSTRUCTIONS
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(base_prompt()))
+
+    def forward(self, image):
+        try:
+            text = api.ask(self.predict, image)
+        except Exception:
+            text = ""
+        return api.result(api.clip(api.normalise(api.parse(text or ""))))
+
+
+def with_text(text):
+    prog = Program()
+    prog.predict.signature = prog.predict.signature.with_instructions(text)
+    return prog
+
+
+def score_of(res):
+    s = getattr(res, "score", res)
+    try:
+        return float(s)
+    except Exception:
+        return float("-inf")
+
+
+def timed(evaluate, prog):
+    start = time.time()
+    s = score_of(evaluate(prog))
+    return s, time.time() - start
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    devset = pool[:min(48, len(pool))]
+    if not devset:
+        return program
+    evaluate = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16,
+                             display_progress=False, max_errors=10 * len(devset))
+    try:
+        base, base_took = timed(evaluate, program)
+    except Exception:
+        return program
+    base_took = max(1.0, base_took)
+    best, best_score = program, base
+    stem = base_prompt()
+    for extra in (SPREAD + PRIORS, PRIORS, SPREAD):
+        if api.time_left() < 1.4 * base_took + 30:
+            break
+        try:
+            cand = with_text(stem + extra)
+            s, took = timed(evaluate, cand)
+        except Exception:
+            continue
+        if took > 1.1 * base_took + 15:
+            continue
+        if s > best_score:
+            best, best_score = cand, s
+            api.handover(best)
+    return best
+```
+
+### Candidate 2: Stored prompt plus one labelled pool galaxy (its true ten-line split) as an example, chosen by LabeledFewShot random search, with a guard on latency relative to the stored call. This shows the model the real scale of votes without giving up the stored prompt.
+Based on: 80d8035d1b27
+```python
+"""The stored single call with one labelled pool galaxy placed before the question.
+
+One example lowered the answer-only call's error a little (80d8035d1b27), but that call started from a weaker
+instruction than the stored prompt. Here the stored prompt is kept, and one pool galaxy is placed before the
+question: its image, then its true vote fractions in the pool's ten-line form. The example shows the model how
+split real votes are and which questions go unasked. Only one example is placed, because two with the stored
+prompt ran past the scoring clock.
+
+The optimisation step hands over the stored program first. It then draws example galaxies with many votes,
+alternating between mostly-smooth, mostly-featured and mixed ones. Each is placed with dspy.LabeledFewShot and
+scored with dspy.Evaluate and api.metric on held-out pool galaxies. A try is handed over only if it beats the
+best so far and its latency stays close to the stored call's.
+"""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Stored prompt + 1 labelled pool galaxy (true ten-line split) as example; LabeledFewShot random search over smooth/featured/mixed galaxies, latency relative to the stored call."
+
+OUT = next(iter(api.GalaxyVotes.output_fields))
+SF = api.question_slice("smooth-or-featured")
+MIN_VOTES = 20
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        try:
+            text = api.ask(self.predict, image)
+        except Exception:
+            text = ""
+        return api.result(api.clip(api.normalise(api.parse(text or ""))))
+
+
+def as_demo(ex):
+    return dspy.Example(image=ex.image, galaxy_id=ex.galaxy_id, **{OUT: ex.answer}).with_inputs("image")
+
+
+def score_of(res):
+    s = getattr(res, "score", res)
+    try:
+        return float(s)
+    except Exception:
+        return float("-inf")
+
+
+def timed(evaluate, prog):
+    start = time.time()
+    s = score_of(evaluate(prog))
+    return s, time.time() - start
+
+
+def groups(rest):
+    smooth, featured, mixed = [], [], []
+    for ex in rest:
+        if not getattr(ex, "answer", None):
+            continue
+        f = ex.fractions[SF]
+        if f[0] is None or f[1] is None:
+            continue
+        votes = getattr(ex, "votes", None) or {}
+        if (votes.get("smooth-or-featured") or 0) < MIN_VOTES:
+            continue
+        if f[0] >= 0.65:
+            smooth.append(ex)
+        elif f[1] >= 0.65:
+            featured.append(ex)
+        else:
+            mixed.append(ex)
+    return [g for g in (smooth, featured, mixed) if g]
+
+
+def optimise(program):
+    api.handover(program)
+    pool = api.pool()
+    rng = random.Random(0)
+    rng.shuffle(pool)
+    n_dev = min(32, max(4, len(pool) // 2))
+    devset = [ex.with_inputs("image") for ex in pool[:n_dev]]
+    sets = groups(pool[n_dev:])
+    if not sets:
+        sets = [[ex for ex in pool[n_dev:] if getattr(ex, "answer", None)]]
+        if not sets[0]:
+            return program
+    evaluate = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16,
+                             display_progress=False, max_errors=10 * len(devset))
+    try:
+        best_score, base_took = timed(evaluate, program)
+    except Exception:
+        return program
+    base_took = max(1.0, base_took)
+    best, last, tries = program, base_took, 0
+    while tries < 14 and api.time_left() > 1.4 * last + 30:
+        g = sets[tries % len(sets)]
+        tries += 1
+        try:
+            cand = dspy.LabeledFewShot(k=1).compile(Program(), trainset=[as_demo(rng.choice(g))])
+            s, took = timed(evaluate, cand)
+        except Exception:
+            continue
+        last = max(last, took)
+        if took > 1.1 * base_took + 15:
+            continue
+        if s > best_score:
+            best, best_score = cand, s
+            api.handover(best)
+    return best
+```
+
+### Candidate 3: COPRO rewrites the stored prompt itself (breadth 4, depth sized to the clock). It is scored on a small fit set and checked against the stored prompt on separate pool galaxies with a relative latency guard. GEPA never finished on this prompt, but COPRO's few full evaluations fit inside the clock.
+Based on: 9a3e817b1a65
+```python
+"""The stored prompt's instruction rewritten by dspy.COPRO, checked on separate pool galaxies.
+
+GEPA on the stored prompt handed over nothing, because its evaluations of the long-reply call filled the clock.
+COPRO on an answer-only prompt ran within the clock but started from a weaker instruction. Here COPRO starts
+from the stored prompt. The step works in this order:
+1. Hand over the stored program, then time it on held-out pool galaxies.
+2. Size COPRO's depth (one or two rounds of four instructions) from that latency.
+3. Run COPRO with api.proposer_lm() proposing and api.metric judging, on a separate fit set of pool galaxies.
+4. Hand COPRO's program over only if it scores at least as well as the stored prompt on the held-out galaxies
+   and its latency stays close to the stored call's.
+Replies are read by the standard parser, then each question is divided by its sum and clipped.
+"""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "COPRO (breadth 4, depth 1-2 sized to the clock) rewrites the stored prompt; kept only if it beats the stored prompt on held-out pool galaxies at similar latency."
+
+BREADTH = 4
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        try:
+            text = api.ask(self.predict, image)
+        except Exception:
+            text = ""
+        return api.result(api.clip(api.normalise(api.parse(text or ""))))
+
+
+def score_of(res):
+    s = getattr(res, "score", res)
+    try:
+        return float(s)
+    except Exception:
+        return float("-inf")
+
+
+def timed(evaluate, prog):
+    start = time.time()
+    s = score_of(evaluate(prog))
+    return s, time.time() - start
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    n_dev = min(32, max(2, len(pool) // 2))
+    devset = pool[:n_dev]
+    fitset = pool[n_dev:n_dev + 16] or devset
+    evaluate = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16,
+                             display_progress=False, max_errors=10 * len(devset))
+    try:
+        base, base_took = timed(evaluate, program)
+    except Exception:
+        return program
+    base_took = max(1.0, base_took)
+    per_eval = base_took * max(1.0, len(fitset) / 16.0) * (16.0 / max(len(devset), 16))
+    per_eval = max(per_eval, 0.5 * base_took)
+    reserve = 1.3 * base_took + 90
+    if api.time_left() > 2 * BREADTH * per_eval * 1.25 + reserve + 60:
+        depth = 2
+    elif api.time_left() > BREADTH * per_eval * 1.25 + reserve + 30:
+        depth = 1
+    else:
+        return program
+    try:
+        copro = dspy.COPRO(prompt_model=api.proposer_lm(), metric=api.metric, breadth=BREADTH, depth=depth,
+                           init_temperature=1.0, track_stats=False)
+        best = copro.compile(program, trainset=fitset,
+                             eval_kwargs=dict(num_threads=16, display_progress=False))
+    except Exception:
+        return program
+    if best is None or api.time_left() < 1.2 * base_took + 10:
+        return program
+    try:
+        s, took = timed(evaluate, best)
+    except Exception:
+        return program
+    if s >= base and took <= 1.1 * base_took + 15:
+        api.handover(best)
+        return best
+    return program
+```
+
+### Candidate 4: Stored prompt with an optional "/no_think" switch and a plain mean of the greedy reply plus extra sampled replies. The number of samples comes from each galaxy's own measured call time, so the calls fit the scoring clock. If replies become short, averaging samples softens overconfident splits; if they stay long, it falls back to the single stored call.
+Based on: d27e782280cf
+```python
+"""The stored single call, a plain mean of the greedy reply and as many sampled replies as the clock allows,
+and an optional switch that turns off the model's hidden reasoning.
+
+Three sampled replies of the ten-line call ran past the scoring clock, because each reply is long: even
+answer-only prompts took nearly as long as the stored one, which points to hidden reasoning. Here each galaxy
+first gets the greedy reply. The program measures how long that call took and asks for as many further
+sampled replies (T=0.7, seeds set by the harness) as fit in a fixed per-galaxy share of the scoring time:
+* a long-reasoning call gets none and behaves like the stored call;
+* a short reply gets up to four.
+The values are the plain mean of the parsed replies, place by place. Each question is then divided by its sum
+and clipped.
+
+The optimisation step hands over the stored program. It then compares it on pool galaxies (dspy.Evaluate,
+api.metric) with the same prompt ending in the "/no_think" switch, which can make replies short so more
+samples fit. It also tries that prompt with a request to reply with the lines only. A variant is handed over
+only if it scores better and its measured latency is no worse than the stored call's.
+"""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Stored prompt (optionally with /no_think) + plain mean of greedy reply and extra sampled replies, count set per galaxy from its measured call time; variant chosen on pool."
+
+SLOT_BUDGET = 42.0
+MAX_EXTRA = 4
+
+NO_THINK = "\n\n/no_think"
+LINES_ONLY = ("\n\nReply with the lines of the answer format only, one per question, with no reasoning or "
+              "explanation.\n/no_think")
+
+
+def base_prompt():
+    return api.stored_prompt() or api.SEED_INSTRUCTIONS
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(base_prompt()))
+
+    def forward(self, image):
+        replies = []
+        start = time.time()
+        try:
+            text = api.ask(self.predict, image)
+        except Exception:
+            text = ""
+        took = max(0.5, time.time() - start)
+        if text:
+            replies.append(api.parse(text))
+        extra = min(MAX_EXTRA, int((SLOT_BUDGET - took) // took))
+        if extra >= 1:
+            try:
+                samples = api.ask_samples(self.predict, image, extra, temperature=0.7)
+            except Exception:
+                samples = []
+            replies += [api.parse(s) for s in samples if s]
+        if not replies:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        # plain mean of the repeated replies, then each question divided by its sum, then clipped
+        return api.result(api.clip(api.normalise(api.mean(replies))))
+
+
+def with_text(text):
+    prog = Program()
+    prog.predict.signature = prog.predict.signature.with_instructions(text)
+    return prog
+
+
+def score_of(res):
+    s = getattr(res, "score", res)
+    try:
+        return float(s)
+    except Exception:
+        return float("-inf")
+
+
+def timed(evaluate, prog):
+    start = time.time()
+    s = score_of(evaluate(prog))
+    return s, time.time() - start
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    devset = pool[:min(32, len(pool))]
+    if not devset:
+        return program
+    evaluate = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16,
+                             display_progress=False, max_errors=10 * len(devset))
+    try:
+        base, base_took = timed(evaluate, program)
+    except Exception:
+        return program
+    base_took = max(1.0, base_took)
+    best, best_score = program, base
+    stem = base_prompt()
+    for extra in (NO_THINK, LINES_ONLY):
+        if api.time_left() < 1.3 * base_took + 30:
+            break
+        try:
+            cand = with_text(stem + extra)
+            s, took = timed(evaluate, cand)
+        except Exception:
+            continue
+        if took > 1.05 * base_took + 10:
+            continue
+        if s > best_score:
+            best, best_score = cand, s
+            api.handover(best)
+    return best
+```

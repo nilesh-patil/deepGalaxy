@@ -1,0 +1,28 @@
+{
+ "split": "test",
+ "galaxies": 18797,
+ "vms": 2,
+ "asked_for": 2,
+ "parts": [
+  {
+   "part": 1,
+   "ids": [
+    0,
+    9398
+   ],
+   "state": "done",
+   "score_seconds": 24571.7,
+   "wall_seconds": 24638
+  },
+  {
+   "part": 2,
+   "ids": [
+    9398,
+    18797
+   ],
+   "state": "done",
+   "score_seconds": 27608.2,
+   "wall_seconds": 27829
+  }
+ ]
+}

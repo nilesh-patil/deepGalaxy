@@ -1,0 +1,18 @@
+{"event": "created", "worker": "first", "zone": "asia-southeast1-a", "tries": 1, "seconds_to_ready": 82, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 1108 MiB, 23034 MiB", "push_seconds": 7.5, "setup_seconds": 64.4, "model_load_seconds": 52.1}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 17870 MiB, 23034 MiB", "push_seconds": 9.3, "setup_seconds": 8.5, "endpoint_found_seconds": 16.8}
+{"event": "prepared", "worker": "w2", "gpu": "NVIDIA L4, 1108 MiB, 23034 MiB", "push_seconds": 9.6, "setup_seconds": 10.6, "model_load_seconds": 35.6}
+{"event": "prepared", "worker": "w4", "gpu": "NVIDIA L4, 1108 MiB, 23034 MiB", "push_seconds": 11.1, "setup_seconds": 10.8, "model_load_seconds": 36.6}
+{"event": "prepared", "worker": "w3", "gpu": "NVIDIA L4, 1108 MiB, 23034 MiB", "push_seconds": 10.1, "setup_seconds": 10.6, "model_load_seconds": 38.3}
+{"event": "deleted after the search", "worker": "w2"}
+{"event": "deleted after the search", "worker": "w3"}
+{"event": "deleted after the search", "worker": "w4"}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 1108 MiB, 23034 MiB", "push_seconds": 8.1, "setup_seconds": 9.9, "model_load_seconds": 43.4}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 1252 MiB, 23034 MiB", "push_seconds": 11.7, "setup_seconds": 10.9, "endpoint_found_seconds": 19.6}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 1372 MiB, 23034 MiB", "push_seconds": 12.1, "setup_seconds": 9.4, "endpoint_found_seconds": 17.5}
+{"event": "prepared", "worker": "w3", "gpu": "NVIDIA L4, 1108 MiB, 23034 MiB", "push_seconds": 10.8, "setup_seconds": 12.6, "model_load_seconds": 42.7}
+{"event": "prepared", "worker": "w4", "gpu": "NVIDIA L4, 1108 MiB, 23034 MiB", "push_seconds": 10.7, "setup_seconds": 12.2, "model_load_seconds": 44.6}
+{"event": "prepared", "worker": "w2", "gpu": "NVIDIA L4, 1108 MiB, 23034 MiB", "push_seconds": 10.8, "setup_seconds": 12.1, "model_load_seconds": 45.1}
+{"event": "deleted after its part of a split pass", "worker": "w2"}
+{"event": "deleted after its part of a split pass", "worker": "w3"}
+{"event": "deleted after its part of a split pass", "worker": "w4"}

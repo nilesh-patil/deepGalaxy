@@ -1,0 +1,90 @@
+{
+ "state": "failed",
+ "idea": "each answer's vote fraction posed as a 21-bin classification trained with two-hot cross-entropy; prediction is the expected value, projected per question onto sum one, instead of per-question softmax with MSE",
+ "category": "target",
+ "family": "transformer",
+ "pretrained": "none",
+ "input_px": 128,
+ "loss": "two-hot cross-entropy of a 21-bin softmax per answer (support 0..1 in steps of 0.05) against the vote fraction, averaged over the answers of asked questions",
+ "train_seconds_budget": 300.0,
+ "backend": "jax",
+ "versions": {
+  "keras": "3.16.0",
+  "jax": "0.12.1"
+ },
+ "gpu": [
+  "cuda:0"
+ ],
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "jax",
+  "pixi_lock_sha256": "856f861ed4195edf3feeb77ee7cb4b1de05a4147150ca2104c3501270daf406b"
+ },
+ "arm": "transformer",
+ "formulation_input": "central 256 px at half resolution (128 px RGB uint8) plus 4 diagonal 8 px shifted copies, 8x8 grid of 16 px patches; 16 central + 16 random outer tokens for the first 80% of the time, all 64 after and at test; learned positions",
+ "formulation_output": "630 logits from the mean of the output tokens of a 4-block width-256 encoder, read as one 21-bin softmax per answer over values 0..1; two-hot cross-entropy against the vote fractions of asked questions",
+ "output_rule": "expected value of each answer's bin distribution, averaged over the 8 dihedral views, then shifted per question to sum to one and clipped to 0..1",
+ "tokens_per_image": 64,
+ "sequence_length": 64,
+ "train_seconds": 288.5,
+ "steps": 17804,
+ "images_seen": 2278912,
+ "params": 4328822,
+ "images_per_second": 7899.0,
+ "seconds_to_first_step": 104.8,
+ "images_per_second_after_first_step": 12427.0,
+ "jit_inside_budget": true,
+ "first_loss": 2.29672,
+ "last_loss": 1.56661,
+ "peak_gpu_gb_in_use": 8.69,
+ "peak_gpu_gb_reserved": 17.0,
+ "gpu_gb_process_end_of_training": 17.21,
+ "layer_types": {
+  "Add": 8,
+  "AddPositions": 1,
+  "Dense": 10,
+  "Dropout": 4,
+  "EinsumDense": 16,
+  "InputLayer": 2,
+  "LayerNormalization": 10,
+  "MeanTokens": 1,
+  "MultiHeadAttention": 4,
+  "Rescaling": 1,
+  "SelectTokens": 1,
+  "ShiftedPatches": 1,
+  "Softmax": 4
+ },
+ "own_layer_classes": [
+  "AddPositions",
+  "MeanTokens",
+  "SelectTokens",
+  "ShiftedPatches"
+ ],
+ "attention_layers": 4,
+ "convolution_layers": 0,
+ "attention_sequence_lengths": [],
+ "params_checked": 4328822,
+ "transformer_check": "passed",
+ "error": "RuntimeError: best_on_val_pool: the stored weights do not reproduce the earlier validation predictions (largest difference 0.9600)",
+ "ids_read": {
+  "train": {
+   "images_opened": 170377,
+   "distinct_ids": 170377,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "9946d76e7b99aa0d"
+  },
+  "val": {
+   "images_opened": 2000,
+   "distinct_ids": 2000,
+   "in_validation_pool": 2000,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "b8baf4bafa8d3279"
+  }
+ },
+ "state_as_recorded": "failed",
+ "failed": "failed: the readings taken during the run all read the final weights (the candidate's predict did not use the stored weights), so every reading gave the same number and the stopping rule could not be applied; the scoring of the stored weights stopped with the error recorded here; all weight files but the first and the last were removed after the readings were scored; the final was trained a second time with the fixed harness (f_bestval); a rerun of a failed step; nothing chosen anew (protocol, Revision 5)"
+}

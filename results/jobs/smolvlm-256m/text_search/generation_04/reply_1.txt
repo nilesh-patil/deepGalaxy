@@ -1,0 +1,940 @@
+### Candidate 1: Best readout so far (9cd1ab93838f per-question split codes) with two target changes: '-' for unasked questions so the readout estimates the asked-only split, and the galaxy's full ten-line ninths block after the letter
+Based on: 9cd1ab93838f
+```python
+"""One call per question, all ten every time, so no place is left without a value. The reply's first token is one
+letter: the code of how m volunteers split over the question's answers (the request lists the codes). Each answer's
+value is the expected share over the code-letter probabilities. This is 9cd1ab93838f's readout (0.2371, the best so
+far). Two things change in what the model is trained to write.
+
+ * '-' for a question nobody was asked. 9cd1ab93838f trained such questions on an equal-shares split, so for a
+   galaxy that looks smooth the model learned "bar: about half and half". The scorer never scores a galaxy on a
+   question nobody was asked. The image does not say for sure whether a question was asked, though, so those
+   equal-shares targets pulled every scored prediction of the follow-up questions toward 1/k. Here such a request's
+   target starts with '-', which is not one of the code letters. The readout uses only the code letters, divided by
+   their total. It therefore estimates the split among galaxies where the question was asked, which is what is
+   scored.
+ * The galaxy's whole label follows the letter: ten lines "a 810", ... (a-j = the questions in Galaxy Zoo order, one
+   dithered ninths digit per answer, '-' for a question nobody was asked). f37f20cbfa95 showed that such a block
+   improves a first-token probability readout (0.2547 -> 0.2461): one image pass trains about 30 labels instead of
+   one. The program reads only the first token (max_tokens=1).
+
+Codes: m is the largest number of volunteers whose splits fit in 20 letters (9 for 2 answers, 4 for 3, 3 for 4, 1
+for 6). The splits are drawn by systematic sampling with a fixed hash offset u, so over galaxies the expected count
+is exactly m*share.
+
+Read-out: per question, sum over code letters of P(letter) * count_i / m, the listed letters' probabilities divided
+by their total; each question divided by its sum; clipped. A question whose probabilities could not be read stays
+without a value."""
+
+import math
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Per-question split-code letter read by its probabilities (as 9cd1ab93838f), trained with '-' for unasked "
+        "questions (readout = asked-only split) plus the full ten-line ninths block after the letter (30 labels/pass).")
+
+CONFIG = {'processor_kwargs': {'size': {'longest_edge': 512}}, 'lora_rank': 64, 'lr': 0.0006, 'batch_size': 32,
+          'warmup_steps': 40, 'augment': 'flip_rot'}
+
+LETTERS = "ABCDEFGHIJKLMNOPQRST"
+ORDER = list(api.QUESTIONS)
+LABELS = "abcdefghij"
+
+
+def volunteers(k):
+    """The largest m (at most 9) whose splits over k answers fit in the 20 code letters."""
+    m = 1
+    while m < 9 and math.comb(m + 1 + k - 1, k - 1) <= len(LETTERS):
+        m += 1
+    return m
+
+
+def splits(m, k):
+    """All ways to split m volunteers over k answers, first answer's count descending, then the rest likewise."""
+    if k == 1:
+        return [(m,)]
+    out = []
+    for first in range(m, -1, -1):
+        for rest in splits(m - first, k - 1):
+            out.append((first,) + rest)
+    return out
+
+
+M = {q: volunteers(len(api.QUESTIONS[q])) for q in api.QUESTIONS}
+CODES = {q: splits(M[q], len(api.QUESTIONS[q])) for q in api.QUESTIONS}
+
+
+def letters_of(question):
+    return [LETTERS[i] for i in range(len(CODES[question]))]
+
+
+def instructions(question):
+    m = str(M[question])
+    codes = " ".join(LETTERS[i] + "=" + "".join(str(c) for c in code) for i, code in enumerate(CODES[question]))
+    return ("Question: " + question + "\n"
+            "Galaxy Zoo volunteers were asked '" + question + "' about this SDSS galaxy (answers: "
+            + ", ".join(api.QUESTIONS[question]) + "). First line: one letter, the code of how " + m + " volunteers "
+            "split in proportion to all the votes (each digit is how many of the " + m + " chose that answer, in the "
+            "order listed): " + codes + "; or '-' if nobody was asked this question. Then ten lines a-j, one per "
+            "question in Galaxy Zoo order: the line's letter, a space, one digit per answer (its share in ninths, "
+            "0 = nobody, 9 = everybody), or '-' if the question was not asked.")
+
+
+def token_probs(reply, options):
+    """Probabilities of the option tokens in what api.ask_probabilities returned (keys stripped; log probabilities
+    turned into probabilities; a token listed twice summed)."""
+    pairs = []
+
+    def numeric(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+    def scan(obj, depth):
+        if isinstance(obj, dict):
+            if "token" in obj:
+                name = str(obj.get("token")).strip()
+                for field in ("logprob", "prob", "probability"):
+                    if name in options and numeric(obj.get(field)):
+                        pairs.append((name, float(obj.get(field))))
+                        return True
+            here = [(str(k).strip(), float(v)) for k, v in obj.items() if str(k).strip() in options and numeric(v)]
+            if here:
+                pairs.extend(here)
+                return True
+            if depth < 3:
+                for v in obj.values():
+                    if scan(v, depth + 1):
+                        return True
+        elif isinstance(obj, (list, tuple)) and depth < 3:
+            found = False
+            for v in obj:
+                found = scan(v, depth + 1) or found
+            return found
+        return False
+
+    scan(reply, 0)
+    if not pairs:
+        return {}
+    as_log = all(v <= 0 for _, v in pairs)
+    out = {}
+    for name, v in pairs:
+        out[name] = out.get(name, 0.0) + (math.exp(v) if as_log else v)
+    return out
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def question_values(self, question, image):
+        k = len(api.QUESTIONS[question])
+        opts = letters_of(question)
+        try:
+            reply = api.ask_probabilities(self.ask[question], image, opts, max_tokens=1)
+        except Exception:
+            return [api.NO_VALUE] * k
+        probs = token_probs(reply, opts)
+        total = sum(probs.values())
+        if total <= 0:
+            return [api.NO_VALUE] * k
+        m = float(M[question])
+        vals = []
+        for i in range(k):
+            vals.append(sum(p * CODES[question][LETTERS.index(t)][i] / m for t, p in probs.items()) / total)
+        return vals
+
+    def forward(self, image):
+        found = {q: self.question_values(q, image) for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    values = list(fractions)[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, float(v))) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def was_asked(question, fractions):
+    return all(v is not None for v in list(fractions)[api.question_slice(question)])
+
+
+def dither(tag, fractions):
+    """A fixed number in [0, 1) computed from `tag` and the fractions (FNV-1a hash plus a final mix); the same
+    arguments always give the same number."""
+    text = tag + "|" + ",".join("-" if v is None else format(float(v), ".6f") for v in list(fractions))
+    h = 2166136261
+    for b in text.encode("utf-8"):
+        h = ((h ^ b) * 16777619) % 4294967296
+    h ^= h >> 16
+    h = (h * 73244475) % 4294967296
+    h ^= h >> 16
+    return (h + 0.5) / 4294967296.0
+
+
+def split_of(question, fractions):
+    """The dithered split of M[question] volunteers (systematic sampling with offset u)."""
+    s = shares(question, fractions)
+    m = M[question]
+    u = dither(question, fractions)
+    out, acc, prev = [], 0.0, 0
+    for i, v in enumerate(s):
+        acc += v
+        cur = m if i == len(s) - 1 else min(m, int(math.floor(m * acc + u)))
+        out.append(max(0, cur - prev))
+        prev = max(prev, cur)
+    return tuple(out)
+
+
+def code_of(question, fractions):
+    return LETTERS[CODES[question].index(split_of(question, fractions))]
+
+
+def ninths(question, answer, fractions):
+    s = shares(question, fractions)[list(api.QUESTIONS[question]).index(answer)]
+    d = int(math.floor(9.0 * s + dither(question + "|" + answer, fractions)))
+    return str(min(9, max(0, d)))
+
+
+def block(fractions):
+    lines = []
+    for i, q in enumerate(ORDER):
+        if was_asked(q, fractions):
+            lines.append(LABELS[i] + " " + "".join(ninths(q, a, fractions) for a in api.QUESTIONS[q]))
+        else:
+            lines.append(LABELS[i] + " -")
+    return "\n".join(lines)
+
+
+def asked_question(request_text):
+    for line in (request_text or "").splitlines():
+        s = line.strip()
+        if s.startswith("Question:"):
+            words = s[len("Question:"):].split()
+            if words and words[0] in api.QUESTIONS:
+                return words[0]
+    return None
+
+
+def target_reply(request_text, fractions):
+    """Each request names one question (its line "Question: <q>"). The target is a first line and then ten lines.
+    The first line is one letter, the code of a split of m volunteers over the question's answers (m = 9 for 2
+    answers, 4 for 3, 3 for 4, 1 for 6; codes A, B, ... in the order of `splits`, as the request lists them). The
+    split is drawn by systematic sampling: with S_i the cumulative share of the first i answers and u in [0, 1) a
+    fixed hash of the question name and the galaxy's 30 fractions, count_i = floor(m*S_i + u) - floor(m*S_(i-1) + u)
+    (the last cumulative value taken as exactly m). If nobody was asked that question for this galaxy (fractions
+    None), the first line is '-' instead. The ten lines are "<L> <digits>", L = a..j in the order of api.QUESTIONS,
+    one digit per answer, floor(9*share + v) at most 9 with v in [0, 1) a fixed hash of (question, answer,
+    fractions). A question nobody was asked is written "<L> -". A request whose question cannot be read from its
+    text gets only the ten lines."""
+    q = asked_question(request_text)
+    if q is not None:
+        first = code_of(q, fractions) if was_asked(q, fractions) else "-"
+        return first + "\n" + block(fractions)
+    return block(fractions)
+```
+
+### Candidate 2: Same label-rich, asked-only targets, but with the vision encoder LoRA-adapted at a low, stable lr (earlier vision runs collapsed at lr 5e-4)
+Based on: 9cd1ab93838f
+```python
+"""One call per question, all ten every time. The reply's first token is a split-code letter, read through its
+probabilities (9cd1ab93838f's readout). It is trained with '-' for a question nobody was asked and with the galaxy's
+full ten-line ninths block after the letter. The difference from the other candidates of this round is the
+config: the vision encoder is LoRA-adapted too, at a low learning rate.
+
+Why: SigLIP never saw faint SDSS galaxies, and with it frozen the LM's LoRA can only re-weight generic features.
+Two vision-tower runs with a probability readout (95287c2cc, b0d3a47e512e) collapsed to a constant. Both used
+lr 5e-4, the rate the LM-only runs use. A vision LoRA that moves that fast destroys the image features before the LM
+learns to read them, and the model falls back on the label mean. Here lr is 2e-4, the rank is small (16), and
+warmup is long (100 steps). The label-rich target (about 30 labels per image pass) gives each of the slower vision
+steps as much signal as possible.
+
+'-' for an unasked question: such targets are not a code letter, and the readout uses only the code letters
+divided by their total. It thus estimates the split among galaxies where the question was asked, the only ones
+scored, instead of being pulled toward equal shares.
+
+Codes: m volunteers (9 for 2 answers, 4 for 3, 3 for 4, 1 for 6) split by systematic sampling with a fixed hash
+offset, so over galaxies the expected count is m*share.
+
+Read-out: per question, sum over code letters of P(letter) * count_i / m, the listed letters' probabilities divided
+by their total; each question divided by its sum; clipped. A question whose probabilities could not be read stays
+without a value."""
+
+import math
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Split-code letter per question via probabilities, '-' for unasked + full ninths block targets, with the "
+        "vision tower LoRA-adapted at a low stable lr (2e-4, rank 16, long warmup) so it does not collapse.")
+
+CONFIG = {'processor_kwargs': {'size': {'longest_edge': 512}}, 'train_vision': True, 'lora_rank': 16,
+          'lr': 0.0002, 'batch_size': 16, 'warmup_steps': 100, 'augment': 'flip_rot'}
+
+LETTERS = "ABCDEFGHIJKLMNOPQRST"
+ORDER = list(api.QUESTIONS)
+LABELS = "abcdefghij"
+
+
+def volunteers(k):
+    """The largest m (at most 9) whose splits over k answers fit in the 20 code letters."""
+    m = 1
+    while m < 9 and math.comb(m + 1 + k - 1, k - 1) <= len(LETTERS):
+        m += 1
+    return m
+
+
+def splits(m, k):
+    """All ways to split m volunteers over k answers, first answer's count descending, then the rest likewise."""
+    if k == 1:
+        return [(m,)]
+    out = []
+    for first in range(m, -1, -1):
+        for rest in splits(m - first, k - 1):
+            out.append((first,) + rest)
+    return out
+
+
+M = {q: volunteers(len(api.QUESTIONS[q])) for q in api.QUESTIONS}
+CODES = {q: splits(M[q], len(api.QUESTIONS[q])) for q in api.QUESTIONS}
+
+
+def letters_of(question):
+    return [LETTERS[i] for i in range(len(CODES[question]))]
+
+
+def instructions(question):
+    m = str(M[question])
+    codes = " ".join(LETTERS[i] + "=" + "".join(str(c) for c in code) for i, code in enumerate(CODES[question]))
+    return ("Question: " + question + "\n"
+            "Galaxy Zoo volunteers were asked '" + question + "' about this SDSS galaxy (answers: "
+            + ", ".join(api.QUESTIONS[question]) + "). First line: one letter, the code of how " + m + " volunteers "
+            "split in proportion to all the votes (each digit is how many of the " + m + " chose that answer, in the "
+            "order listed): " + codes + "; or '-' if nobody was asked this question. Then ten lines a-j, one per "
+            "question in Galaxy Zoo order: the line's letter, a space, one digit per answer (its share in ninths, "
+            "0 = nobody, 9 = everybody), or '-' if the question was not asked.")
+
+
+def token_probs(reply, options):
+    """Probabilities of the option tokens in what api.ask_probabilities returned (keys stripped; log probabilities
+    turned into probabilities; a token listed twice summed)."""
+    pairs = []
+
+    def numeric(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+    def scan(obj, depth):
+        if isinstance(obj, dict):
+            if "token" in obj:
+                name = str(obj.get("token")).strip()
+                for field in ("logprob", "prob", "probability"):
+                    if name in options and numeric(obj.get(field)):
+                        pairs.append((name, float(obj.get(field))))
+                        return True
+            here = [(str(k).strip(), float(v)) for k, v in obj.items() if str(k).strip() in options and numeric(v)]
+            if here:
+                pairs.extend(here)
+                return True
+            if depth < 3:
+                for v in obj.values():
+                    if scan(v, depth + 1):
+                        return True
+        elif isinstance(obj, (list, tuple)) and depth < 3:
+            found = False
+            for v in obj:
+                found = scan(v, depth + 1) or found
+            return found
+        return False
+
+    scan(reply, 0)
+    if not pairs:
+        return {}
+    as_log = all(v <= 0 for _, v in pairs)
+    out = {}
+    for name, v in pairs:
+        out[name] = out.get(name, 0.0) + (math.exp(v) if as_log else v)
+    return out
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def question_values(self, question, image):
+        k = len(api.QUESTIONS[question])
+        opts = letters_of(question)
+        try:
+            reply = api.ask_probabilities(self.ask[question], image, opts, max_tokens=1)
+        except Exception:
+            return [api.NO_VALUE] * k
+        probs = token_probs(reply, opts)
+        total = sum(probs.values())
+        if total <= 0:
+            return [api.NO_VALUE] * k
+        m = float(M[question])
+        vals = []
+        for i in range(k):
+            vals.append(sum(p * CODES[question][LETTERS.index(t)][i] / m for t, p in probs.items()) / total)
+        return vals
+
+    def forward(self, image):
+        found = {q: self.question_values(q, image) for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    values = list(fractions)[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, float(v))) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def was_asked(question, fractions):
+    return all(v is not None for v in list(fractions)[api.question_slice(question)])
+
+
+def dither(tag, fractions):
+    """A fixed number in [0, 1) computed from `tag` and the fractions (FNV-1a hash plus a final mix); the same
+    arguments always give the same number."""
+    text = tag + "|" + ",".join("-" if v is None else format(float(v), ".6f") for v in list(fractions))
+    h = 2166136261
+    for b in text.encode("utf-8"):
+        h = ((h ^ b) * 16777619) % 4294967296
+    h ^= h >> 16
+    h = (h * 73244475) % 4294967296
+    h ^= h >> 16
+    return (h + 0.5) / 4294967296.0
+
+
+def split_of(question, fractions):
+    """The dithered split of M[question] volunteers (systematic sampling with offset u)."""
+    s = shares(question, fractions)
+    m = M[question]
+    u = dither(question, fractions)
+    out, acc, prev = [], 0.0, 0
+    for i, v in enumerate(s):
+        acc += v
+        cur = m if i == len(s) - 1 else min(m, int(math.floor(m * acc + u)))
+        out.append(max(0, cur - prev))
+        prev = max(prev, cur)
+    return tuple(out)
+
+
+def code_of(question, fractions):
+    return LETTERS[CODES[question].index(split_of(question, fractions))]
+
+
+def ninths(question, answer, fractions):
+    s = shares(question, fractions)[list(api.QUESTIONS[question]).index(answer)]
+    d = int(math.floor(9.0 * s + dither(question + "|" + answer, fractions)))
+    return str(min(9, max(0, d)))
+
+
+def block(fractions):
+    lines = []
+    for i, q in enumerate(ORDER):
+        if was_asked(q, fractions):
+            lines.append(LABELS[i] + " " + "".join(ninths(q, a, fractions) for a in api.QUESTIONS[q]))
+        else:
+            lines.append(LABELS[i] + " -")
+    return "\n".join(lines)
+
+
+def asked_question(request_text):
+    for line in (request_text or "").splitlines():
+        s = line.strip()
+        if s.startswith("Question:"):
+            words = s[len("Question:"):].split()
+            if words and words[0] in api.QUESTIONS:
+                return words[0]
+    return None
+
+
+def target_reply(request_text, fractions):
+    """Each request names one question (its line "Question: <q>"). The target is a first line and then ten lines.
+    The first line is one letter, the code of a split of m volunteers over the question's answers (m = 9 for 2
+    answers, 4 for 3, 3 for 4, 1 for 6; codes A, B, ... in the order of `splits`, as the request lists them). The
+    split is drawn by systematic sampling: with S_i the cumulative share of the first i answers and u in [0, 1) a
+    fixed hash of the question name and the galaxy's 30 fractions, count_i = floor(m*S_i + u) - floor(m*S_(i-1) + u)
+    (the last cumulative value taken as exactly m). If nobody was asked that question for this galaxy (fractions
+    None), the first line is '-' instead. The ten lines are "<L> <digits>", L = a..j in the order of api.QUESTIONS,
+    one digit per answer, floor(9*share + v) at most 9 with v in [0, 1) a fixed hash of (question, answer,
+    fractions). A question nobody was asked is written "<L> -". A request whose question cannot be read from its
+    text gets only the ten lines."""
+    q = asked_question(request_text)
+    if q is not None:
+        first = code_of(q, fractions) if was_asked(q, fractions) else "-"
+        return first + "\n" + block(fractions)
+    return block(fractions)
+```
+
+### Candidate 3: Throughput direction: per-question split-code letter with '-' for unasked, a very short request and a one-token target, and an aggressive LM-only config (lr 1e-3, rank 128, batch 48)
+Based on: 9cd1ab93838f
+```python
+"""One call per question, all ten every time. The reply is one letter: the code of how m volunteers split over the
+question's answers, or '-' if nobody was asked the question. Each answer's value is the expected share over the
+code-letter probabilities (9cd1ab93838f's readout, 0.2371).
+
+Why this direction: the 20-minute adapter is undertrained. 9cd1ab93838f saw about 44k of its 200k pairs, about 36
+pairs a second. Its request spends 100+ text tokens listing every code (20 codes of four digits for bulge-size).
+A fine-tuned model does not need the table spelled out: the codes are a fixed enumeration per question and are
+learned from the pairs. Here the request is the question, its answers, m, and one sentence stating the
+enumeration rule, about a third as long, and the target is a single token. That gives more pairs per second.
+The config is the most aggressive LM-only one tried: rank 128, lr 1e-3, batch 48, and exact 90-degree rotations
+(no interpolation blur). It tests whether the LM-only runs at lr 5-6e-4 were simply too slow for 20 minutes.
+
+'-' for an unasked question: it is not a code letter, and the readout uses only the code letters divided by their
+total. It thus estimates the split among galaxies where the question was asked, the only ones scored, instead of
+being pulled toward equal shares, as with 9cd1ab93838f's equal-shares targets.
+
+Codes: m volunteers (9 for 2 answers, 4 for 3, 3 for 4, 1 for 6) split by systematic sampling with a fixed hash
+offset, so over galaxies the expected count is m*share.
+
+Read-out: per question, sum over code letters of P(letter) * count_i / m, the listed letters' probabilities divided
+by their total; each question divided by its sum; clipped. A question whose probabilities could not be read stays
+without a value."""
+
+import math
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Per-question split-code letter via probabilities, '-' for unasked; very short request and one-token target "
+        "for throughput; aggressive LM-only LoRA (rank 128, lr 1e-3, batch 48, exact rot90).")
+
+CONFIG = {'processor_kwargs': {'size': {'longest_edge': 512}}, 'lora_rank': 128, 'lr': 0.001, 'batch_size': 48,
+          'warmup_steps': 60, 'augment': 'flip_rot90'}
+
+LETTERS = "ABCDEFGHIJKLMNOPQRST"
+
+
+def volunteers(k):
+    """The largest m (at most 9) whose splits over k answers fit in the 20 code letters."""
+    m = 1
+    while m < 9 and math.comb(m + 1 + k - 1, k - 1) <= len(LETTERS):
+        m += 1
+    return m
+
+
+def splits(m, k):
+    """All ways to split m volunteers over k answers, first answer's count descending, then the rest likewise."""
+    if k == 1:
+        return [(m,)]
+    out = []
+    for first in range(m, -1, -1):
+        for rest in splits(m - first, k - 1):
+            out.append((first,) + rest)
+    return out
+
+
+M = {q: volunteers(len(api.QUESTIONS[q])) for q in api.QUESTIONS}
+CODES = {q: splits(M[q], len(api.QUESTIONS[q])) for q in api.QUESTIONS}
+
+
+def letters_of(question):
+    return [LETTERS[i] for i in range(len(CODES[question]))]
+
+
+def instructions(question):
+    return ("Question: " + question + "\nAnswers: " + ", ".join(api.QUESTIONS[question]) + "\n"
+            "One letter: how " + str(M[question]) + " Galaxy Zoo volunteers split over these answers for this galaxy. "
+            "Letters A, B, ... list the splits by count per answer, first answer's count from high to low, then the "
+            "next. '-' if not asked.")
+
+
+def token_probs(reply, options):
+    """Probabilities of the option tokens in what api.ask_probabilities returned (keys stripped; log probabilities
+    turned into probabilities; a token listed twice summed)."""
+    pairs = []
+
+    def numeric(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+    def scan(obj, depth):
+        if isinstance(obj, dict):
+            if "token" in obj:
+                name = str(obj.get("token")).strip()
+                for field in ("logprob", "prob", "probability"):
+                    if name in options and numeric(obj.get(field)):
+                        pairs.append((name, float(obj.get(field))))
+                        return True
+            here = [(str(k).strip(), float(v)) for k, v in obj.items() if str(k).strip() in options and numeric(v)]
+            if here:
+                pairs.extend(here)
+                return True
+            if depth < 3:
+                for v in obj.values():
+                    if scan(v, depth + 1):
+                        return True
+        elif isinstance(obj, (list, tuple)) and depth < 3:
+            found = False
+            for v in obj:
+                found = scan(v, depth + 1) or found
+            return found
+        return False
+
+    scan(reply, 0)
+    if not pairs:
+        return {}
+    as_log = all(v <= 0 for _, v in pairs)
+    out = {}
+    for name, v in pairs:
+        out[name] = out.get(name, 0.0) + (math.exp(v) if as_log else v)
+    return out
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def question_values(self, question, image):
+        k = len(api.QUESTIONS[question])
+        opts = letters_of(question)
+        try:
+            reply = api.ask_probabilities(self.ask[question], image, opts, max_tokens=1)
+        except Exception:
+            return [api.NO_VALUE] * k
+        probs = token_probs(reply, opts)
+        total = sum(probs.values())
+        if total <= 0:
+            return [api.NO_VALUE] * k
+        m = float(M[question])
+        vals = []
+        for i in range(k):
+            vals.append(sum(p * CODES[question][LETTERS.index(t)][i] / m for t, p in probs.items()) / total)
+        return vals
+
+    def forward(self, image):
+        found = {q: self.question_values(q, image) for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    values = list(fractions)[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, float(v))) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def was_asked(question, fractions):
+    return all(v is not None for v in list(fractions)[api.question_slice(question)])
+
+
+def dither(tag, fractions):
+    """A fixed number in [0, 1) computed from `tag` and the fractions (FNV-1a hash plus a final mix); the same
+    arguments always give the same number."""
+    text = tag + "|" + ",".join("-" if v is None else format(float(v), ".6f") for v in list(fractions))
+    h = 2166136261
+    for b in text.encode("utf-8"):
+        h = ((h ^ b) * 16777619) % 4294967296
+    h ^= h >> 16
+    h = (h * 73244475) % 4294967296
+    h ^= h >> 16
+    return (h + 0.5) / 4294967296.0
+
+
+def split_of(question, fractions):
+    """The dithered split of M[question] volunteers (systematic sampling with offset u)."""
+    s = shares(question, fractions)
+    m = M[question]
+    u = dither(question, fractions)
+    out, acc, prev = [], 0.0, 0
+    for i, v in enumerate(s):
+        acc += v
+        cur = m if i == len(s) - 1 else min(m, int(math.floor(m * acc + u)))
+        out.append(max(0, cur - prev))
+        prev = max(prev, cur)
+    return tuple(out)
+
+
+def letter_of(question, fractions):
+    if not was_asked(question, fractions):
+        return "-"
+    return LETTERS[CODES[question].index(split_of(question, fractions))]
+
+
+def asked_question(request_text):
+    for line in (request_text or "").splitlines():
+        s = line.strip()
+        if s.startswith("Question:"):
+            words = s[len("Question:"):].split()
+            if words and words[0] in api.QUESTIONS:
+                return words[0]
+    return None
+
+
+def target_reply(request_text, fractions):
+    """Each request names one question (its line "Question: <q>"). The target is one letter, the code of a split of
+    m volunteers over the question's answers (m = 9 for 2 answers, 4 for 3, 3 for 4, 1 for 6; codes A, B, ... in the
+    order of `splits`: first answer's count from m down to 0, then the next answer likewise). The split is drawn by
+    systematic sampling: with S_i the cumulative share of the first i answers and u in [0, 1) a fixed hash of the
+    question name and the galaxy's 30 fractions, count_i = floor(m*S_i + u) - floor(m*S_(i-1) + u) (the last
+    cumulative value taken as exactly m), so over galaxies the expected count is m*share. If nobody was asked that
+    question for this galaxy (fractions None) the target is '-'. A request whose question cannot be read from its
+    text gets ten lines "<question>: <letter or ->", one per question in the order of api.QUESTIONS, by the same
+    rule."""
+    q = asked_question(request_text)
+    if q is not None:
+        return letter_of(q, fractions)
+    return "\n".join(qq + ": " + letter_of(qq, fractions) for qq in api.QUESTIONS)
+```
+
+### Candidate 4: Resolution under the good readout: label-rich, asked-only split-code targets with images at longest edge 1024 (2x2 tiles + global view, 5x the image tokens past the pixel shuffle)
+Based on: 9cd1ab93838f
+```python
+"""One call per question, all ten every time. The reply's first token is a split-code letter, read through its
+probabilities (9cd1ab93838f's readout). It is trained with '-' for a question nobody was asked and with the galaxy's
+full ten-line ninths block after the letter. The difference from the other candidates of this round is image
+resolution.
+
+Why: at longest edge 512 the whole cutout is one 512 px tile. SigLIP's 1024 patches are pixel-shuffled into only 64
+tokens for the LM, and fine structure (bars, arm count, bulge size, winding) has to survive that 16-fold squeeze.
+At longest edge 1024 the processor makes a 2x2 grid of tiles plus a global view: 320 tokens. Each quarter of the
+galaxy gets 64 tokens of its own, and the global view keeps the whole shape. The only earlier resolution test
+(0ec781cd3b8f, 1536 px) used a greedy digit readout and got 409 steps, so it says little about resolution itself.
+Here the readout is the best one and the targets carry about 30 labels per image pass, which offsets the fewer
+pairs a 20-minute run sees. The vision tower stays frozen (no stored activations). Batch 16 is about 8k LM tokens,
+well below the length the 1024 px example-image run ran out of memory at.
+
+'-' for an unasked question: such targets are not a code letter, and the readout uses only the code letters
+divided by their total. It thus estimates the split among galaxies where the question was asked, the only ones
+scored.
+
+Codes: m volunteers (9 for 2 answers, 4 for 3, 3 for 4, 1 for 6) split by systematic sampling with a fixed hash
+offset, so over galaxies the expected count is m*share.
+
+Read-out: per question, sum over code letters of P(letter) * count_i / m, the listed letters' probabilities divided
+by their total; each question divided by its sum; clipped. A question whose probabilities could not be read stays
+without a value."""
+
+import math
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Split-code letter per question via probabilities, '-' for unasked + full ninths block targets, at 1024 px "
+        "(2x2 tiles + global view = 320 image tokens) to keep fine structure through the pixel shuffle.")
+
+CONFIG = {'processor_kwargs': {'size': {'longest_edge': 1024}}, 'lora_rank': 64, 'lr': 0.0006, 'batch_size': 16,
+          'warmup_steps': 30, 'augment': 'flip_rot'}
+
+LETTERS = "ABCDEFGHIJKLMNOPQRST"
+ORDER = list(api.QUESTIONS)
+LABELS = "abcdefghij"
+
+
+def volunteers(k):
+    """The largest m (at most 9) whose splits over k answers fit in the 20 code letters."""
+    m = 1
+    while m < 9 and math.comb(m + 1 + k - 1, k - 1) <= len(LETTERS):
+        m += 1
+    return m
+
+
+def splits(m, k):
+    """All ways to split m volunteers over k answers, first answer's count descending, then the rest likewise."""
+    if k == 1:
+        return [(m,)]
+    out = []
+    for first in range(m, -1, -1):
+        for rest in splits(m - first, k - 1):
+            out.append((first,) + rest)
+    return out
+
+
+M = {q: volunteers(len(api.QUESTIONS[q])) for q in api.QUESTIONS}
+CODES = {q: splits(M[q], len(api.QUESTIONS[q])) for q in api.QUESTIONS}
+
+
+def letters_of(question):
+    return [LETTERS[i] for i in range(len(CODES[question]))]
+
+
+def instructions(question):
+    m = str(M[question])
+    codes = " ".join(LETTERS[i] + "=" + "".join(str(c) for c in code) for i, code in enumerate(CODES[question]))
+    return ("Question: " + question + "\n"
+            "Galaxy Zoo volunteers were asked '" + question + "' about this SDSS galaxy (answers: "
+            + ", ".join(api.QUESTIONS[question]) + "). First line: one letter, the code of how " + m + " volunteers "
+            "split in proportion to all the votes (each digit is how many of the " + m + " chose that answer, in the "
+            "order listed): " + codes + "; or '-' if nobody was asked this question. Then ten lines a-j, one per "
+            "question in Galaxy Zoo order: the line's letter, a space, one digit per answer (its share in ninths, "
+            "0 = nobody, 9 = everybody), or '-' if the question was not asked.")
+
+
+def token_probs(reply, options):
+    """Probabilities of the option tokens in what api.ask_probabilities returned (keys stripped; log probabilities
+    turned into probabilities; a token listed twice summed)."""
+    pairs = []
+
+    def numeric(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+    def scan(obj, depth):
+        if isinstance(obj, dict):
+            if "token" in obj:
+                name = str(obj.get("token")).strip()
+                for field in ("logprob", "prob", "probability"):
+                    if name in options and numeric(obj.get(field)):
+                        pairs.append((name, float(obj.get(field))))
+                        return True
+            here = [(str(k).strip(), float(v)) for k, v in obj.items() if str(k).strip() in options and numeric(v)]
+            if here:
+                pairs.extend(here)
+                return True
+            if depth < 3:
+                for v in obj.values():
+                    if scan(v, depth + 1):
+                        return True
+        elif isinstance(obj, (list, tuple)) and depth < 3:
+            found = False
+            for v in obj:
+                found = scan(v, depth + 1) or found
+            return found
+        return False
+
+    scan(reply, 0)
+    if not pairs:
+        return {}
+    as_log = all(v <= 0 for _, v in pairs)
+    out = {}
+    for name, v in pairs:
+        out[name] = out.get(name, 0.0) + (math.exp(v) if as_log else v)
+    return out
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def question_values(self, question, image):
+        k = len(api.QUESTIONS[question])
+        opts = letters_of(question)
+        try:
+            reply = api.ask_probabilities(self.ask[question], image, opts, max_tokens=1)
+        except Exception:
+            return [api.NO_VALUE] * k
+        probs = token_probs(reply, opts)
+        total = sum(probs.values())
+        if total <= 0:
+            return [api.NO_VALUE] * k
+        m = float(M[question])
+        vals = []
+        for i in range(k):
+            vals.append(sum(p * CODES[question][LETTERS.index(t)][i] / m for t, p in probs.items()) / total)
+        return vals
+
+    def forward(self, image):
+        found = {q: self.question_values(q, image) for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    values = list(fractions)[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, float(v))) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def was_asked(question, fractions):
+    return all(v is not None for v in list(fractions)[api.question_slice(question)])
+
+
+def dither(tag, fractions):
+    """A fixed number in [0, 1) computed from `tag` and the fractions (FNV-1a hash plus a final mix); the same
+    arguments always give the same number."""
+    text = tag + "|" + ",".join("-" if v is None else format(float(v), ".6f") for v in list(fractions))
+    h = 2166136261
+    for b in text.encode("utf-8"):
+        h = ((h ^ b) * 16777619) % 4294967296
+    h ^= h >> 16
+    h = (h * 73244475) % 4294967296
+    h ^= h >> 16
+    return (h + 0.5) / 4294967296.0
+
+
+def split_of(question, fractions):
+    """The dithered split of M[question] volunteers (systematic sampling with offset u)."""
+    s = shares(question, fractions)
+    m = M[question]
+    u = dither(question, fractions)
+    out, acc, prev = [], 0.0, 0
+    for i, v in enumerate(s):
+        acc += v
+        cur = m if i == len(s) - 1 else min(m, int(math.floor(m * acc + u)))
+        out.append(max(0, cur - prev))
+        prev = max(prev, cur)
+    return tuple(out)
+
+
+def code_of(question, fractions):
+    return LETTERS[CODES[question].index(split_of(question, fractions))]
+
+
+def ninths(question, answer, fractions):
+    s = shares(question, fractions)[list(api.QUESTIONS[question]).index(answer)]
+    d = int(math.floor(9.0 * s + dither(question + "|" + answer, fractions)))
+    return str(min(9, max(0, d)))
+
+
+def block(fractions):
+    lines = []
+    for i, q in enumerate(ORDER):
+        if was_asked(q, fractions):
+            lines.append(LABELS[i] + " " + "".join(ninths(q, a, fractions) for a in api.QUESTIONS[q]))
+        else:
+            lines.append(LABELS[i] + " -")
+    return "\n".join(lines)
+
+
+def asked_question(request_text):
+    for line in (request_text or "").splitlines():
+        s = line.strip()
+        if s.startswith("Question:"):
+            words = s[len("Question:"):].split()
+            if words and words[0] in api.QUESTIONS:
+                return words[0]
+    return None
+
+
+def target_reply(request_text, fractions):
+    """Each request names one question (its line "Question: <q>"). The target is a first line and then ten lines.
+    The first line is one letter, the code of a split of m volunteers over the question's answers (m = 9 for 2
+    answers, 4 for 3, 3 for 4, 1 for 6; codes A, B, ... in the order of `splits`, as the request lists them). The
+    split is drawn by systematic sampling: with S_i the cumulative share of the first i answers and u in [0, 1) a
+    fixed hash of the question name and the galaxy's 30 fractions, count_i = floor(m*S_i + u) - floor(m*S_(i-1) + u)
+    (the last cumulative value taken as exactly m). If nobody was asked that question for this galaxy (fractions
+    None), the first line is '-' instead. The ten lines are "<L> <digits>", L = a..j in the order of api.QUESTIONS,
+    one digit per answer, floor(9*share + v) at most 9 with v in [0, 1) a fixed hash of (question, answer,
+    fractions). A question nobody was asked is written "<L> -". A request whose question cannot be read from its
+    text gets only the ten lines."""
+    q = asked_question(request_text)
+    if q is not None:
+        first = code_of(q, fractions) if was_asked(q, fractions) else "-"
+        return first + "\n" + block(fractions)
+    return block(fractions)
+```

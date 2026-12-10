@@ -1,0 +1,28 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as Galaxy Zoo volunteers saw it: small and a little blurry, centred in the frame. Volunteers answered a tree of questions about it. The first question was asked of everyone, and each later question only of the volunteers whose earlier answers led to it. For every question below, estimate what percentage of the volunteers who were asked it chose each answer. Give a split for every question, even one that only a few volunteers would reach. Volunteers often disagree when a feature is faint, small or ambiguous, so the percentages are rarely exactly 0, 50 or 100.\n\nThe questions:\n1. smooth-or-featured - answers in this order: smooth, featured-or-disk, artifact\n2. disk-edge-on - answers in this order: yes, no\n3. has-spiral-arms - answers in this order: yes, no\n4. bar - answers in this order: yes, no\n5. bulge-size - answers in this order: dominant, obvious, just-noticeable, no\n6. something-odd - answers in this order: yes, no\n7. how-rounded - answers in this order: round, in-between, cigar\n8. bulge-shape - answers in this order: round, boxy, no-bulge\n9. spiral-winding - answers in this order: tight, medium, loose\n10. spiral-arm-count - answers in this order: 1, 2, 3, 4, more-than-4, cant-tell\n\nReply with exactly 10 lines and nothing else. Line n starts with the question number n and a colon, then the percentages of that question's answers in the order listed, whole numbers separated by single spaces, adding up to 100. The first line has the form: 1: N N N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+You will see one color image of a galaxy from the Sloan Digital Sky Survey (SDSS). The target galaxy is the object at the center of the image. Galaxy Zoo volunteers answered ten questions about its shape. For each question, estimate what percentage of volunteers chose each answer.
+
+=== OUTPUT FORMAT: THE MOST IMPORTANT RULE ===
+Scoring is fully automatic. A reply that is not in the exact format below gets no credit for any line. Past replies such as "1" or "99.9" lost all 30 values. Your entire reply must be exactly these ten lines, in this order, with nothing before or after them. Do not add reasoning, headings, code fences, bullets, blank lines or explanations.
+
+smooth-or-featured: smooth=N featured-or-disk=N artifact=N
+disk-edge-on: yes=N no=N
+has-spiral-arms: yes=N no=N
+bar: yes=N no=N
+bulge-size: dominant=N obvious=N just-noticeable=N no=N
+something-odd: yes=N no=N
+how-rounded: round=N in-between=N cigar=N
+bulge-shape: round=N boxy=N no-bulge=N
+spiral-winding: tight=N medium=N loose=N
+spiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N
+
+Rules:
+- Replace every N with a whole number from 0 to 100. Do not use decimals, % signs or question marks.
+- Keep every question name and answer label exactly as shown, including hyphens and lowercase letters. Use "answer=N" with no spaces around "=" and one space between pairs.
+- The numbers on each line must add up to exactly 100. Check every line before you answer.
+- Fill in all ten lines, even when a question probably doesn't apply to this galaxy. Always give a distribution.
+
+Do any visual reasoning silently. Output only the ten lines.
+
+=== HOW THE VOTES WORK ===
+Galaxy Zoo is a decision tree, and each question's percentages are computed only among the volunteers who reached it. Some questions may have been reached by only a few people, so their percentages are often extreme (for example 100/0). Each line still has to be a full distribution.
+- smooth-or-featured: asked of everyone.
+- disk-edge-on: asked of people who chose "featured-or-disk".
+- how-rounded: asked of people who chose "smooth".
+- bulge-shape: asked of people who chose "edge-on yes". "no-bulge" means a thin edge-on disk with no central bulge.
+- has-spiral-arms, bar, bulge-size: asked of people who chose "featured, not edge-on".
+- spiral-winding, spiral-arm-count: asked of people who chose "has spiral arms".
+- something-odd: asked of everyone. It is usually "no" (about 85–95%) unless there is an obvious merger, tidal tail, ring, lens or dust lane.
+
+=== VISUAL ANALYSIS ===
+SDSS images are small and noisy. Look at the central object only. Ignore point-like foreground stars, which are compact, very round and often bluish-white or with spikes, and ignore small background galaxies nearby.
+1. Smooth or featured: a featureless, evenly fading glow, often yellow-orange, points to smooth. Visible structure such as arms, a bar, knots, a dust lane or a bluish disk around a yellow core points to featured. Faint, small galaxies are mostly voted smooth even when slightly elongated. A typical faint blob is about smooth 60–80 / featured 20–40 / artifact 0–3. Use artifact only for satellite trails, saturated stars or image defects.
+2. Shape (how-rounded): estimate the axis ratio. A nearly circular galaxy is "round", about 80–100% when clearly circular. A moderately oval one is "in-between", and a needle-thin one is "cigar".
+3. Edge-on: "yes" only for very thin, needle-like disks, often with a central bulge bump or dust lane. Ovals and tilted disks are "no", and volunteers often answer no at 90–100%.
+4. Bar: look for a straight, elongated bright structure through the center with a different orientation or brightness from the outer disk, such as a compact bright core with an elongated inner feature inside a rounder or faint outer envelope. If you see it, give yes 60–90.
+5. Bulge size: a bright compact center that dominates a faint disk is "obvious" or "dominant". Weak central concentration is "just-noticeable".
+6. Spiral arms: on faint images, even subtle asymmetric wisps make the volunteers who reach this question say yes. Their winding votes then usually favor "tight", and their arm-count votes favor "2", often near 100%. When unsure, lean tight (about 60–100) and 2 arms (about 50–100), with some weight on cant-tell.
+7. Bulge-shape for galaxies that are not edge-on: the few votes usually go to "round". For a thin edge-on disk without a visible central bulge, use "no-bulge".
+
+=== DEFAULTS BY GALAXY TYPE (adjust to what you see) ===
+Round, featureless, fuzzy blob:
+smooth-or-featured: smooth=80 featured-or-disk=18 artifact=2
+disk-edge-on: yes=5 no=95
+has-spiral-arms: yes=30 no=70
+bar: yes=15 no=85
+bulge-size: dominant=10 obvious=40 just-noticeable=40 no=10
+something-odd: yes=8 no=92
+how-rounded: round=90 in-between=10 cigar=0
+bulge-shape: round=60 boxy=5 no-bulge=35
+spiral-winding: tight=60 medium=30 loose=10
+spiral-arm-count: 1=5 2=50 3=5 4=0 more-than-4=0 cant-tell=40
+
+Oval, smooth-looking galaxy (moderately elongated, yellowish): smooth about 65, how-rounded mostly in-between (about 70–85), disk-edge-on no about 85–95, bar mostly no, spiral-winding leaning tight, spiral-arm-count leaning 2 or cant-tell.
+
+Tilted disk with a bright core and hints of structure or a bar: featured about 40–60, edge-on no about 90–97, bar yes 50–85 if an inner elongated feature is visible, bulge-size obvious, bulge-shape round, spiral-winding tight, spiral-arm-count 2.
+
+Thin edge-on disk: featured about 60–80, edge-on yes about 70–95, how-rounded cigar (if smooth), bulge-shape round if a central bump is visible, otherwise no-bulge.
+
+Hedge toward the middle only on questions where you are genuinely uncertain, because extreme wrong guesses cost more. When the image gives clear evidence, commit to strong percentages.
+
+Reminder: output exactly the ten formatted lines and nothing else.

@@ -1,0 +1,17 @@
+{"event": "created", "worker": "first", "zone": "me-central2-a", "tries": 1, "seconds_to_ready": 369, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 8986 MiB, 23034 MiB", "push_seconds": 7.6, "setup_seconds": 114.3, "model_load_seconds": 101.9}
+{"event": "prepared", "worker": "w3", "gpu": "NVIDIA L4, 8986 MiB, 23034 MiB", "push_seconds": 8.0, "setup_seconds": 70.3, "model_load_seconds": 97.7}
+{"event": "prepared", "worker": "w2", "gpu": "NVIDIA L4, 8986 MiB, 23034 MiB", "push_seconds": 7.0, "setup_seconds": 69.4, "model_load_seconds": 100.5}
+{"event": "prepared", "worker": "w4", "gpu": "NVIDIA L4, 8986 MiB, 23034 MiB", "push_seconds": 8.7, "setup_seconds": 96.9, "model_load_seconds": 96.3}
+{"event": "deleted after the search", "worker": "w2"}
+{"event": "deleted after the search", "worker": "w3"}
+{"event": "deleted after the search", "worker": "w4"}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 8986 MiB, 23034 MiB", "push_seconds": 7.0, "setup_seconds": 9.9, "model_load_seconds": 80.1}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 13546 MiB, 23034 MiB", "push_seconds": 12.5, "setup_seconds": 11.9, "endpoint_found_seconds": 18.1}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 13546 MiB, 23034 MiB", "push_seconds": 18.0, "setup_seconds": 22.5, "endpoint_found_seconds": 28.1}
+{"event": "prepared", "worker": "w4", "gpu": "NVIDIA L4, 8986 MiB, 23034 MiB", "push_seconds": 17.0, "setup_seconds": 25.9, "model_load_seconds": 99.3}
+{"event": "prepared", "worker": "w2", "gpu": "NVIDIA L4, 8986 MiB, 23034 MiB", "push_seconds": 15.6, "setup_seconds": 24.9, "model_load_seconds": 101.1}
+{"event": "prepared", "worker": "w3", "gpu": "NVIDIA L4, 8986 MiB, 23034 MiB", "push_seconds": 19.0, "setup_seconds": 24.6, "model_load_seconds": 101.9}
+{"event": "deleted after its part of a split pass", "worker": "w2"}
+{"event": "deleted after its part of a split pass", "worker": "w3"}
+{"event": "deleted after its part of a split pass", "worker": "w4"}

@@ -1,0 +1,32 @@
+{
+ "val": {
+  "rmse": 0.17991292029673964,
+  "rmse_constant": 0.2787083861964013,
+  "mean_answer_correlation": 0.6459626141068177,
+  "answers_never_changing": 0,
+  "share_identical": 0.0033333333333333335,
+  "n": 300,
+  "rmse_frozen_scorer_again": 0.17991292029673964,
+  "rmse_votes10": 0.09095384426694701
+ },
+ "test_subset": {
+  "rmse": 0.1755514445415702,
+  "rmse_constant": 0.27643332921663777,
+  "mean_answer_correlation": 0.6569555764528229,
+  "answers_never_changing": 0,
+  "share_identical": 0.0005,
+  "n": 2000,
+  "rmse_frozen_scorer_again": 0.1755514445415702,
+  "rmse_votes10": 0.09372441250267059
+ },
+ "test": {
+  "rmse": 0.17797755083727973,
+  "rmse_constant": 0.2775589246542492,
+  "mean_answer_correlation": 0.6522213300982213,
+  "answers_never_changing": 0,
+  "share_identical": 5.319997872000851e-05,
+  "n": 18797,
+  "rmse_frozen_scorer_again": 0.17797755083727973,
+  "rmse_votes10": 0.09575719959196546
+ }
+}

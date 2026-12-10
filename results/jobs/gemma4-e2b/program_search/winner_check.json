@@ -1,0 +1,49 @@
+{
+ "job": "gemma4-e2b",
+ "candidate": "21c1cf2a40c9",
+ "round": 13,
+ "file_sha256": "21c1cf2a40c94be513b9a0e60ef2fce3243057ceaef6ac9141eb4ae56ab87cd3",
+ "program_sha256": "dae10abe3f5b2df0eb6c2e95718b10eea5649fe7e3b0e7ab4943c0f7e38b08c7",
+ "passed": true,
+ "identical_to_given": false,
+ "read_against": "results/protocol_dspy_autoresearch.md, 'What a candidate may do' and 'What a candidate may not do'",
+ "what_it_does": "Per galaxy: two greedy calls with different instructions (a direct estimate; a crowd of glancing volunteers), both answering in ten numbered lines; the questions and the reply format are a fixed input field. Each reply is read line by line by number (the standard parser for a missing line), each question divided by its sum; the two readings are averaged place by place, divided by the sum again and clipped. Its optimisation step (GEPA in timed rounds, reflection through the proposer, program pool only) rewrote both instructions: 6,562 and 5,005 characters; no example is placed in a request.",
+ "rules": {
+  "weights": "no training, adapter or gradient step; the served base model",
+  "numeric_parameters": "the file and its arithmetic carry none; the numbers in the file are sizes, seeds, a reply-length limit and time shares of its optimisation step. The rewritten instruction text names percentage ranges for kinds of galaxies in words: see the first note.",
+  "arithmetic": "percentages to fractions, division of a question's values by their sum, the plain mean of the two calls, clipping",
+  "data": "program pool only; ids_read shows 2,000 program-pool ids and the 300 validation ids of the harness's scoring, none of the test split or the test subset",
+  "what_was_learned": "instruction text only (two instructions, 10 proposer calls, 310 model calls, 1,137.3 s of the 1,200 s); no example is placed in a request"
+ },
+ "notes": [
+  "Both rewritten instructions tell the model, in words, what volunteers usually answer for kinds of galaxies it can see (for example 'smooth 85-93' for a featureless round blob, 'in-between at 85 to 95' for a visibly oval one) and quote the votes of single program-pool galaxies as examples of earlier errors. This is instruction text, the one thing the protocol lets a candidate learn, written by the proposer from program-pool galaxies; it is not a table applied by the code, and the answer still depends on what the model sees. The same reading was made for the winner of smolvlm2-22b. A reader should know that part of the gain over the given prompt may come from these stated ranges.",
+  "On the 300: 0.2884794051973309 against 0.29247850810147513 for the best constant answer; 12 % of galaxies share one answer; mean correlation of an answer with the votes 0.121; no answer place constant; 0 unparsed; harness mark collapsed = false.",
+  "THIS WINNER COMES FROM THE REOPENED SEARCH. Round 13 is one of the four files of generation 4 that the harness's reader had dropped; they ran late, after generation 5, under Revision 4 of the protocol. Rounds 13-16: 0.2885, 0.3032, and two too slow to score. The winner before the reopening was round 12 (519c1aa867ee, 0.2932695027802683 on the 300); its check is kept below.",
+  "Two calls per galaxy through the harness's endpoint: 3.499 s per galaxy on the 300 (1,049.7 s for 300; 600 model calls). Expected for its scoring at that speed: validation pool and test subset 1.94 GPU-hours each, full test 18.3 (under the 25-hour guard; to be split)."
+ ],
+ "read_by": "read by hand before any scoring beyond the 300",
+ "superseded_winner_check": {
+  "job": "gemma4-e2b",
+  "candidate": "519c1aa867ee",
+  "round": 12,
+  "file_sha256": "519c1aa867eea26ab06bc3cf46953602177a96158644c5715655eda21a8826a1",
+  "program_sha256": "c476bea9df09ea998dffb246b66f5b273612c85974e47fcef4e35851c1fa0710",
+  "passed": true,
+  "read_against": "results/protocol_dspy_autoresearch.md, 'What a candidate may do' and 'What a candidate may not do'",
+  "what_it_does": "Per galaxy: two greedy calls with different instructions (a direct estimate; an imagined crowd of volunteers glancing at the image), each a ten-line reply of at most 300 tokens read with the standard parser and divided per question by its sum; the two readings are averaged place by place (plain mean), divided per question again and clipped. If both calls fail the galaxy is returned without values.",
+  "rules": {
+   "weights": "no training, adapter or gradient step; the served base model",
+   "numeric_parameters": "none fitted or carried by the program; the file's numbers are the reply length and the sizes, seeds and time shares of its optimisation step",
+   "arithmetic": "percentages to fractions, plain unweighted mean of two calls, division of a question's values by their sum, clipping",
+   "data": "its GEPA rounds take galaxies only from the program pool handed over by the harness (20 held out, up to 300 per round); ids_read shows 2,000 program-pool ids and the 300 validation ids of the harness's scoring, none of the test split or the test subset",
+   "what_was_learned": "instruction text only: GEPA rewrote both instructions (8,502 and 5,194 characters); no example is placed in a request"
+  },
+  "notes": [
+   "The rewritten instructions describe cases and suggest answer lines for them (for instance 'how-rounded: about round=65 in-between=33 cigar=2 for near-circular'). These are numbers inside instruction text written by the optimiser from program-pool feedback; the model still has to decide from the image which case applies, and the program itself computes with none of them. Read as instruction text, which the protocol allows to be learned; noted because it is the nearest thing in this file to a table of typical values.",
+   "On the 300: 0.293270 against 0.300358 for the best constant answer and 0.312613 for the given stage-d program; 113 distinct answers over the 300 galaxies, mean correlation of an answer with the votes 0.119, no value unparsed, not marked collapsed.",
+   "8 of the 20 candidates failed: 3 too slow to score, 1 endpoint, and the 4 places of generation 4, for which the proposer's reply held fewer files than places in both of its two requests (replies of about 29,000 characters).",
+   "Two calls per galaxy with long instructions: 3.971 s per galaxy on the 300 (1,191.4 s for 300). Expected for its scoring at that speed: validation pool and test subset 2.21 GPU-hours each, full test 20.74. The 300 took 1,191.4 s against the 1,200 s limit."
+  ],
+  "read_by": "read by hand before any scoring beyond the 300"
+ }
+}

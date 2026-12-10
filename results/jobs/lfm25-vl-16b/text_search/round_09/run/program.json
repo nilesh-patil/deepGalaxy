@@ -1,0 +1,579 @@
+{
+  "ask['smooth-or-featured__smooth']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question smooth-or-featured answer smooth] This request is about the question 'smooth-or-featured', whose answers are 'smooth', 'featured-or-disk', 'artifact'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'smooth'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured__featured-or-disk']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question smooth-or-featured answer featured-or-disk] This request is about the question 'smooth-or-featured', whose answers are 'smooth', 'featured-or-disk', 'artifact'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'featured-or-disk'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured__artifact']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question smooth-or-featured answer artifact] This request is about the question 'smooth-or-featured', whose answers are 'smooth', 'featured-or-disk', 'artifact'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'artifact'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question disk-edge-on answer yes] This request is about the question 'disk-edge-on', whose answers are 'yes', 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'yes'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question disk-edge-on answer no] This request is about the question 'disk-edge-on', whose answers are 'yes', 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'no'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question has-spiral-arms answer yes] This request is about the question 'has-spiral-arms', whose answers are 'yes', 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'yes'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question has-spiral-arms answer no] This request is about the question 'has-spiral-arms', whose answers are 'yes', 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'no'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question bar answer yes] This request is about the question 'bar', whose answers are 'yes', 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'yes'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question bar answer no] This request is about the question 'bar', whose answers are 'yes', 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'no'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size__dominant']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question bulge-size answer dominant] This request is about the question 'bulge-size', whose answers are 'dominant', 'obvious', 'just-noticeable', 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'dominant'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size__obvious']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question bulge-size answer obvious] This request is about the question 'bulge-size', whose answers are 'dominant', 'obvious', 'just-noticeable', 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'obvious'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size__just-noticeable']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question bulge-size answer just-noticeable] This request is about the question 'bulge-size', whose answers are 'dominant', 'obvious', 'just-noticeable', 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'just-noticeable'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question bulge-size answer no] This request is about the question 'bulge-size', whose answers are 'dominant', 'obvious', 'just-noticeable', 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'no'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question something-odd answer yes] This request is about the question 'something-odd', whose answers are 'yes', 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'yes'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question something-odd answer no] This request is about the question 'something-odd', whose answers are 'yes', 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'no'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded__round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question how-rounded answer round] This request is about the question 'how-rounded', whose answers are 'round', 'in-between', 'cigar'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'round'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded__in-between']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question how-rounded answer in-between] This request is about the question 'how-rounded', whose answers are 'round', 'in-between', 'cigar'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'in-between'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded__cigar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question how-rounded answer cigar] This request is about the question 'how-rounded', whose answers are 'round', 'in-between', 'cigar'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'cigar'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape__round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question bulge-shape answer round] This request is about the question 'bulge-shape', whose answers are 'round', 'boxy', 'no-bulge'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'round'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape__boxy']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question bulge-shape answer boxy] This request is about the question 'bulge-shape', whose answers are 'round', 'boxy', 'no-bulge'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'boxy'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape__no-bulge']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question bulge-shape answer no-bulge] This request is about the question 'bulge-shape', whose answers are 'round', 'boxy', 'no-bulge'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'no-bulge'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding__tight']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question spiral-winding answer tight] This request is about the question 'spiral-winding', whose answers are 'tight', 'medium', 'loose'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'tight'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding__medium']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question spiral-winding answer medium] This request is about the question 'spiral-winding', whose answers are 'tight', 'medium', 'loose'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'medium'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding__loose']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question spiral-winding answer loose] This request is about the question 'spiral-winding', whose answers are 'tight', 'medium', 'loose'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'loose'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count__1']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question spiral-arm-count answer 1] This request is about the question 'spiral-arm-count', whose answers are '1', '2', '3', '4', 'more-than-4', 'cant-tell'. Think of nine of the volunteers who were asked this question. How many of the nine answered '1'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count__2']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question spiral-arm-count answer 2] This request is about the question 'spiral-arm-count', whose answers are '1', '2', '3', '4', 'more-than-4', 'cant-tell'. Think of nine of the volunteers who were asked this question. How many of the nine answered '2'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count__3']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question spiral-arm-count answer 3] This request is about the question 'spiral-arm-count', whose answers are '1', '2', '3', '4', 'more-than-4', 'cant-tell'. Think of nine of the volunteers who were asked this question. How many of the nine answered '3'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count__4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question spiral-arm-count answer 4] This request is about the question 'spiral-arm-count', whose answers are '1', '2', '3', '4', 'more-than-4', 'cant-tell'. Think of nine of the volunteers who were asked this question. How many of the nine answered '4'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count__more-than-4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question spiral-arm-count answer more-than-4] This request is about the question 'spiral-arm-count', whose answers are '1', '2', '3', '4', 'more-than-4', 'cant-tell'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'more-than-4'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count__cant-tell']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question spiral-arm-count answer cant-tell] This request is about the question 'spiral-arm-count', whose answers are '1', '2', '3', '4', 'more-than-4', 'cant-tell'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'cant-tell'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

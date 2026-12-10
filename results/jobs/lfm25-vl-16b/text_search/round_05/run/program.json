@@ -1,0 +1,28 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered ten questions about its shape. For each question, estimate what percentage of the volunteers who were asked it chose each answer. Reply with exactly ten lines and nothing else, one line per question, in the order listed below. A line holds only the percentages of that question's answers, in the order its answers are listed, as whole numbers from 0 to 100 separated by single spaces and adding up to 100. Do not write question names or answer names. The questions, each with its answers in order:\nsmooth-or-featured: smooth, featured-or-disk, artifact\ndisk-edge-on: yes, no\nhas-spiral-arms: yes, no\nbar: yes, no\nbulge-size: dominant, obvious, just-noticeable, no\nsomething-odd: yes, no\nhow-rounded: round, in-between, cigar\nbulge-shape: round, boxy, no-bulge\nspiral-winding: tight, medium, loose\nspiral-arm-count: 1, 2, 3, 4, more-than-4, cant-tell",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

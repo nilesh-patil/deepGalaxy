@@ -1,0 +1,389 @@
+{
+  "first['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is the galaxy simply smooth and rounded, with no sign of a disk, or does it show features or a disk, or is it a star or image artifact?' The answers were: smooth, featured-or-disk, artifact. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "first['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Could this be a disk viewed edge-on?' The answers were: yes, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\ndisk-edge-on: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "first['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there any sign of a spiral arm pattern?' The answers were: yes, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nhas-spiral-arms: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "first['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there a sign of a bar feature through the centre of the galaxy?' The answers were: yes, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nbar: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "first['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How prominent is the central bulge compared with the rest of the galaxy?' The answers were: dominant, obvious, just-noticeable, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nbulge-size: dominant=N obvious=N just-noticeable=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "first['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there anything odd about the galaxy?' The answers were: yes, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nsomething-odd: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "first['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How rounded is the smooth galaxy?' The answers were: round, in-between, cigar. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nhow-rounded: round=N in-between=N cigar=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "first['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'bulge shape?' The answers were: round, boxy, no-bulge. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nbulge-shape: round=N boxy=N no-bulge=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "first['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How tightly wound do the spiral arms appear?' The answers were: tight, medium, loose. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nspiral-winding: tight=N medium=N loose=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "first['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How many spiral arms are there?' The answers were: 1, 2, 3, 4, more-than-4, cant-tell. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "second['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is the galaxy simply smooth and rounded, with no sign of a disk, or does it show features or a disk, or is it a star or image artifact?' The answers were: smooth, featured-or-disk, artifact. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "second['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Could this be a disk viewed edge-on?' The answers were: yes, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\ndisk-edge-on: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "second['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there any sign of a spiral arm pattern?' The answers were: yes, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nhas-spiral-arms: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "second['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there a sign of a bar feature through the centre of the galaxy?' The answers were: yes, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nbar: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "second['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How prominent is the central bulge compared with the rest of the galaxy?' The answers were: dominant, obvious, just-noticeable, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nbulge-size: dominant=N obvious=N just-noticeable=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "second['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there anything odd about the galaxy?' The answers were: yes, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nsomething-odd: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "second['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How rounded is the smooth galaxy?' The answers were: round, in-between, cigar. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nhow-rounded: round=N in-between=N cigar=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "second['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'bulge shape?' The answers were: round, boxy, no-bulge. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nbulge-shape: round=N boxy=N no-bulge=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "second['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How tightly wound do the spiral arms appear?' The answers were: tight, medium, loose. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nspiral-winding: tight=N medium=N loose=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "second['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How many spiral arms are there?' The answers were: 1, 2, 3, 4, more-than-4, cant-tell. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

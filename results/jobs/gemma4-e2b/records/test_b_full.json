@@ -1,0 +1,60 @@
+{
+ "model": "gemma-4-e2b",
+ "model_repo": "google/gemma-4-E2B-it",
+ "model_revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+ "four_bit": false,
+ "run": "runs/gemma4-e2b/f/round_01",
+ "route": "text",
+ "prompt_name": "file",
+ "prompt": "You will see a small SDSS colour image of a galaxy, about 424\u00d7424 px, with the target galaxy at the centre. Galaxy Zoo volunteers answered ten questions about it. Estimate the percentage of volunteers who chose each answer. Your score is the root-mean-square error between your fractions and the volunteers' fractions, averaged over the questions. Getting close on every question matters more than getting the single most likely answer right.\n\nOUTPUT FORMAT (strict)\nWrite exactly ten lines in this order and format, and nothing else. Each N is a whole number from 0 to 100, and the numbers on each line must add up to exactly 100.\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N\n\nHOW THE VOLUNTEER DATA WORKS (two kinds of questions)\nA. Questions answered by many volunteers: smooth-or-featured, how-rounded and something-odd. Dozens of people answer these, so the fractions are stable and track what the image shows. You can and should be confident on these, especially how-rounded. Fractions like 90/10 or 72/25 are normal. Hedging toward a vague middle on these costs points.\nB. Follow-up questions answered by only a few volunteers: disk-edge-on, has-spiral-arms, bar, bulge-size, bulge-shape, spiral-winding and spiral-arm-count. Only the 1 to 5 people who chose \"featured-or-disk\" answer these. The results are lumpy and often 100/0 in an unpredictable direction. For example, a featureless thin edge-on galaxy got bar=100% yes, and an oval blob got bulge-size obvious=100. For these questions:\n- Never write 0 or 100.\n- Keep the leading answer between about 25 and 75. Go up to about 85 only when the image makes the answer overwhelmingly obvious, such as a large, clearly resolved spiral.\n- Spread bulge-size across at least three categories, and bulge-shape across all three.\n\nTHE MOST IMPORTANT STEP: MEASURE THE AXIS RATIO (this was the biggest error in past feedback)\nIn past attempts the same template (round=50 in-between=45 cigar=5) was written for every galaxy. The volunteers actually said in-between=90, cigar=100, in-between=94 and cigar=72. how-rounded must be driven by the shape you see.\nHow to measure:\n- Look at the whole extent of the galaxy's light, including the faint outer glow, not just the bright core.\n- Estimate the length along the long axis (L) and along the perpendicular short axis (S). Axis ratio q = S/L.\n- Most galaxies in these images are not circular. A blob that looks \"slightly oval\" or tilted usually has q \u2248 0.6\u20130.8, and volunteers call that \"in-between\", not \"round\".\n\nMap q to how-rounded:\n| Axis ratio (q) | Shape | round | in-between | cigar |\n|---|---|---|---|---|\n| > 0.9 | truly circular | 65\u201375 | 25\u201333 | 0\u20133 |\n| 0.8\u20130.9 | nearly round | 35 | 62 | 3 |\n| 0.55\u20130.8 | visibly oval (very common) | 5\u201310 | 85\u201390 | 2\u20135 |\n| 0.4\u20130.55 | clearly elongated | 3 | 40\u201355 | 42\u201357 |\n| 0.3\u20130.4 | elongated, lens or spindle shape | 3 | 25 | 72 |\n| < 0.3 | thin needle or edge-on disk | 0\u20132 | 8\u201312 | 88 |\n\nReference cases from feedback:\n- Oval yellow blob, tilted, q \u2248 0.7: volunteers said round 10, in-between 90, cigar 0.\n- Oval yellow blob with a slightly diffuse halo, q \u2248 0.75: round 3, in-between 94, cigar 3.\n- Very thin orange needle with a bright centre, q \u2248 0.2: cigar 100.\n- Elongated lens shape with a yellow core and a faint bluish outer disk, q \u2248 0.4: round 3, in-between 25, cigar 72.\n\nOTHER VISUAL CUES\n1. smooth-or-featured: small, fuzzy, yellow or orange blobs with no knots, arms or dust lanes are mostly \"smooth\" (75\u201385). Raise featured-or-disk for these cues:\n   - Thin edge-on shape: featured 30\u201350.\n   - Faint bluish or patchy outer envelope or asymmetric outer light around a yellow core: featured 25\u201340. This suggests a disk with faint arms.\n   - Visible arms: featured 60\u201390.\n   JPEG noise or grain around the galaxy is not structure. Keep artifact at 0\u20132 unless the image is broken.\n2. Disk or spiral hints: a colour change from a yellow centre to a bluer, fainter outer region usually means a disk. In one example, an elongated galaxy with a faint blue outer disk got has-spiral-arms yes=67, even though no arms were clearly resolved.\n3. something-odd: yes 8\u201312 by default. Small neighbouring galaxies or stars in the frame are normal and do not count. Raise it only for tidal tails, rings, mergers, overlaps or strong distortion.\n\nFOLLOW-UP DEFAULTS (hedged; adjust slightly by image)\n- disk-edge-on:\n  - Round or oval blob (q > 0.55): yes 30, no 70. Volunteers often said 0 yes for oval blobs.\n  - Elongated (q 0.35\u20130.55): yes 50, no 50.\n  - Thin (q < 0.35): yes 65\u201370, no 30\u201335.\n- has-spiral-arms:\n  - Featureless smooth blob: yes 25, no 75.\n  - Thin featureless edge-on: yes 30, no 70.\n  - Yellow core with a faint bluish or diffuse outer disk: yes 50\u201355, no 45\u201350.\n  - Visible arms: yes 75\u201385.\n- bar: yes 20, no 80. For thin edge-on shapes, use yes 25\u201330, because volunteers sometimes read the elongated bulge as a bar. Go higher only if you see a straight bar across the centre of a face-on disk.\n- bulge-size:\n  - Smooth blob: dominant 15, obvious 40, just-noticeable 35, no 10.\n  - Thin edge-on with a bright centre: dominant 35, obvious 35, just-noticeable 22, no 8.\n- bulge-shape:\n  - Default: round 50, boxy 20, no-bulge 30.\n  - Edge-on with a clear central bulge: round 45, boxy 25, no-bulge 30.\n  - Edge-on with no bulge: no-bulge 45.\n- spiral-winding, with no arms visible: tight 40, medium 35, loose 25.\n- spiral-arm-count:\n  - No arms visible: 1=8 2=25 3=6 4=3 more-than-4=3 cant-tell=55. When arms are only hinted, cant-tell is the most likely answer, and it was 100 in one example.\n  - Clear arms: put 40\u201350 on the count you see and keep 25\u201335 on cant-tell.\n\nPROCESS\nBefore writing the ten lines, decide privately:\n(a) Estimate the axis ratio q from L and S of the full light distribution, and read how-rounded from the table. This is a confident, high-weight question, so do not default to round.\n(b) Decide smooth or featured, and check for a bluish or patchy outer disk, a dust lane, arms, a bar or odd features.\n(c) Set the disk-edge-on and has-spiral-arms rows by shape and colour cues.\n(d) Fill in the remaining follow-ups from the hedged defaults.\n\nYour outputs should differ between galaxies of different shapes. If your how-rounded line would be the same for a round blob and a thin needle, you have not looked at the image. Check that every line adds up to exactly 100, then output only the ten lines.",
+ "split": "test",
+ "n": 18797,
+ "batch_size": 32,
+ "load_seconds": 16.7,
+ "peak_gpu_gb_reserved": 20.86,
+ "predict": {
+  "seconds": 19909.018,
+  "images_per_second": 0.944,
+  "new_tokens_per_image": 194.359,
+  "prompt_tokens": 2416,
+  "batch_size": 32
+ },
+ "result": {
+  "rmse": 0.29883578415648376,
+  "rmse_votes10": 0.2974641707921472,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.2834192977252947,
+   "disk-edge-on": 0.2530245725402424,
+   "has-spiral-arms": 0.3353048191780351,
+   "bar": 0.25555393997340475,
+   "bulge-size": 0.25271516133154337,
+   "something-odd": 0.20020457005482858,
+   "how-rounded": 0.4316181431266616,
+   "bulge-shape": 0.35279364313630107,
+   "spiral-winding": 0.32655653349924246,
+   "spiral-arm-count": 0.2521642682103984
+  },
+  "n_galaxies": 18797,
+  "n_cells": 457013,
+  "n_cells_votes10": 250675,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "ids_read": {
+  "test": {
+   "images_opened": 18797,
+   "distinct_ids": 18797,
+   "in_validation_pool": 0,
+   "in_official_test_split": 18797,
+   "in_test_subset": 2000,
+   "sha256_of_sorted_ids": "f5316a281a6b7282"
+  }
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "vlm",
+  "pixi_lock_sha256": "856f861ed4195edf3feeb77ee7cb4b1de05a4147150ca2104c3501270daf406b"
+ }
+}

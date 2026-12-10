@@ -1,0 +1,83 @@
+{
+ "winner_round": 18,
+ "winner_candidate": "9c885a74772d",
+ "seconds_per_galaxy": 2.2616666666666667,
+ "readings": 5,
+ "readings_by_rule": 5,
+ "train_seconds": 7200,
+ "recording": {
+  "galaxies": 94848,
+  "pairs": 1792473,
+  "seconds": 1800.0,
+  "stopped_at_time": true,
+  "limit_galaxies": "the whole training split",
+  "limit_seconds": 1800.0
+ },
+ "readings_scored": [
+  {
+   "reading": 1,
+   "state": "done",
+   "n": 300,
+   "ids_sha256": "a3e3e02d73664555",
+   "rmse": 0.22380206310798528,
+   "unparsed": 0,
+   "constant_rmse": 0.2818185893269264,
+   "collapsed": false,
+   "seconds_score": 682.6
+  },
+  {
+   "reading": 2,
+   "state": "done",
+   "n": 300,
+   "ids_sha256": "a3e3e02d73664555",
+   "rmse": 0.21809048500185496,
+   "unparsed": 0,
+   "constant_rmse": 0.28088106274123237,
+   "collapsed": false,
+   "seconds_score": 688.6
+  },
+  {
+   "reading": 3,
+   "state": "done",
+   "n": 300,
+   "ids_sha256": "a3e3e02d73664555",
+   "rmse": 0.21342888338452895,
+   "unparsed": 0,
+   "constant_rmse": 0.28058320279043397,
+   "collapsed": false,
+   "seconds_score": 674.8
+  },
+  {
+   "reading": 4,
+   "state": "done",
+   "n": 300,
+   "ids_sha256": "a3e3e02d73664555",
+   "rmse": 0.21160248512656435,
+   "unparsed": 0,
+   "constant_rmse": 0.2807295335535206,
+   "collapsed": false,
+   "seconds_score": 682.1
+  },
+  {
+   "reading": 5,
+   "state": "done",
+   "n": 300,
+   "ids_sha256": "a3e3e02d73664555",
+   "rmse": 0.2114106745646679,
+   "unparsed": 0,
+   "constant_rmse": 0.2809362729440514,
+   "collapsed": false,
+   "seconds_score": 680.6
+  }
+ ],
+ "kept_reading": 5,
+ "kept_rmse_second_300": 0.2114106745646679,
+ "kept_adapter_sha256": {
+  "adapter/README.md": "df0180e53a4fee0b9a6fa27531f64e79507a2e5685c385d11b4d4dc6918c35cd",
+  "adapter/adapter_config.json": "21ae0bc4ec4f6ee606dfca99879adb98efab980f0c112f7bc88acf90b24629bd",
+  "adapter/adapter_model.safetensors": "1e98cbee803fc42c60cafcf38bfdd1ddd731d982423cd6f4252992103135b160"
+ },
+ "kept_adapter_on_vm": "runs/first/text_search/two_hour/train/reading_05",
+ "worker": "first",
+ "state_rel": null
+}

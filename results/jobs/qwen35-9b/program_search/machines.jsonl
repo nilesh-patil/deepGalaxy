@@ -1,0 +1,17 @@
+{"event": "created", "worker": "first", "zone": "me-central2-a", "tries": 1, "seconds_to_ready": 261, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 7808 MiB, 23034 MiB", "push_seconds": 8.2, "setup_seconds": 164.2, "model_load_seconds": 203.8}
+{"event": "prepared", "worker": "w2", "gpu": "NVIDIA L4, 7808 MiB, 23034 MiB", "push_seconds": 7.8, "setup_seconds": 72.1, "model_load_seconds": 201.5}
+{"event": "prepared", "worker": "w4", "gpu": "NVIDIA L4, 7808 MiB, 23034 MiB", "push_seconds": 9.0, "setup_seconds": 72.0, "model_load_seconds": 202.0}
+{"event": "prepared", "worker": "w3", "gpu": "NVIDIA L4, 7808 MiB, 23034 MiB", "push_seconds": 8.7, "setup_seconds": 72.6, "model_load_seconds": 201.3}
+{"event": "deleted after the search", "worker": "w2"}
+{"event": "deleted after the search", "worker": "w3"}
+{"event": "deleted after the search", "worker": "w4"}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 7808 MiB, 23034 MiB", "push_seconds": 7.6, "setup_seconds": 10.0, "model_load_seconds": 139.8}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 12748 MiB, 23034 MiB", "push_seconds": 10.2, "setup_seconds": 12.0, "endpoint_found_seconds": 20.6}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 12748 MiB, 23034 MiB", "push_seconds": 23.0, "setup_seconds": 19.2, "endpoint_found_seconds": 22.0}
+{"event": "prepared", "worker": "w3", "gpu": "NVIDIA L4, 7808 MiB, 23034 MiB", "push_seconds": 23.6, "setup_seconds": 22.2, "model_load_seconds": 142.2}
+{"event": "prepared", "worker": "w2", "gpu": "NVIDIA L4, 7808 MiB, 23034 MiB", "push_seconds": 24.9, "setup_seconds": 19.9, "model_load_seconds": 147.5}
+{"event": "prepared", "worker": "w4", "gpu": "NVIDIA L4, 7808 MiB, 23034 MiB", "push_seconds": 25.2, "setup_seconds": 20.2, "model_load_seconds": 147.0}
+{"event": "deleted after its part of a split pass", "worker": "w2"}
+{"event": "deleted after its part of a split pass", "worker": "w3"}
+{"event": "deleted after its part of a split pass", "worker": "w4"}

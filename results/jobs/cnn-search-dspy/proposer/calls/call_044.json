@@ -1,0 +1,30 @@
+{
+ "call": 44,
+ "key": "a2865bdf2fd95be970d5",
+ "state": "cnn-search generation 6",
+ "instructions_sha256": "04242e5c8ef3bf0e",
+ "reply_chars": 11007,
+ "value": 0.9215152723733536,
+ "r": 0.17833405400275795,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 120128,
+ "gpu_seconds": 472.0,
+ "reached_training": true,
+ "file": "calls/call_044.py",
+ "file_sha256": "77462143249fc007",
+ "declared": {
+  "idea": "tighter 42% central crop (near native pixel scale at 160 px) instead of 50% on the best recipe: full-res ConvNeXtTiny, layer-wise LR decay, EMA, 96-view TTA",
+  "category": "data",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 2",
+ "train_seconds": 240.1,
+ "params": 27844734,
+ "val_pool_rmse_2000": 0.178588352924828,
+ "n_scored": 1700,
+ "feedback": "value 0.9215; r = 0.1783 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 120128 images in its 300 s"
+}

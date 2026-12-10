@@ -1,0 +1,24 @@
+{
+ "job": "qwen35-9b",
+ "candidate": "2002ec5a4c69",
+ "round": 17,
+ "file_sha256": "2002ec5a4c693e9ccd1450d4d2beb11cde8fafd84bbf8bb0f68f6f8b478cd010",
+ "program_sha256": "7011735a27d3bc96e3be09b2a28785f1152060be67642948fd2446e20cbe87e4",
+ "passed": true,
+ "read_against": "results/protocol_dspy_autoresearch.md, 'What a candidate may do' and 'What a candidate may not do'",
+ "what_it_does": "Per galaxy: one greedy call with the stored stage-d prompt followed by one note in words on how split real votes are (the 'calibration note' of the file; the stored prompt is kept whole, 482 characters appended); standard parser, each question divided by its sum, clipped. The model is served in 4-bit, as in every stage of this job.",
+ "rules": {
+  "weights": "no training, adapter or gradient step; the served base model",
+  "numeric_parameters": "none; the appended notes contain no numbers, and the file's numbers are sizes and time margins of its optimisation step",
+  "arithmetic": "percentages to fractions, division of a question's values by their sum, clipping",
+  "data": "the choice among the stored prompt and three appended variants is made on 48 galaxies of the program pool handed over by the harness; ids_read shows 2,000 program-pool ids and the 300 validation ids of the harness's scoring, none of the test split or the test subset",
+  "what_was_learned": "the choice of instruction text among four variants"
+ },
+ "notes": [
+  "The file holds two notes written by the proposer (how split real votes are; which answers volunteers usually give) and its optimisation step compares the stored prompt with three appended variants on the pool. The variant kept is the stored prompt plus the first note only; the note on usual answers is not in the scored program. The note is the proposer's text, not a DSPy optimiser's; the step only chooses with the metric. Read as instruction text (every candidate file carries instruction text written by the proposer); noted because the protocol's list of what may be learned names instructions 'written or rewritten by a DSPy optimiser'.",
+  "On the 300: 0.287753 against 0.292043 for the given stage-d program and 0.293983 for the best constant answer; 29 distinct answers, 60 % of galaxies share one; mean correlation of an answer with the votes 0.100; no value unparsed; not marked collapsed.",
+  "4 of the 20 candidates failed, all as too slow to score.",
+  "One call per galaxy: 2.891 s per galaxy on the 300 (867.3 s for 300). Expected for its scoring at that speed: validation pool and test subset 1.61 GPU-hours each, full test 15.10."
+ ],
+ "read_by": "read by hand before any scoring beyond the 300"
+}

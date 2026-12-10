@@ -1,0 +1,176 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587732577769029883.jpg",
+        "galaxy_id": "587732577769029883.jpg",
+        "fractions": [
+          0.9056603908538818,
+          0.056603774428367615,
+          0.03773584961891174,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.3333333432674408,
+          0.6666666865348816,
+          0.0,
+          0.0,
+          0.05999999865889549,
+          0.9399999976158142,
+          0.8936170339584351,
+          0.10638298094272614,
+          0.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "votes": {
+          "smooth-or-featured": 53,
+          "disk-edge-on": 3,
+          "has-spiral-arms": 3,
+          "bar": 3,
+          "bulge-size": 3,
+          "something-odd": 50,
+          "how-rounded": 47,
+          "bulge-shape": 0,
+          "spiral-winding": 0,
+          "spiral-arm-count": 0
+        },
+        "answer": "smooth-or-featured: smooth=91 featured-or-disk=6 artifact=4\ndisk-edge-on: yes=0 no=100\nhas-spiral-arms: yes=0 no=100\nbar: yes=0 no=100\nbulge-size: dominant=33 obvious=67 just-noticeable=0 no=0\nsomething-odd: yes=6 no=94\nhow-rounded: round=89 in-between=11 cigar=0"
+      },
+      {
+        "image": "program_pool:587733399181852816.jpg",
+        "galaxy_id": "587733399181852816.jpg",
+        "fractions": [
+          0.2448979616165161,
+          0.7551020383834839,
+          0.0,
+          0.027027027681469917,
+          0.9729729890823364,
+          0.9166666865348816,
+          0.0833333358168602,
+          0.0555555559694767,
+          0.9444444179534912,
+          0.1111111119389534,
+          0.4722222089767456,
+          0.4166666567325592,
+          0.0,
+          0.12244898080825806,
+          0.8775510191917419,
+          0.0833333358168602,
+          0.9166666865348816,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.8484848737716675,
+          0.12121212482452393,
+          0.03030303120613098,
+          0.06060606241226196,
+          0.21212121844291687,
+          0.0,
+          0.03030303120613098,
+          0.0,
+          0.6969696879386902
+        ],
+        "votes": {
+          "smooth-or-featured": 49,
+          "disk-edge-on": 37,
+          "has-spiral-arms": 36,
+          "bar": 36,
+          "bulge-size": 36,
+          "something-odd": 49,
+          "how-rounded": 12,
+          "bulge-shape": 1,
+          "spiral-winding": 33,
+          "spiral-arm-count": 33
+        },
+        "answer": "smooth-or-featured: smooth=24 featured-or-disk=76 artifact=0\ndisk-edge-on: yes=3 no=97\nhas-spiral-arms: yes=92 no=8\nbar: yes=6 no=94\nbulge-size: dominant=11 obvious=47 just-noticeable=42 no=0\nsomething-odd: yes=12 no=88\nhow-rounded: round=8 in-between=92 cigar=0\nbulge-shape: round=100 boxy=0 no-bulge=0\nspiral-winding: tight=85 medium=12 loose=3\nspiral-arm-count: 1=6 2=21 3=0 4=3 more-than-4=0 cant-tell=70"
+      },
+      {
+        "image": "program_pool:588018056728805496.jpg",
+        "galaxy_id": "588018056728805496.jpg",
+        "fractions": [
+          0.7368420958518982,
+          0.21052631735801697,
+          0.05263157933950424,
+          0.125,
+          0.875,
+          0.2857142984867096,
+          0.7142857313156128,
+          0.2857142984867096,
+          0.7142857313156128,
+          0.0,
+          0.75,
+          0.25,
+          0.0,
+          0.1388888955116272,
+          0.8611111044883728,
+          0.3571428656578064,
+          0.6071428656578064,
+          0.0357142873108387,
+          0.0,
+          1.0,
+          0.0,
+          0.5,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "votes": {
+          "smooth-or-featured": 38,
+          "disk-edge-on": 8,
+          "has-spiral-arms": 7,
+          "bar": 7,
+          "bulge-size": 8,
+          "something-odd": 36,
+          "how-rounded": 28,
+          "bulge-shape": 1,
+          "spiral-winding": 2,
+          "spiral-arm-count": 2
+        },
+        "answer": "smooth-or-featured: smooth=74 featured-or-disk=21 artifact=5\ndisk-edge-on: yes=12 no=88\nhas-spiral-arms: yes=29 no=71\nbar: yes=29 no=71\nbulge-size: dominant=0 obvious=75 just-noticeable=25 no=0\nsomething-odd: yes=14 no=86\nhow-rounded: round=36 in-between=61 cigar=4\nbulge-shape: round=0 boxy=100 no-bulge=0\nspiral-winding: tight=50 medium=50 loose=0\nspiral-arm-count: 1=0 2=0 3=50 4=0 more-than-4=0 cant-tell=50"
+      }
+    ],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered up to ten questions about it:\n- smooth-or-featured: is the galaxy simply smooth and rounded with no sign of a disk, does it have features or a disk, or is the image a star or artifact?\n- disk-edge-on: could this be a disk viewed edge-on?\n- has-spiral-arms: is there any sign of a spiral arm pattern?\n- bar: is there a sign of a bar feature through the centre of the galaxy?\n- bulge-size: how prominent is the central bulge, compared with the rest of the galaxy?\n- something-odd: is there anything odd about the galaxy?\n- how-rounded: how rounded is it?\n- bulge-shape: does the galaxy have a bulge at its centre? If so, what shape?\n- spiral-winding: how tightly wound do the spiral arms appear?\n- spiral-arm-count: how many spiral arms are there?\nFor every question, estimate what percentage of the volunteers who were asked it chose each answer for this particular galaxy, judging from the image. Volunteers seldom all agree: unless the image is very clear, give the less likely answers a real share too. Write one line for each question the volunteers would have been asked about this galaxy (a question is asked only when an earlier answer leads to it; when unsure, write the line), each N a whole number from 0 to 100, the numbers on each line adding up to 100, in this format and nothing else:\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

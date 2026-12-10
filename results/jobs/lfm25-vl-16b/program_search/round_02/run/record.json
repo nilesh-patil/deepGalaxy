@@ -1,0 +1,112 @@
+{
+ "job": "lfm25-vl-16b",
+ "served_name": "lfm2.5-vl-1.6b@base",
+ "candidate": "bccaa90b974a",
+ "idea": "Ten one-letter multiple-choice calls per galaxy; each answer's first-token probability is its fraction (normalised per question); no optimiser.",
+ "has_optimise": false,
+ "optimisers": [],
+ "stored_prompt_sha256": "4c0fc815836f6eb5",
+ "limits": {
+  "trial_n": 20,
+  "trial_seconds": 240.0,
+  "optimise_seconds": 1200.0,
+  "score_seconds": 1200.0,
+  "val_n": 300
+ },
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "scorer": "fec35226a697c964",
+ "synthetic": false,
+ "splits": "81f1a89d728db5ab",
+ "program_pool_sha256": "bf699c946fa4162f9851b3b194e925a669401bb3bbd796536c7c4927c8b6830e",
+ "optimise": {
+  "ran": false,
+  "limit_seconds": 1200.0,
+  "program_scored": "the program as written (no optimisation step)"
+ },
+ "val": {
+  "rmse": 0.4336390784874108,
+  "rmse_votes10": 0.44714234737282094,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.5512607653382811,
+   "disk-edge-on": 0.7201937759988383,
+   "has-spiral-arms": 0.3805282685590927,
+   "bar": 0.31753629615246143,
+   "bulge-size": 0.29342519774260384,
+   "something-odd": 0.31348523647056464,
+   "how-rounded": 0.42356659419547515,
+   "bulge-shape": 0.627606505974136,
+   "spiral-winding": 0.38504027347304703,
+   "spiral-arm-count": 0.30022189164281465
+  },
+  "n_galaxies": 300,
+  "n_cells": 7329,
+  "n_cells_votes10": 3976,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "val_checks": {
+  "rmse": 0.4336390784874108,
+  "rmse_constant": 0.4408069977170424,
+  "mean_answer_correlation": 0.22153201160732977,
+  "answers_never_changing": 0,
+  "share_identical": 0.0033333333333333335,
+  "n": 300
+ },
+ "val_unparsed": 0,
+ "val_constant_rmse": 0.4408069977170424,
+ "val_collapsed": false,
+ "state": "done",
+ "failure": null,
+ "error": null,
+ "seconds": {
+  "optimise": 0.0,
+  "score": 174.0
+ },
+ "model_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 3000
+ },
+ "proposer_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 0
+ },
+ "sampled_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 0
+ },
+ "sample_seeds": {
+  "trial": [],
+  "optimise": [],
+  "score": []
+ },
+ "refused_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 0
+ },
+ "ids_read": {
+  "val": {
+   "images_opened": 300,
+   "distinct_ids": 300,
+   "in_validation_pool": 300,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+  },
+  "program_pool": {
+   "images_opened": 2000,
+   "distinct_ids": 2000,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "d191b70a119a9cb2"
+  }
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "config": {
+  "model": "qwen3.5-9b",
+  "route": "head",
+  "prompt": "head",
+  "answer_format": "named",
+  "image_size": 160,
+  "processor_kwargs": {},
+  "lora_rank": 16,
+  "lora_layers": "attn",
+  "train_vision": true,
+  "lr": 0.0003,
+  "head_lr": 0.002,
+  "head_width": 512,
+  "batch_size": 8,
+  "grad_accum": 1,
+  "grad_checkpoint": true,
+  "augment": "flip_rot90",
+  "warmup_steps": 50,
+  "weight_decay": 0.0,
+  "max_new_tokens": 256,
+  "seed": 0
+ },
+ "model_repo": "Qwen/Qwen3.5-9B",
+ "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+ "four_bit": true,
+ "trainable_params": 11189790,
+ "steps": 4476,
+ "images_seen": 35808,
+ "train_seconds": 7200.3,
+ "load_seconds": 107.9,
+ "seconds_per_step_gpu": 1.5826,
+ "seconds_per_step_wall": 1.6086,
+ "images_per_20min": 5967,
+ "sequence_length": 85,
+ "peak_gpu_gb_allocated": 12.24,
+ "peak_gpu_gb_reserved": 15.16,
+ "reply_loss_check": null,
+ "first_loss": 0.0979,
+ "last_loss": 0.04169,
+ "val_n": 300,
+ "val": {
+  "rmse": 0.18516057211677348,
+  "rmse_votes10": 0.10273153003993431,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.06864690832861511,
+   "disk-edge-on": 0.12472546492896966,
+   "has-spiral-arms": 0.20818753912993154,
+   "bar": 0.18715940805454045,
+   "bulge-size": 0.20577186510981976,
+   "something-odd": 0.08855806688036455,
+   "how-rounded": 0.12151338131872412,
+   "bulge-shape": 0.277627670984908,
+   "spiral-winding": 0.28855849693471375,
+   "spiral-arm-count": 0.21091207108841833
+  },
+  "n_galaxies": 300,
+  "n_cells": 7329,
+  "n_cells_votes10": 3976,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "val_checks": {
+  "rmse": 0.18516057211677348,
+  "rmse_constant": 0.2787518359111965,
+  "mean_answer_correlation": 0.6160134186586246,
+  "answers_never_changing": 0,
+  "share_identical": 0.0033333333333333335,
+  "n": 300
+ },
+ "ids_read": {
+  "train": {
+   "images_opened": 36008,
+   "distinct_ids": 36008,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "d67f76bc6aef3176"
+  },
+  "val": {
+   "images_opened": 300,
+   "distinct_ids": 300,
+   "in_validation_pool": 300,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+  }
+ },
+ "val_predict": {
+  "seconds": 19.828,
+  "images_per_second": 15.13,
+  "prompt_tokens": 85
+ },
+ "scorer": "fec35226a697c964",
+ "environment": {
+  "pixi_lock_sha256": "pre-pixi",
+  "packages": "cloud/requirements.txt (+ cloud/requirements-cnn.txt for cnn/), as listed in the job's pip_freeze.txt"
+ },
+ "splits": "81f1a89d728db5ab"
+}

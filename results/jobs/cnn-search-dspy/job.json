@@ -1,0 +1,170 @@
+{
+ "job": "cnn-search-dspy",
+ "model": "open model search",
+ "state": "done",
+ "failed_stages": {},
+ "state_note": null,
+ "numbers": {
+  "first_vm_zone": "asia-southeast1-a",
+  "first_vm_sweeps": 1,
+  "proposer_instructions": {
+   "file": "runs/cnn-search-dspy/proposer/instructions_used.txt",
+   "sha256": "398ae23e2e397f32"
+  },
+  "f20_val_rmse": 0.1738221579859259,
+  "f20_round": 10,
+  "f20_idea": "Best rung (ConvNeXtTiny, 144 px, 50% crop) trained with the multinomial NLL of the vote counts (per-question softmax), the loss of the 2025 baselines, instead of the Dirichlet-multinomial",
+  "f20_family": "modern-convnet",
+  "f20_category": "loss",
+  "f20_checks": {
+   "rmse": 0.1738221579859259,
+   "rmse_constant": 0.27860715207554193,
+   "mean_answer_correlation": 0.6825507297292361,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_rounds_run": 20,
+  "f_failed": 0,
+  "f_generation_sizes": [
+   1,
+   4,
+   4,
+   4,
+   4,
+   3
+  ],
+  "worker_zones": {
+   "w3": [
+    "asia-southeast1-a"
+   ],
+   "w2": [
+    "asia-southeast1-a"
+   ],
+   "w4": [
+    "asia-southeast1-a"
+   ]
+  },
+  "f_final_vm": "first",
+  "f_bestval_trained": true,
+  "f_bestval_scored": "kept and last weights, test subset and test split",
+  "f_bestval_kept_val_rmse": 0.17453722306244757,
+  "f_bestval_kept_val_checks": {
+   "rmse": 0.17453722306244757,
+   "rmse_constant": 0.2789822974408216,
+   "mean_answer_correlation": 0.6807348585968558,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_bestval_kept_valpool_rmse": 0.1725737623252421,
+  "f_bestval_kept_valpool_checks": {
+   "rmse": 0.1725737623252421,
+   "rmse_constant": 0.2773637183755187,
+   "mean_answer_correlation": 0.688661528273375,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_kept_test_rmse": 0.17109062270085285,
+  "f_bestval_kept_test_checks": {
+   "rmse": 0.17109062270085285,
+   "rmse_constant": 0.2766263077898965,
+   "mean_answer_correlation": 0.6848883227423364,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_kept_full_test_rmse": 0.1727653357306936,
+  "f_bestval_kept_full_test_checks": {
+   "rmse": 0.1727653357306936,
+   "rmse_constant": 0.27774022813830374,
+   "mean_answer_correlation": 0.6838392382861618,
+   "answers_never_changing": 0,
+   "share_identical": 0.0003723998510400596,
+   "n": 18797
+  },
+  "f_bestval_kept_reading": 7,
+  "f_bestval_kept_minute": 35.0,
+  "f_bestval_kept_images_seen": 2314816,
+  "f_bestval_last_val_rmse": 0.18740300767122042,
+  "f_bestval_last_val_checks": {
+   "rmse": 0.18740300767122042,
+   "rmse_constant": 0.2787847900148929,
+   "mean_answer_correlation": 0.6279163242826169,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_bestval_last_valpool_rmse": 0.18291898271751725,
+  "f_bestval_last_valpool_checks": {
+   "rmse": 0.18291898271751725,
+   "rmse_constant": 0.2772903065124149,
+   "mean_answer_correlation": 0.648008993908324,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_last_test_rmse": 0.18171964125098636,
+  "f_bestval_last_test_checks": {
+   "rmse": 0.18171964125098636,
+   "rmse_constant": 0.2765276344004575,
+   "mean_answer_correlation": 0.643042099293636,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_last_full_test_rmse": 0.18278438023011828,
+  "f_bestval_last_full_test_checks": {
+   "rmse": 0.18278438023011828,
+   "rmse_constant": 0.2776084242780979,
+   "mean_answer_correlation": 0.6456234970922917,
+   "answers_never_changing": 0,
+   "share_identical": 0.0003723998510400596,
+   "n": 18797
+  },
+  "f_bestval_last_reading": 24,
+  "f_bestval_last_minute": 119.75,
+  "f_bestval_last_images_seen": 8237184,
+  "f_bestval_images_seen": 8237184,
+  "f_bestval_train_seconds": 7185.2,
+  "f_bestval_steps": 128706,
+  "f_bestval_params": 27844734,
+  "f_bestval_readings": 24,
+  "f_bestval_seconds_copying_inside_clock": 2.41,
+  "f_bestval_seconds_scoring_val_subset_after_clock": 36.7,
+  "f_bestval_seconds_scoring_rest_of_pool_after_clock": 180.5,
+  "f_bestval_images_per_second": 1146.4,
+  "f_bestval_images_per_second_after_first_step": 1166.3,
+  "f_bestval_images_seen_per_set": {
+   "gz2": 8237184
+  },
+  "f_bestval_passes_over_gz2_train": 48.3468,
+  "f_bestval_seed": 0,
+  "f_bestval_input_code": "the winning file's own input code",
+  "f_bestval_training_data": "Galaxy Zoo 2 training split (170,377 images)",
+  "f_bestval_note": "the best-validation run of this search's winner, as for the earlier searches (decided after their test scores were seen); the kept weights are chosen inside the run on validation data only (the pool of 2,000); the 1,700 galaxies of the pool outside the first 300 were also the galaxies the metric of the proposer's optimisation scored its trial runs on, so this run's pool numbers are not untouched by the search"
+ },
+ "checks": {},
+ "data": {
+  "dataset": "mwalmsley/gz2",
+  "revision": "7d1040db6ae5da099c710e3a6114349d846481d4"
+ },
+ "seeds": {
+  "validation_pool": 20180402,
+  "test_subset": 20180403
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "search_runs": 20,
+ "best_round": 10,
+ "kind": "open model search",
+ "framework": "Keras 3 on JAX",
+ "later_stages": {
+  "f_bestval": "bestval"
+ },
+ "later_run_folders": {
+  "f_bestval": "runs/cnn-search-dspy/f_bestval"
+ },
+ "environment": "pixi (lock hash in each record)"
+}

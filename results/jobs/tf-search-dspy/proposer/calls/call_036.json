@@ -1,0 +1,15 @@
+{
+ "call": 36,
+ "key": "2131979fc1eea6ff45e9",
+ "state": "tf-search generation 1",
+ "instructions_sha256": "bc72b0f730c6b7b0",
+ "reply_chars": 16110,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "the reply holds no complete file",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "feedback": "value 0.0000; failure: the reply holds no complete file"
+}

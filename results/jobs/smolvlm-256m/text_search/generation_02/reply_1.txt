@@ -1,0 +1,637 @@
+### Candidate 1: Per-answer digit read through its token probabilities, with "x" as the target for unasked questions, so the expected value is the mean share given the question was asked
+Based on: e8d7516bb380
+
+This keeps the best family so far (0.2645) and changes three things:
+
+- **Unasked questions.** In e8d7 they were trained to equal shares, which pulls scored cells toward 1/k whenever the model is unsure whether a question was asked. Here they are trained to the non-digit token "x". The read-out takes the expected value over the digit tokens only, divided by their total, so "x" cannot leak in.
+- **Learning rate.** It is higher (1e-3) for the short run.
+- **Instruction.** It is shorter, so each of the roughly 5,000 scoring calls is cheaper.
+
+```python
+"""One call per (question, answer). Each reply is a single digit, read through the probabilities of the digit tokens.
+
+Why:
+ * RMSE is minimised by the conditional mean of the vote share. A model trained with cross-entropy on a one-token
+   target learns a distribution over that token. The expected value over the ten digit tokens is the mean of its
+   belief, with no sampling noise and no bias toward the greedy mode. Digit d stands for 100*d/9 percent
+   (0 = nobody, 9 = everybody).
+ * Questions nobody was asked. In the earlier digit candidate these were trained to equal shares. The model then
+   learned to hedge toward 1/k on any galaxy where it was unsure whether a question had been asked, and that bias
+   lands on scored cells. Here the target for a question nobody was asked is the token "x", which is not a digit.
+   The read-out uses only the probabilities of the ten digit tokens, divided by their total. So whatever weight the
+   model puts on "x" drops out, and the value is its mean share given that the question was asked: exactly what is
+   scored.
+ * A shorter instruction (fewer prefill tokens per call) and a higher learning rate for the 20-minute run.
+
+Tree: the questions are walked from api.FIRST_QUESTION. The follow-ups of an answer are asked unless the most
+probable digit for that answer is "0", i.e. unless the reply rules the answer out. A place whose probabilities
+could not be read is followed too. Questions the tree cannot reach from the first question are always asked.
+
+Read-out: per answer, the expected percentage over the digit-token probabilities, turned into a fraction. Each
+question is divided by its sum, then clipped. A place whose probabilities could not be read stays without a value."""
+
+import math
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Per-answer digit (ninths) read as the expected value over digit-token probabilities; unasked questions are "
+        "trained to 'x' so the digit read-out is the mean share given the question was asked; lr 1e-3, short prompt.")
+
+CONFIG = {'processor_kwargs': {'size': {'longest_edge': 512}}, 'lr': 0.001, 'batch_size': 32, 'warmup_steps': 50}
+
+DIGITS = "0123456789"
+UNASKED = "x"
+
+
+def percent_of(digit):
+    """The percentage a written digit stands for, as the instruction states it: 100*d/9."""
+    return 100.0 * int(digit) / 9.0
+
+
+def key(question, answer):
+    return question + "|" + answer
+
+
+def instructions(question, answer):
+    return ("Question: " + question + "\nAnswer: " + answer + "\n"
+            "Share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, as one digit d from 0 to 9 "
+            "(d means 100*d/9 percent). Reply x if volunteers were not asked this question.")
+
+
+def reachable():
+    seen = {api.FIRST_QUESTION}
+    for follow in api.FOLLOW_UP.values():
+        seen.update(follow)
+    return seen
+
+
+def digit_probs(reply):
+    """Probabilities of the ten digit tokens from what api.ask_probabilities returned (keys stripped; log
+    probabilities turned into probabilities). Tokens other than digits (such as "x") are not counted."""
+    found = {}
+
+    def scan(obj, depth):
+        if not isinstance(obj, dict):
+            return
+        for k, v in obj.items():
+            name = str(k).strip()
+            if len(name) == 1 and name in DIGITS and isinstance(v, (int, float)) and not isinstance(v, bool):
+                p = math.exp(v) if v < 0 else float(v)
+                found[name] = found.get(name, 0.0) + p
+        if not found and depth < 2:
+            for v in obj.values():
+                scan(v, depth + 1)
+
+    scan(reply, 0)
+    return found
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q, a)))
+                    for q in api.QUESTIONS for a in api.QUESTIONS[q]}
+        self.roots = [q for q in api.QUESTIONS if q not in reachable()]
+
+    def share(self, question, answer, image):
+        """(fraction, most probable digit) of one answer; (None, None) where no digit probability could be read."""
+        try:
+            reply = api.ask_probabilities(self.ask[key(question, answer)], image, list(DIGITS), max_tokens=2)
+        except Exception:
+            return api.NO_VALUE, None
+        probs = digit_probs(reply)
+        total = sum(probs.values())
+        if total <= 0:
+            return api.NO_VALUE, None
+        percent = sum(p * percent_of(d) for d, p in probs.items()) / total
+        top = max(probs, key=probs.get)
+        return percent / 100.0, top
+
+    def forward(self, image):
+        found, asked = {}, set()
+        todo = [api.FIRST_QUESTION] + self.roots
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = []
+            for a in api.QUESTIONS[q]:
+                v, top = self.share(q, a, image)
+                vals.append(v)
+                if v is None or top != "0":
+                    todo += [f for f in api.FOLLOW_UP.get((q, a), ()) if f not in asked]
+            found[q] = vals
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def was_asked(question, fractions):
+    return all(v is not None for v in list(fractions)[api.question_slice(question)])
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    values = list(fractions)[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, float(v))) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def field_value(text, label):
+    """The rest of the first line of `text` that starts with `label` (after stripping), stripped; None if none."""
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith(label):
+            return s[len(label):].strip()
+    return None
+
+
+def target_reply(request_text, fractions):
+    """Each request names one question and one answer (lines "Question: <q>" and "Answer: <a>" of the request).
+    If volunteers were asked that question for this galaxy, the target is one digit d: the volunteers' share of that
+    answer times 9, rounded half up (0 = nobody, 9 = everybody). If nobody was asked that question for this galaxy
+    (its fractions are None), the target is the single letter "x". A request whose question and answer cannot be
+    read from its text (e.g. instructions rewritten without those lines) gets the ten-line reply
+    "<question>: <answer>=N ..." with whole percentages, where a question nobody was asked gets equal shares
+    (100/k per answer, rounded)."""
+    text = request_text or ""
+    q_text = field_value(text, "Question:")
+    a_text = field_value(text, "Answer:")
+    if q_text and a_text:
+        q_parts = q_text.split()
+        a_parts = a_text.split()
+        q = q_parts[0] if q_parts else ""
+        a = a_parts[0] if a_parts else ""
+        if q in api.QUESTIONS and a in api.QUESTIONS[q]:
+            if not was_asked(q, fractions):
+                return UNASKED
+            s = shares(q, fractions)[list(api.QUESTIONS[q]).index(a)]
+            return str(min(9, int(math.floor(9.0 * s + 0.5))))
+    lines = []
+    for q in api.QUESTIONS:
+        parts = [a + "=" + str(int(round(100 * s))) for a, s in zip(api.QUESTIONS[q], shares(q, fractions))]
+        lines.append(q + ": " + " ".join(parts))
+    return "\n".join(lines)
+```
+
+### Candidate 2: One request per galaxy with a digits-only reply (one digit in ninths per answer, "-" for unasked), read as the plain mean of 6 sampled replies
+Based on: 129d2f3a7703
+
+This targets the conditional mean (as Candidate 1 does) while filling every value from one request per galaxy, with no tree pruning and no gaps.
+
+- The reply is about 60 tokens instead of about 250.
+- Six samples at temperature 1.0 should fit in the 1200 s scoring limit (about 6 × 120 s, scaled from 129d's 184 s for a ~90-token greedy reply). bcc7 failed that limit with 5 long samples.
+- Unasked questions are written as "-". They read as no value and drop out of the mean, which then averages only the samples that say the question was asked.
+
+```python
+"""One request per galaxy. The reply is ten lines of single digits (shares in ninths), and the read-out is the plain
+mean of several sampled replies of that one request.
+
+Why:
+ * RMSE rewards the conditional mean of each vote share, but a greedy reply gives roughly the mode. The model is
+   trained with cross-entropy, so its sampled replies come from its learned distribution. The plain mean of several
+   samples at temperature 1.0 approaches the mean of that distribution.
+ * Earlier, sampling was too slow because each reply was ~250 tokens of names and two-digit percentages. Here a
+   reply holds only one digit per answer, separated by spaces, one line per question in a fixed order: about 60
+   tokens. So 6 samples cost about what 2 long replies did. The coarse ninths are averaged over samples, so the
+   rounding largely washes out.
+ * Questions nobody was asked are written as a single "-" line, not equal shares. Such a line has no value, and
+   api.mean averages only the samples that gave one. The result is the model's mean share given that the question
+   was asked (what is scored), with no hedging toward 1/k. Only if every sample writes "-" does the place stay
+   empty.
+ * 512 px (one 64-token image), vision frozen: many training steps in 20 minutes. Each training pair carries all 30
+   values of a galaxy.
+
+Read-out: the i-th non-empty line of a reply belongs to the i-th question of api.QUESTIONS. A line of exactly k
+single digits gives that question's k values. Digit d stands for 100*d/9 percent, which is turned into a fraction.
+A "-" line or any other line gives no value. Each reply's questions are divided by their sum, the replies are
+averaged place by place (api.mean), and the result is clipped."""
+
+import math
+import re
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("One request, ten lines of single digits (shares in ninths, '-' for unasked questions); read-out = plain mean "
+        "of 6 samples at T=1 (conditional mean, no missing places from pruning), 512 px, frozen vision.")
+
+CONFIG = {'processor_kwargs': {'size': {'longest_edge': 512}}, 'lr': 0.0005, 'batch_size': 16, 'warmup_steps': 30}
+
+N_SAMPLES = 6
+TEMPERATURE = 1.0
+ORDER = list(api.QUESTIONS)
+
+INSTRUCTIONS = ("This is an SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it. Reply "
+                "with ten lines, one per question in the order below. A line holds one digit per answer of its "
+                "question, in the order listed, separated by spaces: the share of volunteers who chose that answer "
+                "in ninths (d means 100*d/9 percent). Write a single - as the line of a question volunteers were not "
+                "asked.\n"
+                + "\n".join(str(i) + ". " + q + " (" + ", ".join(api.QUESTIONS[q]) + ")"
+                            for i, q in enumerate(ORDER, 1)))
+
+
+def percent_of(digit_text):
+    """The percentage a written digit stands for, as the instruction states it: 100*d/9."""
+    return 100.0 * int(digit_text) / 9.0
+
+
+def read_lines(text):
+    vals = [api.NO_VALUE] * api.N_VALUES
+    if not isinstance(text, str) or not text.strip():
+        return vals
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    for q, line in zip(ORDER, lines):
+        s = re.sub(r"^\d{1,2}\s*[:.)]\s*", "", line).strip()
+        tokens = s.split()
+        k = len(api.QUESTIONS[q])
+        if len(tokens) != k or not all(len(t) == 1 and t.isdigit() for t in tokens):
+            continue
+        vals[api.question_slice(q)] = [percent_of(t) / 100.0 for t in tokens]
+    return vals
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(INSTRUCTIONS))
+
+    def forward(self, image):
+        try:
+            texts = list(api.ask_samples(self.predict, image, n=N_SAMPLES, temperature=TEMPERATURE))
+        except Exception:
+            texts = []
+        if not texts:
+            try:
+                texts = [api.ask(self.predict, image)]
+            except Exception:
+                texts = []
+        replies = [api.normalise(read_lines(t)) for t in texts if isinstance(t, str)]
+        if not replies:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.mean(replies)))
+
+
+def digit_line(question, fractions):
+    values = list(fractions)[api.question_slice(question)]
+    if any(v is None for v in values):
+        return "-"
+    values = [min(1.0, max(0.0, float(v))) for v in values]
+    total = sum(values)
+    k = len(values)
+    share = [v / total for v in values] if total > 0 else [1.0 / k] * k
+    return " ".join(str(min(9, int(math.floor(9.0 * s + 0.5)))) for s in share)
+
+
+def target_reply(request_text, fractions):
+    """Every request of this program asks for the same reply, so the target is always ten lines, one per question
+    in the order of api.QUESTIONS. A question volunteers were asked gets its answers' shares, in the order of that
+    question's answers, each written as one digit d = share times 9 rounded half up, separated by single spaces
+    (e.g. "6 2 1"). A question nobody was asked for this galaxy (its fractions are None) gets a line holding a
+    single "-". request_text is not needed (there is only one kind of request)."""
+    return "\n".join(digit_line(q, fractions) for q in ORDER)
+```
+
+### Candidate 3: The same compact sampled read-out at 1024 px (2×2 tiles plus a global view, 320 image tokens) to test whether finer image detail beats more training steps
+Based on: 129d2f3a7703
+
+At 512 px each image token covers about 64 source pixels, which may blur spiral arms and bars. This candidate spends the 20 minutes on fewer, richer training pairs.
+
+- There is one image and no examples per request, so batch 16 should fit. The earlier 1024 px OOM came from requests that also carried example images.
+- It uses 3 samples to leave room in scoring for the longer prefill.
+
+```python
+"""One request per galaxy at higher image resolution. The reply is ten lines of single digits (shares in ninths),
+and the read-out is the plain mean of three sampled replies of that one request.
+
+Why:
+ * At longest edge 512 the galaxy becomes one 64-token image: each token covers roughly 64x64 pixels, too coarse
+   for spiral arms, bars and bulge shape. At longest edge 1024 the processor splits the image into a 2x2 grid of
+   tiles plus a global view (5 x 64 tokens). Each tile token covers about a quarter of the area, so fine structure
+   reaches the language model. The cost is fewer training pairs in 20 minutes. This candidate tests that trade
+   against the 512 px ones.
+ * The reply is the compact digit format: one digit per answer in ninths (d means 100*d/9 percent), one line per
+   question in a fixed order, about 60 tokens. Three samples at temperature 1.0 are averaged to approach the
+   conditional mean rather than the greedy mode, at a scoring cost that fits next to the longer prefill.
+ * Questions nobody was asked are written as a single "-" line. Such a line has no value and drops out of the
+   plain mean, so the average is the model's share given the question was asked.
+
+Read-out: the i-th non-empty line of a reply belongs to the i-th question of api.QUESTIONS. A line of exactly k
+single digits gives that question's k values. Digit d stands for 100*d/9 percent, which is turned into a fraction.
+A "-" line or any other line gives no value. Each reply's questions are divided by their sum, the replies are
+averaged place by place (api.mean), and the result is clipped."""
+
+import math
+import re
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("1024 px (2x2 tiles + global view, 320 image tokens) for finer structure; compact ninths-digit lines with '-' "
+        "for unasked questions; plain mean of 3 sampled replies.")
+
+CONFIG = {'processor_kwargs': {'size': {'longest_edge': 1024}}, 'lr': 0.0005, 'batch_size': 16, 'warmup_steps': 20}
+
+N_SAMPLES = 3
+TEMPERATURE = 1.0
+ORDER = list(api.QUESTIONS)
+
+INSTRUCTIONS = ("This is an SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it. Reply "
+                "with ten lines, one per question in the order below. A line holds one digit per answer of its "
+                "question, in the order listed, separated by spaces: the share of volunteers who chose that answer "
+                "in ninths (d means 100*d/9 percent). Write a single - as the line of a question volunteers were not "
+                "asked.\n"
+                + "\n".join(str(i) + ". " + q + " (" + ", ".join(api.QUESTIONS[q]) + ")"
+                            for i, q in enumerate(ORDER, 1)))
+
+
+def percent_of(digit_text):
+    """The percentage a written digit stands for, as the instruction states it: 100*d/9."""
+    return 100.0 * int(digit_text) / 9.0
+
+
+def read_lines(text):
+    vals = [api.NO_VALUE] * api.N_VALUES
+    if not isinstance(text, str) or not text.strip():
+        return vals
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    for q, line in zip(ORDER, lines):
+        s = re.sub(r"^\d{1,2}\s*[:.)]\s*", "", line).strip()
+        tokens = s.split()
+        k = len(api.QUESTIONS[q])
+        if len(tokens) != k or not all(len(t) == 1 and t.isdigit() for t in tokens):
+            continue
+        vals[api.question_slice(q)] = [percent_of(t) / 100.0 for t in tokens]
+    return vals
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(INSTRUCTIONS))
+
+    def forward(self, image):
+        try:
+            texts = list(api.ask_samples(self.predict, image, n=N_SAMPLES, temperature=TEMPERATURE))
+        except Exception:
+            texts = []
+        if not texts:
+            try:
+                texts = [api.ask(self.predict, image)]
+            except Exception:
+                texts = []
+        replies = [api.normalise(read_lines(t)) for t in texts if isinstance(t, str)]
+        if not replies:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.mean(replies)))
+
+
+def digit_line(question, fractions):
+    values = list(fractions)[api.question_slice(question)]
+    if any(v is None for v in values):
+        return "-"
+    values = [min(1.0, max(0.0, float(v))) for v in values]
+    total = sum(values)
+    k = len(values)
+    share = [v / total for v in values] if total > 0 else [1.0 / k] * k
+    return " ".join(str(min(9, int(math.floor(9.0 * s + 0.5)))) for s in share)
+
+
+def target_reply(request_text, fractions):
+    """Every request of this program asks for the same reply, so the target is always ten lines, one per question
+    in the order of api.QUESTIONS. A question volunteers were asked gets its answers' shares, in the order of that
+    question's answers, each written as one digit d = share times 9 rounded half up, separated by single spaces
+    (e.g. "6 2 1"). A question nobody was asked for this galaxy (its fractions are None) gets a line holding a
+    single "-". request_text is not needed (there is only one kind of request)."""
+    return "\n".join(digit_line(q, fractions) for q in ORDER)
+```
+
+### Candidate 4: Hybrid: one compact greedy call fills every question, and the first question and its direct follow-ups are replaced by per-answer digit expected values; LoRA on the vision tower too
+Based on: new (combines e8d7516bb380 and 129d2f3a7703)
+
+The most-scored questions (smooth-or-featured, asked of every galaxy, and its direct follow-ups) get the expected-value read-out. Everything else comes from the compact greedy reply, so no place is left empty by tree pruning. That is 9 calls per galaxy, an estimated ~560 s to score.
+
+The vision tower is LoRA-trained with arbitrary-rotation augmentation, so this candidate also tests vision adaptation on the probability route.
+
+```python
+"""Two kinds of request per galaxy:
+ * one compact greedy request whose reply gives every question as "<i>: N N ..." (whole percentages), or "<i>: -"
+   for a question it judges nobody was asked;
+ * one request per answer of the first question and of its direct follow-ups. Each reply is one digit (share in
+   ninths, "x" if the question was not asked), read through the digit-token probabilities.
+
+Why: the questions near the root of the tree are scored on (nearly) every galaxy and dominate the RMSE. For them
+the expected value over the digit-token probabilities gives the mean of the model's belief instead of a greedy
+mode, and the digit probabilities divided by their total leave out the weight on "x". Deeper questions are scored
+on fewer galaxies; for them one compact greedy reply is cheap. It leaves no place empty, unlike pruning the tree,
+where every skipped scored place counts as 1/k. Root-level questions are always asked (8 digit calls + 1 compact
+call per galaxy).
+
+The vision tower is LoRA-trained as well (SigLIP was never adapted to faint SDSS galaxies), with arbitrary-rotation
+augmentation (galaxies have no preferred orientation), at 512 px.
+
+Read-out: for a question given digit calls, if every answer's digit probabilities could be read, its values are
+those expected values (100*d/9 percent per digit, turned into fractions); otherwise its values are those of the
+compact reply. For every other question the values are those of the compact reply: numbered lines read by their
+number, percentages turned into fractions; a "-" line or a line whose count of numbers is not the question's
+answer count gives no value; lines missed are then read by the standard parser. Each question is divided by its
+sum, then clipped. A place without a value stays without one."""
+
+import math
+import re
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Hybrid: compact greedy call for all questions + per-answer digit expected values (with 'x' for unasked) "
+        "for the first question and its direct follow-ups; vision tower LoRA-trained, arbitrary rotations.")
+
+CONFIG = {'processor_kwargs': {'size': {'longest_edge': 512}}, 'train_vision': True, 'lora_rank': 16,
+          'lr': 0.0005, 'augment': 'flip_rot', 'batch_size': 16, 'warmup_steps': 30}
+
+DIGITS = "0123456789"
+UNASKED = "x"
+ORDER = list(api.QUESTIONS)
+
+COMPACT = ("This is an SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it. Reply with "
+           "ten lines, one per question in the order below. Each line: the question's number, a colon, then the "
+           "whole-number percentage of volunteers who chose each of its answers, in the order listed, separated by "
+           "spaces (a line adds up to 100); or the number, a colon and - if volunteers were not asked it.\n"
+           + "\n".join(str(i) + ": " + q + " (" + " ".join(api.QUESTIONS[q]) + ")"
+                       for i, q in enumerate(ORDER, 1)))
+
+
+def percent_of(digit):
+    """The percentage a written digit stands for, as the instruction states it: 100*d/9."""
+    return 100.0 * int(digit) / 9.0
+
+
+def key(question, answer):
+    return question + "|" + answer
+
+
+def digit_instructions(question, answer):
+    return ("Question: " + question + "\nAnswer: " + answer + "\n"
+            "Share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, as one digit d from 0 to 9 "
+            "(d means 100*d/9 percent). Reply x if volunteers were not asked this question.")
+
+
+def root_questions():
+    qs = [api.FIRST_QUESTION]
+    for a in api.QUESTIONS[api.FIRST_QUESTION]:
+        for f in api.FOLLOW_UP.get((api.FIRST_QUESTION, a), ()):
+            if f not in qs and f in api.QUESTIONS:
+                qs.append(f)
+    return qs
+
+
+def digit_probs(reply):
+    """Probabilities of the ten digit tokens from what api.ask_probabilities returned (keys stripped; log
+    probabilities turned into probabilities). Tokens other than digits (such as "x") are not counted."""
+    found = {}
+
+    def scan(obj, depth):
+        if not isinstance(obj, dict):
+            return
+        for k, v in obj.items():
+            name = str(k).strip()
+            if len(name) == 1 and name in DIGITS and isinstance(v, (int, float)) and not isinstance(v, bool):
+                p = math.exp(v) if v < 0 else float(v)
+                found[name] = found.get(name, 0.0) + p
+        if not found and depth < 2:
+            for v in obj.values():
+                scan(v, depth + 1)
+
+    scan(reply, 0)
+    return found
+
+
+def read_compact(text):
+    vals = [api.NO_VALUE] * api.N_VALUES
+    if not isinstance(text, str) or not text.strip():
+        return vals
+    seen = set()
+    for line in text.splitlines():
+        m = re.match(r"^\s*[^\w]{0,3}(\d{1,2})\s*[:.)]\s*(.*)$", line)
+        if not m:
+            continue
+        idx = int(m.group(1)) - 1
+        if not 0 <= idx < len(ORDER):
+            continue
+        q = ORDER[idx]
+        if q in seen:
+            continue
+        seen.add(q)
+        rest = m.group(2).strip()
+        if rest.startswith("-"):
+            continue
+        nums = re.findall(r"\d+(?:\.\d+)?", rest)
+        if len(nums) != len(api.QUESTIONS[q]):
+            continue
+        vals[api.question_slice(q)] = [float(n) / 100.0 for n in nums]
+    try:
+        std = api.parse(text)
+        if std and len(std) == api.N_VALUES:
+            for q in ORDER:
+                sl = api.question_slice(q)
+                if q not in seen and all(v is None for v in vals[sl]):
+                    vals[sl] = list(std[sl])
+    except Exception:
+        pass
+    return vals
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.compact = dspy.Predict(api.GalaxyVotes.with_instructions(COMPACT))
+        self.roots = root_questions()
+        self.ask = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(digit_instructions(q, a)))
+                    for q in self.roots for a in api.QUESTIONS[q]}
+
+    def share(self, question, answer, image):
+        try:
+            reply = api.ask_probabilities(self.ask[key(question, answer)], image, list(DIGITS), max_tokens=2)
+        except Exception:
+            return api.NO_VALUE
+        probs = digit_probs(reply)
+        total = sum(probs.values())
+        if total <= 0:
+            return api.NO_VALUE
+        return (sum(p * percent_of(d) for d, p in probs.items()) / total) / 100.0
+
+    def forward(self, image):
+        try:
+            text = api.ask(self.compact, image)
+        except Exception:
+            text = ""
+        vals = read_compact(text)
+        for q in self.roots:
+            got = [self.share(q, a, image) for a in api.QUESTIONS[q]]
+            if all(v is not None for v in got):
+                vals[api.question_slice(q)] = got
+        return api.result(api.clip(api.normalise(vals)))
+
+
+def was_asked(question, fractions):
+    return all(v is not None for v in list(fractions)[api.question_slice(question)])
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    values = list(fractions)[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, float(v))) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def field_value(text, label):
+    """The rest of the first line of `text` that starts with `label` (after stripping), stripped; None if none."""
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith(label):
+            return s[len(label):].strip()
+    return None
+
+
+def target_reply(request_text, fractions):
+    """Two kinds of request.
+    * A request naming one question and one answer (lines "Question: <q>" and "Answer: <a>"): if volunteers were
+      asked that question for this galaxy, the target is one digit d = the share of that answer times 9, rounded
+      half up (0 = nobody, 9 = everybody); if nobody was asked it (fractions None), the target is the letter "x".
+    * Any other request (the compact one): ten lines "<i>: N N ...", i = 1..10 in the order of api.QUESTIONS, N the
+      volunteers' percentage for each answer in the order of that question's answers, rounded half up to a whole
+      number; a question nobody was asked for this galaxy (fractions None) gets the line "<i>: -"."""
+    text = request_text or ""
+    q_text = field_value(text, "Question:")
+    a_text = field_value(text, "Answer:")
+    if q_text and a_text:
+        q_parts = q_text.split()
+        a_parts = a_text.split()
+        q = q_parts[0] if q_parts else ""
+        a = a_parts[0] if a_parts else ""
+        if q in api.QUESTIONS and a in api.QUESTIONS[q]:
+            if not was_asked(q, fractions):
+                return UNASKED
+            s = shares(q, fractions)[list(api.QUESTIONS[q]).index(a)]
+            return str(min(9, int(math.floor(9.0 * s + 0.5))))
+    lines = []
+    for i, q in enumerate(ORDER, 1):
+        if not was_asked(q, fractions):
+            lines.append(str(i) + ": -")
+            continue
+        nums = [str(int(math.floor(100.0 * s + 0.5))) for s in shares(q, fractions)]
+        lines.append(str(i) + ": " + " ".join(nums))
+    return "\n".join(lines)
+```

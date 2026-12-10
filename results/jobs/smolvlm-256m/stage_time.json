@@ -1,0 +1,62 @@
+{
+ "what": "elapsed seconds of the prompt stages of this job, from the raw logs and run records of the job; see search/stage_time.py for what each number spans",
+ "prompt_optimisation": {
+  "span": "seconds from the first to the last time-stamped line of the optimiser's log: the optimisation loop with its metric calls on the served model and the proposer's replies; the 300-galaxy validation scoring before and after it and the start of the model server are not inside",
+  "d": [
+   {
+    "log": "d/log.txt in the job's folder",
+    "finished": true,
+    "seconds_first_to_last_log_line": 2367,
+    "metric_calls_reached": 592,
+    "metric_calls_budget": 600,
+    "iterations": 50,
+    "proposer_replies": 50,
+    "proposer_reply_seconds": 1562.0
+   }
+  ],
+  "b": [
+   {
+    "log": "b/log.txt in the job's folder",
+    "finished": true,
+    "seconds_first_to_last_log_line": 2412,
+    "metric_calls_reached": 594,
+    "metric_calls_budget": 600,
+    "iterations": 19,
+    "proposer_replies": 19,
+    "proposer_reply_seconds": 587.8
+   }
+  ],
+  "b_premature": [
+   {
+    "log": "b_premature/log.txt in the job's folder",
+    "finished": false,
+    "seconds_first_to_last_log_line": 144,
+    "metric_calls_reached": 4,
+    "metric_calls_budget": 4,
+    "iterations": 1,
+    "proposer_replies": 6,
+    "proposer_reply_seconds": 0.0
+   }
+  ]
+ },
+ "text_route_reading": {
+  "run": 1,
+  "record": "runs/smolvlm-256m/vm/smolvlm-256m/f/round_01/record.json",
+  "n": 300,
+  "seconds": 114.413,
+  "images_per_second": 2.622,
+  "batch_size": 64,
+  "new_tokens_per_image": 196.44,
+  "prompt_tokens": 597,
+  "train_seconds": 1200.1,
+  "load_seconds": 4.8
+ },
+ "adapter_of_stage_b": {
+  "run": 1,
+  "file": "runs/smolvlm-256m/vm/smolvlm-256m/f/round_01/adapter/adapter_model.safetensors",
+  "on_this_machine": true,
+  "bytes": 19597680,
+  "tensors": 420,
+  "complete": true
+ }
+}

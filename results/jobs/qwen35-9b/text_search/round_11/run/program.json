@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: smooth-or-featured.\nGalaxy Zoo volunteers were asked 'smooth or featured'. Each code below says how many of 4 equal parts of their votes went to each answer, in the order smooth/featured-or-disk/artifact:\nA=4/0/0, B=3/1/0, C=3/0/1, D=2/2/0, E=2/1/1, F=2/0/2, G=1/3/0, H=1/2/1, I=1/1/2, J=1/0/3, K=0/4/0, L=0/3/1, M=0/2/2, N=0/1/3, O=0/0/4\nReply with the letter of the code closest to how the volunteers voted, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: disk-edge-on.\nGalaxy Zoo volunteers were asked 'disk edge on'. It is asked only of volunteers who had answered 'featured-or-disk' to 'smooth-or-featured'. Each code below says how many of 10 equal parts of their votes went to each answer, in the order yes/no:\nA=10/0, B=9/1, C=8/2, D=7/3, E=6/4, F=5/5, G=4/6, H=3/7, I=2/8, J=1/9, K=0/10\nReply with the letter of the code closest to how the volunteers voted, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: has-spiral-arms.\nGalaxy Zoo volunteers were asked 'has spiral arms'. It is asked only of volunteers who had answered 'yes' to 'bar' or 'no' to 'bar'. Each code below says how many of 10 equal parts of their votes went to each answer, in the order yes/no:\nA=10/0, B=9/1, C=8/2, D=7/3, E=6/4, F=5/5, G=4/6, H=3/7, I=2/8, J=1/9, K=0/10\nReply with the letter of the code closest to how the volunteers voted, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: bar.\nGalaxy Zoo volunteers were asked 'bar'. It is asked only of volunteers who had answered 'no' to 'disk-edge-on'. Each code below says how many of 10 equal parts of their votes went to each answer, in the order yes/no:\nA=10/0, B=9/1, C=8/2, D=7/3, E=6/4, F=5/5, G=4/6, H=3/7, I=2/8, J=1/9, K=0/10\nReply with the letter of the code closest to how the volunteers voted, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: bulge-size.\nGalaxy Zoo volunteers were asked 'bulge size'. Each code below says how many of 3 equal parts of their votes went to each answer, in the order dominant/obvious/just-noticeable/no:\nA=3/0/0/0, B=2/1/0/0, C=2/0/1/0, D=2/0/0/1, E=1/2/0/0, F=1/1/1/0, G=1/1/0/1, H=1/0/2/0, I=1/0/1/1, J=1/0/0/2, K=0/3/0/0, L=0/2/1/0, M=0/2/0/1, N=0/1/2/0, O=0/1/1/1, P=0/1/0/2, Q=0/0/3/0, R=0/0/2/1, S=0/0/1/2, T=0/0/0/3\nReply with the letter of the code closest to how the volunteers voted, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: something-odd.\nGalaxy Zoo volunteers were asked 'something odd'. Each code below says how many of 10 equal parts of their votes went to each answer, in the order yes/no:\nA=10/0, B=9/1, C=8/2, D=7/3, E=6/4, F=5/5, G=4/6, H=3/7, I=2/8, J=1/9, K=0/10\nReply with the letter of the code closest to how the volunteers voted, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: how-rounded.\nGalaxy Zoo volunteers were asked 'how rounded'. It is asked only of volunteers who had answered 'smooth' to 'smooth-or-featured'. Each code below says how many of 4 equal parts of their votes went to each answer, in the order round/in-between/cigar:\nA=4/0/0, B=3/1/0, C=3/0/1, D=2/2/0, E=2/1/1, F=2/0/2, G=1/3/0, H=1/2/1, I=1/1/2, J=1/0/3, K=0/4/0, L=0/3/1, M=0/2/2, N=0/1/3, O=0/0/4\nReply with the letter of the code closest to how the volunteers voted, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: bulge-shape.\nGalaxy Zoo volunteers were asked 'bulge shape'. It is asked only of volunteers who had answered 'yes' to 'disk-edge-on'. Each code below says how many of 4 equal parts of their votes went to each answer, in the order round/boxy/no-bulge:\nA=4/0/0, B=3/1/0, C=3/0/1, D=2/2/0, E=2/1/1, F=2/0/2, G=1/3/0, H=1/2/1, I=1/1/2, J=1/0/3, K=0/4/0, L=0/3/1, M=0/2/2, N=0/1/3, O=0/0/4\nReply with the letter of the code closest to how the volunteers voted, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: spiral-winding.\nGalaxy Zoo volunteers were asked 'spiral winding'. It is asked only of volunteers who had answered 'yes' to 'has-spiral-arms'. Each code below says how many of 4 equal parts of their votes went to each answer, in the order tight/medium/loose:\nA=4/0/0, B=3/1/0, C=3/0/1, D=2/2/0, E=2/1/1, F=2/0/2, G=1/3/0, H=1/2/1, I=1/1/2, J=1/0/3, K=0/4/0, L=0/3/1, M=0/2/2, N=0/1/3, O=0/0/4\nReply with the letter of the code closest to how the volunteers voted, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: spiral-arm-count.\nGalaxy Zoo volunteers were asked 'spiral arm count'. Each code below says how many of 1 equal parts of their votes went to each answer, in the order 1/2/3/4/more-than-4/cant-tell:\nA=1/0/0/0/0/0, B=0/1/0/0/0/0, C=0/0/1/0/0/0, D=0/0/0/1/0/0, E=0/0/0/0/1/0, F=0/0/0/0/0/1\nReply with the letter of the code closest to how the volunteers voted, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

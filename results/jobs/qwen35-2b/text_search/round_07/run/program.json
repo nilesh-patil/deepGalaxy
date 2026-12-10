@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: smooth-or-featured] Volunteers were asked 'smooth or featured'. Give the answer that one randomly chosen volunteer gave. Options:\nA: smooth\nB: featured-or-disk\nC: artifact\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: disk-edge-on] Volunteers were asked 'disk edge on'. Give the answer that one randomly chosen volunteer gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: has-spiral-arms] Volunteers were asked 'has spiral arms'. Give the answer that one randomly chosen volunteer gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bar] Volunteers were asked 'bar'. Give the answer that one randomly chosen volunteer gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-size] Volunteers were asked 'bulge size'. Give the answer that one randomly chosen volunteer gave. Options:\nA: dominant\nB: obvious\nC: just-noticeable\nD: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: something-odd] Volunteers were asked 'something odd'. Give the answer that one randomly chosen volunteer gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: how-rounded] Volunteers were asked 'how rounded'. Give the answer that one randomly chosen volunteer gave. Options:\nA: round\nB: in-between\nC: cigar\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-shape] Volunteers were asked 'bulge shape'. Give the answer that one randomly chosen volunteer gave. Options:\nA: round\nB: boxy\nC: no-bulge\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-winding] Volunteers were asked 'spiral winding'. Give the answer that one randomly chosen volunteer gave. Options:\nA: tight\nB: medium\nC: loose\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-arm-count] Volunteers were asked 'spiral arm count'. Give the answer that one randomly chosen volunteer gave. Options:\nA: 1\nB: 2\nC: 3\nD: 4\nE: more-than-4\nF: cant-tell\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

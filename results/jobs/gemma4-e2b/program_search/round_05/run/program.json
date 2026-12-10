@@ -1,0 +1,579 @@
+{
+  "ask['smooth-or-featured:smooth']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: Is the galaxy simply smooth and rounded with no sign of a disk, does it have features or a disk, or is the image a star or artifact? The possible answers were: smooth, featured-or-disk, artifact. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'smooth'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured:featured-or-disk']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: Is the galaxy simply smooth and rounded with no sign of a disk, does it have features or a disk, or is the image a star or artifact? The possible answers were: smooth, featured-or-disk, artifact. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'featured-or-disk'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured:artifact']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: Is the galaxy simply smooth and rounded with no sign of a disk, does it have features or a disk, or is the image a star or artifact? The possible answers were: smooth, featured-or-disk, artifact. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'artifact'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on:yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: Could this be a disk viewed edge-on? The possible answers were: yes, no. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'yes'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on:no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: Could this be a disk viewed edge-on? The possible answers were: yes, no. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'no'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms:yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: Is there any sign of a spiral arm pattern? The possible answers were: yes, no. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'yes'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms:no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: Is there any sign of a spiral arm pattern? The possible answers were: yes, no. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'no'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar:yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: Is there a sign of a bar feature through the centre of the galaxy? The possible answers were: yes, no. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'yes'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar:no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: Is there a sign of a bar feature through the centre of the galaxy? The possible answers were: yes, no. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'no'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size:dominant']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How prominent is the central bulge, compared with the rest of the galaxy? The possible answers were: dominant, obvious, just-noticeable, no. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'dominant'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size:obvious']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How prominent is the central bulge, compared with the rest of the galaxy? The possible answers were: dominant, obvious, just-noticeable, no. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'obvious'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size:just-noticeable']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How prominent is the central bulge, compared with the rest of the galaxy? The possible answers were: dominant, obvious, just-noticeable, no. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'just-noticeable'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size:no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How prominent is the central bulge, compared with the rest of the galaxy? The possible answers were: dominant, obvious, just-noticeable, no. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'no'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd:yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: Is there anything odd about the galaxy? The possible answers were: yes, no. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'yes'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd:no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: Is there anything odd about the galaxy? The possible answers were: yes, no. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'no'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded:round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How rounded is it? The possible answers were: round, in-between, cigar. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'round'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded:in-between']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How rounded is it? The possible answers were: round, in-between, cigar. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'in-between'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded:cigar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How rounded is it? The possible answers were: round, in-between, cigar. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'cigar'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape:round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: Does the galaxy have a bulge at its centre? If so, what shape? The possible answers were: round, boxy, no-bulge. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'round'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape:boxy']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: Does the galaxy have a bulge at its centre? If so, what shape? The possible answers were: round, boxy, no-bulge. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'boxy'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape:no-bulge']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: Does the galaxy have a bulge at its centre? If so, what shape? The possible answers were: round, boxy, no-bulge. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'no-bulge'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding:tight']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How tightly wound do the spiral arms appear? The possible answers were: tight, medium, loose. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'tight'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding:medium']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How tightly wound do the spiral arms appear? The possible answers were: tight, medium, loose. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'medium'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding:loose']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How tightly wound do the spiral arms appear? The possible answers were: tight, medium, loose. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'loose'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count:1']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How many spiral arms are there? The possible answers were: 1, 2, 3, 4, more-than-4, cant-tell. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered '1'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count:2']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How many spiral arms are there? The possible answers were: 1, 2, 3, 4, more-than-4, cant-tell. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered '2'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count:3']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How many spiral arms are there? The possible answers were: 1, 2, 3, 4, more-than-4, cant-tell. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered '3'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count:4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How many spiral arms are there? The possible answers were: 1, 2, 3, 4, more-than-4, cant-tell. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered '4'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count:more-than-4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How many spiral arms are there? The possible answers were: 1, 2, 3, 4, more-than-4, cant-tell. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'more-than-4'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count:cant-tell']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteers were asked: How many spiral arms are there? The possible answers were: 1, 2, 3, 4, more-than-4, cant-tell. Volunteers often disagree with each other, especially when the galaxy is small or faint. Imagine 9 volunteers looked at this image. How many of the 9 answered 'cant-tell'? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

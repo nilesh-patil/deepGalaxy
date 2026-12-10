@@ -1,0 +1,8 @@
+{
+ "rmse": 0.17443222359070457,
+ "rmse_constant": 0.2763770914845323,
+ "mean_answer_correlation": 0.6641578360621859,
+ "answers_never_changing": 0,
+ "share_identical": 0.0005,
+ "n": 2000
+}

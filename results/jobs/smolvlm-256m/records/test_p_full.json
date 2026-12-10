@@ -1,0 +1,152 @@
+{
+ "job": "smolvlm-256m",
+ "served_name": "smolvlm-256m@base",
+ "candidate": "1a2864c5f828",
+ "idea": "Stored prompt plus 1-2 labelled examples that answer all ten questions (complete lines to copy), short-listed by label typicality and chosen by model-scored search on a pool slice; lenient parser.",
+ "has_optimise": true,
+ "optimisers": [],
+ "stored_prompt_sha256": "6ed7d265f0d91378",
+ "limits": {
+  "trial_n": 20,
+  "trial_seconds": 240,
+  "optimise_seconds": 1200,
+  "score_seconds": 1200,
+  "val_n": 300
+ },
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "scorer": "fec35226a697c964",
+ "synthetic": false,
+ "splits": "81f1a89d728db5ab",
+ "program_pool_sha256": "bf699c946fa4162f9851b3b194e925a669401bb3bbd796536c7c4927c8b6830e",
+ "mode": "score a saved program",
+ "split": "test",
+ "saved_from": "~/galaxy/runs/ps-smolvlm-256m/program_search/scored_test/part_1/winner",
+ "state": "done",
+ "result": {
+  "rmse": 0.31653894183242715,
+  "rmse_votes10": 0.3158176762317313,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.24695098432197551,
+   "disk-edge-on": 0.29338284385082825,
+   "has-spiral-arms": 0.36757371968390684,
+   "bar": 0.262895548217702,
+   "bulge-size": 0.2931289137831925,
+   "something-odd": 0.22911721873835125,
+   "how-rounded": 0.44648006028883946,
+   "bulge-shape": 0.3724268626618671,
+   "spiral-winding": 0.33439865201914104,
+   "spiral-arm-count": 0.27946953486408443
+  },
+  "n_galaxies": 18797,
+  "n_cells": 457013,
+  "n_cells_votes10": 250675,
+  "n_missing": 185,
+  "n_galaxies_with_missing": 36,
+  "scorer_version": 1
+ },
+ "checks": {
+  "rmse": 0.31653894183242715,
+  "rmse_constant": 0.3164647441928308,
+  "mean_answer_correlation": -0.000499572280631622,
+  "answers_never_changing": 10,
+  "share_identical": 0.9980848007660796,
+  "n": 18797
+ },
+ "unparsed": 185,
+ "constant_rmse": 0.3164647441928308,
+ "collapsed": true,
+ "ids_exactly_once": true,
+ "n_ids": 18797,
+ "seconds": {
+  "score": 10484.5,
+  "score_summed_over_parts": 20849.7
+ },
+ "model_calls": {
+  "score": 18797
+ },
+ "sample_seeds": {
+  "score": []
+ },
+ "ids_read": {
+  "parts": [
+   {
+    "test": {
+     "images_opened": 9398,
+     "distinct_ids": 9398,
+     "in_validation_pool": 0,
+     "in_official_test_split": 9398,
+     "in_test_subset": 1059,
+     "sha256_of_sorted_ids": "1fce6dc8f5e945e9"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   },
+   {
+    "test": {
+     "images_opened": 9399,
+     "distinct_ids": 9399,
+     "in_validation_pool": 0,
+     "in_official_test_split": 9399,
+     "in_test_subset": 941,
+     "sha256_of_sorted_ids": "f6261548d8947056"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   }
+  ]
+ },
+ "split_parts": {
+  "split": "test",
+  "galaxies": 18797,
+  "vms": 2,
+  "asked_for": 2,
+  "parts": [
+   {
+    "part": 1,
+    "worker": "reused-from-ps-smolvlm-256m",
+    "zone": "me-central2-c",
+    "ids": [
+     0,
+     9398
+    ],
+    "state": "done",
+    "score_seconds": 10484.5,
+    "wall_seconds": 10784,
+    "reused": false
+   },
+   {
+    "part": 2,
+    "worker": "reused-from-ps-smolvlm-256m",
+    "zone": null,
+    "ids": [
+     9398,
+     18797
+    ],
+    "state": "done",
+    "score_seconds": 10365.2,
+    "wall_seconds": 10640,
+    "reused": false
+   }
+  ],
+  "wall_seconds": 11505
+ },
+ "worker": [
+  "reused-from-ps-smolvlm-256m",
+  "reused-from-ps-smolvlm-256m"
+ ]
+}

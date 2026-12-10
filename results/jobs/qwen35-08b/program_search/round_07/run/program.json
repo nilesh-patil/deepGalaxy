@@ -1,0 +1,748 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587722982835749190.jpg",
+        "galaxy_id": "587722982835749190.jpg",
+        "fractions": [
+          0.3571428656578064,
+          0.6428571343421936,
+          0.0,
+          0.0,
+          1.0,
+          0.8148148059844971,
+          0.18518517911434174,
+          0.29629629850387573,
+          0.7037037014961243,
+          0.0,
+          0.2222222238779068,
+          0.7407407164573669,
+          0.03703703731298447,
+          0.0476190485060215,
+          0.9523809552192688,
+          0.46666666865348816,
+          0.5333333611488342,
+          0.0,
+          null,
+          null,
+          null,
+          0.22727273404598236,
+          0.4545454680919647,
+          0.3181818127632141,
+          0.27272728085517883,
+          0.5,
+          0.09090909361839294,
+          0.0,
+          0.0,
+          0.13636364042758942
+        ],
+        "votes": {
+          "smooth-or-featured": 42,
+          "disk-edge-on": 27,
+          "has-spiral-arms": 27,
+          "bar": 27,
+          "bulge-size": 27,
+          "something-odd": 42,
+          "how-rounded": 15,
+          "bulge-shape": 0,
+          "spiral-winding": 22,
+          "spiral-arm-count": 22
+        },
+        "answer": "featured-or-disk"
+      },
+      {
+        "image": "program_pool:588017979429748812.jpg",
+        "galaxy_id": "588017979429748812.jpg",
+        "fractions": [
+          0.9268292784690857,
+          0.04878048598766327,
+          0.024390242993831635,
+          0.5,
+          0.5,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.02500000037252903,
+          0.9750000238418579,
+          0.0,
+          0.6315789222717285,
+          0.3684210479259491,
+          0.0,
+          0.0,
+          1.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "votes": {
+          "smooth-or-featured": 41,
+          "disk-edge-on": 2,
+          "has-spiral-arms": 1,
+          "bar": 1,
+          "bulge-size": 1,
+          "something-odd": 40,
+          "how-rounded": 38,
+          "bulge-shape": 1,
+          "spiral-winding": 0,
+          "spiral-arm-count": 0
+        },
+        "answer": "smooth"
+      }
+    ],
+    "signature": {
+      "instructions": "This is a galaxy image from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is the galaxy simply smooth and rounded with no features (smooth), does it show any features such as a disk, arms, a bar or clumps (featured-or-disk), or is it a star or image artifact rather than a galaxy (artifact)? Answer as the majority of volunteers would. Reply with exactly one of these words and nothing else: smooth, featured-or-disk, artifact.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587741489822040274.jpg",
+        "galaxy_id": "587741489822040274.jpg",
+        "fractions": [
+          0.42307692766189575,
+          0.5384615659713745,
+          0.03846153989434242,
+          0.0357142873108387,
+          0.9642857313156128,
+          0.9629629850387573,
+          0.03703703731298447,
+          0.29629629850387573,
+          0.7037037014961243,
+          0.0,
+          0.07407407462596893,
+          0.7407407164573669,
+          0.18518517911434174,
+          0.05999999865889549,
+          0.9399999976158142,
+          0.5909090638160706,
+          0.40909090638160706,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.3076923191547394,
+          0.6538461446762085,
+          0.03846153989434242,
+          0.07692307978868484,
+          0.3076923191547394,
+          0.23076923191547394,
+          0.0,
+          0.07692307978868484,
+          0.3076923191547394
+        ],
+        "votes": {
+          "smooth-or-featured": 52,
+          "disk-edge-on": 28,
+          "has-spiral-arms": 27,
+          "bar": 27,
+          "bulge-size": 27,
+          "something-odd": 50,
+          "how-rounded": 22,
+          "bulge-shape": 1,
+          "spiral-winding": 26,
+          "spiral-arm-count": 26
+        },
+        "answer": "no"
+      }
+    ],
+    "signature": {
+      "instructions": "This is a galaxy image from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is the galaxy a flat disk seen exactly edge-on, a thin streak of light (yes), or not (no)? Answer as the majority of volunteers would. Reply with exactly one of these words and nothing else: yes, no.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587731870165303557.jpg",
+        "galaxy_id": "587731870165303557.jpg",
+        "fractions": [
+          0.4375,
+          0.5,
+          0.0625,
+          0.0,
+          1.0,
+          0.125,
+          0.875,
+          0.8125,
+          0.1875,
+          0.0625,
+          0.125,
+          0.5625,
+          0.25,
+          0.10000000149011612,
+          0.8999999761581421,
+          0.5714285969734192,
+          0.4285714328289032,
+          0.0,
+          null,
+          null,
+          null,
+          0.5,
+          0.0,
+          0.5,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "votes": {
+          "smooth-or-featured": 32,
+          "disk-edge-on": 16,
+          "has-spiral-arms": 16,
+          "bar": 16,
+          "bulge-size": 16,
+          "something-odd": 30,
+          "how-rounded": 14,
+          "bulge-shape": 0,
+          "spiral-winding": 2,
+          "spiral-arm-count": 2
+        },
+        "answer": "no"
+      }
+    ],
+    "signature": {
+      "instructions": "This is a galaxy image from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there any sign of spiral arms (yes or no)? Answer as the majority of volunteers would. Reply with exactly one of these words and nothing else: yes, no.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587722982835749190.jpg",
+        "galaxy_id": "587722982835749190.jpg",
+        "fractions": [
+          0.3571428656578064,
+          0.6428571343421936,
+          0.0,
+          0.0,
+          1.0,
+          0.8148148059844971,
+          0.18518517911434174,
+          0.29629629850387573,
+          0.7037037014961243,
+          0.0,
+          0.2222222238779068,
+          0.7407407164573669,
+          0.03703703731298447,
+          0.0476190485060215,
+          0.9523809552192688,
+          0.46666666865348816,
+          0.5333333611488342,
+          0.0,
+          null,
+          null,
+          null,
+          0.22727273404598236,
+          0.4545454680919647,
+          0.3181818127632141,
+          0.27272728085517883,
+          0.5,
+          0.09090909361839294,
+          0.0,
+          0.0,
+          0.13636364042758942
+        ],
+        "votes": {
+          "smooth-or-featured": 42,
+          "disk-edge-on": 27,
+          "has-spiral-arms": 27,
+          "bar": 27,
+          "bulge-size": 27,
+          "something-odd": 42,
+          "how-rounded": 15,
+          "bulge-shape": 0,
+          "spiral-winding": 22,
+          "spiral-arm-count": 22
+        },
+        "answer": "no"
+      }
+    ],
+    "signature": {
+      "instructions": "This is a galaxy image from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Does a straight bar of light run through the centre (yes or no)? Answer as the majority of volunteers would. Reply with exactly one of these words and nothing else: yes, no.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:588023670780854424.jpg",
+        "galaxy_id": "588023670780854424.jpg",
+        "fractions": [
+          0.6818181872367859,
+          0.2954545319080353,
+          0.022727273404598236,
+          0.0,
+          1.0,
+          0.38461539149284363,
+          0.6153846383094788,
+          0.38461539149284363,
+          0.6153846383094788,
+          0.07692307978868484,
+          0.0,
+          0.07692307978868484,
+          0.8461538553237915,
+          0.3255814015865326,
+          0.6744186282157898,
+          0.20000000298023224,
+          0.800000011920929,
+          0.0,
+          null,
+          null,
+          null,
+          0.800000011920929,
+          0.0,
+          0.20000000298023224,
+          0.0,
+          0.20000000298023224,
+          0.0,
+          0.0,
+          0.0,
+          0.800000011920929
+        ],
+        "votes": {
+          "smooth-or-featured": 44,
+          "disk-edge-on": 13,
+          "has-spiral-arms": 13,
+          "bar": 13,
+          "bulge-size": 13,
+          "something-odd": 43,
+          "how-rounded": 30,
+          "bulge-shape": 0,
+          "spiral-winding": 5,
+          "spiral-arm-count": 5
+        },
+        "answer": "no"
+      }
+    ],
+    "signature": {
+      "instructions": "This is a galaxy image from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How prominent is the bright central bulge compared with the rest of the galaxy? Answer as the majority of volunteers would. Reply with exactly one of these words and nothing else: dominant, obvious, just-noticeable, no.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587726016148471931.jpg",
+        "galaxy_id": "587726016148471931.jpg",
+        "fractions": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.1627907007932663,
+          0.8372092843055725,
+          0.0,
+          0.1627907007932663,
+          0.7441860437393188,
+          0.09302325546741486,
+          0.04651162773370743,
+          0.9534883499145508,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          0.604651153087616,
+          0.39534884691238403,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "votes": {
+          "smooth-or-featured": 43,
+          "disk-edge-on": 43,
+          "has-spiral-arms": 43,
+          "bar": 43,
+          "bulge-size": 43,
+          "something-odd": 43,
+          "how-rounded": 0,
+          "bulge-shape": 0,
+          "spiral-winding": 43,
+          "spiral-arm-count": 43
+        },
+        "answer": "no"
+      }
+    ],
+    "signature": {
+      "instructions": "This is a galaxy image from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Galaxy Zoo question: 'something-odd'. Answer as the majority of volunteers would. Reply with exactly one of these words and nothing else: yes, no.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587741489292247159.jpg",
+        "galaxy_id": "587741489292247159.jpg",
+        "fractions": [
+          0.8863636255264282,
+          0.06818182021379471,
+          0.04545454680919647,
+          1.0,
+          0.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          0.02380952425301075,
+          0.976190447807312,
+          0.0,
+          0.0,
+          1.0,
+          0.3333333432674408,
+          0.3333333432674408,
+          0.3333333432674408,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "votes": {
+          "smooth-or-featured": 44,
+          "disk-edge-on": 3,
+          "has-spiral-arms": 0,
+          "bar": 0,
+          "bulge-size": 0,
+          "something-odd": 42,
+          "how-rounded": 39,
+          "bulge-shape": 3,
+          "spiral-winding": 0,
+          "spiral-arm-count": 0
+        },
+        "answer": "cigar"
+      }
+    ],
+    "signature": {
+      "instructions": "This is a galaxy image from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How rounded is this smooth galaxy: completely round, in between, or cigar-shaped? Answer as the majority of volunteers would. Reply with exactly one of these words and nothing else: round, in-between, cigar.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:588298664123367574.jpg",
+        "galaxy_id": "588298664123367574.jpg",
+        "fractions": [
+          0.1818181872367859,
+          0.7878788113594055,
+          0.03030303120613098,
+          0.38461539149284363,
+          0.6153846383094788,
+          0.875,
+          0.125,
+          0.125,
+          0.875,
+          0.0,
+          0.75,
+          0.1875,
+          0.0625,
+          0.34375,
+          0.65625,
+          0.0,
+          0.3333333432674408,
+          0.6666666865348816,
+          0.20000000298023224,
+          0.10000000149011612,
+          0.699999988079071,
+          0.4285714328289032,
+          0.4285714328289032,
+          0.1428571492433548,
+          0.0,
+          0.1428571492433548,
+          0.0,
+          0.0,
+          0.0,
+          0.8571428656578064
+        ],
+        "votes": {
+          "smooth-or-featured": 33,
+          "disk-edge-on": 26,
+          "has-spiral-arms": 16,
+          "bar": 16,
+          "bulge-size": 16,
+          "something-odd": 32,
+          "how-rounded": 6,
+          "bulge-shape": 10,
+          "spiral-winding": 14,
+          "spiral-arm-count": 14
+        },
+        "answer": "no-bulge"
+      }
+    ],
+    "signature": {
+      "instructions": "This is a galaxy image from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Galaxy Zoo question: 'bulge-shape'. Answer as the majority of volunteers would. Reply with exactly one of these words and nothing else: round, boxy, no-bulge.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:588017722256785499.jpg",
+        "galaxy_id": "588017722256785499.jpg",
+        "fractions": [
+          0.11627907305955887,
+          0.8604651093482971,
+          0.023255813866853714,
+          0.027027027681469917,
+          0.9729729890823364,
+          0.8055555820465088,
+          0.1944444477558136,
+          0.7222222089767456,
+          0.2777777910232544,
+          0.02777777798473835,
+          0.4166666567325592,
+          0.5277777910232544,
+          0.02777777798473835,
+          0.0714285746216774,
+          0.9285714030265808,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.06896551698446274,
+          0.24137930572032928,
+          0.6896551847457886,
+          0.0,
+          0.9655172228813171,
+          0.0,
+          0.0,
+          0.03448275849223137,
+          0.0
+        ],
+        "votes": {
+          "smooth-or-featured": 43,
+          "disk-edge-on": 37,
+          "has-spiral-arms": 36,
+          "bar": 36,
+          "bulge-size": 36,
+          "something-odd": 42,
+          "how-rounded": 5,
+          "bulge-shape": 1,
+          "spiral-winding": 29,
+          "spiral-arm-count": 29
+        },
+        "answer": "loose"
+      }
+    ],
+    "signature": {
+      "instructions": "This is a galaxy image from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How tightly are the spiral arms wound? Answer as the majority of volunteers would. Reply with exactly one of these words and nothing else: tight, medium, loose.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587738574606368964.jpg",
+        "galaxy_id": "587738574606368964.jpg",
+        "fractions": [
+          0.08571428805589676,
+          0.9142857193946838,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.375,
+          0.625,
+          0.09375,
+          0.125,
+          0.34375,
+          0.4375,
+          0.08571428805589676,
+          0.9142857193946838,
+          0.0,
+          1.0,
+          0.0,
+          null,
+          null,
+          null,
+          0.5,
+          0.5,
+          0.0,
+          0.0,
+          0.09375,
+          0.875,
+          0.0,
+          0.0,
+          0.03125
+        ],
+        "votes": {
+          "smooth-or-featured": 35,
+          "disk-edge-on": 32,
+          "has-spiral-arms": 32,
+          "bar": 32,
+          "bulge-size": 32,
+          "something-odd": 35,
+          "how-rounded": 3,
+          "bulge-shape": 0,
+          "spiral-winding": 32,
+          "spiral-arm-count": 32
+        },
+        "answer": "3"
+      }
+    ],
+    "signature": {
+      "instructions": "This is a galaxy image from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How many spiral arms are there? Answer as the majority of volunteers would. Reply with exactly one of these words and nothing else: 1, 2, 3, 4, more-than-4, cant-tell.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+ "expected": {
+  "final_program": "before GEPA",
+  "other_program": "after GEPA",
+  "runs": [
+   {
+    "program": "before GEPA",
+    "split": "val",
+    "n": 2000,
+    "seconds_per_galaxy": 0.241,
+    "expected_gpu_hours": 0.217
+   },
+   {
+    "program": "before GEPA",
+    "split": "test_subset",
+    "n": 2000,
+    "seconds_per_galaxy": 0.241,
+    "expected_gpu_hours": 0.217
+   },
+   {
+    "program": "before GEPA",
+    "split": "test",
+    "n": 18797,
+    "seconds_per_galaxy": 0.241,
+    "expected_gpu_hours": 1.342,
+    "parts": 1
+   },
+   {
+    "program": "after GEPA",
+    "split": "val",
+    "n": 2000,
+    "seconds_per_galaxy": 0.2303,
+    "expected_gpu_hours": 0.211
+   }
+  ],
+  "expected_gpu_hours": 1.987,
+  "guard_gpu_hours": 25.0,
+  "within_guard": true,
+  "basis": "seconds per galaxy on the second 300 (score phase), one model load of 300 s per run"
+ },
+ "runs": {
+  "final_val": {
+   "program": "before GEPA",
+   "split": "val",
+   "state": "done",
+   "rmse": 0.2030800513522664,
+   "n": 2000,
+   "unparsed": 0,
+   "seconds_score": 527.1,
+   "parts": 1,
+   "error": null
+  },
+  "final_test_subset": {
+   "program": "before GEPA",
+   "split": "test_subset",
+   "state": "done",
+   "rmse": 0.20331881093423484,
+   "n": 2000,
+   "unparsed": 0,
+   "seconds_score": 500.9,
+   "parts": 1,
+   "error": null
+  },
+  "final_test": {
+   "program": "before GEPA",
+   "split": "test",
+   "state": "done",
+   "rmse": 0.20377757680141714,
+   "n": 18797,
+   "unparsed": 0,
+   "seconds_score": 16190.4,
+   "parts": 1,
+   "error": null
+  },
+  "other_val": {
+   "program": "after GEPA",
+   "split": "val",
+   "state": "done",
+   "rmse": 0.20313719794681556,
+   "n": 2000,
+   "unparsed": 0,
+   "seconds_score": 587.1,
+   "parts": 1,
+   "error": null
+  }
+ },
+ "adapter_sha256": {
+  "adapter/README.md": "c49ea6a87d7fa1e562b2ab14d555059baa9b0762ee76ada4ec5a4780705f3b23",
+  "adapter/adapter_config.json": "1d0c3d192320fb351dd88a175244ad8a7eb62c398f47585c2a211550f1612b89",
+  "adapter/adapter_model.safetensors": "fd7828dd094b696dfa6a0005ed77a38f051dc16e3e1f5b21ec060d68ec626128"
+ }
+}

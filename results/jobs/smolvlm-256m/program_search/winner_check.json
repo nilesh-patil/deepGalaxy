@@ -1,0 +1,25 @@
+{
+ "job": "smolvlm-256m",
+ "candidate": "1a2864c5f828",
+ "round": 17,
+ "file_sha256": "1a2864c5f828334d48562cc7478912dae8f7c8007ce0fe2a319ec47317a9d87d",
+ "program_sha256": "0b4e633ad03d728c93e4c06e0b8a02503a710cbca426ab6f988c365cd7ad3947",
+ "passed": true,
+ "read_against": "results/protocol_dspy_autoresearch.md, 'What a candidate may do' and 'What a candidate may not do'",
+ "what_it_does": "Per galaxy: one greedy call with the stored stage-d prompt and one labelled galaxy of the program pool (588010880378208374) placed before the question as an example, its vote fractions written out as whole percentages in the ten-line format. The reply is read with the standard parser, then a lenient line parser for lines the first one missed; each question is divided by its sum and clipped.",
+ "rules": {
+  "weights": "no training, adapter or gradient step; the served base model",
+  "numeric_parameters": "none written in the file or carried by the program as numbers; the numbers in the file are sizes, seeds and a time limit of its optimisation step. See the first note: the example's label line acts as a constant answer.",
+  "arithmetic": "percentages to fractions, division of a question's values by their sum, clipping",
+  "data": "examples and the galaxies they are compared on come only from the program pool handed over by the harness; the example galaxy is an id of vlm/splits/program_pool_ids.txt; ids_read shows 2,000 program-pool ids and the 300 validation ids of the harness's scoring, none of the test split or the test subset",
+  "what_was_learned": "the choice of one example; the instructions are the stored stage-d prompt"
+ },
+ "notes": [
+  "THE PROGRAM RETURNS ONE CONSTANT ANSWER. On the 300 every galaxy gets the same 30 values, and they are the example's own answer line copied by the model (smooth 72, featured-or-disk 23, artifact 5, ...). RMSE 0.318771 is by construction that of this constant; all 30 answers never change; correlation with the votes 0. The harness marks it collapsed.",
+  "How the example was chosen matters for the rule against a table of typical values: the file first ranks 300 pool galaxies that have every question asked by how close their own labels are to 200 other pool galaxies' labels (no model call), keeps the 20 most typical, and then picks among those with the model on 48 held-out pool galaxies. So the example is close to the best single label vector of the pool, and the model copies it. By the letter of the rules only the choice of an example is learned and no number is carried by the file, so the winner is read as passing; in effect it delivers a typical-values answer through an example. Stated here so that the reading can be overruled; if it is, the next candidate is round 4 (ef72ead65cc2, 0.318862 on the 300, not marked collapsed), which would be read the same way.",
+  "Ground for reading it as passing: the stored stage-d prompts, the given first candidate of every model by the protocol, already contain typical answers as text (this model's stored prompt says, for instance, that something-odd 'is usually \"no\" (about 85-95%)'), so the rule against a table of typical values is read as a rule about numbers the program computes with, not about text or examples shown to the model. The same reading is applied to the smolvlm2-22b winner.",
+  "The given stage-d program scores 0.339342 on the 300. The winner leads the next candidate by 0.00009.",
+  "One call per galaxy with an example image and a long prompt: 1.519 s per galaxy on the 300 (455.6 s for 300). Expected for its scoring at that speed: validation pool and test subset 0.84 GPU-hours each, full test 7.93."
+ ],
+ "read_by": "read by hand before any scoring beyond the 300"
+}

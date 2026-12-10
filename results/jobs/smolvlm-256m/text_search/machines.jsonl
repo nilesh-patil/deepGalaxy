@@ -1,0 +1,56 @@
+{"event": "created", "worker": "first", "zone": "asia-east1-a", "tries": 1, "seconds_to_ready": 47, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "push_seconds": 14.1, "setup_seconds": 87.6}
+{"event": "base endpoint started", "worker": "first", "model_load_seconds": 81.0}
+{"event": "joined a running generation", "worker": "w2", "generation": 1}
+{"event": "joined a running generation", "worker": "w3", "generation": 1}
+{"event": "joined a running generation", "worker": "w4", "generation": 1}
+{"event": "prepared", "worker": "w2", "push_seconds": 19.1, "setup_seconds": 84.8}
+{"event": "prepared", "worker": "w4", "push_seconds": 18.9, "setup_seconds": 89.3}
+{"event": "prepared", "worker": "w3", "push_seconds": 18.2, "setup_seconds": 89.8}
+{"event": "base endpoint started", "worker": "w2", "model_load_seconds": 63.5}
+{"event": "base endpoint started", "worker": "w4", "model_load_seconds": 64.9}
+{"event": "base endpoint started", "worker": "w3", "model_load_seconds": 68.9}
+{"event": "deleted when the search stopped", "worker": "first"}
+{"event": "deleted when the search stopped", "worker": "w2"}
+{"event": "deleted when the search stopped", "worker": "w3"}
+{"event": "deleted when the search stopped", "worker": "w4"}
+{"event": "created", "worker": "first", "zone": "asia-east1-a", "tries": 1, "seconds_to_ready": 49, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "push_seconds": 18.6, "setup_seconds": 86.9}
+{"event": "prepared", "worker": "w4", "push_seconds": 20.1, "setup_seconds": 84.9}
+{"event": "prepared", "worker": "w2", "push_seconds": 18.3, "setup_seconds": 85.9}
+{"event": "joined a running generation", "worker": "w3", "generation": 2}
+{"event": "base endpoint started", "worker": "w4", "model_load_seconds": 56.8}
+{"event": "base endpoint started", "worker": "w2", "model_load_seconds": 58.2}
+{"event": "base endpoint started", "worker": "first", "model_load_seconds": 63.6}
+{"event": "prepared", "worker": "w3", "push_seconds": 23.3, "setup_seconds": 87.8}
+{"event": "base endpoint started", "worker": "w3", "model_load_seconds": 42.7}
+{"event": "base endpoint started", "worker": "first", "model_load_seconds": 18.1}
+{"event": "base endpoint started", "worker": "w2", "model_load_seconds": 17.6}
+{"event": "base endpoint started", "worker": "w3", "model_load_seconds": 18.5}
+{"event": "base endpoint started", "worker": "w4", "model_load_seconds": 18.7}
+{"event": "base endpoint started", "worker": "w4", "model_load_seconds": 21.1}
+{"event": "base endpoint started", "worker": "first", "model_load_seconds": 21.2}
+{"event": "base endpoint started", "worker": "w3", "model_load_seconds": 23.4}
+{"event": "base endpoint started", "worker": "w2", "model_load_seconds": 20.4}
+{"event": "prepared", "worker": "first", "push_seconds": 9.4, "setup_seconds": 8.6}
+{"event": "prepared", "worker": "w2", "push_seconds": 10.7, "setup_seconds": 9.1}
+{"event": "prepared", "worker": "w3", "push_seconds": 10.3, "setup_seconds": 9.1}
+{"event": "prepared", "worker": "w4", "push_seconds": 10.8, "setup_seconds": 9.1}
+{"event": "base endpoint started", "worker": "w3", "model_load_seconds": 16.2}
+{"event": "base endpoint started", "worker": "w4", "model_load_seconds": 15.7}
+{"event": "base endpoint started", "worker": "first", "model_load_seconds": 16.2}
+{"event": "base endpoint started", "worker": "w2", "model_load_seconds": 29.6}
+{"event": "deleted when the search stopped", "worker": "first"}
+{"event": "deleted when the search stopped", "worker": "w2"}
+{"event": "deleted when the search stopped", "worker": "w3"}
+{"event": "deleted when the search stopped", "worker": "w4"}
+{"event": "created", "worker": "first", "zone": "asia-southeast1-a", "tries": 1, "seconds_to_ready": 88, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "push_seconds": 9.5, "setup_seconds": 71.9}
+{"event": "base endpoint started", "worker": "first", "model_load_seconds": 41.9}
+{"event": "deleted when the search stopped", "worker": "first"}
+{"event": "created", "worker": "first", "zone": "asia-southeast1-a", "tries": 1, "seconds_to_ready": 77, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "push_seconds": 8.1, "setup_seconds": 71.6}
+{"event": "deleted when the search stopped", "worker": "first"}
+{"event": "created", "worker": "first", "zone": "asia-southeast1-a", "tries": 1, "seconds_to_ready": 79, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "push_seconds": 11.9, "setup_seconds": 69.4}
+{"event": "deleted when the search stopped", "worker": "first"}

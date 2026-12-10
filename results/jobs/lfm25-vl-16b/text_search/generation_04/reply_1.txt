@@ -1,0 +1,488 @@
+### Candidate 1: Best per-answer nine-count readout, but walking the tree and using short prompts, so the 20 minutes of training go to questions volunteers actually reached
+Based on: deac85fc41c3
+```python
+"""One request per (question, answer), walking the Galaxy Zoo decision tree from api.FIRST_QUESTION. For a question
+that is reached, every one of its answers gets one request. A request is the image, then a short instruction
+tagged "[question <name> answer <answer>]": "of nine volunteers who were asked this question, how many answered
+<answer>?". The reply is a single digit. Only the probabilities of the first written token are read
+(api.ask_probabilities, at most 2 new tokens). An answer's value is the expected d/9 over the ten digit tokens'
+probabilities, the probabilities taken relative to their sum.
+
+The follow-ups of an answer are asked unless that answer is ruled out: its expected count is exactly 0, meaning all
+of its probability sits on the digit "0". An answer that gave no value is not ruled out. A question reached from
+several answers is asked if any of them is not ruled out. Each question's values are divided by their sum
+(api.normalise) and clipped. A place whose digit tokens all get probability 0, or whose call fails, stays without a
+value. So does a question that is never reached.
+
+Why: the best program so far (0.2372) asks all 30 answers for every training galaxy. For a question nobody was
+asked, the target is the equal-share digit, which is never scored. Here the training stand-in writes the digit "0"
+for an answer with a share below 1/18. Its follow-ups are then not asked, so no training pair is spent on them.
+While scoring, the trained model almost never puts all its probability on "0", so nearly every question is still
+asked and read. The prompt is also cut to about half its earlier length, so more pairs fit in the 1200 s. The
+config is the best one's: 224 px, rank 16, lr 5e-4.
+
+No optimisation step. No examples. The program carries no numbers of its own. The 9 is the scale named in the
+question text, not a fitted value."""
+
+import re
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Per-answer nine-count digit calls walking the tree (follow-ups skipped only when the parent answer's count is exactly 0), short prompts, 224 px: training pairs go to reached questions."
+
+CONFIG = {'image_size': 224, 'lora_rank': 16, 'lr': 0.0005, 'batch_size': 8, 'grad_accum': 2, 'augment': 'flip_rot90'}
+
+DIGITS = tuple(str(d) for d in range(10))
+TAG = re.compile(r"\[question ([^\s\]]+) answer ([^\s\]]+)\]")
+
+
+def key(question, answer):
+    return question + "__" + answer
+
+
+def instructions(question, answer):
+    listed = ", ".join(api.QUESTIONS[question])
+    return (f"[question {question} answer {answer}] Galaxy Zoo question '{question}' (answers: {listed}). Of nine "
+            f"volunteers asked this, how many answered '{answer}'? Reply with one digit, 0 to 9.")
+
+
+def expected_share(res):
+    """Expected d/9 over the digit tokens' probabilities (relative to their sum); None when they are all 0."""
+    if isinstance(res, dict) and isinstance(res.get("probabilities"), dict):
+        res = res["probabilities"]
+    if not isinstance(res, dict):
+        return None
+    ps = []
+    for o in DIGITS:
+        p = res.get(o)
+        try:
+            p = float(p) if p is not None else 0.0
+        except (TypeError, ValueError):
+            p = 0.0
+        ps.append(max(0.0, p))
+    total = sum(ps)
+    if total <= 0:
+        return None
+    return sum(p * d / 9.0 for d, p in enumerate(ps)) / total
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q, a)))
+                    for q in api.QUESTIONS for a in api.QUESTIONS[q]}
+
+    def call(self, question, answer, image):
+        try:
+            res = api.ask_probabilities(self.ask[key(question, answer)], image, list(DIGITS), max_tokens=2)
+        except Exception:
+            res = None
+        return expected_share(res)
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked or q not in api.QUESTIONS:
+                continue
+            asked.add(q)
+            vals = [self.call(q, a, image) for a in api.QUESTIONS[q]]
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is None or v > 0:
+                    todo += [f for f in api.FOLLOW_UP.get((q, a), ()) if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    vals = list(fractions[api.question_slice(question)])
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in vals):
+        return [1.0 / k] * k
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    return [v / total for v in vals] if total > 0 else [1.0 / k] * k
+
+
+def target_reply(request_text, fractions):
+    """Every request of this program is about one answer of one question, named by its tag
+    "[question <name> answer <answer>]" in the request text. The target is one digit: round(9 * s) (halves rounded
+    up, kept within 0..9), s being the volunteers' share of that answer. A question nobody was asked for this
+    galaxy (its fractions are None) counts as equal shares 1/k. That gives "5" for two answers, "3" for three and
+    "2" for four or six. Such questions are rarely requested, because their parent answer's digit is then "0" and
+    the walk stops there. A request without a known tag (this does not happen in this program) gets "0"."""
+    m = TAG.search(str(request_text))
+    if not m or m.group(1) not in api.QUESTIONS or m.group(2) not in api.QUESTIONS[m.group(1)]:
+        return "0"
+    q, a = m.group(1), m.group(2)
+    s = shares(q, fractions)[api.QUESTIONS[q].index(a)]
+    return str(min(9, max(0, int(9.0 * s + 0.5))))
+```
+
+### Candidate 2: Per-answer nine-count readout with a smaller image-token budget (192 px, 36 image tokens) and short prompts: more training steps per 20 minutes, since resolution has not helped
+Based on: deac85fc41c3
+```python
+"""One request per (question, answer), for all ten questions and all 30 answers, so no scored place is left unread.
+A request is the image, then a short instruction tagged "[question <name> answer <answer>]": "of nine volunteers
+who were asked this question, how many answered <answer>?". The reply is a single digit. Only the probabilities of
+the first written token are read (api.ask_probabilities, at most 2 new tokens). An answer's value is the expected
+d/9 over the ten digit tokens' probabilities, the probabilities taken relative to their sum. Each question's values
+are divided by their sum (api.normalise) and clipped. A place whose digit tokens all get probability 0, or whose
+call fails, stays without a value.
+
+Why: resolution has not paid off so far. 224 px beat 424 px for the per-question program (0.2410 vs 0.2422), and
+224 px per-answer (0.2372) beat 336 px hybrid (0.2429). The number of training steps has paid off. The image
+processor raises small images to at least 64 image tokens by default, so 224 px is really served as about 256 px.
+Here the image is 192 px and the processor's minimum is lowered to 36 tokens, so the image takes 36 tokens, and the
+vision encoder sees 192 px instead of 256. The galaxy sits in the centre of the frame and keeps about 90 px across
+(Kaggle Galaxy Zoo CNNs used 69 px crops). The prompt is about half the earlier length. Together these make each
+training pair much shorter, so more pairs fit in the 1200 s. Batch 16 and lr 6e-4 suit the shorter sequences.
+
+No optimisation step. No examples. The program carries no numbers of its own. The 9 is the scale named in the
+question text, not a fitted value."""
+
+import re
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Per-answer nine-count digit calls (all 30), 192 px with the processor's image-token floor lowered to 36, short prompts, batch 16: more training steps for the same clock."
+
+CONFIG = {'image_size': 192, 'processor_kwargs': {'min_image_tokens': 36}, 'lora_rank': 16, 'lr': 0.0006,
+          'batch_size': 16, 'grad_accum': 1, 'warmup_steps': 30, 'augment': 'flip_rot90'}
+
+DIGITS = tuple(str(d) for d in range(10))
+TAG = re.compile(r"\[question ([^\s\]]+) answer ([^\s\]]+)\]")
+
+
+def key(question, answer):
+    return question + "__" + answer
+
+
+def instructions(question, answer):
+    listed = ", ".join(api.QUESTIONS[question])
+    return (f"[question {question} answer {answer}] Galaxy Zoo question '{question}' (answers: {listed}). Of nine "
+            f"volunteers asked this, how many answered '{answer}'? Reply with one digit, 0 to 9.")
+
+
+def expected_share(res):
+    """Expected d/9 over the digit tokens' probabilities (relative to their sum); None when they are all 0."""
+    if isinstance(res, dict) and isinstance(res.get("probabilities"), dict):
+        res = res["probabilities"]
+    if not isinstance(res, dict):
+        return None
+    ps = []
+    for o in DIGITS:
+        p = res.get(o)
+        try:
+            p = float(p) if p is not None else 0.0
+        except (TypeError, ValueError):
+            p = 0.0
+        ps.append(max(0.0, p))
+    total = sum(ps)
+    if total <= 0:
+        return None
+    return sum(p * d / 9.0 for d, p in enumerate(ps)) / total
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q, a)))
+                    for q in api.QUESTIONS for a in api.QUESTIONS[q]}
+
+    def forward(self, image):
+        found = {}
+        for q in api.QUESTIONS:
+            vals = []
+            for a in api.QUESTIONS[q]:
+                try:
+                    res = api.ask_probabilities(self.ask[key(q, a)], image, list(DIGITS), max_tokens=2)
+                except Exception:
+                    res = None
+                vals.append(expected_share(res))
+            found[q] = vals
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    vals = list(fractions[api.question_slice(question)])
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in vals):
+        return [1.0 / k] * k
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    return [v / total for v in vals] if total > 0 else [1.0 / k] * k
+
+
+def target_reply(request_text, fractions):
+    """Every request of this program is about one answer of one question, named by its tag
+    "[question <name> answer <answer>]" in the request text. The target is one digit: round(9 * s) (halves rounded
+    up, kept within 0..9), s being the volunteers' share of that answer. A question nobody was asked for this
+    galaxy (its fractions are None) counts as equal shares 1/k. That gives "5" for two answers, "3" for three and
+    "2" for four or six. A request without a known tag (this does not happen in this program) gets "0"."""
+    m = TAG.search(str(request_text))
+    if not m or m.group(1) not in api.QUESTIONS or m.group(2) not in api.QUESTIONS[m.group(1)]:
+        return "0"
+    q, a = m.group(1), m.group(2)
+    s = shares(q, fractions)[api.QUESTIONS[q].index(a)]
+    return str(min(9, max(0, int(9.0 * s + 0.5))))
+```
+
+### Candidate 3: Per-answer nine-count readout with LoRA on the vision tower too, at 224 px with one-digit replies, so the vision features can learn morphology without the step starvation that sank the earlier vision try
+Based on: deac85fc41c3
+```python
+"""One request per (question, answer), for all ten questions and all 30 answers. A request is the image, then a
+short instruction tagged "[question <name> answer <answer>]": "of nine volunteers who were asked this question, how
+many answered <answer>?". The reply is a single digit. Only the probabilities of the first written token are read
+(api.ask_probabilities, at most 2 new tokens). An answer's value is the expected d/9 over the ten digit tokens'
+probabilities, the probabilities taken relative to their sum. Each question's values are divided by their sum
+(api.normalise) and clipped. A place whose digit tokens all get probability 0, or whose call fails, stays without a
+value.
+
+Why: with a frozen vision encoder, the adapter can only re-read general-purpose image features. Bars, bulge
+prominence, arm winding and arm count are fine structure those features may not separate. The one earlier vision
+LoRA run (0.2992) trained 336 px images, ten-line text replies and gradient checkpointing, and got only 461 steps.
+Its failure says little about vision LoRA itself. Here sequences are short: a 224 px image and a one-digit reply
+with a short prompt. Batch 8 with accumulation 2 fits without checkpointing, so the step count stays near that of
+the best run (2251), while the vision side adapts too. The lr is a little lower (4e-4) because the vision LoRA
+also moves the features every text layer reads.
+
+No optimisation step. No examples. The program carries no numbers of its own. The 9 is the scale named in the
+question text, not a fitted value."""
+
+import re
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Per-answer nine-count digit calls (all 30), LoRA on the vision tower too at 224 px, one-digit replies and short prompts so it trains many steps without checkpointing."
+
+CONFIG = {'image_size': 224, 'train_vision': True, 'grad_checkpoint': False, 'lora_rank': 16, 'lr': 0.0004,
+          'batch_size': 8, 'grad_accum': 2, 'warmup_steps': 30, 'augment': 'flip_rot90'}
+
+DIGITS = tuple(str(d) for d in range(10))
+TAG = re.compile(r"\[question ([^\s\]]+) answer ([^\s\]]+)\]")
+
+
+def key(question, answer):
+    return question + "__" + answer
+
+
+def instructions(question, answer):
+    listed = ", ".join(api.QUESTIONS[question])
+    return (f"[question {question} answer {answer}] Galaxy Zoo question '{question}' (answers: {listed}). Of nine "
+            f"volunteers asked this, how many answered '{answer}'? Reply with one digit, 0 to 9.")
+
+
+def expected_share(res):
+    """Expected d/9 over the digit tokens' probabilities (relative to their sum); None when they are all 0."""
+    if isinstance(res, dict) and isinstance(res.get("probabilities"), dict):
+        res = res["probabilities"]
+    if not isinstance(res, dict):
+        return None
+    ps = []
+    for o in DIGITS:
+        p = res.get(o)
+        try:
+            p = float(p) if p is not None else 0.0
+        except (TypeError, ValueError):
+            p = 0.0
+        ps.append(max(0.0, p))
+    total = sum(ps)
+    if total <= 0:
+        return None
+    return sum(p * d / 9.0 for d, p in enumerate(ps)) / total
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q, a)))
+                    for q in api.QUESTIONS for a in api.QUESTIONS[q]}
+
+    def forward(self, image):
+        found = {}
+        for q in api.QUESTIONS:
+            vals = []
+            for a in api.QUESTIONS[q]:
+                try:
+                    res = api.ask_probabilities(self.ask[key(q, a)], image, list(DIGITS), max_tokens=2)
+                except Exception:
+                    res = None
+                vals.append(expected_share(res))
+            found[q] = vals
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    vals = list(fractions[api.question_slice(question)])
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in vals):
+        return [1.0 / k] * k
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    return [v / total for v in vals] if total > 0 else [1.0 / k] * k
+
+
+def target_reply(request_text, fractions):
+    """Every request of this program is about one answer of one question, named by its tag
+    "[question <name> answer <answer>]" in the request text. The target is one digit: round(9 * s) (halves rounded
+    up, kept within 0..9), s being the volunteers' share of that answer. A question nobody was asked for this
+    galaxy (its fractions are None) counts as equal shares 1/k. That gives "5" for two answers, "3" for three and
+    "2" for four or six. A request without a known tag (this does not happen in this program) gets "0"."""
+    m = TAG.search(str(request_text))
+    if not m or m.group(1) not in api.QUESTIONS or m.group(2) not in api.QUESTIONS[m.group(1)]:
+        return "0"
+    q, a = m.group(1), m.group(2)
+    s = shares(q, fractions)[api.QUESTIONS[q].index(a)]
+    return str(min(9, max(0, int(9.0 * s + 0.5))))
+```
+
+### Candidate 4: Per-answer nine-count readout with plain-language Galaxy Zoo wording and the tree context, so the model's prior visual knowledge does more of the work in a short training run
+Based on: deac85fc41c3
+```python
+"""One request per (question, answer), for all ten questions and all 30 answers. A request is the image, then an
+instruction tagged "[question <name> answer <answer>]". The instruction states the question in plain words, as
+Galaxy Zoo put it to volunteers (for example "Is there a sign of a bar feature through the centre of the
+galaxy?"). It also says who was asked: the parent answers that lead to it, read from api.FOLLOW_UP. It lists the
+answers, then asks: "of nine volunteers who were asked this question, how many answered <answer>?". The reply is a
+single digit. Only the probabilities of the first written token are read (api.ask_probabilities, at most 2 new
+tokens).
+
+An answer's value is the expected d/9 over the ten digit tokens' probabilities, the probabilities taken relative to
+their sum. Each question's values are divided by their sum (api.normalise) and clipped. A place whose digit tokens
+all get probability 0, or whose call fails, stays without a value.
+
+Why: twenty minutes is little time to learn what a hyphenated label like 'bulge-size' or 'edge-on-bulge' means
+from targets alone. A sentence about what to look at ("how prominent is the central bulge compared with the rest
+of the galaxy") lets the model's existing visual and language knowledge point at the right feature from the first
+steps. The note on who was asked tells it that, for example, bar shares are among volunteers who already saw a
+face-on disk. The readout and config are those of the best program so far (0.2372), so this tests the wording
+alone. A question name without a description here falls back to its name.
+
+No optimisation step. No examples. The program carries no numbers of its own. The 9 is the scale named in the
+question text, not a fitted value."""
+
+import re
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Per-answer nine-count digit calls (all 30) with plain-language Galaxy Zoo question wording and who-was-asked context from the tree; best config (224 px, rank 16)."
+
+CONFIG = {'image_size': 224, 'lora_rank': 16, 'lr': 0.0005, 'batch_size': 8, 'grad_accum': 2, 'augment': 'flip_rot90'}
+
+DIGITS = tuple(str(d) for d in range(10))
+TAG = re.compile(r"\[question ([^\s\]]+) answer ([^\s\]]+)\]")
+
+WORDING = {
+    'smooth-or-featured': "Is the galaxy simply smooth and rounded with no sign of a disk, does it show features or "
+                          "a disk, or is it a star or image artifact rather than a galaxy?",
+    'disk-edge-on': "Could this be a disk viewed edge-on?",
+    'has-spiral-arms': "Is there any sign of a spiral arm pattern?",
+    'bar': "Is there a sign of a bar feature through the centre of the galaxy?",
+    'bulge-size': "How prominent is the central bulge, compared with the rest of the galaxy?",
+    'how-rounded': "How rounded is the smooth galaxy: completely round, in between, or cigar-shaped?",
+    'edge-on-bulge': "Does the edge-on galaxy have a bulge at its centre, and if so, what shape is it?",
+    'spiral-winding': "How tightly wound do the spiral arms appear?",
+    'spiral-arm-count': "How many spiral arms are there?",
+    'odd': "Is there anything odd about the image, such as a ring, lens, dust lane, disturbance or merger?",
+    'anything-odd': "Is there anything odd about the image, such as a ring, lens, dust lane, disturbance or merger?",
+}
+
+
+def key(question, answer):
+    return question + "__" + answer
+
+
+def asked_after(question):
+    """The parent answers that lead to a question, from the tree; empty for the first question."""
+    return [(pq, pa) for (pq, pa), follow in api.FOLLOW_UP.items() if question in follow]
+
+
+def instructions(question, answer):
+    listed = ", ".join(f"'{a}'" for a in api.QUESTIONS[question])
+    parents = asked_after(question)
+    if parents:
+        who = ("It was asked of volunteers who had answered "
+               + " or ".join(f"'{pa}' to '{pq}'" for pq, pa in parents) + ". ")
+    else:
+        who = "Every volunteer was asked this first. "
+    return (f"[question {question} answer {answer}] This is an image of a galaxy from the Sloan Digital Sky Survey. "
+            f"Galaxy Zoo question '{question}': {WORDING.get(question, question)} {who}Answers: {listed}. Of nine "
+            f"volunteers asked this question, how many answered '{answer}'? Reply with one digit, 0 to 9.")
+
+
+def expected_share(res):
+    """Expected d/9 over the digit tokens' probabilities (relative to their sum); None when they are all 0."""
+    if isinstance(res, dict) and isinstance(res.get("probabilities"), dict):
+        res = res["probabilities"]
+    if not isinstance(res, dict):
+        return None
+    ps = []
+    for o in DIGITS:
+        p = res.get(o)
+        try:
+            p = float(p) if p is not None else 0.0
+        except (TypeError, ValueError):
+            p = 0.0
+        ps.append(max(0.0, p))
+    total = sum(ps)
+    if total <= 0:
+        return None
+    return sum(p * d / 9.0 for d, p in enumerate(ps)) / total
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q, a)))
+                    for q in api.QUESTIONS for a in api.QUESTIONS[q]}
+
+    def forward(self, image):
+        found = {}
+        for q in api.QUESTIONS:
+            vals = []
+            for a in api.QUESTIONS[q]:
+                try:
+                    res = api.ask_probabilities(self.ask[key(q, a)], image, list(DIGITS), max_tokens=2)
+                except Exception:
+                    res = None
+                vals.append(expected_share(res))
+            found[q] = vals
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    vals = list(fractions[api.question_slice(question)])
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in vals):
+        return [1.0 / k] * k
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    return [v / total for v in vals] if total > 0 else [1.0 / k] * k
+
+
+def target_reply(request_text, fractions):
+    """Every request of this program is about one answer of one question, named by its tag
+    "[question <name> answer <answer>]" in the request text. The target is one digit: round(9 * s) (halves rounded
+    up, kept within 0..9), s being the volunteers' share of that answer. A question nobody was asked for this
+    galaxy (its fractions are None) counts as equal shares 1/k. That gives "5" for two answers, "3" for three and
+    "2" for four or six. A request without a known tag (this does not happen in this program) gets "0"."""
+    m = TAG.search(str(request_text))
+    if not m or m.group(1) not in api.QUESTIONS or m.group(2) not in api.QUESTIONS[m.group(1)]:
+        return "0"
+    q, a = m.group(1), m.group(2)
+    s = shares(q, fractions)[api.QUESTIONS[q].index(a)]
+    return str(min(9, max(0, int(9.0 * s + 0.5))))
+```

@@ -1,0 +1,85 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a galaxy image from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked whether the galaxy is simply smooth and rounded with no features (smooth), shows any features such as a disk, arms, a bar or clumps (featured-or-disk), or is a star or image artifact rather than a galaxy (artifact). Volunteers often disagree, so look at this particular galaxy and estimate what percentage of volunteers chose each answer. Reply with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You will be shown one galaxy image from the Sloan Digital Sky Survey (SDSS). It is a small, often blurry color cutout, about 424x424 pixels, with the target galaxy in the center and sometimes other stars or galaxies nearby. Galaxy Zoo volunteers were asked how rounded this galaxy is: completely round, in between, or cigar-shaped. Volunteers often disagree, so look carefully at this particular galaxy and estimate what percentage of volunteers chose each answer.\n\nOUTPUT FORMAT (this matters most):\nReply with exactly one line of plain text and nothing else. Do not add reasoning, a prefix, a leading number, decimals, code fences or extra lines. The line must look exactly like this:\nhow-rounded: round=N in-between=N cigar=N\nEach N is a whole number from 0 to 100, and the three numbers must add up to 100. Start the line with the literal text \"how-rounded:\". Past replies failed in two ways: a long string like \"0.000000...\" and a stray leading \"0 \" before \"round=\". Never output anything except the single formatted line.\nExample of a valid reply: how-rounded: round=20 in-between=70 cigar=10\n\nTHE MOST IMPORTANT RULE: DO NOT GIVE A DEFAULT ANSWER.\nIn a recent batch, the assistant answered \"round=0 in-between=70 cigar=30\" for every galaxy, whatever its shape. This was badly wrong for round galaxies. A nearly circular, smooth, yellowish galaxy with a bright central core got volunteer votes of round=69 in-between=31 cigar=0, but the assistant gave it round=0 and cigar=30, an error of about 0.49 RMSE. Every image needs its own judgment of shape. Round galaxies are common, so do not hesitate to give round the majority.\n\nHOW TO ESTIMATE:\n1. Look only at the central galaxy. Ignore nearby stars (point-like dots, sometimes with diffraction spikes) and small companion galaxies. Also ignore small blobs touching the edge of the galaxy.\n2. Judge the axis ratio of the galaxy's overall outer light: the minor axis divided by the major axis. Picture the faint outer edge of the glow as an ellipse. Do not judge only the bright core, and do not let the soft square-ish noise or blur of the cutout make a round galaxy look oval. A fuzzy, roughly symmetric blob with no clear long direction is round.\n3. Map the axis ratio to the volunteer vote split roughly like this:\n   - Nearly circular, axis ratio about 0.85 or more: round about 60–85, in-between about 15–40, cigar 0–3. Example: a compact, round, yellow-orange smooth galaxy with a bright center and a faint companion blob at its edge got round=69 in-between=31 cigar=0.\n   - Slightly oval, axis ratio about 0.65–0.85: round about 20–45, in-between about 55–75, cigar 0–5. Example: a fuzzy, almost round galaxy with faint spiral-like structure got round=25 in-between=75 cigar=0. Faint, diffuse, roughly round blobs with patchy or spiral texture usually fall between this bin and the one above, so give round about 35–60.\n   - Clearly elliptical, about 2:1 or 3:2, axis ratio about 0.45–0.65: round 0–5, in-between about 70–85, cigar about 10–25. Example: a smooth yellowish ellipse about twice as long as it was wide got round=0 in-between=81 cigar=19. Tilted spiral discs that look oval, with about a 2:1 elongation, also fall here: answer about round=3 in-between=80 cigar=17.\n   - Thin, needle-like or edge-on, axis ratio about 0.35 or less: round 0, in-between about 3–15, cigar about 85–97. Example: a thin elongated streak got round=0 in-between=3 cigar=97.\n4. Cigar should be above about 25 only when the galaxy is clearly at least 3:1 elongated. For round or slightly oval galaxies, set cigar to 0–3.\n5. Never answer round=100. Give a confident majority, typically 65–90%, when the shape is clear. Split the votes more evenly only when the shape is truly ambiguous between two neighboring categories. Never put large shares on both round and cigar.\n\nQuick procedure: (a) Find the galaxy's outer glow. (b) Estimate its width-to-length ratio. (c) Pick the matching bin above. (d) Write integers that sum to 100.\n\nFinal reminder: output only the single line in the form \"how-rounded: round=N in-between=N cigar=N\", using integers that add up to 100.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You will see one color galaxy image (a JPG cutout, about 424x424 pixels) from the Sloan Digital Sky Survey (SDSS), with the target galaxy at the center. Galaxy Zoo volunteers were asked one question about it: is the galaxy a flat disk seen exactly edge-on, so that it looks like a thin streak or needle of light (yes), or not (no)? Your job is to estimate what percentage of volunteers chose each answer for this particular galaxy.\n\nOUTPUT FORMAT. This is the most important rule. Your whole reply must be exactly one line of plain text in this format:\ndisk-edge-on: yes=N no=N\n- Each N is a whole number from 0 to 100, and the two numbers must add up to 100.\n- The line must start with the literal prefix `disk-edge-on: ` and then contain `yes=` and `no=`, in that order.\n- Do not add any other text: no reasoning, explanation, markdown, code fences, quotes, or extra lines.\n- Do not shorten or cut off the line. A past reply that came out as just `0 no=100` could not be parsed and was scored as a uniform guess, which is the worst outcome. Before replying, check that the line starts with `disk-edge-on: yes=`.\n\nHOW IT IS SCORED. Your percentages are compared with the real volunteer vote fractions using RMSE (root-mean-square error). Being confidently wrong costs far more than hedging a little.\n\nWHAT THE VOLUNTEER DATA LOOKS LIKE:\n- In the Galaxy Zoo decision tree, this question follows the earlier 'smooth vs. features/disk' question. Most volunteers classify smooth, featureless galaxies (ellipticals, which are yellow-orange blobs with no structure) as 'smooth'. Only a few volunteers may reach this question for such galaxies, so the vote fractions can be noisy and coarse. For example, a smooth, elongated elliptical had a 50/50 split, probably from only 2 votes.\n- Most galaxies are not edge-on. Round or mildly oval galaxies (axis ratio above about 0.5), including compact fuzzy blobs and face-on or tilted disks, typically get no=100 or close to it.\n- A moderately elongated oval with a bright central bulge and a smooth, diffuse envelope (axis ratio about 0.35–0.5) is usually an inclined lenticular or elliptical. It was still voted mostly 'no', not edge-on.\n- Strong 'yes' votes (70–100) go to true edge-on disks: very thin, needle- or cigar-like streaks with an axis ratio below about 0.25, often with sharp tapered ends, a central dust lane, or a small bulge bulging out of a thin disk.\n\nSTRATEGY:\n1. Judge how flattened the central galaxy is (minor/major axis ratio). Look for thin-disk signatures: sharp edges, a dust lane, a constant thin profile along its length.\n2. Map that onto rough targets:\n   - Round or compact blob: yes=0–5.\n   - Mildly oval smooth elliptical: yes=5–15. Hedge slightly because few, noisy votes can produce surprising splits.\n   - Clearly elongated but puffy or smooth oval: yes=10–25.\n   - Fairly thin but not razor-thin, or a possible highly inclined disk: yes=40–70.\n   - Unmistakable thin edge-on streak or dust-lane disk: yes=85–100.\n3. Write the single line in the exact format above, with the two numbers adding up to 100.\n\nExample of a correct reply:\ndisk-edge-on: yes=5 no=95",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a galaxy image from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked whether there is any sign of spiral arms (yes or no). Volunteers often disagree, so look at this particular galaxy and estimate what percentage of volunteers chose each answer. Reply with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nhas-spiral-arms: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

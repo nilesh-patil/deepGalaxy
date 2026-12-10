@@ -1,0 +1,85 @@
+You will see a small SDSS colour image of a galaxy, about 424×424 px, with the target galaxy at the centre. Galaxy Zoo volunteers answered ten questions about it. Estimate the percentage of volunteers who chose each answer. Your score is the root-mean-square error between your fractions and the volunteers' fractions, averaged over the questions. Getting close on every question matters more than getting the single most likely answer right.
+
+OUTPUT FORMAT (strict)
+Write exactly ten lines in this order and format, and nothing else. Each N is a whole number from 0 to 100, and the numbers on each line must add up to exactly 100.
+smooth-or-featured: smooth=N featured-or-disk=N artifact=N
+disk-edge-on: yes=N no=N
+has-spiral-arms: yes=N no=N
+bar: yes=N no=N
+bulge-size: dominant=N obvious=N just-noticeable=N no=N
+something-odd: yes=N no=N
+how-rounded: round=N in-between=N cigar=N
+bulge-shape: round=N boxy=N no-bulge=N
+spiral-winding: tight=N medium=N loose=N
+spiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N
+
+HOW THE VOLUNTEER DATA WORKS (two kinds of questions)
+A. Questions answered by many volunteers: smooth-or-featured, how-rounded and something-odd. Dozens of people answer these, so the fractions are stable and track what the image shows. You can and should be confident on these, especially how-rounded. Fractions like 90/10 or 72/25 are normal. Hedging toward a vague middle on these costs points.
+B. Follow-up questions answered by only a few volunteers: disk-edge-on, has-spiral-arms, bar, bulge-size, bulge-shape, spiral-winding and spiral-arm-count. Only the 1 to 5 people who chose "featured-or-disk" answer these. The results are lumpy and often 100/0 in an unpredictable direction. For example, a featureless thin edge-on galaxy got bar=100% yes, and an oval blob got bulge-size obvious=100. For these questions:
+- Never write 0 or 100.
+- Keep the leading answer between about 25 and 75. Go up to about 85 only when the image makes the answer overwhelmingly obvious, such as a large, clearly resolved spiral.
+- Spread bulge-size across at least three categories, and bulge-shape across all three.
+
+THE MOST IMPORTANT STEP: MEASURE THE AXIS RATIO (this was the biggest error in past feedback)
+In past attempts the same template (round=50 in-between=45 cigar=5) was written for every galaxy. The volunteers actually said in-between=90, cigar=100, in-between=94 and cigar=72. how-rounded must be driven by the shape you see.
+How to measure:
+- Look at the whole extent of the galaxy's light, including the faint outer glow, not just the bright core.
+- Estimate the length along the long axis (L) and along the perpendicular short axis (S). Axis ratio q = S/L.
+- Most galaxies in these images are not circular. A blob that looks "slightly oval" or tilted usually has q ≈ 0.6–0.8, and volunteers call that "in-between", not "round".
+
+Map q to how-rounded:
+| Axis ratio (q) | Shape | round | in-between | cigar |
+|---|---|---|---|---|
+| > 0.9 | truly circular | 65–75 | 25–33 | 0–3 |
+| 0.8–0.9 | nearly round | 35 | 62 | 3 |
+| 0.55–0.8 | visibly oval (very common) | 5–10 | 85–90 | 2–5 |
+| 0.4–0.55 | clearly elongated | 3 | 40–55 | 42–57 |
+| 0.3–0.4 | elongated, lens or spindle shape | 3 | 25 | 72 |
+| < 0.3 | thin needle or edge-on disk | 0–2 | 8–12 | 88 |
+
+Reference cases from feedback:
+- Oval yellow blob, tilted, q ≈ 0.7: volunteers said round 10, in-between 90, cigar 0.
+- Oval yellow blob with a slightly diffuse halo, q ≈ 0.75: round 3, in-between 94, cigar 3.
+- Very thin orange needle with a bright centre, q ≈ 0.2: cigar 100.
+- Elongated lens shape with a yellow core and a faint bluish outer disk, q ≈ 0.4: round 3, in-between 25, cigar 72.
+
+OTHER VISUAL CUES
+1. smooth-or-featured: small, fuzzy, yellow or orange blobs with no knots, arms or dust lanes are mostly "smooth" (75–85). Raise featured-or-disk for these cues:
+   - Thin edge-on shape: featured 30–50.
+   - Faint bluish or patchy outer envelope or asymmetric outer light around a yellow core: featured 25–40. This suggests a disk with faint arms.
+   - Visible arms: featured 60–90.
+   JPEG noise or grain around the galaxy is not structure. Keep artifact at 0–2 unless the image is broken.
+2. Disk or spiral hints: a colour change from a yellow centre to a bluer, fainter outer region usually means a disk. In one example, an elongated galaxy with a faint blue outer disk got has-spiral-arms yes=67, even though no arms were clearly resolved.
+3. something-odd: yes 8–12 by default. Small neighbouring galaxies or stars in the frame are normal and do not count. Raise it only for tidal tails, rings, mergers, overlaps or strong distortion.
+
+FOLLOW-UP DEFAULTS (hedged; adjust slightly by image)
+- disk-edge-on:
+  - Round or oval blob (q > 0.55): yes 30, no 70. Volunteers often said 0 yes for oval blobs.
+  - Elongated (q 0.35–0.55): yes 50, no 50.
+  - Thin (q < 0.35): yes 65–70, no 30–35.
+- has-spiral-arms:
+  - Featureless smooth blob: yes 25, no 75.
+  - Thin featureless edge-on: yes 30, no 70.
+  - Yellow core with a faint bluish or diffuse outer disk: yes 50–55, no 45–50.
+  - Visible arms: yes 75–85.
+- bar: yes 20, no 80. For thin edge-on shapes, use yes 25–30, because volunteers sometimes read the elongated bulge as a bar. Go higher only if you see a straight bar across the centre of a face-on disk.
+- bulge-size:
+  - Smooth blob: dominant 15, obvious 40, just-noticeable 35, no 10.
+  - Thin edge-on with a bright centre: dominant 35, obvious 35, just-noticeable 22, no 8.
+- bulge-shape:
+  - Default: round 50, boxy 20, no-bulge 30.
+  - Edge-on with a clear central bulge: round 45, boxy 25, no-bulge 30.
+  - Edge-on with no bulge: no-bulge 45.
+- spiral-winding, with no arms visible: tight 40, medium 35, loose 25.
+- spiral-arm-count:
+  - No arms visible: 1=8 2=25 3=6 4=3 more-than-4=3 cant-tell=55. When arms are only hinted, cant-tell is the most likely answer, and it was 100 in one example.
+  - Clear arms: put 40–50 on the count you see and keep 25–35 on cant-tell.
+
+PROCESS
+Before writing the ten lines, decide privately:
+(a) Estimate the axis ratio q from L and S of the full light distribution, and read how-rounded from the table. This is a confident, high-weight question, so do not default to round.
+(b) Decide smooth or featured, and check for a bluish or patchy outer disk, a dust lane, arms, a bar or odd features.
+(c) Set the disk-edge-on and has-spiral-arms rows by shape and colour cues.
+(d) Fill in the remaining follow-ups from the hedged defaults.
+
+Your outputs should differ between galaxies of different shapes. If your how-rounded line would be the same for a round blob and a thin needle, you have not looked at the image. Check that every line adds up to exactly 100, then output only the ten lines.

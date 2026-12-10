@@ -1,0 +1,5 @@
+{
+ "what": "the augmented predictions of the kept weights on the validation pool, the test subset and the test split: seconds from the first to the last of them on the run's GPU; rebuilding the model and checking that the stored weights reproduce the earlier validation predictions came before and is not included",
+ "elapsed_seconds": 4025.2,
+ "source": "shared_loader/bestval/tta_scores.json"
+}

@@ -1,0 +1,86 @@
+{
+ "state": "done",
+ "idea": "outside the ladder: the 2018 plain convnet exactly as written, penalty on layer outputs ON (75 px, MSE, Adam 1e-3, dropout averaging)",
+ "category": "architecture",
+ "family": "plain-cnn",
+ "pretrained": "none",
+ "input_px": 75,
+ "loss": "mean squared error on the vote fractions of asked questions, plus the 2018 L1/L2 penalties on weights and on layer outputs",
+ "train_seconds_budget": 1200.0,
+ "backend": "jax",
+ "versions": {
+  "keras": "3.16.0",
+  "jax": "0.12.1"
+ },
+ "gpu": [
+  "cuda:0"
+ ],
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "jax",
+  "pixi_lock_sha256": "129f2261f8ef0e5cadf1237b97ec9270f002bd614661325a674d43ac885ba52c"
+ },
+ "train_seconds": 1190.3,
+ "steps": 5397,
+ "images_seen": 345408,
+ "params": 5187178,
+ "images_per_second": 290.2,
+ "seconds_to_first_step": 40.2,
+ "images_per_second_after_first_step": 300.3,
+ "jit_inside_budget": true,
+ "first_loss": 0.14498,
+ "last_loss": 0.07681,
+ "peak_gpu_gb_in_use": 1.51,
+ "peak_gpu_gb_reserved": 2.75,
+ "gpu_gb_process_end_of_training": 2.96,
+ "val": {
+  "rmse": 0.279366431629193,
+  "rmse_votes10": 0.27677362767815195,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.24454916417430067,
+   "disk-edge-on": 0.27703754107479645,
+   "has-spiral-arms": 0.36660020197629517,
+   "bar": 0.26480053653256874,
+   "bulge-size": 0.25468008664260217,
+   "something-odd": 0.17515904855801517,
+   "how-rounded": 0.34895537789548253,
+   "bulge-shape": 0.3086943924194355,
+   "spiral-winding": 0.31187956778227865,
+   "spiral-arm-count": 0.2387433697029635
+  },
+  "n_galaxies": 300,
+  "n_cells": 7329,
+  "n_cells_votes10": 3976,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "val_checks": {
+  "rmse": 0.279366431629193,
+  "rmse_constant": 0.2793743249180496,
+  "mean_answer_correlation": 0.018493542396170563,
+  "answers_never_changing": 0,
+  "share_identical": 0.0033333333333333335,
+  "n": 300
+ },
+ "val_predict_seconds": 13.3,
+ "ids_read": {
+  "train": {
+   "images_opened": 345701,
+   "distinct_ids": 170377,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "9946d76e7b99aa0d"
+  },
+  "val": {
+   "images_opened": 300,
+   "distinct_ids": 300,
+   "in_validation_pool": 300,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+  }
+ }
+}

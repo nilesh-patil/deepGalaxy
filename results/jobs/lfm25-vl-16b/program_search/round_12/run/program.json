@@ -1,0 +1,28 @@
+{
+  "describe": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. In three or four short sentences, describe only what you actually see in this particular image: is it a smooth featureless blob or does it show a disk, structure or features; is it round or elongated; is a disk seen edge-on; are there spiral arms (how many, how tightly wound); is there a bar; how big is the central bulge; is there anything odd such as a ring, dust lane, merger or irregular shape; or is it a star or image artifact. Do not give any numbers.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+ "job": "qwen35-2b",
+ "model": "qwen3.5-2b",
+ "state": "partial",
+ "failed_stages": {
+  "collect qwen35-2b-w4": "Command '['tar', 'xzf', '-', '-C', '~/projects/deepGalaxy/runs/qwen35-2b/vm', '--strip-components=1']' returned non-zero exit status 2."
+ },
+ "state_note": "the failed copy is the automatic one of a worker that ran no search run of this job; all 20 search runs have their records",
+ "numbers": {
+  "o_val_rmse": 0.35741719875283134,
+  "o_val_unparsed": 8644,
+  "d_val_rmse": 0.2980007766927888,
+  "d_val_unparsed": 0,
+  "o_test_rmse": 0.3608548082566369,
+  "o_test_n": 2000,
+  "o_test_unparsed": 57661,
+  "d_test_rmse": 0.29113835465171256,
+  "d_test_n": 2000,
+  "d_test_unparsed": 0,
+  "f20_val_rmse": 0.1887785216236169,
+  "f20_route": "head",
+  "f20_round": 18,
+  "f_rounds_run": 20,
+  "f_rounds_text": 1,
+  "f_rounds_head": 19,
+  "f_generation_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   3,
+   1
+  ],
+  "f_workers": [
+   "first",
+   "w2",
+   "reused-from-qwen35-4b"
+  ],
+  "f_final_vm": "w2",
+  "b_beside": "first",
+  "b_on": "the best text-route round of the search (round 1, val 0.2593)",
+  "b_text_round": 1,
+  "f20_test_rmse": 0.18655816528590324,
+  "f20_test_n": 2000,
+  "f20_test_unparsed": 0,
+  "f20_test_checks": {
+   "rmse": 0.1866,
+   "rmse_constant": 0.2762,
+   "mean_answer_correlation": 0.6059,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "b_val_rmse_before": 0.2603189060485703,
+  "b_val_rmse": 0.2603189060485703,
+  "b_val_unparsed": 0,
+  "b_test_rmse": 0.26116322703849976,
+  "b_test_n": 2000,
+  "b_test_unparsed": 0,
+  "b_test_checks": {
+   "rmse": 0.2612,
+   "rmse_constant": 0.2815,
+   "mean_answer_correlation": 0.3692,
+   "answers_never_changing": 0,
+   "share_identical": 0.032,
+   "n": 2000
+  },
+  "f_val_rmse": 0.180730232091604,
+  "f_route": "head",
+  "f_train_seconds": 7200.1,
+  "f_images_seen": 90080,
+  "f_val_checks": {
+   "rmse": 0.180730232091604,
+   "rmse_constant": 0.2786738029548608,
+   "mean_answer_correlation": 0.6408813010627639,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_ids_read": {
+   "train": {
+    "images_opened": 90280,
+    "distinct_ids": 90280,
+    "in_validation_pool": 0,
+    "in_official_test_split": 0,
+    "in_test_subset": 0,
+    "sha256_of_sorted_ids": "457d101bf06d4068"
+   },
+   "val": {
+    "images_opened": 300,
+    "distinct_ids": 300,
+    "in_validation_pool": 300,
+    "in_official_test_split": 0,
+    "in_test_subset": 0,
+    "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+   }
+  },
+  "f_test_rmse": 0.17699156033335506,
+  "f_test_n": 2000,
+  "f_test_unparsed": 0,
+  "f_test_checks": {
+   "rmse": 0.177,
+   "rmse_constant": 0.2764,
+   "mean_answer_correlation": 0.6506,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_full_test_rmse": 0.17900612058398388,
+  "f_full_test_n": 18797,
+  "f_full_test_unparsed": 0,
+  "f_full_test_checks": {
+   "rmse": 0.179,
+   "rmse_constant": 0.2775,
+   "mean_answer_correlation": 0.645,
+   "answers_never_changing": 0,
+   "share_identical": 0.0001,
+   "n": 18797
+  },
+  "o_full_test_rmse": 0.35963935783688433,
+  "o_full_test_n": 18797,
+  "o_full_test_unparsed": 543200,
+  "o_full_test_checks": {
+   "rmse": 0.3596,
+   "rmse_constant": 0.3528,
+   "mean_answer_correlation": -0.0008,
+   "answers_never_changing": 0,
+   "share_identical": 0.9547,
+   "n": 18797
+  },
+  "o_full_test_seconds_per_image": 0.4358,
+  "d_full_test_rmse": 0.29124762432141005,
+  "d_full_test_n": 18797,
+  "d_full_test_unparsed": 0,
+  "d_full_test_checks": {
+   "rmse": 0.2912,
+   "rmse_constant": 0.2967,
+   "mean_answer_correlation": 0.1352,
+   "answers_never_changing": 9,
+   "share_identical": 0.8098,
+   "n": 18797
+  },
+  "d_full_test_seconds_per_image": 0.7311,
+  "b_full_test_rmse": 0.26115363339572545,
+  "b_full_test_n": 18797,
+  "b_full_test_unparsed": 0,
+  "b_full_test_checks": {
+   "rmse": 0.2612,
+   "rmse_constant": 0.2827,
+   "mean_answer_correlation": 0.3743,
+   "answers_never_changing": 0,
+   "share_identical": 0.0248,
+   "n": 18797
+  },
+  "b_full_test_seconds_per_image": 0.4279,
+  "p_val_pool_rmse": 0.2933456515313567,
+  "p_test_rmse": 0.29118533110222816,
+  "p_full_test_rmse": 0.29131144470152237,
+  "p_full_test_n": 18797,
+  "p_full_test_unparsed": 0,
+  "p_full_test_checks": {
+   "rmse": 0.2913,
+   "rmse_constant": 0.2967,
+   "mean_answer_correlation": 0.1356,
+   "answers_never_changing": 9,
+   "share_identical": 0.8098,
+   "n": 18797
+  },
+  "p_full_test_seconds_per_image": 0.5,
+  "t_val_pool_rmse": 0.19121354952955655,
+  "t_test_rmse": 0.18984091773099923,
+  "t_full_test_rmse": 0.19079058805184607,
+  "t_full_test_n": 18797,
+  "t_full_test_unparsed": 0,
+  "t_full_test_checks": {
+   "rmse": 0.1908,
+   "rmse_constant": 0.2779,
+   "mean_answer_correlation": 0.592,
+   "answers_never_changing": 0,
+   "share_identical": 0.0001,
+   "n": 18797
+  },
+  "t_full_test_seconds_per_image": 1.5571
+ },
+ "checks": {
+  "o_val": {
+   "rmse": 0.35741719875283134,
+   "rmse_constant": 0.35183852553302913,
+   "mean_answer_correlation": 0.026202608152801274,
+   "answers_never_changing": 0,
+   "share_identical": 0.9533333333333334,
+   "n": 300
+  },
+  "d_val": {
+   "rmse": 0.2980007766927888,
+   "rmse_constant": 0.3003887314215531,
+   "mean_answer_correlation": 0.1321760056159228,
+   "answers_never_changing": 9,
+   "share_identical": 0.79,
+   "n": 300
+  },
+  "o_test": {
+   "rmse": 0.3608548082566369,
+   "rmse_constant": 0.3534291136996621,
+   "mean_answer_correlation": 0.00041858695763176044,
+   "answers_never_changing": 0,
+   "share_identical": 0.9515,
+   "n": 2000
+  },
+  "d_test": {
+   "rmse": 0.29113835465171256,
+   "rmse_constant": 0.2956415586044823,
+   "mean_answer_correlation": 0.13201415795046093,
+   "answers_never_changing": 9,
+   "share_identical": 0.8265,
+   "n": 2000
+  },
+  "f20_test": {
+   "rmse": 0.18655826999945854,
+   "rmse_constant": 0.27619549969800994,
+   "mean_answer_correlation": 0.6059185926279901,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "bseed_val": {
+   "rmse": 0.2603189060485703,
+   "rmse_constant": 0.28524603765011697,
+   "mean_answer_correlation": 0.3783395999851273,
+   "answers_never_changing": 0,
+   "share_identical": 0.03,
+   "n": 300
+  },
+  "b_val": {
+   "rmse": 0.2603189060485703,
+   "rmse_constant": 0.28524603765011697,
+   "mean_answer_correlation": 0.3783395999851273,
+   "answers_never_changing": 0,
+   "share_identical": 0.03,
+   "n": 300
+  },
+  "b_test": {
+   "rmse": 0.26116322703849976,
+   "rmse_constant": 0.2814699920596177,
+   "mean_answer_correlation": 0.3692218127986941,
+   "answers_never_changing": 0,
+   "share_identical": 0.032,
+   "n": 2000
+  },
+  "f_test": {
+   "rmse": 0.17699143334264233,
+   "rmse_constant": 0.2763950124143966,
+   "mean_answer_correlation": 0.6506415931307169,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_full_test": {
+   "rmse": 0.17900619915884733,
+   "rmse_constant": 0.2774833491920724,
+   "mean_answer_correlation": 0.6449802107208814,
+   "answers_never_changing": 0,
+   "share_identical": 5.319997872000851e-05,
+   "n": 18797
+  },
+  "f_val": {
+   "rmse": 0.18072928567114357,
+   "rmse_constant": 0.2786738398138493,
+   "mean_answer_correlation": 0.6408762490656396,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  }
+ },
+ "data": {
+  "dataset": "mwalmsley/gz2",
+  "revision": "7d1040db6ae5da099c710e3a6114349d846481d4"
+ },
+ "seeds": {
+  "validation_pool": 20180402,
+  "test_subset": 20180403,
+  "prompt_examples": 7
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "search_runs": 20,
+ "best_round": 18,
+ "kind": "model job",
+ "framework": "PyTorch (transformers, PEFT)",
+ "model_repo": "Qwen/Qwen3.5-2B",
+ "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+ "four_bit": false,
+ "model_params": 2274000000,
+ "model_params_source": "safetensors metadata of the model repository, to the nearest million",
+ "final_environment": "pre-pixi",
+ "later_stages": {},
+ "later_run_folders": {},
+ "scored_early_by_accident": "see scored_early_by_accident.json; in no table",
+ "environment": "pre-pixi (cloud/requirements.txt)"
+}

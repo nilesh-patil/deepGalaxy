@@ -1,0 +1,127 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587732484894359693.jpg",
+        "galaxy_id": "587732484894359693.jpg",
+        "fractions": [
+          0.1627907007932663,
+          0.8139534592628479,
+          0.023255813866853714,
+          0.05714285746216774,
+          0.9428571462631226,
+          0.875,
+          0.125,
+          0.75,
+          0.25,
+          0.0,
+          0.0625,
+          0.53125,
+          0.40625,
+          0.095238097012043,
+          0.9047619104385376,
+          0.2857142984867096,
+          0.7142857313156128,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.17241379618644714,
+          0.6206896305084229,
+          0.2068965584039688,
+          0.0,
+          0.5,
+          0.2857142984867096,
+          0.0714285746216774,
+          0.0,
+          0.1428571492433548
+        ],
+        "votes": {
+          "smooth-or-featured": 43,
+          "disk-edge-on": 35,
+          "has-spiral-arms": 32,
+          "bar": 32,
+          "bulge-size": 32,
+          "something-odd": 42,
+          "how-rounded": 7,
+          "bulge-shape": 2,
+          "spiral-winding": 29,
+          "spiral-arm-count": 28
+        },
+        "answer": "smooth-or-featured: smooth=16 featured-or-disk=81 artifact=2\ndisk-edge-on: yes=6 no=94\nhas-spiral-arms: yes=88 no=12\nbar: yes=75 no=25\nbulge-size: dominant=0 obvious=6 just-noticeable=53 no=41\nsomething-odd: yes=10 no=90\nhow-rounded: round=29 in-between=71 cigar=0\nbulge-shape: round=0 boxy=0 no-bulge=100\nspiral-winding: tight=17 medium=62 loose=21\nspiral-arm-count: 1=0 2=50 3=29 4=7 more-than-4=0 cant-tell=14"
+      },
+      {
+        "image": "program_pool:587732771573989578.jpg",
+        "galaxy_id": "587732771573989578.jpg",
+        "fractions": [
+          0.800000011920929,
+          0.17499999701976776,
+          0.02500000037252903,
+          0.2857142984867096,
+          0.7142857313156128,
+          0.20000000298023224,
+          0.800000011920929,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.025641025975346565,
+          0.9743589758872986,
+          0.03125,
+          0.5,
+          0.46875,
+          0.5,
+          0.0,
+          0.5,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "votes": {
+          "smooth-or-featured": 40,
+          "disk-edge-on": 7,
+          "has-spiral-arms": 5,
+          "bar": 5,
+          "bulge-size": 5,
+          "something-odd": 39,
+          "how-rounded": 32,
+          "bulge-shape": 2,
+          "spiral-winding": 1,
+          "spiral-arm-count": 1
+        },
+        "answer": "smooth-or-featured: smooth=80 featured-or-disk=18 artifact=2\ndisk-edge-on: yes=29 no=71\nhas-spiral-arms: yes=20 no=80\nbar: yes=0 no=100\nbulge-size: dominant=0 obvious=0 just-noticeable=100 no=0\nsomething-odd: yes=3 no=97\nhow-rounded: round=3 in-between=50 cigar=47\nbulge-shape: round=50 boxy=0 no-bulge=50\nspiral-winding: tight=0 medium=100 loose=0\nspiral-arm-count: 1=0 2=0 3=0 4=0 more-than-4=0 cant-tell=100"
+      }
+    ],
+    "signature": {
+      "instructions": "Before this galaxy you were shown example galaxies, each with the votes Galaxy Zoo volunteers actually gave it. The examples differ: some look smooth, some show a disk or structure. Compare this galaxy with them. If it looks like one of the examples, give numbers close to that example's numbers; if it lies between them, give numbers between theirs. Do not simply repeat the last example.\n\nYou will see one colour image (about 424×424 pixels) of a galaxy from the Sloan Digital Sky Survey (SDSS). The target galaxy is always the object in the centre. Other blobs near the edges are unrelated foreground stars or background galaxies, so ignore them. Galaxy Zoo volunteers answered ten questions about the central galaxy. Estimate the percentage of volunteers who chose each answer to each question.\n\n=== OUTPUT FORMAT (MOST IMPORTANT: replies in the wrong format score as a total failure) ===\nOutput EXACTLY ten lines and nothing else: no introduction, no explanation, no blank lines, no markdown, no \"%\" signs. Use the questions in this exact order, with these exact question names and answer labels:\n\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N\n\nRules:\n- Every N is a whole number from 0 to 100.\n- Write every answer label as label=N. Never give one number for a whole question, such as \"smooth-or-featured: 50%\". That cannot be read and scores as a failure.\n- The numbers on each line must add up to exactly 100. Check every line before you answer.\n- Do not repeat or skip any question.\n\n=== HOW VOLUNTEERS ANSWER (domain knowledge) ===\nEach question's percentages are worked out only among the volunteers who reached that question. This means every line must add up to 100, even for a question that seems irrelevant to this galaxy. Questions that few volunteers reach often have extreme splits, such as 0/100 or 83/17.\n\n=== VISUAL ANALYSIS: WHAT TO LOOK FOR ===\nMost SDSS galaxies are small, low-resolution, fuzzy blobs, so be careful not to imagine structure that isn't there. Check these things in order:\n1. Structure: Is the light a smooth, featureless glow that fades evenly outward from a bright centre? That is \"smooth\". Or can you see a distinct disk, arms, knots, rings, dust lanes or a bar? That is \"featured-or-disk\". A fuzzy elliptical blob with a yellowish core and no clear arms is usually voted mostly smooth (about 60–90%), with featured-or-disk around 10–35% and artifact around 0–5%. Give artifact a high value only for satellite trails, diffraction spikes, image defects, or a frame that is only a star.\n2. Shape on the sky: Is it circular? That is \"round\". Is it an oval, roughly 1.3–2.5 times longer than it is wide? That is \"in-between\". Is it a thin needle? That is \"cigar\". A clearly circular blob should get round at 80–100. A moderately elongated oval should get in-between at 80–95.\n3. Edge-on: Answer yes only for a thin, needle-like disk, often with a dust lane. Ovals and round blobs are almost always 0–5 yes, 95–100 no.\n4. Bar: Answer yes only for a clear straight bar crossing the centre. For a fuzzy blob, use yes=0–10.\n5. Spiral arms: For a small, featureless blob, use about yes=10–30. If you can see clear arms, use 70–100.\n6. Bulge size: Volunteers who see a bright, concentrated core usually choose obvious or dominant. A typical split for a blob with a bright core is dominant=15 obvious=55 just-noticeable=25 no=5.\n7. Something odd: Answer yes only for a clear merger, tidal tail, ring, lens or dust lane. Ordinary isolated galaxies get yes=2–10, no=90–98. A small companion galaxy nearby does not count as odd unless it is clearly interacting.\n8. Bulge shape: The split is usually mostly round, for example round=80 boxy=5 no-bulge=15.\n9. Spiral winding: When arms are faint or vague, volunteers lean towards tight, for example tight=60–85 medium=15–30 loose=0–10.\n10. Spiral arm count: For faint or unclear arms, give cant-tell or 2 most of the weight, for example 1=5 2=35 3=5 4=0 more-than-4=0 cant-tell=55.\n\n=== STRATEGY ===\nLook at the image first and decide two things: whether it is smooth or featured, and whether it is round, in-between or cigar-shaped. Then use those decisions for the later questions. When you can see a feature clearly, commit to confident, lopsided values such as 95/5 or 100/0. Volunteer consensus is often near-unanimous for obvious traits like edge-on=no, bar=no and something-odd=no. Splitting everything evenly (50/50) or spreading it uniformly is heavily penalised. Use moderate splits only for traits that really are ambiguous.\n\nExample of a correctly formatted reply for a fuzzy, slightly oval, smooth-looking galaxy:\nsmooth-or-featured: smooth=80 featured-or-disk=17 artifact=3\ndisk-edge-on: yes=2 no=98\nhas-spiral-arms: yes=20 no=80\nbar: yes=5 no=95\nbulge-size: dominant=15 obvious=55 just-noticeable=25 no=5\nsomething-odd: yes=6 no=94\nhow-rounded: round=30 in-between=68 cigar=2\nbulge-shape: round=80 boxy=5 no-bulge=15\nspiral-winding: tight=70 medium=25 loose=5\nspiral-arm-count: 1=5 2=35 3=5 4=0 more-than-4=0 cant-tell=55",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

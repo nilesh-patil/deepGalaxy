@@ -1,0 +1,26 @@
+{
+ "call": 68,
+ "key": "f2f44dc0dceb21f8c086",
+ "state": "cnn-search generation 7",
+ "instructions_sha256": "f872ce44896c661d",
+ "reply_chars": 10871,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "not run: budget (GPU-hours: 7.74 used, 5 runs going, another would not fit in 10)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_068.py",
+ "file_sha256": "5bfc2bd540e25ca9",
+ "declared": {
+  "idea": "best recipe (ConvNeXtTiny 160 px, full-res 50% crop, layer-wise LR decay, EMA) with test-time rotation base angles every 11.25 instead of 22.5 degrees: 192-view TTA instead of 96",
+  "category": "data",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "not_run_budget": true,
+ "feedback": "value 0.0000; failure: not run: budget (GPU-hours: 7.74 used, 5 runs going, another would not fit in 10)"
+}

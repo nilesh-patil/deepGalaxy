@@ -1,0 +1,78 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587739809419690066.jpg",
+        "galaxy_id": "587739809419690066.jpg",
+        "fractions": [
+          0.6829268336296082,
+          0.31707316637039185,
+          0.0,
+          0.38461539149284363,
+          0.6153846383094788,
+          0.375,
+          0.625,
+          0.125,
+          0.875,
+          0.25,
+          0.5,
+          0.25,
+          0.0,
+          0.2926829159259796,
+          0.707317054271698,
+          0.0,
+          0.4642857015132904,
+          0.5357142686843872,
+          0.6000000238418579,
+          0.0,
+          0.4000000059604645,
+          0.0,
+          0.0,
+          1.0,
+          0.3333333432674408,
+          0.3333333432674408,
+          0.0,
+          0.0,
+          0.0,
+          0.3333333432674408
+        ],
+        "votes": {
+          "smooth-or-featured": 41,
+          "disk-edge-on": 13,
+          "has-spiral-arms": 8,
+          "bar": 8,
+          "bulge-size": 8,
+          "something-odd": 41,
+          "how-rounded": 28,
+          "bulge-shape": 5,
+          "spiral-winding": 3,
+          "spiral-arm-count": 3
+        },
+        "answer": "smooth-or-featured: smooth=68 featured-or-disk=32 artifact=0\ndisk-edge-on: yes=38 no=62\nhas-spiral-arms: yes=38 no=62\nbar: yes=12 no=88\nbulge-size: dominant=25 obvious=50 just-noticeable=25 no=0\nsomething-odd: yes=29 no=71\nhow-rounded: round=0 in-between=46 cigar=54\nbulge-shape: round=60 boxy=0 no-bulge=40\nspiral-winding: tight=0 medium=0 loose=100\nspiral-arm-count: 1=33 2=33 3=0 4=0 more-than-4=0 cant-tell=33"
+      }
+    ],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered ten questions about its shape. For each question, estimate what percentage of volunteers chose each answer. Reply with exactly the ten lines below and nothing else, in this order, replacing every N with a whole number from 0 to 100; the numbers on each line add up to 100.\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

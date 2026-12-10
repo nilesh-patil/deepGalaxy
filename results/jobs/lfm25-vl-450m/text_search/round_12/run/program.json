@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo question: 'Smooth and rounded, featured or a disk, or a star/artifact?' Answers: A smooth, B featured-or-disk, C artifact. Which is the answer most volunteers chose for question 'smooth-or-featured'? Reply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo question: 'Is it a disk seen edge-on?' Answers: yes, no. Give the split of question 'disk-edge-on' as one digit 0-9: how many ninths of the volunteers chose 'yes' (0 none, 9 all); the rest chose 'no'.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo question: 'Any sign of spiral arms?' Answers: yes, no. Give the split of question 'has-spiral-arms' as one digit 0-9: how many ninths of the volunteers chose 'yes' (0 none, 9 all); the rest chose 'no'.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo question: 'Is there a bar through the centre?' Answers: yes, no. Give the split of question 'bar' as one digit 0-9: how many ninths of the volunteers chose 'yes' (0 none, 9 all); the rest chose 'no'.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo question: 'How prominent is the central bulge?' Answers: A dominant, B obvious, C just-noticeable, D no. Which is the answer most volunteers chose for question 'bulge-size'? Reply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo question: 'Anything odd about it?' Answers: yes, no. Give the split of question 'something-odd' as one digit 0-9: how many ninths of the volunteers chose 'yes' (0 none, 9 all); the rest chose 'no'.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo question: 'How rounded is the smooth galaxy?' Answers: A round, B in-between, C cigar. Which is the answer most volunteers chose for question 'how-rounded'? Reply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo question: 'bulge shape?' Answers: A round, B boxy, C no-bulge. Which is the answer most volunteers chose for question 'bulge-shape'? Reply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo question: 'How tightly wound are the arms?' Answers: A tight, B medium, C loose. Which is the answer most volunteers chose for question 'spiral-winding'? Reply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo question: 'How many spiral arms?' Answers: A 1, B 2, C 3, D 4, E more-than-4, F cant-tell. Which is the answer most volunteers chose for question 'spiral-arm-count'? Reply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

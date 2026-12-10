@@ -1,0 +1,62 @@
+{
+ "what": "elapsed seconds of the prompt stages of this job, from the raw logs and run records of the job; see search/stage_time.py for what each number spans",
+ "prompt_optimisation": {
+  "span": "seconds from the first to the last time-stamped line of the optimiser's log: the optimisation loop with its metric calls on the served model and the proposer's replies; the 300-galaxy validation scoring before and after it and the start of the model server are not inside",
+  "d": [
+   {
+    "log": "d/log.txt in the job's folder",
+    "finished": true,
+    "seconds_first_to_last_log_line": 1549,
+    "metric_calls_reached": 554,
+    "metric_calls_budget": 600,
+    "iterations": 14,
+    "proposer_replies": 14,
+    "proposer_reply_seconds": 486.3
+   }
+  ],
+  "b": [
+   {
+    "log": "b/log.txt in the job's folder",
+    "finished": true,
+    "seconds_first_to_last_log_line": 2147,
+    "metric_calls_reached": 586,
+    "metric_calls_budget": 600,
+    "iterations": 18,
+    "proposer_replies": 18,
+    "proposer_reply_seconds": 675.9
+   }
+  ],
+  "b_premature": [
+   {
+    "log": "b_premature/log.txt in the job's folder",
+    "finished": false,
+    "seconds_first_to_last_log_line": 993,
+    "metric_calls_reached": 4,
+    "metric_calls_budget": 4,
+    "iterations": 1,
+    "proposer_replies": 10,
+    "proposer_reply_seconds": 0.0
+   }
+  ]
+ },
+ "text_route_reading": {
+  "run": 1,
+  "record": "runs/qwen35-2b/vm/qwen35-2b/f/round_01/record.json",
+  "n": 300,
+  "seconds": 101.737,
+  "images_per_second": 2.949,
+  "batch_size": 64,
+  "new_tokens_per_image": 185.333,
+  "prompt_tokens": 421,
+  "train_seconds": 1200.3,
+  "load_seconds": 6.5
+ },
+ "adapter_of_stage_b": {
+  "run": 1,
+  "file": "runs/qwen35-2b/vm/qwen35-2b/f/round_01/adapter/adapter_model.safetensors",
+  "on_this_machine": true,
+  "bytes": 48399216,
+  "tensors": 228,
+  "complete": true
+ }
+}

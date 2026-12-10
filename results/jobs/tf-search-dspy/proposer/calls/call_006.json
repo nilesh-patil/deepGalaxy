@@ -1,0 +1,30 @@
+{
+ "call": 6,
+ "key": "46975cc4a763214be65f",
+ "state": "tf-search generation 6",
+ "instructions_sha256": "fc93afa392d7d0e6",
+ "reply_chars": 12048,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "refused by the source check: uses convolution or pooling other than the single patch projection (one Conv1D/Conv2D layer with stride = kernel, or Dense) (found 'ops.conv')",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_006.py",
+ "file_sha256": "cec8f85598869416",
+ "declared": {
+  "idea": "the best file (shifted patch tokens, bf16) with the answer posed as one softmax per question over its answers, soft-label cross-entropy against the vote fractions of asked questions",
+  "category": "target",
+  "family": "transformer",
+  "pretrained": "none",
+  "input_px": "128",
+  "loss": "soft-label cross-entropy per asked question (-sum fraction * log predicted probability), averaged over asked (galaxy, question) pairs",
+  "formulation_input": "central 256 px at half resolution (128 px, RGB, pixel/255), random dihedral transform in training, concatenated with 4 copies shifted 8 px along the diagonals (15 channels), cut into an 8x8 grid of 16 px patches; each flattened 3840-number patch is layer-normalised and linearly embedded, learned pos",
+  "formulation_output": "30 logits read from the mean of the 64 output tokens as 10 groups, one softmax per question; soft-label cross-entropy against the vote fractions of asked questions",
+  "output_rule": "the 10 per-question softmax distributions averaged over the 8 dihedral views (4 rotations x flip) of the image are the 30 vote fractions; each question sums to 1",
+  "tokens_per_image": "64",
+  "sequence_length": "64"
+ },
+ "feedback": "value 0.0000; failure: refused by the source check: uses convolution or pooling other than the single patch projection (one Conv1D/Conv2D layer with stride = kernel, or Dense) (found 'ops.conv')"
+}

@@ -1,0 +1,25 @@
+{
+ "job": "qwen35-2b",
+ "candidate": "1dc95a2bc97a",
+ "round": 4,
+ "file_sha256": "1dc95a2bc97aa5cf9c6fb40c0c41c4cd3b97ef9d9625d8a80d87d7be6952917a",
+ "program_sha256": "727830af4bb3bebb4dc56cedb58a6317801995b919a36091d17526e6f67f4e7d",
+ "passed": true,
+ "identical_to_given": true,
+ "read_against": "results/protocol_dspy_autoresearch.md, 'What a candidate may do' and 'What a candidate may not do'",
+ "what_it_does": "Per galaxy: one greedy call with the stored stage-d prompt, the standard parser, each question divided by its sum, clipped. Its optimisation step (BootstrapFewShotWithRandomSearch, labelled examples only, program pool) kept the program without examples: program.json has no example and its instruction text is the stored prompt, character for character.",
+ "rules": {
+  "weights": "no training, adapter or gradient step; the served base model",
+  "numeric_parameters": "none; the file's numbers are sizes and time shares of its optimisation step",
+  "arithmetic": "percentages to fractions, division of a question's values by their sum, clipping",
+  "data": "program pool only; ids_read shows 2,000 program-pool ids and the 300 validation ids of the harness's scoring, none of the test split or the test subset",
+  "what_was_learned": "nothing: no example was kept and the instructions are unchanged"
+ },
+ "notes": [
+  "THE WINNER IS THE GIVEN PROGRAM AGAIN. Same prompt, no examples; the added division by the question's sum changes nothing here. Its 0.295606 against the given candidate's 0.298435 comes from 10 of the 300 galaxies: the model gives one of only two answers to every galaxy (238 and 62 galaxies here, 234 and 66 in the given candidate's run), and 10 galaxies got the other answer in this run. Three candidates (rounds 4, 8, 11) have exactly this score and three (rounds 1, 6, 12) exactly the given's; the tie rule gives it to round 4. The difference is run-to-run variation of one program, not a better program.",
+  "On the 300: best constant answer 0.300381; 79 % of galaxies share one answer; mean correlation of an answer with the votes 0.135; harness mark collapsed = false.",
+  "6 of the 20 candidates failed as too slow to score.",
+  "One call per galaxy through the harness's endpoint: 1.618 s per galaxy on the 300 (485.5 s for 300). Expected for its scoring at that speed: validation pool and test subset 0.90 GPU-hours each, full test 8.45. The same prompt was scored on the full test as stage d (0.2912; results/tables/prompt_rows_full_test.csv)."
+ ],
+ "read_by": "read by hand before any scoring beyond the 300"
+}

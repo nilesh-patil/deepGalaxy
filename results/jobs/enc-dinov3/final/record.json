@@ -1,0 +1,121 @@
+{
+ "state": "done",
+ "idea": "image encoder dinov3-base + regression head: every encoder weight trained, 224 px, pool own",
+ "category": "architecture",
+ "family": "transformer",
+ "pretrained": "dinov3_vit_base_lvd1689m (KerasHub preset: DINOv3 ViT-B/16, LVD-1689M web images, self-supervised)",
+ "input_px": 224,
+ "loss": "mean squared error on the vote fractions of asked questions, softmax within each question",
+ "train_seconds_budget": 7200.0,
+ "backend": "jax",
+ "versions": {
+  "keras": "3.16.0",
+  "jax": "0.12.1",
+  "keras_hub": "0.34.0"
+ },
+ "gpu": [
+  "cuda:0"
+ ],
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "jax",
+  "pixi_lock_sha256": "129f2261f8ef0e5cadf1237b97ec9270f002bd614661325a674d43ac885ba52c"
+ },
+ "train_seconds": 7181.1,
+ "steps": 12483,
+ "images_seen": 798912,
+ "params": 86071070,
+ "images_per_second": 111.3,
+ "seconds_to_first_step": 63.6,
+ "images_per_second_after_first_step": 112.3,
+ "jit_inside_budget": true,
+ "first_loss": 0.09314,
+ "last_loss": 0.03679,
+ "peak_gpu_gb_in_use": 12.58,
+ "peak_gpu_gb_reserved": 18.0,
+ "gpu_gb_process_end_of_training": 18.22,
+ "val": {
+  "rmse": 0.19431568732223625,
+  "rmse_votes10": 0.126726579834026,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.08224336524078614,
+   "disk-edge-on": 0.14049157339906584,
+   "has-spiral-arms": 0.22563571506649677,
+   "bar": 0.20248869880642426,
+   "bulge-size": 0.20433134545798362,
+   "something-odd": 0.12455193306597832,
+   "how-rounded": 0.13533047206809398,
+   "bulge-shape": 0.280054276168642,
+   "spiral-winding": 0.2946453639745399,
+   "spiral-arm-count": 0.21901896951183533
+  },
+  "n_galaxies": 300,
+  "n_cells": 7329,
+  "n_cells_votes10": 3976,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "val_checks": {
+  "rmse": 0.19431568732223625,
+  "rmse_constant": 0.27873630475662464,
+  "mean_answer_correlation": 0.5746101995550317,
+  "answers_never_changing": 0,
+  "share_identical": 0.0033333333333333335,
+  "n": 300
+ },
+ "val_predict_seconds": 8.9,
+ "ids_read": {
+  "train": {
+   "images_opened": 800384,
+   "distinct_ids": 170377,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "9946d76e7b99aa0d"
+  },
+  "val": {
+   "images_opened": 300,
+   "distinct_ids": 300,
+   "in_validation_pool": 300,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+  }
+ },
+ "preset": "dinov3_vit_base_lvd1689m",
+ "handle": "kaggle://keras/dinov3/keras/dinov3_vit_base_lvd1689m/1",
+ "params_total": 86071070,
+ "trainable_params": 86071070,
+ "head_params": 410654,
+ "encoder_params": 85660416,
+ "image_tokens": 201,
+ "precision": "float32",
+ "seconds_until_model_built": 12.7,
+ "config": {
+  "model": "dinov3-base",
+  "route": "head",
+  "image_size": 224,
+  "pool": "own",
+  "encoder": "full",
+  "lora_rank": 16,
+  "lora_layers": "all",
+  "lr": 0.00015,
+  "head_lr": 0.002,
+  "head_width": 512,
+  "batch_size": 64,
+  "grad_accum": 2,
+  "augment": "flip_rot90",
+  "warmup_steps": 80,
+  "weight_decay": 0.05,
+  "seed": 0
+ },
+ "kind": "image encoder, no language model",
+ "framework": "Keras 3 on the JAX backend, weights from a KerasHub preset",
+ "encoder_training": "full",
+ "loader_processes": 7,
+ "model": "dinov3-base",
+ "weights_sha256": "513b3a6629337da3421de282cf9104b2d69b8b2f0eead4481da59684f0d2a434",
+ "weights_fetched_before_clock": true
+}

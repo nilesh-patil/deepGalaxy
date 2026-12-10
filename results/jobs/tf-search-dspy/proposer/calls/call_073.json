@@ -1,0 +1,30 @@
+{
+ "call": 73,
+ "key": "ee8c8e600bbc2052aa6b",
+ "state": "tf-search generation 6",
+ "instructions_sha256": "fc93afa392d7d0e6",
+ "reply_chars": 14333,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "refused by the source check: FORMULATION_INPUT must be one line of text (at most 400 characters)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_073.py",
+ "file_sha256": "a11452d5d7dd775f",
+ "declared": {
+  "idea": "polar tokenisation centred on the galaxy (64 radii x 256 angles, shifted patches with wrap-around in angle) so any rotation is a cyclic roll of the sequence: continuous rotation augmentation for free, spiral pitch and arm count become slopes and periodicities",
+  "category": "tokenisation",
+  "family": "transformer",
+  "pretrained": "none",
+  "input_px": "256",
+  "loss": "mean squared error on the vote fractions of asked questions",
+  "formulation_input": "the central disc of radius 128 px of the full-resolution image resampled bilinearly on a polar grid about the image centre (64 radii spaced r=128*u^1.25 x 256 angles, RGB, pixel/255); random cyclic roll along the angle (any rotation) and angle reversal (mirror) in training; concatenated with 4 copie",
+  "formulation_output": "30 independent sigmoid outputs (one per answer) read from the mean of the 64 output tokens; masked MSE against the vote fractions",
+  "output_rule": "the 30 sigmoid values averaged over 8 views of the polar sequence (cyclic rolls by 0,45,...,315 deg, every other one mirrored) are the 30 vote fractions; nothing is renormalised within a question",
+  "tokens_per_image": "64",
+  "sequence_length": "64"
+ },
+ "feedback": "value 0.0000; failure: refused by the source check: FORMULATION_INPUT must be one line of text (at most 400 characters)"
+}

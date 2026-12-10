@@ -1,0 +1,29 @@
+{
+ "call": 31,
+ "key": "5ba5d98cb1b87e88795c",
+ "state": "cnn-search generation 5",
+ "instructions_sha256": "04242e5c8ef3bf0e",
+ "reply_chars": 13395,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "\njax/lib/python3.12/site-packages/keras/src/utils/traceback_utils.py\", line 124, in error_handler\n    raise e.with_traceback(filtered_tb) from None\n        ^^^^^^^^^^^\n  File \"~/galaxy/.pixi/envs/jax/lib/python3.12/site-packages/keras/src/random/seed_generator.py\", line 120, in global_seed_generator\n    raise ValueError(\nValueError: Exception encountered when calling StochasticDepth.call().\n\n\u001b[1m[JAX RNG] When tracing a JAX function, you should only use seeded random ops, e.g. you should create a `SeedGenerator` instance, attach it to your layer/model, and pass the instance as the `seed` argument when calling random ops. Unseeded random ops would get incorrectly traced by JAX and would become constant after tracing. Example:\n\n```\n# Make sure to set the seed generator as a layer attribute\nself.seed_generator = keras.random.SeedGenerator(seed=1337)\n...\nout = keras.random.normal(shape=(1,), seed=self.seed_generator)\n```\u001b[0m\n\nArguments received by StochasticDepth.call():\n  \u2022 x=jnp.ndarray(shape=(64, 40, 40, 96), dtype=float16)\n  \u2022 training=True\n--------------------\nFor simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.\n~/galaxy/.pixi/envs/jax/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '",
+ "images_seen": null,
+ "gpu_seconds": 1500.2,
+ "reached_training": true,
+ "file": "calls/call_031.py",
+ "file_sha256": "75232668d07c7e81",
+ "declared": {
+  "idea": "stochastic depth (drop path 0.1, linear over blocks) on the best ConvNeXtTiny rung (tight 50% full-res crop at 160 px, layer-wise LR decay 0.75, late EMA, masked MSE)",
+  "category": "architecture",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 2",
+ "train_seconds": null,
+ "params": null,
+ "val_pool_rmse_2000": null,
+ "feedback": "value 0.0000; failure: al_seed_generator\n    raise ValueError(\nValueError: Exception encountered when calling StochasticDepth.call().\n\n\u001b[1m[JAX RNG] When tracing a JAX function, you should only use seeded random ops, e.g. you should create a `SeedGenerator` instance, attach it to your layer/model, and pass the instance as the `seed` argument when calling random ops. Unseeded random ops would get incorrectly traced by JAX and would become constant after tracing. Example:\n\n```\n# Make sure to set the seed generator as a layer attribute\nself.seed_generator = keras.random.SeedGenerator(seed=1337)\n...\nout = keras.random.normal(shape=(1,), seed=self.seed_generator)\n```\u001b[0m\n\nArguments received by StochasticDepth.call():\n  \u2022 x=jnp.ndarray(shape=(64, 40, 40, 96), dtype=float16)\n  \u2022 training=True\n--------------------\nFor simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.\n~/galaxy/.pixi/envs/jax/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '"
+}

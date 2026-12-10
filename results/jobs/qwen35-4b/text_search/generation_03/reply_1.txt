@@ -1,0 +1,712 @@
+### Candidate 1: Grid-split letter readout, now with a dense percentage tail on every training reply, so each image pass supervises all ten questions
+Based on: c1f2d7ebe007
+
+The first token is the asked question's nearest grid split (deterministic, no dither) or "-" when nobody was asked. Only the first token is read, as the expected value over letter probabilities. Every training reply then continues with all ten questions' percentages, which gives about 10× the supervision per image of earlier per-question files.
+
+```python
+"""One call per question (all ten asked). Each request lists a lettered grid of splits of the votes over the
+question's answers (yes/no in 10% steps, three answers in 25% steps, four in thirds, six in halves). The model's
+first written token is the letter of the split closest to the real one, or '-' when no volunteer would have been
+asked the question. The question's values are the expected value of the written percentages over the model's
+first-token letter probabilities, divided by their sum (so the mass on '-' drops out) and clipped.
+
+Why earlier files hugged the constant: a per-question request carries one question's label per image pass, so in
+1200 s each question saw only about 1,300 images. Here the training reply goes on after the letter with ten lines
+'<question> N N ...' (every question's whole percentages, '-' where nobody was asked). Every pass of an image
+therefore carries all 30 deterministic numbers of supervision on the image features, about 10x the signal. These
+tail tokens are never generated at scoring (two new tokens), so they cost nothing there.
+
+The first-token target is the nearest grid split (largest-remainder rounding). It is deterministic, so it carries
+less label noise than the dithered or one-volunteer draws. Unasked questions are trained to '-' instead of equal
+shares, so the letter probabilities are learned only from galaxies where the question was really asked."""
+
+import math
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Grid-split letter EV readout + dense ten-question percentage tail in every training reply (10x supervision per image), nearest-split targets, '-' for unasked; 320 px."
+
+CONFIG = {'image_size': 320, 'lora_rank': 32, 'lr': 0.0003, 'batch_size': 2, 'grad_accum': 4, 'augment': 'flip_rot90'}
+
+LETTERS = string.ascii_uppercase
+SKIP = "-"
+QUESTION_RE = re.compile(r"Question: ([a-z-]+)\.")
+
+PARENTS = {}
+for parent_answer, follow_ups in api.FOLLOW_UP.items():
+    for follow_up in follow_ups:
+        PARENTS.setdefault(follow_up, []).append(parent_answer)
+
+HINTS = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, does it show features or a disk, or is it a star or artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on (a thin line or flat ellipse seen from the side)?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar (a straight elongated feature) through the centre?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd (ring, lens, disturbance, dust lane, irregular, merger, overlap)?",
+    "how-rounded": "How rounded is it: completely round, in between, or cigar-shaped?",
+    "bulge-shape": "Seen edge-on, does it have a central bulge, and if so what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def units(k):
+    """How many equal parts the votes of a k-answer question are split into."""
+    if k == 2:
+        return 10
+    if k == 3:
+        return 4
+    if k == 4:
+        return 3
+    return 2
+
+
+def compositions(n, k):
+    """All ways of writing n as k ordered non-negative whole numbers, the first answer's share falling."""
+    if k == 1:
+        return [(n,)]
+    out = []
+    for first in range(n, -1, -1):
+        for rest in compositions(n - first, k - 1):
+            out.append((first,) + rest)
+    return out
+
+
+GRID = {q: compositions(units(len(a)), len(a)) for q, a in api.QUESTIONS.items()}
+
+
+def percent(count, n):
+    return int(round(100 * count / n))
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    n = units(len(answers))
+    lines = [
+        "A colour SDSS image of a galaxy. Galaxy Zoo volunteers looking at it were asked a question; they often "
+        "disagree.",
+        f"Question: {question}. " + HINTS.get(question, question.replace("-", " ") + "?"),
+    ]
+    if PARENTS.get(question):
+        reached = " or ".join(f"{a} to {q}" for q, a in PARENTS[question])
+        lines.append(f"Asked only of volunteers who answered {reached}.")
+    lines.append("Splits of the votes (percent choosing " + " / ".join(answers) + "):")
+    lines.append(" ".join(letter + "=" + "/".join(str(percent(c, n)) for c in comp)
+                          for letter, comp in zip(LETTERS, GRID[question])))
+    lines.append("Reply with the letter of the split closest to the real one (- if no volunteer would have been "
+                 "asked this), then one line per question: its name and the percent choosing each answer "
+                 "(- if not asked).")
+    return "\n".join(lines)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, q, image):
+        k = len(api.QUESTIONS[q])
+        n = units(k)
+        grid = GRID[q]
+        letters = list(LETTERS[:len(grid)])
+        try:
+            probs = api.ask_probabilities(self.ask[q], image, letters, max_tokens=2)
+        except Exception:
+            return [None] * k
+        sums = [0.0] * k
+        seen = False
+        for letter, comp in zip(letters, grid):
+            p = probs.get(letter)
+            if p is None:
+                continue
+            seen = True
+            for j, c in enumerate(comp):
+                sums[j] += p * percent(c, n) / 100.0
+        return sums if seen else [None] * k
+
+    def forward(self, image):
+        found = {q: self.read(q, image) for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares_or_none(question, fractions):
+    """The volunteers' shares of one question (clipped, divided by their sum); None when nobody was asked it
+    (fractions None) or the shares sum to 0."""
+    values = fractions[api.question_slice(question)]
+    if any(v is None for v in values):
+        return None
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    if total <= 0:
+        return None
+    return [v / total for v in values]
+
+
+def nearest_split(shares, n):
+    """The split of n parts nearest the shares: each share times n rounded down, the parts left over given to
+    the largest remainders (ties to the earlier answer)."""
+    raw = [n * s for s in shares]
+    counts = [int(math.floor(r)) for r in raw]
+    left = n - sum(counts)
+    order = sorted(range(len(shares)), key=lambda j: (-(raw[j] - counts[j]), j))
+    for j in order[:max(0, left)]:
+        counts[j] += 1
+    return tuple(counts)
+
+
+def tail(fractions):
+    lines = []
+    for q in api.QUESTIONS:
+        s = shares_or_none(q, fractions)
+        lines.append(q + " " + (SKIP if s is None else " ".join(str(int(round(100 * v))) for v in s)))
+    return "\n".join(lines)
+
+
+def target_reply(request_text, fractions):
+    """A request about one question (told by its line "Question: <name>.") gets, first, the capital letter of
+    the grid split nearest the volunteers' shares of that question (largest-remainder rounding), or '-' when
+    nobody was asked that question for this galaxy (its fractions None); then a newline and ten lines
+    "<question> N N ..." in the order of api.QUESTIONS, each N the whole percentage (rounded) of the volunteers
+    who chose that answer, with '-' in place of the numbers for every question nobody was asked. A request of no
+    known question gets only those ten lines."""
+    m = QUESTION_RE.search(request_text)
+    if m is None or m.group(1) not in api.QUESTIONS:
+        return tail(fractions)
+    q = m.group(1)
+    s = shares_or_none(q, fractions)
+    if s is None:
+        first = SKIP
+    else:
+        first = LETTERS[GRID[q].index(nearest_split(s, units(len(s))))]
+    return first + "\n" + tail(fractions)
+```
+
+### Candidate 2: One-volunteer answer letter (calibrated categorical, read from letter probabilities with no grid quantisation) plus the same dense ten-question tail
+Based on: 3b97f392ec93
+
+The readout is unbiased in expectation, while the dense tail supplies the clean image-feature signal that the single noisy draw lacked. This file uses 384 px and lr 4e-4.
+
+```python
+"""One call per question (all ten asked). Each request is a short lettered multiple choice. The model's first
+written token is the letter of the answer of one volunteer picked at random, or '-' when no volunteer would have
+been asked the question. The values are the first-token letter probabilities, divided by their sum (so the mass on
+'-' drops out) and clipped. The training letter is one volunteer drawn in the volunteers' proportions by a fixed
+hash, and cross-entropy on such draws is minimised at the vote fractions, so the readout is calibrated with no grid
+rounding.
+
+Earlier one-draw files collapsed to the constant: one noisy letter per image pass is very little signal on the
+image. Here the training reply continues after the letter with ten lines '<question> N N ...' (every question's
+whole percentages, '-' where nobody was asked). Every image pass carries all 30 deterministic numbers, which
+trains the image features about 10x harder, and the first letter reads those features out. The tail is never
+generated at scoring (two new tokens). Unasked questions are trained to '-' rather than to an equal-shares
+draw."""
+
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "One-volunteer letter (calibrated) probability readout + dense ten-question percentage tail in every training reply, '-' for unasked; 384 px, lr 4e-4."
+
+CONFIG = {'image_size': 384, 'lr': 0.0004, 'batch_size': 2, 'grad_accum': 4, 'augment': 'flip_rot90'}
+
+LETTERS = string.ascii_uppercase
+SKIP = "-"
+QUESTION_RE = re.compile(r"Question: ([a-z-]+)\.")
+MASK = 0xFFFFFFFF
+
+PARENTS = {}
+for parent_answer, follow_ups in api.FOLLOW_UP.items():
+    for follow_up in follow_ups:
+        PARENTS.setdefault(follow_up, []).append(parent_answer)
+
+HINTS = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, does it show features or a disk, or is it a star or artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on (a thin line or flat ellipse seen from the side)?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar (a straight elongated feature) through the centre?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd (ring, lens, disturbance, dust lane, irregular, merger, overlap)?",
+    "how-rounded": "How rounded is it: completely round, in between, or cigar-shaped?",
+    "bulge-shape": "Seen edge-on, does it have a central bulge, and if so what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    lines = [
+        "A colour SDSS image of a galaxy. Galaxy Zoo volunteers looking at it were asked a question; they often "
+        "disagree.",
+        f"Question: {question}. " + HINTS.get(question, question.replace("-", " ") + "?"),
+    ]
+    if PARENTS.get(question):
+        reached = " or ".join(f"{a} to {q}" for q, a in PARENTS[question])
+        lines.append(f"Asked only of volunteers who answered {reached}.")
+    for letter, answer in zip(LETTERS, answers):
+        lines.append(f"{letter}) {answer}")
+    lines.append("Think of one volunteer picked at random. Reply with the letter of that volunteer's answer (- if "
+                 "no volunteer would have been asked this), then one line per question: its name and the percent "
+                 "choosing each answer (- if not asked).")
+    return "\n".join(lines)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, q, image):
+        k = len(api.QUESTIONS[q])
+        letters = list(LETTERS[:k])
+        try:
+            probs = api.ask_probabilities(self.ask[q], image, letters, max_tokens=2)
+        except Exception:
+            return [None] * k
+        return [probs.get(letter) for letter in letters]
+
+    def forward(self, image):
+        found = {q: self.read(q, image) for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares_or_none(question, fractions):
+    """The volunteers' shares of one question (clipped, divided by their sum); None when nobody was asked it
+    (fractions None) or the shares sum to 0."""
+    values = fractions[api.question_slice(question)]
+    if any(v is None for v in values):
+        return None
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    if total <= 0:
+        return None
+    return [v / total for v in values]
+
+
+def tail(fractions):
+    lines = []
+    for q in api.QUESTIONS:
+        s = shares_or_none(q, fractions)
+        lines.append(q + " " + (SKIP if s is None else " ".join(str(int(round(100 * v))) for v in s)))
+    return "\n".join(lines)
+
+
+def fixed_offset(text):
+    """A number in [0, 1) that is a fixed function of ``text``: the 32-bit FNV-1a hash of its UTF-8 bytes,
+    passed through the murmur3 32-bit finaliser, divided by 2**32."""
+    h = 2166136261
+    for b in text.encode("utf-8"):
+        h ^= b
+        h = (h * 16777619) & MASK
+    h ^= h >> 16
+    h = (h * 0x85EBCA6B) & MASK
+    h ^= h >> 13
+    h = (h * 0xC2B2AE35) & MASK
+    h ^= h >> 16
+    return h / 4294967296.0
+
+
+def draw(shares, u):
+    total = 0.0
+    for i, s in enumerate(shares):
+        total += s
+        if u < total:
+            return i
+    return len(shares) - 1
+
+
+def target_reply(request_text, fractions):
+    """A request about one question (told by its line "Question: <name>.") gets, first, the capital letter of
+    one volunteer's answer drawn in the volunteers' shares of that question, using u = a fixed hash of the
+    question name and the galaxy's fractions written out (so the same arguments always give the same letter).
+    When nobody was asked that question for this galaxy (its fractions None) the first token is '-'. Then come a
+    newline and ten lines "<question> N N ..." in the order of api.QUESTIONS, each N the whole percentage
+    (rounded) of the volunteers who chose that answer, with '-' in place of the numbers for every question
+    nobody was asked. A request of no known question gets only those ten lines."""
+    m = QUESTION_RE.search(request_text)
+    if m is None or m.group(1) not in api.QUESTIONS:
+        return tail(fractions)
+    q = m.group(1)
+    s = shares_or_none(q, fractions)
+    if s is None:
+        first = SKIP
+    else:
+        key = q + "|" + repr([None if v is None else round(v, 6) for v in fractions])
+        first = LETTERS[draw(s, fixed_offset(key))]
+    return first + "\n" + tail(fractions)
+```
+
+### Candidate 3: Fine grid (5% binary steps, about 21 splits per question) with the dense tail at full 448 px resolution, using grad checkpointing and lr 5e-4
+Based on: c1f2d7ebe007
+
+This tests whether a sharper readout and more pixels on the small central galaxy help, once the training signal is dense.
+
+```python
+"""One call per question (all ten asked). Each request lists a lettered grid of splits of the votes: yes/no in
+5% steps (21 splits), three answers in 20% steps (21), four answers in thirds (20), six answers in halves (21).
+The model's first written token is the letter of the split closest to the real one, or '-' when no volunteer would
+have been asked. The values are the expected value of the written percentages over the first-token letter
+probabilities, divided by their sum and clipped. Training targets are the nearest split (largest-remainder
+rounding, deterministic), and the training reply continues with the ten-question percentage tail, so every image
+pass supervises all 30 numbers. Compared with the coarse-grid file: a finer grid (smaller rounding error in the
+target, a smoother readout) and the full 448 px image (more image tokens on the small central galaxy), with
+gradient checkpointing so batch 4 fits on the L4."""
+
+import math
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Fine grid-split letters (~21 per question) EV readout + dense ten-question tail, nearest-split targets, '-' for unasked; 448 px, grad checkpointing, lr 5e-4."
+
+CONFIG = {'image_size': 448, 'lr': 0.0005, 'batch_size': 4, 'grad_accum': 2, 'grad_checkpoint': True,
+          'augment': 'flip_rot90'}
+
+LETTERS = string.ascii_uppercase
+SKIP = "-"
+QUESTION_RE = re.compile(r"Question: ([a-z-]+)\.")
+
+PARENTS = {}
+for parent_answer, follow_ups in api.FOLLOW_UP.items():
+    for follow_up in follow_ups:
+        PARENTS.setdefault(follow_up, []).append(parent_answer)
+
+HINTS = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, does it show features or a disk, or is it a star or artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on (a thin line or flat ellipse seen from the side)?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar (a straight elongated feature) through the centre?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd (ring, lens, disturbance, dust lane, irregular, merger, overlap)?",
+    "how-rounded": "How rounded is it: completely round, in between, or cigar-shaped?",
+    "bulge-shape": "Seen edge-on, does it have a central bulge, and if so what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def units(k):
+    """How many equal parts the votes of a k-answer question are split into (at most 21 splits)."""
+    if k == 2:
+        return 20
+    if k == 3:
+        return 5
+    if k == 4:
+        return 3
+    return 2
+
+
+def compositions(n, k):
+    """All ways of writing n as k ordered non-negative whole numbers, the first answer's share falling."""
+    if k == 1:
+        return [(n,)]
+    out = []
+    for first in range(n, -1, -1):
+        for rest in compositions(n - first, k - 1):
+            out.append((first,) + rest)
+    return out
+
+
+GRID = {q: compositions(units(len(a)), len(a)) for q, a in api.QUESTIONS.items()}
+
+
+def percent(count, n):
+    return int(round(100 * count / n))
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    n = units(len(answers))
+    lines = [
+        "A colour SDSS image of a galaxy. Galaxy Zoo volunteers looking at it were asked a question; they often "
+        "disagree.",
+        f"Question: {question}. " + HINTS.get(question, question.replace("-", " ") + "?"),
+    ]
+    if PARENTS.get(question):
+        reached = " or ".join(f"{a} to {q}" for q, a in PARENTS[question])
+        lines.append(f"Asked only of volunteers who answered {reached}.")
+    lines.append("Splits of the votes (percent choosing " + " / ".join(answers) + "):")
+    lines.append(" ".join(letter + "=" + "/".join(str(percent(c, n)) for c in comp)
+                          for letter, comp in zip(LETTERS, GRID[question])))
+    lines.append("Reply with the letter of the split closest to the real one (- if no volunteer would have been "
+                 "asked this), then one line per question: its name and the percent choosing each answer "
+                 "(- if not asked).")
+    return "\n".join(lines)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, q, image):
+        k = len(api.QUESTIONS[q])
+        n = units(k)
+        grid = GRID[q]
+        letters = list(LETTERS[:len(grid)])
+        try:
+            probs = api.ask_probabilities(self.ask[q], image, letters, max_tokens=2)
+        except Exception:
+            return [None] * k
+        sums = [0.0] * k
+        seen = False
+        for letter, comp in zip(letters, grid):
+            p = probs.get(letter)
+            if p is None:
+                continue
+            seen = True
+            for j, c in enumerate(comp):
+                sums[j] += p * percent(c, n) / 100.0
+        return sums if seen else [None] * k
+
+    def forward(self, image):
+        found = {q: self.read(q, image) for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares_or_none(question, fractions):
+    """The volunteers' shares of one question (clipped, divided by their sum); None when nobody was asked it
+    (fractions None) or the shares sum to 0."""
+    values = fractions[api.question_slice(question)]
+    if any(v is None for v in values):
+        return None
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    if total <= 0:
+        return None
+    return [v / total for v in values]
+
+
+def nearest_split(shares, n):
+    """The split of n parts nearest the shares: each share times n rounded down, the parts left over given to
+    the largest remainders (ties to the earlier answer)."""
+    raw = [n * s for s in shares]
+    counts = [int(math.floor(r)) for r in raw]
+    left = n - sum(counts)
+    order = sorted(range(len(shares)), key=lambda j: (-(raw[j] - counts[j]), j))
+    for j in order[:max(0, left)]:
+        counts[j] += 1
+    return tuple(counts)
+
+
+def tail(fractions):
+    lines = []
+    for q in api.QUESTIONS:
+        s = shares_or_none(q, fractions)
+        lines.append(q + " " + (SKIP if s is None else " ".join(str(int(round(100 * v))) for v in s)))
+    return "\n".join(lines)
+
+
+def target_reply(request_text, fractions):
+    """A request about one question (told by its line "Question: <name>.") gets, first, the capital letter of
+    the grid split nearest the volunteers' shares of that question (largest-remainder rounding), or '-' when
+    nobody was asked that question for this galaxy (its fractions None); then a newline and ten lines
+    "<question> N N ..." in the order of api.QUESTIONS, each N the whole percentage (rounded) of the volunteers
+    who chose that answer, with '-' in place of the numbers for every question nobody was asked. A request of no
+    known question gets only those ten lines."""
+    m = QUESTION_RE.search(request_text)
+    if m is None or m.group(1) not in api.QUESTIONS:
+        return tail(fractions)
+    q = m.group(1)
+    s = shares_or_none(q, fractions)
+    if s is None:
+        first = SKIP
+    else:
+        first = LETTERS[GRID[q].index(nearest_split(s, units(len(s))))]
+    return first + "\n" + tail(fractions)
+```
+
+### Candidate 4: Coarse grid letters with the dense tail and the vision tower adapted too (train_vision, grad checkpointing)
+Based on: a29f659d1a13
+
+Vision adaptation failed earlier when it had one noisy letter per image; this retests it with 30 deterministic numbers of signal per pass.
+
+```python
+"""One call per question (all ten asked). This is the coarse-grid program (yes/no in 10% steps, three answers in
+25% steps, four in thirds, six in halves): the first token is the letter of the nearest split, or '-' when nobody
+would have been asked, and the readout is the expected value of the written percentages over the first-token
+letter probabilities, divided by their sum and clipped. Every training reply continues with the ten-question
+percentage tail, so each image pass carries all 30 deterministic numbers.
+
+The difference from the other files is the config: the LoRA also reaches the vision tower (train_vision). An
+earlier file tried this with one noisy volunteer letter per pass and too few steps (766) to move the vision
+features. With 30 numbers of dense supervision per pass, an adapted vision tower may separate the faint SDSS
+morphology the frozen features miss. Gradient checkpointing keeps batch 4 within the L4."""
+
+import math
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Coarse grid-split letter EV readout + dense ten-question tail, with LoRA on the vision tower too (train_vision), 320 px, grad checkpointing."
+
+CONFIG = {'image_size': 320, 'train_vision': True, 'lora_rank': 32, 'lr': 0.0003, 'batch_size': 4, 'grad_accum': 2,
+          'grad_checkpoint': True, 'augment': 'flip_rot90'}
+
+LETTERS = string.ascii_uppercase
+SKIP = "-"
+QUESTION_RE = re.compile(r"Question: ([a-z-]+)\.")
+
+PARENTS = {}
+for parent_answer, follow_ups in api.FOLLOW_UP.items():
+    for follow_up in follow_ups:
+        PARENTS.setdefault(follow_up, []).append(parent_answer)
+
+HINTS = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, does it show features or a disk, or is it a star or artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on (a thin line or flat ellipse seen from the side)?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar (a straight elongated feature) through the centre?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd (ring, lens, disturbance, dust lane, irregular, merger, overlap)?",
+    "how-rounded": "How rounded is it: completely round, in between, or cigar-shaped?",
+    "bulge-shape": "Seen edge-on, does it have a central bulge, and if so what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def units(k):
+    """How many equal parts the votes of a k-answer question are split into."""
+    if k == 2:
+        return 10
+    if k == 3:
+        return 4
+    if k == 4:
+        return 3
+    return 2
+
+
+def compositions(n, k):
+    """All ways of writing n as k ordered non-negative whole numbers, the first answer's share falling."""
+    if k == 1:
+        return [(n,)]
+    out = []
+    for first in range(n, -1, -1):
+        for rest in compositions(n - first, k - 1):
+            out.append((first,) + rest)
+    return out
+
+
+GRID = {q: compositions(units(len(a)), len(a)) for q, a in api.QUESTIONS.items()}
+
+
+def percent(count, n):
+    return int(round(100 * count / n))
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    n = units(len(answers))
+    lines = [
+        "A colour SDSS image of a galaxy. Galaxy Zoo volunteers looking at it were asked a question; they often "
+        "disagree.",
+        f"Question: {question}. " + HINTS.get(question, question.replace("-", " ") + "?"),
+    ]
+    if PARENTS.get(question):
+        reached = " or ".join(f"{a} to {q}" for q, a in PARENTS[question])
+        lines.append(f"Asked only of volunteers who answered {reached}.")
+    lines.append("Splits of the votes (percent choosing " + " / ".join(answers) + "):")
+    lines.append(" ".join(letter + "=" + "/".join(str(percent(c, n)) for c in comp)
+                          for letter, comp in zip(LETTERS, GRID[question])))
+    lines.append("Reply with the letter of the split closest to the real one (- if no volunteer would have been "
+                 "asked this), then one line per question: its name and the percent choosing each answer "
+                 "(- if not asked).")
+    return "\n".join(lines)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, q, image):
+        k = len(api.QUESTIONS[q])
+        n = units(k)
+        grid = GRID[q]
+        letters = list(LETTERS[:len(grid)])
+        try:
+            probs = api.ask_probabilities(self.ask[q], image, letters, max_tokens=2)
+        except Exception:
+            return [None] * k
+        sums = [0.0] * k
+        seen = False
+        for letter, comp in zip(letters, grid):
+            p = probs.get(letter)
+            if p is None:
+                continue
+            seen = True
+            for j, c in enumerate(comp):
+                sums[j] += p * percent(c, n) / 100.0
+        return sums if seen else [None] * k
+
+    def forward(self, image):
+        found = {q: self.read(q, image) for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares_or_none(question, fractions):
+    """The volunteers' shares of one question (clipped, divided by their sum); None when nobody was asked it
+    (fractions None) or the shares sum to 0."""
+    values = fractions[api.question_slice(question)]
+    if any(v is None for v in values):
+        return None
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    if total <= 0:
+        return None
+    return [v / total for v in values]
+
+
+def nearest_split(shares, n):
+    """The split of n parts nearest the shares: each share times n rounded down, the parts left over given to
+    the largest remainders (ties to the earlier answer)."""
+    raw = [n * s for s in shares]
+    counts = [int(math.floor(r)) for r in raw]
+    left = n - sum(counts)
+    order = sorted(range(len(shares)), key=lambda j: (-(raw[j] - counts[j]), j))
+    for j in order[:max(0, left)]:
+        counts[j] += 1
+    return tuple(counts)
+
+
+def tail(fractions):
+    lines = []
+    for q in api.QUESTIONS:
+        s = shares_or_none(q, fractions)
+        lines.append(q + " " + (SKIP if s is None else " ".join(str(int(round(100 * v))) for v in s)))
+    return "\n".join(lines)
+
+
+def target_reply(request_text, fractions):
+    """A request about one question (told by its line "Question: <name>.") gets, first, the capital letter of
+    the grid split nearest the volunteers' shares of that question (largest-remainder rounding), or '-' when
+    nobody was asked that question for this galaxy (its fractions None); then a newline and ten lines
+    "<question> N N ..." in the order of api.QUESTIONS, each N the whole percentage (rounded) of the volunteers
+    who chose that answer, with '-' in place of the numbers for every question nobody was asked. A request of no
+    known question gets only those ten lines."""
+    m = QUESTION_RE.search(request_text)
+    if m is None or m.group(1) not in api.QUESTIONS:
+        return tail(fractions)
+    q = m.group(1)
+    s = shares_or_none(q, fractions)
+    if s is None:
+        first = SKIP
+    else:
+        first = LETTERS[GRID[q].index(nearest_split(s, units(len(s))))]
+    return first + "\n" + tail(fractions)
+```

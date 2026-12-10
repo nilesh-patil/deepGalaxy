@@ -1,0 +1,40 @@
+{
+ "network": "tf-search",
+ "states": [
+  "tf-search generation 1",
+  "tf-search generation 2",
+  "tf-search generation 3",
+  "tf-search generation 4",
+  "tf-search generation 5",
+  "tf-search generation 6",
+  "tf-search generation 7"
+ ],
+ "budget": {
+  "calls": 60,
+  "gpu_hours": 10.0,
+  "train_seconds": 300
+ },
+ "metric_calls": 82,
+ "calls_reaching_training": 60,
+ "gpu_hours_of_those_runs": 5.877,
+ "trial_vm_uptime_hours": 8.12,
+ "calls_not_run_for_the_budget": 6,
+ "stopped_because": "60 runs reached training",
+ "candidates": 3,
+ "chosen_candidate": 2,
+ "instructions_used": "optimised (GEPA candidate 2)",
+ "mean_value_starting": 0.5945240514969921,
+ "mean_value_used": 0.6008802006696566,
+ "scale": 0.17,
+ "validation_galaxies_in_the_value": "the 1,700 of the pool outside the first 300",
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "proposer": "reflection-a",
+ "proposer_setting": "no tools",
+ "reflection_minibatch_size": 3,
+ "threads": 4,
+ "trial_vms": 4,
+ "trial_vm_uptime_note": "from the GPU-hour ledger: start to stop of every trial VM, the 0.06 h of the stopped earlier start included; the optimisation's own meter read nothing (a filter error, fixed after it started)"
+}

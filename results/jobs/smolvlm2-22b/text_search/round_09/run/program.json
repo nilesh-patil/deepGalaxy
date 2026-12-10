@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked 'smooth-or-featured' (A=smooth, B=featured-or-disk, C=artifact). Name the answer of one volunteer picked among those asked: reply with its single letter, or - if nobody would have been asked this question.\n[question=smooth-or-featured]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked 'disk-edge-on' (A=yes, B=no). Name the answer of one volunteer picked among those asked: reply with its single letter, or - if nobody would have been asked this question.\n[question=disk-edge-on]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked 'has-spiral-arms' (A=yes, B=no). Name the answer of one volunteer picked among those asked: reply with its single letter, or - if nobody would have been asked this question.\n[question=has-spiral-arms]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked 'bar' (A=yes, B=no). Name the answer of one volunteer picked among those asked: reply with its single letter, or - if nobody would have been asked this question.\n[question=bar]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked 'bulge-size' (A=dominant, B=obvious, C=just-noticeable, D=no). Name the answer of one volunteer picked among those asked: reply with its single letter, or - if nobody would have been asked this question.\n[question=bulge-size]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked 'something-odd' (A=yes, B=no). Name the answer of one volunteer picked among those asked: reply with its single letter, or - if nobody would have been asked this question.\n[question=something-odd]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked 'how-rounded' (A=round, B=in-between, C=cigar). Name the answer of one volunteer picked among those asked: reply with its single letter, or - if nobody would have been asked this question.\n[question=how-rounded]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked 'bulge-shape' (A=round, B=boxy, C=no-bulge). Name the answer of one volunteer picked among those asked: reply with its single letter, or - if nobody would have been asked this question.\n[question=bulge-shape]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked 'spiral-winding' (A=tight, B=medium, C=loose). Name the answer of one volunteer picked among those asked: reply with its single letter, or - if nobody would have been asked this question.\n[question=spiral-winding]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked 'spiral-arm-count' (A=1, B=2, C=3, D=4, E=more-than-4, F=cant-tell). Name the answer of one volunteer picked among those asked: reply with its single letter, or - if nobody would have been asked this question.\n[question=spiral-arm-count]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

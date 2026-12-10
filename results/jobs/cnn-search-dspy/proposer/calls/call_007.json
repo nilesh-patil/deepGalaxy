@@ -1,0 +1,30 @@
+{
+ "call": 7,
+ "key": "706926f0b2c68ee2510c",
+ "state": "cnn-search generation 7",
+ "instructions_sha256": "31d24969a4bffbd0",
+ "reply_chars": 9361,
+ "value": 0.8917402834963609,
+ "r": 0.18149576931650424,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 128704,
+ "gpu_seconds": 328.5,
+ "reached_training": true,
+ "file": "calls/call_007.py",
+ "file_sha256": "21c6f0b47d88c5a0",
+ "declared": {
+  "idea": "per-question softmax outputs trained on the multinomial likelihood of the vote counts (2025 paper's loss) instead of sigmoids with masked MSE, on the best ConvNeXtTiny 160 px tight-crop rung",
+  "category": "loss",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "multinomial negative log-likelihood of the vote counts with a softmax per question, summed over questions, normalised by total votes in the batch"
+ },
+ "vm_slot": "trial VM 3",
+ "train_seconds": 260.3,
+ "params": 27844734,
+ "val_pool_rmse_2000": 0.18168241489088105,
+ "n_scored": 1700,
+ "feedback": "value 0.8917; r = 0.1815 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 128704 images in its 300 s"
+}

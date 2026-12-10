@@ -1,0 +1,30 @@
+{
+ "call": 13,
+ "key": "c1f1f990d48269381644",
+ "state": "cnn-search generation 10",
+ "instructions_sha256": "31d24969a4bffbd0",
+ "reply_chars": 12239,
+ "value": 0.9230350885886544,
+ "r": 0.17817266935130274,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 141312,
+ "gpu_seconds": 325.7,
+ "reached_training": true,
+ "file": "calls/call_013.py",
+ "file_sha256": "3c6d648c32402591",
+ "declared": {
+  "idea": "own jitted JAX train step (stateless_call + stateless_apply, async dispatch, uint8 batches, bfloat16 so no loss scaling) instead of Keras train_on_batch, on the best ConvNeXtTiny 160 px layer-decay EMA rung: more images in the same wall clock",
+  "category": "engineering",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 2",
+ "train_seconds": 257.3,
+ "params": 27844734,
+ "val_pool_rmse_2000": 0.1784552052307947,
+ "n_scored": 1700,
+ "feedback": "value 0.9230; r = 0.1782 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 141312 images in its 300 s"
+}

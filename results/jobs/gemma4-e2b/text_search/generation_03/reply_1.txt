@@ -1,0 +1,500 @@
+### Candidate 1: Letter-token probabilities with small images (224 px) and batch 6, accum 1, lr 5e-4, to get several times more optimizer updates in 20 min
+Based on: 5eb852c2dafa
+
+The tree-walk letter-probability program is the only one so far that scored below its constant-answer score (0.2916 vs 0.2995). It saw only about 7,500 of its 81k pairs, so it is short of training updates. This file keeps that program and pushes throughput: smaller images, grad_accum 1, a higher lr and a shorter prompt.
+
+```python
+"""One call per question, walking the question tree. Each request names one question with its answers as letters
+(A, B, ...) and asks which answer a randomly picked volunteer clicked. The model's probabilities for the letters
+(one forward pass, no written numbers) are the answer fractions (expected value over answer tokens), divided by
+their sum per question and clipped. The walk follows every answer whose probability is above zero or unread.
+Training target: one letter per request, the answer of the volunteer at a fixed position u in the galaxy's vote
+shares, u from a fixed FNV hash of the question and the galaxy's fractions, so cross-entropy pushes the letter
+probabilities toward the vote fractions. The earlier run of this idea saw only ~7.5k of its 81k pairs in 20
+minutes. This one trades image resolution for throughput: images at 224 px make the vision pass and its
+activations cheaper, and batch 6 with grad_accum 1 gives several times more optimizer updates at lr 5e-4. The
+prompt is cut to the minimum."""
+
+import re
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Letter-token probabilities per question (tree walk, hash-sampled volunteer target); 224 px images, accum 1, lr 5e-4 for many more updates."
+
+LETTERS = "ABCDEFGHIJ"
+
+DESCRIBE = {
+    "smooth-or-featured": "smooth and rounded, features or a disk, or star/artifact?",
+    "disk-edge-on": "a disk seen edge-on?",
+    "has-spiral-arms": "any spiral arms?",
+    "bar": "a bar through the centre?",
+    "bulge-size": "how prominent is the central bulge?",
+    "how-rounded": "how rounded is it?",
+    "bulge-shape": "shape of the central bulge?",
+    "spiral-winding": "how tightly wound are the arms?",
+    "spiral-arm-count": "how many spiral arms?",
+    "something-odd": "anything odd?",
+}
+
+QUESTION_MARK = re.compile(r"Question ([a-z][a-z0-9-]*):")
+
+
+def options(question):
+    return [LETTERS[i] for i in range(len(api.QUESTIONS[question]))]
+
+
+def instructions(question):
+    listed = "\n".join(f"{LETTERS[i]} = {a}" for i, a in enumerate(api.QUESTIONS[question]))
+    return ("Galaxy Zoo image. Which answer did a random volunteer click?\n"
+            f"Question {question}: {DESCRIBE.get(question, question)}\n" + listed + "\nLetter only.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        opts = options(question)
+        try:
+            probs = api.ask_probabilities(self.ask[question], image, opts, max_tokens=2)
+        except Exception:
+            return [api.NO_VALUE] * len(opts)
+        out = []
+        for o in opts:
+            p = probs.get(o) if isinstance(probs, dict) else None
+            out.append(float(p) if isinstance(p, (int, float)) and not isinstance(p, bool) else api.NO_VALUE)
+        return out
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = self.read(q, image)
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is None or v > 0:
+                    todo += [f for f in api.FOLLOW_UP.get((q, a), ()) if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+CONFIG = {'image_size': 224, 'lora_rank': 16, 'lora_layers': 'all', 'train_vision': False, 'lr': 0.0005,
+          'batch_size': 6, 'grad_accum': 1, 'grad_checkpoint': True, 'augment': 'flip_rot90', 'warmup_steps': 20,
+          'weight_decay': 0.0}
+
+
+def fnv(text):
+    h = 2166136261
+    for byte in text.encode("utf-8"):
+        h = ((h ^ byte) * 16777619) % 4294967296
+    return h
+
+
+def shares(question, fractions):
+    values = fractions[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def target_reply(request_text, fractions):
+    """Every request asks about one question (named in the line 'Question <name>:') and is answered by one letter.
+    The letter is that of the answer of the volunteer at position u in the galaxy's vote shares for that question
+    (answers in api.QUESTIONS order, cumulative shares), where u in (0, 1) is a fixed FNV-1a hash of the question
+    name and the galaxy's 30 fractions written to four decimals. A question nobody was asked for this galaxy (its
+    fractions are None) uses equal shares, so the letter is the one u falls on with every answer equally wide."""
+    m = QUESTION_MARK.search(request_text or "")
+    question = m.group(1) if m and m.group(1) in api.QUESTIONS else api.FIRST_QUESTION
+    key = question + "|" + ",".join("-" if v is None else f"{v:.4f}" for v in fractions)
+    u = (fnv(key) + 0.5) / 4294967296
+    cumulative = 0.0
+    picked = len(api.QUESTIONS[question]) - 1
+    for i, s in enumerate(shares(question, fractions)):
+        cumulative += s
+        if u < cumulative:
+            picked = i
+            break
+    return LETTERS[picked]
+```
+
+### Candidate 2: All ten questions asked for every galaxy, so training covers every follow-up question, not only the sampled path; attention-only rank-32 adapter
+Based on: 5eb852c2dafa
+
+At scoring time the tree walk already asks all ten questions, because probabilities are never exactly zero. In training, though, it only reached follow-ups along one sampled volunteer path, so questions like bar and spiral-winding were rarely trained even though every voted cell is scored equally.
+
+```python
+"""Ten calls per galaxy, one per question, every question always asked (at scoring time the tree walk asked all ten
+anyway, since letter probabilities are never exactly zero). Each request names one question with its answers as
+letters and asks which answer a randomly picked volunteer clicked. The model's probabilities for the letters are
+the answer fractions (expected value over answer tokens), divided by their sum per question and clipped. Asking
+every question means training covers the follow-up questions (bar, spiral winding, arm count, bulge) for every
+galaxy, where the tree walk in training only reached them along one sampled volunteer path, so they were rarely
+trained while every voted cell counts equally in the score. Training target: one letter per request, the answer of
+the volunteer at a fixed hash position u in the galaxy's vote shares for that question. The adapter is attention-only
+at rank 32, batch 4, grad_accum 1, with gradient checkpointing."""
+
+import re
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Flat: all ten questions every galaxy (training covers every follow-up), letter-token probabilities, hash-sampled volunteer target; attn rank 32."
+
+LETTERS = "ABCDEFGHIJ"
+
+DESCRIBE = {
+    "smooth-or-featured": "is the galaxy simply smooth and rounded, does it have features or a disk, or is it a "
+                          "star or artifact?",
+    "disk-edge-on": "could this be a disk viewed edge-on?",
+    "has-spiral-arms": "is there any sign of a spiral arm pattern?",
+    "bar": "is there a sign of a bar through the centre?",
+    "bulge-size": "how prominent is the central bulge?",
+    "how-rounded": "how rounded is it?",
+    "bulge-shape": "does it have a bulge at its centre, and what shape?",
+    "spiral-winding": "how tightly wound are the spiral arms?",
+    "spiral-arm-count": "how many spiral arms are there?",
+    "something-odd": "is there anything odd about it?",
+}
+
+QUESTION_MARK = re.compile(r"Question ([a-z][a-z0-9-]*):")
+
+
+def options(question):
+    return [LETTERS[i] for i in range(len(api.QUESTIONS[question]))]
+
+
+def instructions(question):
+    listed = "\n".join(f"{LETTERS[i]} = {a}" for i, a in enumerate(api.QUESTIONS[question]))
+    return ("Galaxy Zoo image of an SDSS galaxy. Pick one volunteer at random among those asked the question below "
+            "and say which answer they clicked.\n"
+            f"Question {question}: {DESCRIBE.get(question, question)}\n" + listed
+            + "\nReply with the letter only.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        opts = options(question)
+        try:
+            probs = api.ask_probabilities(self.ask[question], image, opts, max_tokens=2)
+        except Exception:
+            return [api.NO_VALUE] * len(opts)
+        out = []
+        for o in opts:
+            p = probs.get(o) if isinstance(probs, dict) else None
+            out.append(float(p) if isinstance(p, (int, float)) and not isinstance(p, bool) else api.NO_VALUE)
+        return out
+
+    def forward(self, image):
+        found = {q: self.read(q, image) for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+CONFIG = {'lora_rank': 32, 'lora_layers': 'attn', 'train_vision': False, 'lr': 0.0003, 'batch_size': 4,
+          'grad_accum': 1, 'grad_checkpoint': True, 'augment': 'flip_rot', 'warmup_steps': 20, 'weight_decay': 0.0}
+
+
+def fnv(text):
+    h = 2166136261
+    for byte in text.encode("utf-8"):
+        h = ((h ^ byte) * 16777619) % 4294967296
+    return h
+
+
+def shares(question, fractions):
+    values = fractions[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def target_reply(request_text, fractions):
+    """Every request asks about one question (named in the line 'Question <name>:') and is answered by one letter.
+    The letter is that of the answer of the volunteer at position u in the galaxy's vote shares for that question
+    (answers in api.QUESTIONS order, cumulative shares), where u in (0, 1) is a fixed FNV-1a hash of the question
+    name and the galaxy's 30 fractions written to four decimals. A question nobody was asked for this galaxy (its
+    fractions are None) uses equal shares, so the letter is the one u falls on with every answer equally wide."""
+    m = QUESTION_MARK.search(request_text or "")
+    question = m.group(1) if m and m.group(1) in api.QUESTIONS else api.FIRST_QUESTION
+    key = question + "|" + ",".join("-" if v is None else f"{v:.4f}" for v in fractions)
+    u = (fnv(key) + 0.5) / 4294967296
+    cumulative = 0.0
+    picked = len(api.QUESTIONS[question]) - 1
+    for i, s in enumerate(shares(question, fractions)):
+        cumulative += s
+        if u < cumulative:
+            picked = i
+            break
+    return LETTERS[picked]
+```
+
+### Candidate 3: Letter-token probabilities with the vision tower adapted too (rank 16, 384 px), so the image features can adjust to SDSS galaxies
+Based on: 5eb852c2dafa
+
+SDSS galaxy images look nothing like the natural images the vision tower was trained on. Earlier vision-tower training was tried only with written numbers (d4574e710a5d), where the readout was the bottleneck. This tests it on the readout that works, at 384 px so the vision pass stays affordable.
+
+```python
+"""One call per question, walking the question tree, reading the model's probabilities for the answer letters
+(expected value over answer tokens), divided by their sum per question and clipped. Training target: one letter per
+request, the answer of the volunteer at a fixed hash position u in the galaxy's vote shares, so cross-entropy pushes
+the letter probabilities toward the vote fractions. The direction tested here is the vision side. SDSS galaxies are
+far from the natural images the vision tower learned on, so the adapter is put on the vision tower as well (rank
+16), with images at 384 px to keep its forward and backward passes affordable. Vision adaptation was tried before
+only with written numbers, where the readout was the bottleneck. Batch 2, grad_accum 4 and checkpointing keep it in
+memory."""
+
+import re
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Letter-token probabilities per question (tree walk, hash-sampled volunteer target) with the vision tower adapted too, 384 px."
+
+LETTERS = "ABCDEFGHIJ"
+
+DESCRIBE = {
+    "smooth-or-featured": "is the galaxy simply smooth and rounded, does it have features or a disk, or is it a "
+                          "star or artifact?",
+    "disk-edge-on": "could this be a disk viewed edge-on?",
+    "has-spiral-arms": "is there any sign of a spiral arm pattern?",
+    "bar": "is there a sign of a bar through the centre?",
+    "bulge-size": "how prominent is the central bulge?",
+    "how-rounded": "how rounded is it?",
+    "bulge-shape": "does it have a bulge at its centre, and what shape?",
+    "spiral-winding": "how tightly wound are the spiral arms?",
+    "spiral-arm-count": "how many spiral arms are there?",
+    "something-odd": "is there anything odd about it?",
+}
+
+QUESTION_MARK = re.compile(r"Question ([a-z][a-z0-9-]*):")
+
+
+def options(question):
+    return [LETTERS[i] for i in range(len(api.QUESTIONS[question]))]
+
+
+def instructions(question):
+    listed = "\n".join(f"{LETTERS[i]} = {a}" for i, a in enumerate(api.QUESTIONS[question]))
+    return ("Galaxy Zoo image of an SDSS galaxy. Pick one volunteer at random among those asked the question below "
+            "and say which answer they clicked.\n"
+            f"Question {question}: {DESCRIBE.get(question, question)}\n" + listed
+            + "\nReply with the letter only.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        opts = options(question)
+        try:
+            probs = api.ask_probabilities(self.ask[question], image, opts, max_tokens=2)
+        except Exception:
+            return [api.NO_VALUE] * len(opts)
+        out = []
+        for o in opts:
+            p = probs.get(o) if isinstance(probs, dict) else None
+            out.append(float(p) if isinstance(p, (int, float)) and not isinstance(p, bool) else api.NO_VALUE)
+        return out
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = self.read(q, image)
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is None or v > 0:
+                    todo += [f for f in api.FOLLOW_UP.get((q, a), ()) if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+CONFIG = {'image_size': 384, 'lora_rank': 16, 'lora_layers': 'all', 'train_vision': True, 'lr': 0.0002,
+          'batch_size': 2, 'grad_accum': 4, 'grad_checkpoint': True, 'augment': 'flip_rot90', 'warmup_steps': 20,
+          'weight_decay': 0.0}
+
+
+def fnv(text):
+    h = 2166136261
+    for byte in text.encode("utf-8"):
+        h = ((h ^ byte) * 16777619) % 4294967296
+    return h
+
+
+def shares(question, fractions):
+    values = fractions[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def target_reply(request_text, fractions):
+    """Every request asks about one question (named in the line 'Question <name>:') and is answered by one letter.
+    The letter is that of the answer of the volunteer at position u in the galaxy's vote shares for that question
+    (answers in api.QUESTIONS order, cumulative shares), where u in (0, 1) is a fixed FNV-1a hash of the question
+    name and the galaxy's 30 fractions written to four decimals. A question nobody was asked for this galaxy (its
+    fractions are None) uses equal shares, so the letter is the one u falls on with every answer equally wide."""
+    m = QUESTION_MARK.search(request_text or "")
+    question = m.group(1) if m and m.group(1) in api.QUESTIONS else api.FIRST_QUESTION
+    key = question + "|" + ",".join("-" if v is None else f"{v:.4f}" for v in fractions)
+    u = (fnv(key) + 0.5) / 4294967296
+    cumulative = 0.0
+    picked = len(api.QUESTIONS[question]) - 1
+    for i, s in enumerate(shares(question, fractions)):
+        cumulative += s
+        if u < cumulative:
+            picked = i
+            break
+    return LETTERS[picked]
+```
+
+### Candidate 4: Letter-token probabilities with an aggressive optimiser (lr 1e-3, small rank 8, batch 4, accum 1, longer warmup) to escape the under-trained, miscalibrated regime
+Based on: 5eb852c2dafa
+
+The earlier letter run's constant-answer score (0.2995) is worse than the true-mean score (0.279), so even its average predictions were off: the model had not moved far from its prior in 936 steps. This keeps the native image size and program but uses a much higher learning rate on a small adapter, with a warmup that covers the first noisy-target steps.
+
+```python
+"""One call per question, walking the question tree, reading the model's probabilities for the answer letters
+(expected value over answer tokens), divided by their sum per question and clipped. Training target: one letter per
+request, the answer of the volunteer at a fixed hash position u in the galaxy's vote shares, so cross-entropy pushes
+the letter probabilities toward the vote fractions. The earlier run of this program was still miscalibrated after 20
+minutes: its constant-answer score (0.2995) was worse than the true mean (0.279), so the average letter
+probabilities had not moved far from the model's prior. This file keeps native images and the same requests but
+optimises much harder: a small rank-8 adapter at lr 1e-3, batch 4 with grad_accum 1 (twice the updates), and a
+longer warmup of 60 steps."""
+
+import re
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Letter-token probabilities per question (tree walk, hash-sampled volunteer target); aggressive optimiser: rank 8, lr 1e-3, accum 1."
+
+LETTERS = "ABCDEFGHIJ"
+
+DESCRIBE = {
+    "smooth-or-featured": "is the galaxy simply smooth and rounded, does it have features or a disk, or is it a "
+                          "star or artifact?",
+    "disk-edge-on": "could this be a disk viewed edge-on?",
+    "has-spiral-arms": "is there any sign of a spiral arm pattern?",
+    "bar": "is there a sign of a bar through the centre?",
+    "bulge-size": "how prominent is the central bulge?",
+    "how-rounded": "how rounded is it?",
+    "bulge-shape": "does it have a bulge at its centre, and what shape?",
+    "spiral-winding": "how tightly wound are the spiral arms?",
+    "spiral-arm-count": "how many spiral arms are there?",
+    "something-odd": "is there anything odd about it?",
+}
+
+QUESTION_MARK = re.compile(r"Question ([a-z][a-z0-9-]*):")
+
+
+def options(question):
+    return [LETTERS[i] for i in range(len(api.QUESTIONS[question]))]
+
+
+def instructions(question):
+    listed = "\n".join(f"{LETTERS[i]} = {a}" for i, a in enumerate(api.QUESTIONS[question]))
+    return ("Galaxy Zoo image of an SDSS galaxy. Pick one volunteer at random among those asked the question below "
+            "and say which answer they clicked.\n"
+            f"Question {question}: {DESCRIBE.get(question, question)}\n" + listed
+            + "\nReply with the letter only.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        opts = options(question)
+        try:
+            probs = api.ask_probabilities(self.ask[question], image, opts, max_tokens=2)
+        except Exception:
+            return [api.NO_VALUE] * len(opts)
+        out = []
+        for o in opts:
+            p = probs.get(o) if isinstance(probs, dict) else None
+            out.append(float(p) if isinstance(p, (int, float)) and not isinstance(p, bool) else api.NO_VALUE)
+        return out
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = self.read(q, image)
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is None or v > 0:
+                    todo += [f for f in api.FOLLOW_UP.get((q, a), ()) if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+CONFIG = {'lora_rank': 8, 'lora_layers': 'all', 'train_vision': False, 'lr': 0.001, 'batch_size': 4,
+          'grad_accum': 1, 'grad_checkpoint': True, 'augment': 'flip_rot90', 'warmup_steps': 60,
+          'weight_decay': 0.0}
+
+
+def fnv(text):
+    h = 2166136261
+    for byte in text.encode("utf-8"):
+        h = ((h ^ byte) * 16777619) % 4294967296
+    return h
+
+
+def shares(question, fractions):
+    values = fractions[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def target_reply(request_text, fractions):
+    """Every request asks about one question (named in the line 'Question <name>:') and is answered by one letter.
+    The letter is that of the answer of the volunteer at position u in the galaxy's vote shares for that question
+    (answers in api.QUESTIONS order, cumulative shares), where u in (0, 1) is a fixed FNV-1a hash of the question
+    name and the galaxy's 30 fractions written to four decimals. A question nobody was asked for this galaxy (its
+    fractions are None) uses equal shares, so the letter is the one u falls on with every answer equally wide."""
+    m = QUESTION_MARK.search(request_text or "")
+    question = m.group(1) if m and m.group(1) in api.QUESTIONS else api.FIRST_QUESTION
+    key = question + "|" + ",".join("-" if v is None else f"{v:.4f}" for v in fractions)
+    u = (fnv(key) + 0.5) / 4294967296
+    cumulative = 0.0
+    picked = len(api.QUESTIONS[question]) - 1
+    for i, s in enumerate(shares(question, fractions)):
+        cumulative += s
+        if u < cumulative:
+            picked = i
+            break
+    return LETTERS[picked]
+```

@@ -1,0 +1,244 @@
+{
+ "run": "runs/tf-search/sl_f_moredata_all_s1",
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "jax",
+  "pixi_lock_sha256": "856f861ed4195edf3feeb77ee7cb4b1de05a4147150ca2104c3501270daf406b"
+ },
+ "note": "weights as the earlier run stored them; this run only rebuilt the model and its predict",
+ "checkpoints": {
+  "best_on_val_pool": {
+   "reading": 9,
+   "minute": 45.0,
+   "weights_file": "reading_09.npz",
+   "val": {
+    "rmse": 0.17864613293351814,
+    "rmse_votes10": 0.0849682442095223,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.05740168427906798,
+     "disk-edge-on": 0.12415247210910643,
+     "has-spiral-arms": 0.1925389505425735,
+     "bar": 0.16868550200445168,
+     "bulge-size": 0.2025345892149424,
+     "something-odd": 0.07922377645185523,
+     "how-rounded": 0.11741874461639226,
+     "bulge-shape": 0.2825963700207091,
+     "spiral-winding": 0.2835755942610618,
+     "spiral-arm-count": 0.20013803914513198
+    },
+    "n_galaxies": 300,
+    "n_cells": 7329,
+    "n_cells_votes10": 3976,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1
+   },
+   "val_pool": {
+    "rmse": 0.17633051745624928,
+    "rmse_votes10": 0.09018453667121284,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.06379033816464814,
+     "disk-edge-on": 0.12061932202345715,
+     "has-spiral-arms": 0.18728303970488527,
+     "bar": 0.15952946127154047,
+     "bulge-size": 0.1971941658491463,
+     "something-odd": 0.08001696714835711,
+     "how-rounded": 0.11195088259095048,
+     "bulge-shape": 0.26610206887880067,
+     "spiral-winding": 0.2919106492075167,
+     "spiral-arm-count": 0.20193966603137406
+    },
+    "n_galaxies": 2000,
+    "n_cells": 48881,
+    "n_cells_votes10": 26417,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1,
+    "n": 2000
+   },
+   "val_pool_rmse_in_the_earlier_run": 0.17633051745624928,
+   "largest_difference_from_the_earlier_predictions": 2.9802322387695312e-08,
+   "test_subset": {
+    "rmse": 0.17476488142836022,
+    "rmse_votes10": 0.09091330873235857,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.06366890278585585,
+     "disk-edge-on": 0.12393742222912459,
+     "has-spiral-arms": 0.1887944242036871,
+     "bar": 0.15939206558638816,
+     "bulge-size": 0.1920458298972629,
+     "something-odd": 0.07729530744463925,
+     "how-rounded": 0.11352438551880417,
+     "bulge-shape": 0.2709275549037287,
+     "spiral-winding": 0.2867629160737067,
+     "spiral-arm-count": 0.19982947740045984
+    },
+    "n_galaxies": 2000,
+    "n_cells": 48739,
+    "n_cells_votes10": 26620,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1,
+    "n": 2000,
+    "predict_seconds": 47.8
+   },
+   "test_subset_checks": {
+    "rmse": 0.17476488142836022,
+    "rmse_constant": 0.2765200253852164,
+    "mean_answer_correlation": 0.6698086888844009,
+    "answers_never_changing": 0,
+    "share_identical": 0.0005,
+    "n": 2000
+   },
+   "test": {
+    "rmse": 0.17664477671589618,
+    "rmse_votes10": 0.09173762854796091,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.06519571775801201,
+     "disk-edge-on": 0.12339186150107559,
+     "has-spiral-arms": 0.19404261009626989,
+     "bar": 0.16137656104987147,
+     "bulge-size": 0.19429115122889096,
+     "something-odd": 0.0800279921832709,
+     "how-rounded": 0.11399321326115701,
+     "bulge-shape": 0.26800941544827384,
+     "spiral-winding": 0.2907220519593636,
+     "spiral-arm-count": 0.2024125245802084
+    },
+    "n_galaxies": 18797,
+    "n_cells": 457013,
+    "n_cells_votes10": 250675,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1,
+    "n": 18797,
+    "predict_seconds": 435.1
+   },
+   "test_checks": {
+    "rmse": 0.17664477671589618,
+    "rmse_constant": 0.277644354763171,
+    "mean_answer_correlation": 0.6676061766177652,
+    "answers_never_changing": 0,
+    "share_identical": 5.319997872000851e-05,
+    "n": 18797
+   }
+  },
+  "last": {
+   "reading": 24,
+   "minute": 119.76,
+   "weights_file": "reading_24.npz",
+   "val": {
+    "rmse": 0.19669828005192555,
+    "rmse_votes10": 0.09216187717339382,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.06001554158424887,
+     "disk-edge-on": 0.12378401187897146,
+     "has-spiral-arms": 0.21061018580742955,
+     "bar": 0.18402987247262362,
+     "bulge-size": 0.21103442346648466,
+     "something-odd": 0.07881095088676607,
+     "how-rounded": 0.12438739411300867,
+     "bulge-shape": 0.3053148907660069,
+     "spiral-winding": 0.33883988869732035,
+     "spiral-arm-count": 0.22671718638441993
+    },
+    "n_galaxies": 300,
+    "n_cells": 7329,
+    "n_cells_votes10": 3976,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1
+   },
+   "val_pool": {
+    "rmse": 0.1926715242980959,
+    "rmse_votes10": 0.09460272830441177,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.06493040509481506,
+     "disk-edge-on": 0.12307489844883647,
+     "has-spiral-arms": 0.20234547883770904,
+     "bar": 0.16814729024608202,
+     "bulge-size": 0.20382100424896554,
+     "something-odd": 0.08130901136476132,
+     "how-rounded": 0.11632301786423643,
+     "bulge-shape": 0.2989365574338028,
+     "spiral-winding": 0.33662924625594504,
+     "spiral-arm-count": 0.22647337400950232
+    },
+    "n_galaxies": 2000,
+    "n_cells": 48881,
+    "n_cells_votes10": 26417,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1,
+    "n": 2000
+   },
+   "val_pool_rmse_in_the_earlier_run": 0.1926715242980959,
+   "largest_difference_from_the_earlier_predictions": 2.9802322387695312e-08,
+   "test_subset": {
+    "rmse": 0.19161602224337457,
+    "rmse_votes10": 0.09363162103356812,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.06342193567588661,
+     "disk-edge-on": 0.12726596144558028,
+     "has-spiral-arms": 0.1967947775077818,
+     "bar": 0.17082572088709227,
+     "bulge-size": 0.19806718873855084,
+     "something-odd": 0.07900820131731194,
+     "how-rounded": 0.11515970890298147,
+     "bulge-shape": 0.304661518228158,
+     "spiral-winding": 0.3394892640776767,
+     "spiral-arm-count": 0.22566128560580048
+    },
+    "n_galaxies": 2000,
+    "n_cells": 48739,
+    "n_cells_votes10": 26620,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1,
+    "n": 2000,
+    "predict_seconds": 47.1
+   },
+   "test_subset_checks": {
+    "rmse": 0.19161602224337457,
+    "rmse_constant": 0.276757100194087,
+    "mean_answer_correlation": 0.6228918358164732,
+    "answers_never_changing": 0,
+    "share_identical": 0.0005,
+    "n": 2000
+   },
+   "test": {
+    "rmse": 0.19321853280168308,
+    "rmse_votes10": 0.09475167110299486,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.06550818161047783,
+     "disk-edge-on": 0.12576655383264715,
+     "has-spiral-arms": 0.20428469981694705,
+     "bar": 0.17160448132794326,
+     "bulge-size": 0.20098945269689478,
+     "something-odd": 0.08125497041855277,
+     "how-rounded": 0.11686934570889913,
+     "bulge-shape": 0.3033213521098297,
+     "spiral-winding": 0.3399294772904542,
+     "spiral-arm-count": 0.2266726747089565
+    },
+    "n_galaxies": 18797,
+    "n_cells": 457013,
+    "n_cells_votes10": 250675,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1,
+    "n": 18797,
+    "predict_seconds": 433.3
+   },
+   "test_checks": {
+    "rmse": 0.19321853280168308,
+    "rmse_constant": 0.2778519569237274,
+    "mean_answer_correlation": 0.6241414876918419,
+    "answers_never_changing": 0,
+    "share_identical": 5.319997872000851e-05,
+    "n": 18797
+   }
+  }
+ }
+}

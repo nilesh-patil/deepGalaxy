@@ -1,0 +1,12 @@
+{
+ "first_seed": 0,
+ "literals": [
+  {
+   "text": "\nSEED = 0\n",
+   "count": 1,
+   "becomes": "\nSEED = {seed}\n"
+  }
+ ],
+ "governs": "the one seed of the file: initial weights and dropout (keras.utils.set_random_seed) and, through the shared loader, which rows every step holds and how each image is augmented",
+ "not_seeded": "nothing in the input; the arithmetic on the GPU is not bit-reproducible from run to run"
+}

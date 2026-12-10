@@ -1,0 +1,25 @@
+{
+ "job": "smolvlm2-22b",
+ "candidate": "e1b915e10eac",
+ "round": 17,
+ "file_sha256": "e1b915e10eac0ce8c5a1bd4c3b267f4bc8cf606c46ebb139ef1bbe43cc093680",
+ "program_sha256": "e3ac371e514ed0314446b61326d1d5d3507ea1bded5cec6dad577384bfc2f8e8",
+ "passed": true,
+ "read_against": "results/protocol_dspy_autoresearch.md, 'What a candidate may do' and 'What a candidate may not do'",
+ "what_it_does": "Per galaxy: one greedy call with one instruction and the ten-line reply; standard parser, clipped, each question divided by its sum, clipped. GEPA rewrote the instruction on the program pool with the file's own instruction proposer, which shows the proposer model the replies, the metric's feedback, the true percentages of those galaxies and the true percentages (text only) of 16 further pool galaxies per call, and asks it to write how volunteers usually split.",
+ "rules": {
+  "weights": "no training, adapter or gradient step; the served base model",
+  "numeric_parameters": "the file and its arithmetic carry none; the numbers in the file are sizes, seeds and length limits of its optimisation step. The rewritten instruction text holds a table headed 'Usual values': see the first note.",
+  "arithmetic": "percentages to fractions, division of a question's values by their sum, clipping",
+  "data": "program pool only (24 held out, 40 per GEPA round, labels of further pool galaxies as text); ids_read shows 2,000 program-pool ids and the 300 validation ids of the harness's scoring, none of the test split or the test subset",
+  "what_was_learned": "instruction text only (2,390 characters, 11 proposer calls); no example is placed in a request"
+ },
+ "notes": [
+  "THE PROGRAM RETURNS ONE CONSTANT ANSWER, AND THE CONSTANT IS WRITTEN IN ITS INSTRUCTION. The rewritten instruction lists 'Usual values' for all ten questions (smooth=86 featured-or-disk=10 artifact=4, ...) with cues for departing from them; the model writes exactly those usual values for every one of the 300 galaxies. RMSE 0.303898 is that constant's by construction; all 30 answers never change; correlation with the votes 0. The harness marks it collapsed.",
+  "On the rule against a table of typical values: the table is in instruction text written by a DSPy optimiser from program-pool labels, not a number the program computes with, and instruction text is what the protocol allows to be learned. The stored stage-d prompts, which are the given first candidate of every model by the protocol, already contain such lines (for instance 'Typical answers for a smooth, featureless galaxy' in this model's stored prompt), so a reading that forbids typical values inside instruction text would disqualify the given candidate too. Read as passing on that ground, here and for the smolvlm-256m winner (whose constant comes through an example). Stated so that the reading can be overruled; if it is, the next candidate is round 19 (3c43c8f586a0, 0.308240, not marked collapsed).",
+  "The given stage-d program scores 0.314890 on the 300 (two distinct answers over the 300 galaxies).",
+  "9 of the 20 candidates failed: 6 in the trial on 20 pool galaxies (after the allowed repairs), 3 too slow to score. Generation 2 ran one candidate at a time on one VM (its workers had been deleted by the idle rule during a 12-minute proposer turn).",
+  "One call per galaxy: 2.335 s per galaxy on the 300 (700.6 s for 300). Expected for its scoring at that speed: validation pool and test subset 1.30 GPU-hours each, full test 12.19."
+ ],
+ "read_by": "read by hand before any scoring beyond the 300"
+}

@@ -1,0 +1,85 @@
+{
+ "job": "qwen35-2b",
+ "steps": [
+  {
+   "step": "recording (2-hour run)",
+   "seconds": 1800.0,
+   "gpu_hours": 0.5
+  },
+  {
+   "step": "training (2-hour run)",
+   "seconds": 7201.2,
+   "gpu_hours": 2.0
+  },
+  {
+   "step": "reading 1 (second 300)",
+   "seconds": 693.8,
+   "gpu_hours": 0.193
+  },
+  {
+   "step": "reading 2 (second 300)",
+   "seconds": 637.9,
+   "gpu_hours": 0.177
+  },
+  {
+   "step": "reading 3 (second 300)",
+   "seconds": 641.2,
+   "gpu_hours": 0.178
+  },
+  {
+   "step": "reading 4 (second 300)",
+   "seconds": 639.6,
+   "gpu_hours": 0.178
+  },
+  {
+   "step": "reading 5 (second 300)",
+   "seconds": 637.1,
+   "gpu_hours": 0.177
+  },
+  {
+   "step": "GEPA (optimise and score after)",
+   "seconds": 1344.8,
+   "gpu_hours": 0.374,
+   "metric_calls_limit": 600,
+   "model_calls": {
+    "trial": 0,
+    "optimise": 4492,
+    "score": 9000
+   },
+   "reflection_calls": 8,
+   "reflection_calls_refused": 0
+  },
+  {
+   "step": "final scoring final_val",
+   "seconds": 5635.1,
+   "gpu_hours": 1.565,
+   "n": 2000,
+   "parts": 1
+  },
+  {
+   "step": "final scoring final_test_subset",
+   "seconds": 8591.9,
+   "gpu_hours": 2.387,
+   "n": 2000,
+   "parts": 1
+  },
+  {
+   "step": "final scoring final_test",
+   "seconds": 29268.8,
+   "gpu_hours": 8.13,
+   "n": 18797,
+   "parts": 4
+  },
+  {
+   "step": "final scoring other_val",
+   "seconds": null,
+   "gpu_hours": null,
+   "n": null,
+   "parts": 0
+  }
+ ],
+ "gpu_hours_of_steps": 15.859,
+ "vm_uptime_gpu_hours": 36.877,
+ "vms": 4,
+ "basis": "steps: their own measured seconds (one L4 each); VM uptime: every VM of the job's final steps from the cloud's operation history after the 2-hour run's start mark (set-up, model loads, copies and idle time included)"
+}

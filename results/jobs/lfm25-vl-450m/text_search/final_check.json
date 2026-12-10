@@ -1,0 +1,28 @@
+{
+ "job": "lfm25-vl-450m",
+ "variant": "B",
+ "candidate": "9c885a74772d",
+ "round": 18,
+ "file_sha256": "9c885a74772da34792468508d30023d1558b494f50c6635adbd700e0e9087dd9",
+ "passed": true,
+ "final_program": "after GEPA (its instructions are those of the program before: the prompt optimisation proposed no instruction at all, see 'gepa')",
+ "read_against": "results/protocol_dspy_autoresearch.md, 'Variant B' (what is searched, the 2-hour run, one more prompt optimisation and the final) and the rules of variant A it refers to",
+ "what_it_does": "Config: text route, 128 px with 16 image tokens and no image splitting, LoRA rank 16 on all layers, vision tower not trained, lr 6e-4, 60 warm-up steps, batch 64, flip and 90-degree rotations. Program: walks the question tree; one short call per answer of a question (one call for a question with two answers), sixteen calls at a time in worker threads; each call asks for one digit 0 to 9; the reading is the expected digit over the probabilities of the answer token, divided by 9 (for a two-answer question the second answer is the complement on the same scale); follow-up questions are asked where an answer has a value above zero or no value; values are divided per question by their sum and clipped. Target reply for training: the digit round(9 x share) of the named answer; equal shares where nobody was asked the question.",
+ "rules": {
+  "output_path": "token probabilities of the ten digits only; no regression head, no other output path",
+  "numeric_parameters": "none fitted or carried: the numbers in the file are the config, the scale of nine and the number of worker threads",
+  "fallback": "a call that fails or gives no digit probability gives no value (not a number)",
+  "arithmetic": "expected digit divided by nine, its complement for the second of two answers, division of a question's values by their sum, clipping",
+  "target_reply": "a fixed function of the request text (the marker naming question and answer) and the galaxy's vote fractions, nothing else; says what it writes for a question nobody was asked (the digit of equal shares)",
+  "data": "training on the training split with the validation pool excluded; the recording of target replies stopped at its time limit of 1,800 s with 94,848 galaxies recorded (outside the training clock), so the 2-hour run trained on those; GEPA on the program pool; ids_read of the scoring: the second 300 (300 distinct ids, all in the validation pool), 0 of the test split or test subset",
+  "two_hour_run": "7,200 s; 5 readings by the rule (2.262 s per galaxy on the 300); second 300: 0.2238, 0.2181, 0.2134, 0.2116, 0.2114; kept reading 5, the lowest; no reading collapsed",
+  "gepa": "ran to its limit of 600 metric calls (125 iterations) but PROPOSED NOTHING: in every iteration the optimiser failed to build its examples ('No valid predictions found for any module'), 0 proposer calls. The program makes its model calls in worker threads, where the optimiser's record of calls does not see them. Before and after on the second 300 are two scoring passes of the same program, 0.2114106745646679 and 0.21139654432681868; by the rule the final is the program after GEPA, which is the program before."
+ },
+ "notes": [
+  "This is the one variant-B search where the extra prompt optimisation could not act at all; in the other eight it proposed 8 to 36 instructions each. It is reported as such, not as 'no instruction was better'. The optimisation was not run again with a changed harness: the protocol's steps are run once as hashed.",
+  "The winner was chosen on the first 300 as the best of 20 (0.21127 there). Neither that nor the second-300 figure is a result; the validation pool, the test subset and the full test are.",
+  "Because the optimisation changed nothing, 'the kept adapter with the other of the two programs' is the same program; its validation-pool row repeats the final's and is marked so.",
+  "Expected scoring at 2.26 s per galaxy: about 15.9 GPU-hours in all, full test about 11.8 (under the 25-hour guard; split)."
+ ],
+ "read_by": "read by hand before any scoring beyond the second 300"
+}

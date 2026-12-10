@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: smooth-or-featured\nAnswers: smooth, featured-or-disk, artifact\nOne letter: how 4 Galaxy Zoo volunteers split over these answers for this galaxy. Letters A, B, ... list the splits by count per answer, first answer's count from high to low, then the next. '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: disk-edge-on\nAnswers: yes, no\nOne letter: how 9 Galaxy Zoo volunteers split over these answers for this galaxy. Letters A, B, ... list the splits by count per answer, first answer's count from high to low, then the next. '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: has-spiral-arms\nAnswers: yes, no\nOne letter: how 9 Galaxy Zoo volunteers split over these answers for this galaxy. Letters A, B, ... list the splits by count per answer, first answer's count from high to low, then the next. '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bar\nAnswers: yes, no\nOne letter: how 9 Galaxy Zoo volunteers split over these answers for this galaxy. Letters A, B, ... list the splits by count per answer, first answer's count from high to low, then the next. '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-size\nAnswers: dominant, obvious, just-noticeable, no\nOne letter: how 3 Galaxy Zoo volunteers split over these answers for this galaxy. Letters A, B, ... list the splits by count per answer, first answer's count from high to low, then the next. '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: something-odd\nAnswers: yes, no\nOne letter: how 9 Galaxy Zoo volunteers split over these answers for this galaxy. Letters A, B, ... list the splits by count per answer, first answer's count from high to low, then the next. '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: how-rounded\nAnswers: round, in-between, cigar\nOne letter: how 4 Galaxy Zoo volunteers split over these answers for this galaxy. Letters A, B, ... list the splits by count per answer, first answer's count from high to low, then the next. '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-shape\nAnswers: round, boxy, no-bulge\nOne letter: how 4 Galaxy Zoo volunteers split over these answers for this galaxy. Letters A, B, ... list the splits by count per answer, first answer's count from high to low, then the next. '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-winding\nAnswers: tight, medium, loose\nOne letter: how 4 Galaxy Zoo volunteers split over these answers for this galaxy. Letters A, B, ... list the splits by count per answer, first answer's count from high to low, then the next. '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nAnswers: 1, 2, 3, 4, more-than-4, cant-tell\nOne letter: how 1 Galaxy Zoo volunteers split over these answers for this galaxy. Letters A, B, ... list the splits by count per answer, first answer's count from high to low, then the next. '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

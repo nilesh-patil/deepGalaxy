@@ -1,0 +1,11 @@
+{
+ "split": "test",
+ "galaxies": 18797,
+ "seconds_per_image_on_the_test_subset": 0.5502,
+ "test_subset_galaxies": 2000,
+ "start_seconds_allowed": 900,
+ "expected_gpu_hours": 3.12,
+ "limit_gpu_hours": 25.0,
+ "within_limit": true,
+ "basis": "measured seconds per image of the scoring phase on the test subset x 18,797 galaxies, plus the VM's start"
+}

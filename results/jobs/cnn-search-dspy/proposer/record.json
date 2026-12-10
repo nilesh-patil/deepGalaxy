@@ -1,0 +1,41 @@
+{
+ "network": "cnn-search",
+ "states": [
+  "cnn-search generation 1",
+  "cnn-search generation 2",
+  "cnn-search generation 3",
+  "cnn-search generation 4",
+  "cnn-search generation 5",
+  "cnn-search generation 6",
+  "cnn-search generation 7",
+  "cnn-search generation 8",
+  "cnn-search generation 9",
+  "cnn-search generation 10"
+ ],
+ "budget": {
+  "calls": 60,
+  "gpu_hours": 10.0,
+  "train_seconds": 300
+ },
+ "metric_calls": 69,
+ "calls_reaching_training": 60,
+ "gpu_hours_of_those_runs": 8.82,
+ "calls_not_run_for_the_budget": 7,
+ "stopped_because": "GPU-hours: 7.74 used, 5 runs going, another would not fit in 10",
+ "candidates": 3,
+ "chosen_candidate": 0,
+ "instructions_used": "the starting instructions: no candidate's mean value was above theirs",
+ "mean_value_starting": 0.7722873212908645,
+ "mean_value_used": 0.7722873212908645,
+ "scale": 0.17,
+ "validation_galaxies_in_the_value": "the 1,700 of the pool outside the first 300",
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "proposer": "reflection-a",
+ "proposer_setting": "no tools",
+ "reflection_minibatch_size": 3,
+ "threads": 4,
+ "trial_vms": 4
+}

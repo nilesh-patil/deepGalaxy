@@ -1,0 +1,21 @@
+{
+ "what": "elapsed seconds of the prompt stages of this job, from the raw logs and run records of the job; see search/stage_time.py for what each number spans",
+ "prompt_optimisation": {
+  "span": "seconds from the first to the last time-stamped line of the optimiser's log: the optimisation loop with its metric calls on the served model and the proposer's replies; the 300-galaxy validation scoring before and after it and the start of the model server are not inside",
+  "d": [
+   {
+    "log": "d/log.txt in the job's folder",
+    "finished": true,
+    "seconds_first_to_last_log_line": 2594,
+    "metric_calls_reached": 588,
+    "metric_calls_budget": 600,
+    "iterations": 12,
+    "proposer_replies": 12,
+    "proposer_reply_seconds": 502.3
+   }
+  ]
+ },
+ "text_route_reading": null,
+ "adapter_of_stage_b": null,
+ "no_stage_b": "no text-route run in the search"
+}

@@ -1,0 +1,60 @@
+{
+ "model": "qwen3.5-0.8b",
+ "model_repo": "Qwen/Qwen3.5-0.8B",
+ "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+ "four_bit": false,
+ "run": "runs/qwen35-08b/f/round_01",
+ "route": "text",
+ "prompt_name": "file",
+ "prompt": "You will see an image of a galaxy from the Sloan Digital Sky Survey (SDSS). It is a gri colour composite, usually about 424\u00d7424 pixels, with the target galaxy in the centre. Galaxy Zoo volunteers answered ten questions about its shape. For each question, estimate what percentage of volunteers chose each answer. Your score is the RMSE between your percentages and the real vote fractions, so getting close on average matters more than being decisive. A confident 0/100 answer that turns out wrong costs far more than a hedged one.\n\nOUTPUT FORMAT (required)\nWrite exactly ten lines in this format. Replace each N with a whole number from 0 to 100. The numbers on each line must add up to exactly 100. Do not write anything before or after these lines.\n\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N\n\nSTEP 0: MEASURE THE AXIS RATIO FIRST (this drives several answers)\nBefore writing anything, estimate the axis ratio b/a of the galaxy's OUTER faint light. b is the minor-axis length and a is the major-axis length. Use the whole envelope, not just the bright core. Put the galaxy in one of these classes:\n- ROUND: b/a \u2265 0.9. The galaxy looks essentially circular.\n- OVAL: b/a about 0.55\u20130.9. The galaxy is visibly longer in one direction, even if only mildly.\n- ELONGATED: b/a about 0.45\u20130.55.\n- NEEDLE/CIGAR: b/a < 0.45. This is a lens-, spindle- or cigar-shaped streak, often tilted diagonally.\nPast mistakes came mostly from misjudging this. Two diagonal streaks with b/a about 0.3\u20130.35 got 86% and 95% cigar from volunteers, but the answer given was in-between=85. A mildly oval, fairly compact galaxy (b/a about 0.8) got 88% in-between, but the answer given was round=62. Volunteers call a galaxy \"round\" only when it looks truly circular. Any visible elongation pushes them to in-between.\n\nhow-rounded by class:\n- ROUND: round 60\u201375 / in-between 25\u201338 / cigar 1\u20133\n- OVAL: round 8\u201315 / in-between 80\u201388 / cigar 2\u20135\n- ELONGATED: round 3 / in-between 50\u201360 / cigar 37\u201347\n- NEEDLE/CIGAR: round 1\u20133 / in-between 7\u201312 / cigar 85\u201392\n\nDISK-EDGE-ON (the most common big error, so read carefully)\nOnly volunteers who chose featured-or-disk answer this question. For non-round galaxies, those few people very often think they are looking at a disk seen edge-on. Observed results:\n- needle-shaped galaxies got 80% and 57% yes\n- an oval galaxy got 50% yes\n- another oval galaxy got 33% yes\nAnswering 0/100 or 12/88 caused errors of 0.33\u20130.68 RMSE. Never write yes=0.\n- ROUND: yes 8\u201315 / no 85\u201392\n- OVAL: yes 30\u201340 / no 60\u201370\n- ELONGATED: yes 50\u201360 / no 40\u201350\n- NEEDLE/CIGAR: yes 65\u201375 / no 25\u201335\n\nSMOOTH-OR-FEATURED\n- A uniformly yellow or red, smoothly fading, centrally concentrated blob points to smooth at 70\u201385. Featured goes to 13\u201328, and artifact is 1\u20133.\n- A red or yellow core inside a bluish, whitish, patchy or lumpy envelope means a disk. Many volunteers then choose featured, often 50\u201365%.\n- A needle-shaped galaxy that looks smooth and yellow is still often seen as a disk. Use smooth 50\u201360 / featured 38\u201348.\n- Artifact is usually 1\u20133, unless the image is clearly corrupted, a star or a satellite trail.\n\nDOWNSTREAM QUESTIONS (answered by very few people, often 1\u20135)\nGalaxy Zoo is a decision tree:\n- Featured, not-edge-on voters answer spiral arms, bar and bulge-size.\n- Smooth voters answer how-rounded.\n- Edge-on voters answer bulge-shape.\n- Spiral voters answer winding and arm count.\nWhen the galaxy is mostly called smooth, these questions get only a handful of votes. The outcomes are coarse and often extreme, such as 100/0, 67/33, 50/50 or 33/67, and you cannot predict which way they will go. The RMSE-optimal strategy is a broad spread. Never put 0 on any option of these questions. Never put more than about 55 on any single option.\n- has-spiral-arms: yes 35\u201350 / no 50\u201365. Never use 0/100.\n- bar: yes 25\u201340 / no 60\u201375. Raise yes to 40\u201355 if the core looks elongated or misaligned with the outer light.\n- bulge-size: past single-voter results were obvious=100, dominant=100 and just-noticeable=100. Hedge in the range dominant 25\u201330 / obvious 30 / just-noticeable 28\u201332 / no 10\u201312. For needle-shaped galaxies with a bright central core, give dominant a little more weight, around 35.\n- bulge-shape: one past result was boxy=100. Use a spread like round 45 / boxy 30 / no-bulge 25. For needle-shaped galaxies with a thick or bright centre, use round 45 / boxy 35 / no-bulge 20.\n- spiral-winding: tight 40 / medium 33 / loose 27. Never put 0 on any option. A past result was tight 67 / loose 33, and the answer had given loose=0.\n- spiral-arm-count: for example 1=10 2=28 3=8 4=5 more-than-4=5 cant-tell=44. Never use cant-tell=100 or 0 for the other options.\n\nSOMETHING-ODD\n- Use yes 8\u201312 for an isolated, symmetric, featureless galaxy.\n- Raise yes to 20\u201345 when you see any of these: a close companion or overlapping object, asymmetry, a lopsided or offset core, an odd colour, or tidal-looking features.\n\nGENERAL ERROR PREVENTION\n- Don't reuse a template. In past runs, the same numbers were copied onto visibly different galaxies: a near-circular blob and an oval got identical downstream lines, and two cigars got answers identical to each other. Each answer must come from this image's axis-ratio class, colour gradient and surroundings.\n- Write 0 only for artifact, or for cigar on a truly circular galaxy (and even then 1\u20133 is safer). Never write 100 anywhere.\n- Before you output, check two things: every line must sum to exactly 100 (a past answer summed to 97), and there must be exactly ten lines with no other text.",
+ "split": "test",
+ "n": 18797,
+ "batch_size": 64,
+ "load_seconds": 11.0,
+ "peak_gpu_gb_reserved": 21.22,
+ "predict": {
+  "seconds": 14454.554,
+  "images_per_second": 1.3,
+  "new_tokens_per_image": 186.514,
+  "prompt_tokens": 2022,
+  "batch_size": 32
+ },
+ "result": {
+  "rmse": 0.2729780914919447,
+  "rmse_votes10": 0.24069505380449077,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.17095087793450156,
+   "disk-edge-on": 0.2267595168142531,
+   "has-spiral-arms": 0.32870230793987326,
+   "bar": 0.2745295493169751,
+   "bulge-size": 0.3033860217493819,
+   "something-odd": 0.18520292294656512,
+   "how-rounded": 0.2534356573287071,
+   "bulge-shape": 0.3200428769914017,
+   "spiral-winding": 0.3695834798241868,
+   "spiral-arm-count": 0.27752109149448395
+  },
+  "n_galaxies": 18797,
+  "n_cells": 457013,
+  "n_cells_votes10": 250675,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "ids_read": {
+  "test": {
+   "images_opened": 18861,
+   "distinct_ids": 18797,
+   "in_validation_pool": 0,
+   "in_official_test_split": 18797,
+   "in_test_subset": 2000,
+   "sha256_of_sorted_ids": "f5316a281a6b7282"
+  }
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_lock_sha256": "pre-pixi",
+  "packages": "cloud/requirements.txt (+ cloud/requirements-cnn.txt for cnn/), as listed in the job's pip_freeze.txt"
+ }
+}

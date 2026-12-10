@@ -1,0 +1,52 @@
+{
+ "config": {
+  "model": "gemma-4-e2b",
+  "route": "text",
+  "prompt": "seed",
+  "answer_format": "named",
+  "image_size": null,
+  "processor_kwargs": {},
+  "lora_rank": 32,
+  "lora_layers": "attn",
+  "train_vision": false,
+  "lr": 0.0003,
+  "head_lr": 0.001,
+  "head_width": 512,
+  "batch_size": 2,
+  "grad_accum": 4,
+  "grad_checkpoint": true,
+  "augment": "flip_rot",
+  "warmup_steps": 30,
+  "weight_decay": 0.0,
+  "max_new_tokens": 256,
+  "seed": 0
+ },
+ "model_repo": "google/gemma-4-E2B-it",
+ "model_revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+ "four_bit": false,
+ "pairs": 169453,
+ "galaxies": 20000,
+ "steps": 1722,
+ "requests_seen": 3444,
+ "train_seconds": 1200.6,
+ "load_seconds": 11.8,
+ "first_loss": 0.87295,
+ "last_loss": 0.19203,
+ "peak_gpu_gb_reserved": 11.25,
+ "readings": [],
+ "ids_read": {
+  "train": {
+   "images_opened": 3492,
+   "distinct_ids": 3216,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "f39ed4b85240a2f6"
+  }
+ },
+ "environment": {
+  "pixi_environment": "vlm",
+  "pixi_lock_sha256": "856f861ed4195edf3feeb77ee7cb4b1de05a4147150ca2104c3501270daf406b"
+ },
+ "splits": "81f1a89d728db5ab"
+}

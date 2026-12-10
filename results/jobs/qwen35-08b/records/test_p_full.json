@@ -1,0 +1,227 @@
+{
+ "job": "qwen35-08b",
+ "served_name": "qwen3.5-0.8b@base",
+ "candidate": "d450f338b262",
+ "idea": "Stored full reply averaged with per-answer yes/no probabilities from one shared predictor per question (answer as input field); GEPA rewrites those few instructions with a budget that finishes in time.",
+ "has_optimise": true,
+ "optimisers": [
+  "GEPA"
+ ],
+ "stored_prompt_sha256": "97dc60343f883a90",
+ "limits": {
+  "trial_n": 20,
+  "trial_seconds": 240,
+  "optimise_seconds": 1200,
+  "score_seconds": 1200,
+  "val_n": 300
+ },
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "scorer": "fec35226a697c964",
+ "synthetic": false,
+ "splits": "81f1a89d728db5ab",
+ "program_pool_sha256": "bf699c946fa4162f9851b3b194e925a669401bb3bbd796536c7c4927c8b6830e",
+ "mode": "score a saved program",
+ "split": "test",
+ "saved_from": "~/galaxy/runs/ps-qwen35-08b/program_search/scored_test/part_1/winner",
+ "state": "done",
+ "result": {
+  "rmse": 0.2830832201179434,
+  "rmse_votes10": 0.2731343442110046,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.25008062385104574,
+   "disk-edge-on": 0.28953090381852353,
+   "has-spiral-arms": 0.3449227320222204,
+   "bar": 0.27312036435835396,
+   "bulge-size": 0.2579453362335424,
+   "something-odd": 0.20122351778120326,
+   "how-rounded": 0.3371055508233193,
+   "bulge-shape": 0.32009752574450995,
+   "spiral-winding": 0.3247811770430182,
+   "spiral-arm-count": 0.2501554615771602
+  },
+  "n_galaxies": 18797,
+  "n_cells": 457013,
+  "n_cells_votes10": 250675,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "checks": {
+  "rmse": 0.2830832201179434,
+  "rmse_constant": 0.2841146165645455,
+  "mean_answer_correlation": 0.07270254913171549,
+  "answers_never_changing": 10,
+  "share_identical": 5.319997872000851e-05,
+  "n": 18797
+ },
+ "unparsed": 0,
+ "constant_rmse": 0.2841146165645455,
+ "collapsed": true,
+ "ids_exactly_once": true,
+ "n_ids": 18797,
+ "seconds": {
+  "score": 38010.6,
+  "score_summed_over_parts": 125750.6
+ },
+ "model_calls": {
+  "score": 394737
+ },
+ "sample_seeds": {
+  "score": []
+ },
+ "ids_read": {
+  "parts": [
+   {
+    "test": {
+     "images_opened": 4699,
+     "distinct_ids": 4699,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4699,
+     "in_test_subset": 538,
+     "sha256_of_sorted_ids": "59a98e5fc05712a6"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   },
+   {
+    "test": {
+     "images_opened": 4699,
+     "distinct_ids": 4699,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4699,
+     "in_test_subset": 521,
+     "sha256_of_sorted_ids": "e81105831cf3f4d6"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   },
+   {
+    "test": {
+     "images_opened": 4700,
+     "distinct_ids": 4700,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4700,
+     "in_test_subset": 471,
+     "sha256_of_sorted_ids": "890bd532e78785c1"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   },
+   {
+    "test": {
+     "images_opened": 4699,
+     "distinct_ids": 4699,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4699,
+     "in_test_subset": 470,
+     "sha256_of_sorted_ids": "9acd684fd1a8a883"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   }
+  ]
+ },
+ "split_parts": {
+  "split": "test",
+  "galaxies": 18797,
+  "vms": 3,
+  "asked_for": 4,
+  "parts": [
+   {
+    "part": 1,
+    "worker": "reused-from-ps-qwen35-08b",
+    "zone": "us-central1-a",
+    "ids": [
+     0,
+     4699
+    ],
+    "state": "done",
+    "error": null,
+    "score_seconds": 25969.6,
+    "wall_seconds": 26229,
+    "reused": false
+   },
+   {
+    "part": 2,
+    "worker": "reused-from-ps-qwen35-08b",
+    "zone": null,
+    "ids": [
+     4699,
+     9398
+    ],
+    "state": "done",
+    "error": null,
+    "score_seconds": 32546.6,
+    "wall_seconds": 32872,
+    "reused": false
+   },
+   {
+    "part": 3,
+    "worker": null,
+    "zone": null,
+    "ids": [
+     9398,
+     14098
+    ],
+    "state": "done",
+    "error": null,
+    "score_seconds": 29223.8,
+    "wall_seconds": null,
+    "reused": true
+   },
+   {
+    "part": 4,
+    "worker": "reused-from-ps-qwen35-08b",
+    "zone": null,
+    "ids": [
+     14098,
+     18797
+    ],
+    "state": "done",
+    "error": null,
+    "score_seconds": 38010.6,
+    "wall_seconds": 38343,
+    "reused": false
+   }
+  ],
+  "wall_seconds": 39566
+ },
+ "worker": [
+  "reused-from-ps-qwen35-08b",
+  "reused-from-ps-qwen35-08b",
+  null,
+  "reused-from-ps-qwen35-08b"
+ ],
+ "starts": {
+  "n": 2,
+  "note": "completed in two starts after a failed first start: the first start finished part 3 only; the second start ran parts 1, 2 and 4 and reused part 3",
+  "cost": "full_test_cost.json"
+ }
+}

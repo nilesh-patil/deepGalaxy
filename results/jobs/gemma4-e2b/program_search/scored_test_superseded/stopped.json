@@ -1,0 +1,16 @@
+{
+ "job": "gemma4-e2b",
+ "candidate": "519c1aa867ee",
+ "split": "test",
+ "state": "stopped",
+ "why": "the search was reopened and its winner changed; the pass was under halfway and was stopped",
+ "parts": 4,
+ "galaxies_per_part": "about 4,699",
+ "model_calls_when_stopped": {
+  "part_1": 4536,
+  "part_4": 4424
+ },
+ "calls_per_galaxy": 2,
+ "share_done": "about 48 % (parts 1 and 4 read; 2,268 and 2,212 galaxies)",
+ "predictions_kept": false
+}

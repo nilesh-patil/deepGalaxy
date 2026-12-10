@@ -1,0 +1,218 @@
+{
+ "job": "smolvlm2-22b",
+ "served_name": "smolvlm2-2.2b@base",
+ "candidate": "e1b915e10eac",
+ "idea": "GEPA rewrites the stored ten-line single-call instruction with a level-aware text-only proposer (replies, feedback, true percentages and further pool galaxies' true splits) that writes how volunteers usually split per question; handover after every round.",
+ "has_optimise": true,
+ "optimisers": [
+  "GEPA"
+ ],
+ "stored_prompt_sha256": "21c189c83c2fc831",
+ "limits": {
+  "trial_n": 20,
+  "trial_seconds": 240,
+  "optimise_seconds": 1200,
+  "score_seconds": 1200,
+  "val_n": 300
+ },
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "scorer": "fec35226a697c964",
+ "synthetic": false,
+ "splits": "81f1a89d728db5ab",
+ "program_pool_sha256": "bf699c946fa4162f9851b3b194e925a669401bb3bbd796536c7c4927c8b6830e",
+ "mode": "score a saved program",
+ "split": "test",
+ "saved_from": "~/galaxy/runs/ps-smolvlm2-22b/program_search/scored_test/part_1/winner",
+ "state": "done",
+ "result": {
+  "rmse": 0.2995715152725692,
+  "rmse_votes10": 0.3107826358857486,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.2962933235847927,
+   "disk-edge-on": 0.3098728924374978,
+   "has-spiral-arms": 0.37688342072615977,
+   "bar": 0.26507981327959335,
+   "bulge-size": 0.27625206795455687,
+   "something-odd": 0.20624376933937819,
+   "how-rounded": 0.3481776626818874,
+   "bulge-shape": 0.3375494718578996,
+   "spiral-winding": 0.3266215535392695,
+   "spiral-arm-count": 0.25868688300773646
+  },
+  "n_galaxies": 18797,
+  "n_cells": 457013,
+  "n_cells_votes10": 250675,
+  "n_missing": 16,
+  "n_galaxies_with_missing": 3,
+  "scorer_version": 1
+ },
+ "checks": {
+  "rmse": 0.2995715152725692,
+  "rmse_constant": 0.2995182028543107,
+  "mean_answer_correlation": 0.004433761727768561,
+  "answers_never_changing": 1,
+  "share_identical": 0.9994148002340799,
+  "n": 18797
+ },
+ "unparsed": 16,
+ "constant_rmse": 0.2995182028543107,
+ "collapsed": true,
+ "ids_exactly_once": true,
+ "n_ids": 18797,
+ "seconds": {
+  "score": 10061.8,
+  "score_summed_over_parts": 39992.8
+ },
+ "model_calls": {
+  "score": 18797
+ },
+ "sample_seeds": {
+  "score": []
+ },
+ "ids_read": {
+  "parts": [
+   {
+    "test": {
+     "images_opened": 4699,
+     "distinct_ids": 4699,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4699,
+     "in_test_subset": 538,
+     "sha256_of_sorted_ids": "59a98e5fc05712a6"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   },
+   {
+    "test": {
+     "images_opened": 4699,
+     "distinct_ids": 4699,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4699,
+     "in_test_subset": 521,
+     "sha256_of_sorted_ids": "e81105831cf3f4d6"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   },
+   {
+    "test": {
+     "images_opened": 4700,
+     "distinct_ids": 4700,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4700,
+     "in_test_subset": 471,
+     "sha256_of_sorted_ids": "890bd532e78785c1"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   },
+   {
+    "test": {
+     "images_opened": 4699,
+     "distinct_ids": 4699,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4699,
+     "in_test_subset": 470,
+     "sha256_of_sorted_ids": "9acd684fd1a8a883"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   }
+  ]
+ },
+ "split_parts": {
+  "split": "test",
+  "galaxies": 18797,
+  "vms": 4,
+  "asked_for": 4,
+  "parts": [
+   {
+    "part": 1,
+    "worker": "reused-from-ps-smolvlm2-22b",
+    "zone": "me-central2-a",
+    "ids": [
+     0,
+     4699
+    ],
+    "state": "done",
+    "score_seconds": 9979.5,
+    "wall_seconds": 10155,
+    "reused": false
+   },
+   {
+    "part": 2,
+    "worker": "reused-from-ps-smolvlm2-22b",
+    "zone": null,
+    "ids": [
+     4699,
+     9398
+    ],
+    "state": "done",
+    "score_seconds": 9960.6,
+    "wall_seconds": 10177,
+    "reused": false
+   },
+   {
+    "part": 3,
+    "worker": "reused-from-ps-smolvlm2-22b",
+    "zone": null,
+    "ids": [
+     9398,
+     14098
+    ],
+    "state": "done",
+    "score_seconds": 9990.9,
+    "wall_seconds": 10268,
+    "reused": false
+   },
+   {
+    "part": 4,
+    "worker": "reused-from-ps-smolvlm2-22b",
+    "zone": null,
+    "ids": [
+     14098,
+     18797
+    ],
+    "state": "done",
+    "score_seconds": 10061.8,
+    "wall_seconds": 10304,
+    "reused": false
+   }
+  ],
+  "wall_seconds": 10974
+ },
+ "worker": [
+  "reused-from-ps-smolvlm2-22b",
+  "reused-from-ps-smolvlm2-22b",
+  "reused-from-ps-smolvlm2-22b",
+  "reused-from-ps-smolvlm2-22b"
+ ]
+}

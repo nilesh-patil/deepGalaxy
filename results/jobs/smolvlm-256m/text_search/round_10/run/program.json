@@ -1,0 +1,579 @@
+{
+  "ask['smooth-or-featured|smooth']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: smooth-or-featured\nAnswer: smooth\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured|featured-or-disk']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: smooth-or-featured\nAnswer: featured-or-disk\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured|artifact']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: smooth-or-featured\nAnswer: artifact\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on|yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: disk-edge-on\nAnswer: yes\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: disk-edge-on\nAnswer: no\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms|yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: has-spiral-arms\nAnswer: yes\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: has-spiral-arms\nAnswer: no\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar|yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bar\nAnswer: yes\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bar\nAnswer: no\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size|dominant']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-size\nAnswer: dominant\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size|obvious']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-size\nAnswer: obvious\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size|just-noticeable']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-size\nAnswer: just-noticeable\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-size\nAnswer: no\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd|yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: something-odd\nAnswer: yes\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: something-odd\nAnswer: no\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded|round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: how-rounded\nAnswer: round\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded|in-between']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: how-rounded\nAnswer: in-between\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded|cigar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: how-rounded\nAnswer: cigar\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape|round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-shape\nAnswer: round\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape|boxy']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-shape\nAnswer: boxy\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape|no-bulge']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-shape\nAnswer: no-bulge\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding|tight']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-winding\nAnswer: tight\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding|medium']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-winding\nAnswer: medium\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding|loose']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-winding\nAnswer: loose\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|1']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nAnswer: 1\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|2']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nAnswer: 2\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|3']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nAnswer: 3\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nAnswer: 4\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|more-than-4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nAnswer: more-than-4\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|cant-tell']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nAnswer: cant-tell\nOne digit: the share of Galaxy Zoo volunteers who gave this answer for this SDSS galaxy, in ninths (0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

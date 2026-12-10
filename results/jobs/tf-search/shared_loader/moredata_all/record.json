@@ -1,0 +1,664 @@
+{
+ "state": "done",
+ "idea": "the winning log-polar shifted-patch transformer, unchanged, trained from the shared loader with one output head per campaign",
+ "category": "tokenisation",
+ "family": "transformer",
+ "pretrained": "none",
+ "input_px": 128,
+ "loss": "mean squared error on the vote fractions of asked questions",
+ "train_seconds_budget": 7200.0,
+ "backend": "jax",
+ "versions": {
+  "keras": "3.16.0",
+  "jax": "0.12.1"
+ },
+ "gpu": [
+  "cuda:0"
+ ],
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "jax",
+  "pixi_lock_sha256": "856f861ed4195edf3feeb77ee7cb4b1de05a4147150ca2104c3501270daf406b"
+ },
+ "arm": "transformer",
+ "formulation_input": "424 px image resampled (bilinear, 2x2 supersampled) to a 128 radius x 128 angle grid about the centre, r = 20(9.8^u-1) px (0.4-176); RGB/255; train: random angle shift + angle reversal; with 4 diagonal 8-sample shifted copies (wrap in angle, zero in radius; 15 ch), cut into 8x8 patches of 16x16, each 3840-vector layer-normed then linearly embedded; learned positions",
+ "formulation_output": "one head per campaign: a separate sigmoid output layer per head over its own columns, all read from the mean of the 64 output tokens; the 30 answers are the main head; masked MSE per head (main + mean of the other heads with counting cells)",
+ "output_rule": "one head per campaign; the 30 sigmoid values of the main head averaged over 8 views (4 rotations = cyclic shifts of 0, 40, 72, 104 angle bins, x mirror) of the polar image are the 30 vote fractions; nothing is renormalised within a question",
+ "tokens_per_image": 64,
+ "sequence_length": 64,
+ "train_data": {
+  "kind": "shared loader",
+  "treatment": "all",
+  "rows_per_set": {
+   "gz2": 170377,
+   "gz_desi": 315233,
+   "gz_hubble": 74141,
+   "gz_candels": 35934
+  },
+  "heads": {
+   "main": [
+    0,
+    30
+   ],
+   "dr12": [
+    30,
+    60
+   ],
+   "dr5": [
+    60,
+    94
+   ],
+   "dr8": [
+    94,
+    128
+   ],
+   "hubble": [
+    128,
+    168
+   ],
+   "candels": [
+    168,
+    200
+   ]
+  },
+  "batch_rule": "control: every row a Galaxy Zoo 2 training row; more data: first half of the batch Galaxy Zoo 2 training rows, second half rows of the other campaigns drawn from one pool (so in proportion to each set's training rows); each pool in passes, a pass = a permutation cut into pieces, remainder dropped; rows and augmentation of a step depend on (seed, step) only",
+  "loss_rule": "head 'main' (the 30 Galaxy Zoo 2 answers): the training file's own loss on the vote fractions; every other head: the same form on its own columns, sum over the cells that count (row shown in that campaign, question got votes) / number of such cells; total = main + mean of the other heads that have a counting cell in the batch",
+  "cache": {
+   "view": "full 424 px image (no crop) resampled to a 128 radius x 128 angle log-polar grid about the centre, r = 20(9.8^u-1) px (0.4-176), bilinear with 2x2 supersampling, RGB uint8",
+   "sets": {
+    "gz2": {
+     "rows": 170377,
+     "sha256_of_ids": "ab5e86438cd79527df9d5e3b9399889e40e00977e9e773feb2a3e98f6e0cd086",
+     "bytes": 8374370304,
+     "seconds": 694.1,
+     "images_per_second": 245.5,
+     "workers": 7
+    },
+    "gz_desi": {
+     "rows": 315233,
+     "sha256_of_ids": "b2fb34b7301345128a5827aa19c1d8697502d26962c25321cdc3083170188574",
+     "bytes": 15494332416,
+     "seconds": 1346.8,
+     "images_per_second": 234.1,
+     "workers": 7
+    },
+    "gz_hubble": {
+     "rows": 74141,
+     "sha256_of_ids": "71bf29e88b96aac4b6c59feb7709523fc388a459739677e090a616c18d0ba9f0",
+     "bytes": 3644178432,
+     "seconds": 373.0,
+     "images_per_second": 198.8,
+     "workers": 7
+    },
+    "gz_candels": {
+     "rows": 35934,
+     "sha256_of_ids": "2fba508edff79d3046ae9bfebdf63375710f712992d778aca153a1a61ab8c1d3",
+     "bytes": 1766227968,
+     "seconds": 205.2,
+     "images_per_second": 175.2,
+     "workers": 7
+    }
+   },
+   "shape": [
+    128,
+    128,
+    3
+   ],
+   "checked_against_this_file": {
+    "rows_compared": 8,
+    "largest_difference": 0,
+    "same_words": true
+   },
+   "seconds_reading_it_before_the_clock": 47.1
+  },
+  "manifest": {
+   "fingerprint": "79b30b6e52edf3443a5821c4612612c1213a1fba8020cdffc001edfcec3e279f",
+   "identity_arcsec": 3.0,
+   "identity_space_arcsec": 0.5,
+   "buffer_arcsec": 60.0
+  },
+  "batch_size": 128,
+  "augment": "turn",
+  "seed": 0,
+  "threads": 6,
+  "steps_handed_out": 422557,
+  "images_per_set": {
+   "gz2": 27043648,
+   "gz_desi": 20044572,
+   "gz_hubble": 4714137,
+   "gz_candels": 2284939
+  },
+  "passes_over_gz2_train": 158.7283
+ },
+ "train_seconds": 7185.2,
+ "steps": 422557,
+ "images_seen": 54087296,
+ "params": 3465608,
+ "images_per_second": 7527.6,
+ "seconds_to_first_step": 32.2,
+ "images_per_second_after_first_step": 7561.7,
+ "jit_inside_budget": true,
+ "first_loss": 0.24575,
+ "last_loss": 0.0548,
+ "peak_gpu_gb_in_use": 0.71,
+ "peak_gpu_gb_reserved": 1.5,
+ "gpu_gb_process_end_of_training": 1.71,
+ "layer_types": {
+  "Add": 12,
+  "AddPositions": 1,
+  "Concatenate": 1,
+  "CyclicShiftedPatches": 1,
+  "Dense": 19,
+  "Dropout": 6,
+  "EinsumDense": 24,
+  "GlobalAveragePooling1D": 1,
+  "InputLayer": 1,
+  "LayerNormalization": 14,
+  "MultiHeadAttention": 6,
+  "Rescaling": 1,
+  "Softmax": 6
+ },
+ "own_layer_classes": [
+  "AddPositions",
+  "CyclicShiftedPatches"
+ ],
+ "attention_layers": 6,
+ "convolution_layers": 0,
+ "attention_sequence_lengths": [
+  64
+ ],
+ "params_checked": 3465608,
+ "transformer_check": "passed",
+ "readings": {
+  "every_seconds": 300.0,
+  "n_readings": 24,
+  "stopping_rule": "best of 24 readings on the 2,000-galaxy validation pool",
+  "best_on_val_pool": {
+   "reading": 7,
+   "minute": 35.0,
+   "is_last": false
+  },
+  "weights_in": "state.tv",
+  "state_in": "state.ntv",
+  "seconds_inside_clock": 1.2,
+  "seconds_scoring_val_subset_after_clock": 179.5,
+  "seconds_scoring_rest_of_pool_after_clock": 941.9,
+  "curve": [
+   {
+    "reading": 1,
+    "minute": 5.0,
+    "elapsed": 300.0,
+    "steps": 15623,
+    "images_seen": 1999744,
+    "loss": 0.08966,
+    "weights_from": "state.tv",
+    "val_rmse": 0.18767162411246882,
+    "val_pool_rmse": 0.18650894669748638,
+    "kept": false
+   },
+   {
+    "reading": 2,
+    "minute": 10.0,
+    "elapsed": 600.0,
+    "steps": 33340,
+    "images_seen": 4267520,
+    "loss": 0.08024,
+    "weights_from": "state.tv",
+    "val_rmse": 0.1842978740311423,
+    "val_pool_rmse": 0.18087439262472887,
+    "kept": false
+   },
+   {
+    "reading": 3,
+    "minute": 15.0,
+    "elapsed": 900.0,
+    "steps": 51081,
+    "images_seen": 6538368,
+    "loss": 0.07735,
+    "weights_from": "state.tv",
+    "val_rmse": 0.1801366242842084,
+    "val_pool_rmse": 0.1786359932560229,
+    "kept": false
+   },
+   {
+    "reading": 4,
+    "minute": 20.0,
+    "elapsed": 1200.0,
+    "steps": 68803,
+    "images_seen": 8806784,
+    "loss": 0.07617,
+    "weights_from": "state.tv",
+    "val_rmse": 0.17920776248107673,
+    "val_pool_rmse": 0.17814687441277172,
+    "kept": false
+   },
+   {
+    "reading": 5,
+    "minute": 25.0,
+    "elapsed": 1500.0,
+    "steps": 86542,
+    "images_seen": 11077376,
+    "loss": 0.07545,
+    "weights_from": "state.tv",
+    "val_rmse": 0.17957699453355824,
+    "val_pool_rmse": 0.17783712822328526,
+    "kept": false
+   },
+   {
+    "reading": 6,
+    "minute": 30.0,
+    "elapsed": 1800.0,
+    "steps": 104281,
+    "images_seen": 13347968,
+    "loss": 0.07498,
+    "weights_from": "state.tv",
+    "val_rmse": 0.1798110962635559,
+    "val_pool_rmse": 0.1771687075293403,
+    "kept": false
+   },
+   {
+    "reading": 7,
+    "minute": 35.0,
+    "elapsed": 2100.0,
+    "steps": 122013,
+    "images_seen": 15617664,
+    "loss": 0.07455,
+    "weights_from": "state.tv",
+    "val_rmse": 0.17895442590991434,
+    "val_pool_rmse": 0.17669169300101673,
+    "kept": true
+   },
+   {
+    "reading": 8,
+    "minute": 40.0,
+    "elapsed": 2400.0,
+    "steps": 139706,
+    "images_seen": 17882368,
+    "loss": 0.07419,
+    "weights_from": "state.tv",
+    "val_rmse": 0.17942845355017392,
+    "val_pool_rmse": 0.17740768630627748,
+    "kept": false
+   },
+   {
+    "reading": 9,
+    "minute": 45.0,
+    "elapsed": 2700.0,
+    "steps": 157413,
+    "images_seen": 20148864,
+    "loss": 0.07379,
+    "weights_from": "state.tv",
+    "val_rmse": 0.1796311358237504,
+    "val_pool_rmse": 0.17724100104706822,
+    "kept": false
+   },
+   {
+    "reading": 10,
+    "minute": 50.0,
+    "elapsed": 3000.0,
+    "steps": 175133,
+    "images_seen": 22417024,
+    "loss": 0.07338,
+    "weights_from": "state.tv",
+    "val_rmse": 0.1808408550179199,
+    "val_pool_rmse": 0.17684777173978258,
+    "kept": false
+   },
+   {
+    "reading": 11,
+    "minute": 55.0,
+    "elapsed": 3300.0,
+    "steps": 192851,
+    "images_seen": 24684928,
+    "loss": 0.07293,
+    "weights_from": "state.tv",
+    "val_rmse": 0.18004792683033002,
+    "val_pool_rmse": 0.177869340744629,
+    "kept": false
+   },
+   {
+    "reading": 12,
+    "minute": 60.0,
+    "elapsed": 3600.0,
+    "steps": 210594,
+    "images_seen": 26956032,
+    "loss": 0.07235,
+    "weights_from": "state.tv",
+    "val_rmse": 0.18104305148668187,
+    "val_pool_rmse": 0.17818947708980926,
+    "kept": false
+   },
+   {
+    "reading": 13,
+    "minute": 65.0,
+    "elapsed": 3900.0,
+    "steps": 228287,
+    "images_seen": 29220736,
+    "loss": 0.07165,
+    "weights_from": "state.tv",
+    "val_rmse": 0.18041585884473907,
+    "val_pool_rmse": 0.17786370650193997,
+    "kept": false
+   },
+   {
+    "reading": 14,
+    "minute": 70.0,
+    "elapsed": 4200.0,
+    "steps": 246008,
+    "images_seen": 31489024,
+    "loss": 0.07079,
+    "weights_from": "state.tv",
+    "val_rmse": 0.18214038164866828,
+    "val_pool_rmse": 0.17889980665812907,
+    "kept": false
+   },
+   {
+    "reading": 15,
+    "minute": 75.0,
+    "elapsed": 4500.0,
+    "steps": 263770,
+    "images_seen": 33762560,
+    "loss": 0.06963,
+    "weights_from": "state.tv",
+    "val_rmse": 0.18148978048174022,
+    "val_pool_rmse": 0.18044313505865855,
+    "kept": false
+   },
+   {
+    "reading": 16,
+    "minute": 80.0,
+    "elapsed": 4800.0,
+    "steps": 281505,
+    "images_seen": 36032640,
+    "loss": 0.06819,
+    "weights_from": "state.tv",
+    "val_rmse": 0.18358457818778234,
+    "val_pool_rmse": 0.18129810236413704,
+    "kept": false
+   },
+   {
+    "reading": 17,
+    "minute": 85.0,
+    "elapsed": 5100.0,
+    "steps": 299225,
+    "images_seen": 38300800,
+    "loss": 0.0665,
+    "weights_from": "state.tv",
+    "val_rmse": 0.18707068016481376,
+    "val_pool_rmse": 0.18445063035129025,
+    "kept": false
+   },
+   {
+    "reading": 18,
+    "minute": 90.0,
+    "elapsed": 5400.0,
+    "steps": 316978,
+    "images_seen": 40573184,
+    "loss": 0.06449,
+    "weights_from": "state.tv",
+    "val_rmse": 0.18814740345253997,
+    "val_pool_rmse": 0.186007907345308,
+    "kept": false
+   },
+   {
+    "reading": 19,
+    "minute": 95.0,
+    "elapsed": 5700.0,
+    "steps": 334728,
+    "images_seen": 42845184,
+    "loss": 0.06229,
+    "weights_from": "state.tv",
+    "val_rmse": 0.18915056324489765,
+    "val_pool_rmse": 0.18796575074202557,
+    "kept": false
+   },
+   {
+    "reading": 20,
+    "minute": 100.0,
+    "elapsed": 6000.0,
+    "steps": 352469,
+    "images_seen": 45116032,
+    "loss": 0.06022,
+    "weights_from": "state.tv",
+    "val_rmse": 0.19050953452526884,
+    "val_pool_rmse": 0.18889795585486996,
+    "kept": false
+   },
+   {
+    "reading": 21,
+    "minute": 105.0,
+    "elapsed": 6300.0,
+    "steps": 370235,
+    "images_seen": 47390080,
+    "loss": 0.05828,
+    "weights_from": "state.tv",
+    "val_rmse": 0.19245750972596146,
+    "val_pool_rmse": 0.1915551690230281,
+    "kept": false
+   },
+   {
+    "reading": 22,
+    "minute": 110.0,
+    "elapsed": 6600.0,
+    "steps": 387959,
+    "images_seen": 49658752,
+    "loss": 0.05675,
+    "weights_from": "state.tv",
+    "val_rmse": 0.19386622653393676,
+    "val_pool_rmse": 0.1926571062361842,
+    "kept": false
+   },
+   {
+    "reading": 23,
+    "minute": 115.0,
+    "elapsed": 6900.0,
+    "steps": 405707,
+    "images_seen": 51930496,
+    "loss": 0.05575,
+    "weights_from": "state.tv",
+    "val_rmse": 0.19461876554463683,
+    "val_pool_rmse": 0.1931412633768165,
+    "kept": false
+   },
+   {
+    "reading": 24,
+    "minute": 119.75,
+    "elapsed": 7185.2,
+    "steps": 422557,
+    "images_seen": 54087296,
+    "loss": 0.05531,
+    "weights_from": "the model as train() returned it",
+    "last": true,
+    "val_rmse": 0.194163579738198,
+    "val_pool_rmse": 0.19298634269958467,
+    "kept": false
+   }
+  ]
+ },
+ "checkpoints": {
+  "best_on_val_pool": {
+   "reading": 7,
+   "minute": 35.0,
+   "images_seen": 15617664,
+   "weights_file": "reading_07.npz",
+   "val": {
+    "rmse": 0.17895442590991434,
+    "rmse_votes10": 0.08779337173653498,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.05899725419831952,
+     "disk-edge-on": 0.12381429020653141,
+     "has-spiral-arms": 0.19784307927167288,
+     "bar": 0.17589935368059742,
+     "bulge-size": 0.1994481731043682,
+     "something-odd": 0.08124063130953185,
+     "how-rounded": 0.11707466018257705,
+     "bulge-shape": 0.28328551718802003,
+     "spiral-winding": 0.2822130331801388,
+     "spiral-arm-count": 0.19925189860166587
+    },
+    "n_galaxies": 300,
+    "n_cells": 7329,
+    "n_cells_votes10": 3976,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1
+   },
+   "val_checks": {
+    "rmse": 0.17895442590991434,
+    "rmse_constant": 0.27878019748247823,
+    "mean_answer_correlation": 0.661514589580387,
+    "answers_never_changing": 0,
+    "share_identical": 0.0033333333333333335,
+    "n": 300
+   },
+   "val_pool": {
+    "rmse": 0.17669169300101673,
+    "rmse_votes10": 0.09201288231727929,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.06495400334616197,
+     "disk-edge-on": 0.12093985113345,
+     "has-spiral-arms": 0.1879930099873818,
+     "bar": 0.16261493707143165,
+     "bulge-size": 0.19718761729782014,
+     "something-odd": 0.08136026659285074,
+     "how-rounded": 0.11270057110727683,
+     "bulge-shape": 0.2659722500644546,
+     "spiral-winding": 0.2926638845511621,
+     "spiral-arm-count": 0.2008921036188166
+    },
+    "n_galaxies": 2000,
+    "n_cells": 48881,
+    "n_cells_votes10": 26417,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1,
+    "n": 2000
+   },
+   "val_pool_checks": {
+    "rmse": 0.17669169300101673,
+    "rmse_constant": 0.27769553400841346,
+    "mean_answer_correlation": 0.673711352649962,
+    "answers_never_changing": 0,
+    "share_identical": 0.0005,
+    "n": 2000
+   }
+  },
+  "last": {
+   "reading": 24,
+   "minute": 119.75,
+   "images_seen": 54087296,
+   "weights_file": "reading_24.npz",
+   "val": {
+    "rmse": 0.194163579738198,
+    "rmse_votes10": 0.08934309007875686,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.05889565590253584,
+     "disk-edge-on": 0.1251132792135241,
+     "has-spiral-arms": 0.20243514231881463,
+     "bar": 0.18201460500028455,
+     "bulge-size": 0.20825509840586223,
+     "something-odd": 0.0774622079813633,
+     "how-rounded": 0.1205942044963489,
+     "bulge-shape": 0.291414049888855,
+     "spiral-winding": 0.34668268769820487,
+     "spiral-arm-count": 0.22233930624969947
+    },
+    "n_galaxies": 300,
+    "n_cells": 7329,
+    "n_cells_votes10": 3976,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1
+   },
+   "val_checks": {
+    "rmse": 0.194163579738198,
+    "rmse_constant": 0.2794649151998672,
+    "mean_answer_correlation": 0.6274877985017131,
+    "answers_never_changing": 0,
+    "share_identical": 0.0033333333333333335,
+    "n": 300
+   },
+   "val_pool": {
+    "rmse": 0.19298634269958467,
+    "rmse_votes10": 0.09419466314679252,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.06469012869474969,
+     "disk-edge-on": 0.12439590536226885,
+     "has-spiral-arms": 0.19856242208411506,
+     "bar": 0.16668956593831702,
+     "bulge-size": 0.204152393656888,
+     "something-odd": 0.08034193514088586,
+     "how-rounded": 0.11775584672534796,
+     "bulge-shape": 0.2904675846072843,
+     "spiral-winding": 0.34563005261627766,
+     "spiral-arm-count": 0.22736755200111783
+    },
+    "n_galaxies": 2000,
+    "n_cells": 48881,
+    "n_cells_votes10": 26417,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1,
+    "n": 2000
+   },
+   "val_pool_checks": {
+    "rmse": 0.19298634269958467,
+    "rmse_constant": 0.27769617447876976,
+    "mean_answer_correlation": 0.6310930960069574,
+    "answers_never_changing": 0,
+    "share_identical": 0.0005,
+    "n": 2000
+   }
+  }
+ },
+ "val": {
+  "rmse": 0.17895442590991434,
+  "rmse_votes10": 0.08779337173653498,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.05899725419831952,
+   "disk-edge-on": 0.12381429020653141,
+   "has-spiral-arms": 0.19784307927167288,
+   "bar": 0.17589935368059742,
+   "bulge-size": 0.1994481731043682,
+   "something-odd": 0.08124063130953185,
+   "how-rounded": 0.11707466018257705,
+   "bulge-shape": 0.28328551718802003,
+   "spiral-winding": 0.2822130331801388,
+   "spiral-arm-count": 0.19925189860166587
+  },
+  "n_galaxies": 300,
+  "n_cells": 7329,
+  "n_cells_votes10": 3976,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "val_checks": {
+  "rmse": 0.17895442590991434,
+  "rmse_constant": 0.27878019748247823,
+  "mean_answer_correlation": 0.661514589580387,
+  "answers_never_changing": 0,
+  "share_identical": 0.0033333333333333335,
+  "n": 300
+ },
+ "scored_weights": "checkpoints: best_on_val_pool (kept), last; `val` repeats the kept checkpoint's validation subset; no checkpoint of this run has been scored on test data",
+ "ids_read": {
+  "train": {
+   "images_opened": 8,
+   "distinct_ids": 8,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "3ddb96afa8b8a485"
+  },
+  "val": {
+   "images_opened": 48000,
+   "distinct_ids": 2000,
+   "in_validation_pool": 2000,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "b8baf4bafa8d3279"
+  }
+ }
+}

@@ -1,0 +1,68 @@
+You will see one colour image of a galaxy from the Sloan Digital Sky Survey (SDSS). The target galaxy is at the centre. Galaxy Zoo volunteers classified it by answering a decision tree of questions. For each of ten questions, estimate what percentage of volunteers chose each answer.
+
+OUTPUT FORMAT (strict)
+Write exactly ten lines in this order, with no other text. Each N must be a whole number from 0 to 100, and the numbers on each line must add up to exactly 100.
+
+smooth-or-featured: smooth=N featured-or-disk=N artifact=N
+disk-edge-on: yes=N no=N
+has-spiral-arms: yes=N no=N
+bar: yes=N no=N
+bulge-size: dominant=N obvious=N just-noticeable=N no=N
+something-odd: yes=N no=N
+how-rounded: round=N in-between=N cigar=N
+bulge-shape: round=N boxy=N no-bulge=N
+spiral-winding: tight=N medium=N loose=N
+spiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N
+
+HOW SCORING WORKS AND WHY IT MATTERS
+You are scored by the error between your percentages and the real vote fractions. The real fractions are often extreme (100/0, 95/5, 88/12) for two reasons:
+- Many SDSS galaxies are small, faint, low-resolution blobs, so volunteers agree strongly.
+- Every question except the first is conditional. Only volunteers who gave certain earlier answers see it. Questions that few people reach (spiral questions for a smooth blob, bulge-shape for a face-on galaxy) are often decided by only 1–3 votes, which produces 100/0 results.
+
+Don't fall back on a generic template like "smooth 65 / spiral yes 50 / 2 arms 40 / round 55". Past answers did exactly that for every image and scored badly. Look at the actual image and commit to the answer it supports. Use split percentages only where the image is truly ambiguous.
+
+STEP 1: Look at the image and note these features
+- Apparent size: what fraction of the frame the galaxy covers. Small and fuzzy means volunteers will see no detail.
+- Axis ratio (minor axis ÷ major axis) of the overall light: ≈1 is circular, 0.5–0.8 is oval, below ~0.35 is a thin streak or needle.
+- Visible structure: arms, a dark dust lane, a bar, rings, knots, or clumps. Low-contrast "texture" in a small JPEG is usually noise, not arms.
+- Colour: yellow/red and featureless suggests an early type (elliptical or lenticular). Blue knots suggest star-forming spirals.
+- Neighbours, overlaps, tidal tails, or odd shapes (for something-odd).
+
+STEP 2: Apply domain rules question by question
+
+smooth-or-featured: A featureless yellowish blob, round or oval, is mostly smooth (70–85). A clearly elongated, thin, edge-on-looking streak often gets substantial featured-or-disk votes, because volunteers call edge-on disks "features/disk". Use roughly 40–60 featured for needle shapes. artifact is almost always 0–2.
+
+disk-edge-on (asked of featured-or-disk voters):
+- Axis ratio below ~0.35 (thin streak): yes=60–85.
+- Axis ratio 0.35–0.5: yes around 40–60.
+- Round or mildly oval: yes=5–15.
+Don't automatically answer no=90 for elongated galaxies; that was a repeated error.
+
+has-spiral-arms (non-edge-on disk voters): If you can't clearly see arms, answer no=90–100. Small smooth blobs and edge-on streaks get no=100. Only give yes a majority when arms are actually visible.
+
+bar: Default to no=85–95 unless a straight central elongated feature is visible inside a larger disk.
+
+bulge-size (non-edge-on disk voters): For small blobs with a bright, concentrated core, these few voters often say just-noticeable or obvious, rarely dominant. A reasonable hedge is dominant=10 obvious=35 just-noticeable=45 no=10. For a clear face-on spiral with a big bright centre, shift toward obvious.
+
+something-odd: Default to no=85–95. Raise yes only for mergers, tidal features, rings, lenses, or a very distorted shape.
+
+how-rounded (asked of smooth voters, based on the outline):
+- Truly circular (axis ratio above ~0.9): round=60–80.
+- Any visible ovalness (axis ratio ~0.5–0.85): in-between=80–95. Volunteers pick in-between even for galaxies that look only slightly oval, so don't over-call round.
+- Thin streak (axis ratio below ~0.4): cigar=80–95.
+Don't split evenly between round and in-between.
+
+bulge-shape (only edge-on voters, often just 1–3 people, so the result is usually 100/0):
+- Thin needle with no central bulge: no-bulge high.
+- Edge-on with a central swelling: round.
+- Face-on or blob galaxies: votes are arbitrary.
+Pick the single most plausible answer at about 60–70 and spread the rest, rather than defaulting to round=70 every time. For a smooth oval blob with no edge-on disk, boxy or no-bulge are as likely as round.
+
+spiral-winding and spiral-arm-count (only spiral-yes voters): When arms aren't visible (smooth blob, edge-on), the few voters who reach these questions tend to pick cant-tell for the arm count. Use cant-tell=50–80 rather than a 2-arm/3-arm split. For winding without visible arms, use roughly tight=30 medium=45 loose=25. When arms are clearly visible, count them (2 is the most common) and judge the pitch: tightly wound means arms hug the bulge, loose means wide, open arms.
+
+STEP 3: Check consistency
+Make the downstream questions match your upstream judgement:
+- A smooth, featureless galaxy should have spiral no≈100, arm-count cant-tell high, and how-rounded chosen from its axis ratio.
+- A thin streak should have edge-on yes high, cigar high, spiral no high, and a decisive bulge-shape.
+
+Finally, check that every line sums to exactly 100.

@@ -1,0 +1,528 @@
+### Candidate 1: GEPA rewrites the stored ten-line instruction with a proposer that also sees many pool galaxies' true percentages, so the learned text can move the model's numbers to the levels volunteers give
+Based on: 0763c0639267
+```python
+"""The stage-d single call: the image, one instruction, the ten-line reply, and the standard parser. dspy.GEPA
+rewrites the instruction on the program pool.
+
+Every earlier full-coverage program collapsed to a constant, and that constant scored worse than the mean answer
+(0.31 against 0.28). So the main gain left for one small model is the level of its numbers. The text-only
+proposer sees the current instruction, the model's replies, the metric feedback and the volunteers' true
+percentages. It also sees the true percentages of further pool galaxies (text only, never images). It is asked
+to write into the instruction, question by question, how volunteers usually split, and which clear visible cues
+move each split.
+
+The ten-line format is appended to every rewritten text, so the standard parser keeps reading it. GEPA runs in
+short rounds on fresh pool galaxies, judged on the same held-out pool galaxies, with a handover after every
+round."""
+
+import random
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("GEPA rewrites the stored ten-line single-call instruction with a level-aware text-only proposer (replies, "
+        "feedback, true percentages and further pool galaxies' true splits) that writes how volunteers usually "
+        "split per question; handover after every round.")
+
+END = ("\n\nReply with exactly these ten lines and nothing else, each N a whole number from 0 to 100, the numbers "
+       "on each line adding up to 100:\n")
+
+
+def format_block():
+    return "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+
+
+def complete(text):
+    text = str(text or "").strip()
+    if any(api.FORMAT_LINES[q] not in text for q in api.QUESTIONS):
+        text = text + END + format_block()
+    return text
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        return api.result(api.clip(api.normalise(api.clip(api.parse(api.ask(self.predict, image))))))
+
+
+class Rewrite(dspy.Signature):
+    """You write the instruction for a small vision-language model (about 2 billion parameters). It looks at one
+    SDSS galaxy image and writes, for ten Galaxy Zoo questions, the percentage of volunteers who chose each answer,
+    in a fixed ten-line format. Percentages for a later question are among the volunteers who were asked that
+    question. The numbers are scored by RMSE against the volunteers' true percentages. A model this small cannot
+    tell galaxies apart well. It tends to write the same numbers for every galaxy, often extreme ones (0, 50, 100)
+    that are far from real splits. So the most useful thing the instruction can do is put its numbers at the
+    levels volunteers actually give. Study the true percentages, both in the examples with the model's replies and
+    in the further volunteer splits. Then write an improved instruction that does two things. (1) It tells the
+    model, question by question, the usual range of percentages volunteers give each answer, as you infer it from
+    what you are shown. (2) It names a few clear visible cues that should move each split away from that usual
+    range. Keep it plain and compact, at most about 350 words. End by asking for exactly the given ten-line reply
+    format, unchanged, with nothing else in the reply."""
+
+    current_instruction: str = dspy.InputField()
+    reply_format: str = dspy.InputField(desc="the ten-line reply format the instruction must ask for, unchanged")
+    examples: str = dspy.InputField(desc="the model's replies with feedback and the volunteers' true percentages")
+    volunteer_splits: str = dspy.InputField(desc="the volunteers' true percentages for further galaxies")
+    new_instruction: str = dspy.OutputField(desc="the complete new instruction text and nothing else")
+
+
+def describe(i, item):
+    outputs = item.get("Generated Outputs", "") if isinstance(item, dict) else ""
+    if isinstance(outputs, dict):
+        outputs = "\n".join(str(v) for v in outputs.values())
+    feedback = item.get("Feedback", "") if isinstance(item, dict) else ""
+    return ("Example " + str(i + 1) + "\nModel reply:\n" + str(outputs)[:1200]
+            + "\nFeedback:\n" + str(feedback)[:1500])
+
+
+class TextProposer:
+    def __init__(self, splits):
+        self.rewrite = dspy.Predict(Rewrite)
+        self.splits = list(splits)
+        self.rng = random.Random(31)
+
+    def __call__(self, candidate, reflective_dataset, components_to_update):
+        out = {}
+        for name in components_to_update:
+            current = str(candidate[name])
+            items = list(reflective_dataset.get(name, []))[:8]
+            shown = "\n\n".join(describe(i, it) for i, it in enumerate(items))
+            more = self.rng.sample(self.splits, min(16, len(self.splits))) if self.splits else []
+            extra = "\n\n".join("Galaxy " + str(i + 1) + ":\n" + s for i, s in enumerate(more))
+            try:
+                with dspy.context(lm=api.proposer_lm(), adapter=dspy.ChatAdapter()):
+                    r = self.rewrite(current_instruction=current, reply_format=format_block(), examples=shown,
+                                     volunteer_splits=extra)
+                text = str(getattr(r, "new_instruction", "") or "").strip()
+            except Exception:
+                text = ""
+            if not text or len(text) > 6000:
+                out[name] = current
+            else:
+                out[name] = complete(text)
+        return out
+
+
+def feedback_metric(gold, pred, trace=None, pred_name=None, pred_trace=None):
+    m = api.metric(gold, pred, trace, pred_name, pred_trace)
+    score = getattr(m, "score", None)
+    score = float(m) if score is None else float(score)
+    fb = str(getattr(m, "feedback", "") or "")
+    fb = fb + "\nThe volunteers' true percentages:\n" + str(gold.answer)
+    return dspy.Prediction(score=score, feedback=fb)
+
+
+def optimise(program):
+    api.handover(program)
+    pool = api.pool()
+    random.Random(7).shuffle(pool)
+    n_val = min(24, max(4, len(pool) // 3))
+    valset, rest = pool[:n_val], pool[n_val:]
+    if not rest:
+        return program
+    splits = []
+    for ex in rest:
+        try:
+            a = str(ex.answer or "").strip()
+        except (AttributeError, KeyError):
+            a = ""
+        if a:
+            splits.append(a)
+    best = program
+    proposer = TextProposer(splits)
+    rnd = 0
+    while api.time_left() > 120:
+        extra = 60 if api.time_left() > 400 else 24
+        train = random.Random(100 + rnd).sample(rest, min(40, len(rest)))
+        try:
+            gepa = dspy.GEPA(metric=feedback_metric, max_metric_calls=n_val + extra,
+                             reflection_lm=api.proposer_lm(), instruction_proposer=proposer,
+                             reflection_minibatch_size=6, num_threads=16, track_stats=False)
+            best = gepa.compile(best, trainset=train, valset=valset)
+            api.handover(best)
+        except Exception:
+            break
+        rnd += 1
+    return best
+```
+
+### Candidate 2: Four one-token "how many of five volunteers" split calls whose fractions are the expected value over the digit probabilities, a graded readout that letters and Yes/No never gave; no optimisation
+Based on: 0f9b43fad65c
+```python
+"""Four one-token calls per galaxy. Each asks: imagine five Galaxy Zoo volunteers looked at this image; how many
+of them would give one named answer, the rest giving the other? The reply is one digit from 0 to 5, and the
+instruction says what share each digit stands for (0 is 0%, 1 is 20%, ... 5 is 100%). The galaxy's values are
+the expected split over the model's probabilities of the six digit tokens. Digit d stands for the split
+(d of five chose the named answer, the other five minus d chose the other answer), so each call gives both
+answers of what it asked.
+
+The calls cover smooth-or-featured (featured-or-disk against smooth; artifact is not asked and stays without a
+value) and three two-answer follow-up questions (disk-edge-on, bar, and the next two-answer question). Values are
+clipped. There is no optimisation step.
+
+Why: letter and Yes/No readouts put almost all probability on one option, so they came out 0 or 1, the same for
+every galaxy. A count asks directly for a split, and the expected value over the digits is graded, so it can move
+with the image. Four one-token calls score in about 800 s."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Four one-token 'how many of five volunteers chose A (the rest B)' calls (smooth-or-featured featured vs "
+        "smooth, plus three two-answer questions); values are the expected split over the digit-token "
+        "probabilities; no optimisation.")
+
+FIVE = 5
+DIGITS = [str(d) for d in range(FIVE + 1)]
+SF = api.FIRST_QUESTION
+
+PREAMBLE = ("This is an image of a galaxy from the Sloan Digital Sky Survey, as Galaxy Zoo volunteers saw it: small "
+            "and a little blurry, centred in the frame. Imagine that five volunteers looked at it. Volunteers often "
+            "disagree when a feature is faint, small or unclear, so the five are often split. ")
+
+SCALE = ("\nReply with one digit from 0 to 5 and nothing else: 0 means none of the five (0%), 1 means one of the "
+         "five (20%), 2 means 40%, 3 means 60%, 4 means 80%, 5 means all five (100%).")
+
+SF_WORDING = ("They were asked whether the galaxy is simply smooth (a featureless fuzzy round or oval glow fading out "
+              "evenly from a bright centre) or shows features or a disk (spiral arms, a bar, a flat disk, perhaps "
+              "seen edge-on as a thin streak, clumps, a ring or a dust lane). How many of the five would say it "
+              "shows features or a disk? The others would say it is smooth.")
+
+WORDING = {
+    "disk-edge-on": "They were asked: could this be a disk viewed exactly edge-on, a thin streak, needle or narrow "
+                    "lens shape seen from the side?",
+    "bar": "They were asked: is there a bar, a straight bright elongated feature running through the centre of the "
+           "galaxy?",
+    "has-spiral-arms": "They were asked: is there any sign of a spiral arm pattern?",
+    "something-odd": "They were asked: is there anything odd, such as a ring, a merger, a tidal tail, a dust lane "
+                     "or a disturbed shape?",
+}
+
+
+def plan():
+    rows = [(SF, "featured-or-disk", "smooth", PREAMBLE + SF_WORDING + SCALE)]
+    binaries = [q for q in api.QUESTIONS if q != SF and len(api.QUESTIONS[q]) == 2]
+    order = [q for q in binaries if q != "has-spiral-arms"] + [q for q in binaries if q == "has-spiral-arms"]
+    for q in order[:3]:
+        a, b = api.QUESTIONS[q]
+        text = (PREAMBLE + WORDING.get(q, "They were asked: '" + q + "'.") + " How many of the five would answer '"
+                + a + "'? The others would answer '" + b + "'." + SCALE)
+        rows.append((q, a, b, text))
+    return rows
+
+
+PLAN = plan()
+
+
+def read(probs, token):
+    if not isinstance(probs, dict):
+        return api.NO_VALUE
+    v = probs.get(token)
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return float(v)
+    return api.NO_VALUE
+
+
+def split(probs):
+    total, named, other = 0.0, 0.0, 0.0
+    for d in range(FIVE + 1):
+        p = read(probs, str(d))
+        if p is None:
+            continue
+        total += p
+        named += p * d / FIVE
+        other += p * (FIVE - d) / FIVE
+    if total <= 0:
+        return api.NO_VALUE, api.NO_VALUE
+    return named / total, other / total
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.asks = [dspy.Predict(api.GalaxyVotes.with_instructions(text)) for _q, _a, _b, text in PLAN]
+
+    def forward(self, image):
+        found = {}
+        for (q, a, b, _text), predictor in zip(PLAN, self.asks):
+            probs = api.ask_probabilities(predictor, image, DIGITS, max_tokens=1)
+            named, other = split(probs)
+            answers = list(api.QUESTIONS[q])
+            vals = [api.NO_VALUE] * len(answers)
+            vals[answers.index(a)] = named
+            vals[answers.index(b)] = other
+            found[q] = vals
+        return api.result(api.clip(api.values(found)))
+```
+
+### Candidate 3: The stored ten-line call, but the model first writes a short "Seen:" line naming the visible features, then the ten lines, so its own description can steer the numbers per galaxy; standard parser, no optimisation
+Based on: e69a20235c52
+```python
+"""The stage-d single call (the image, the stored optimised prompt, the ten-line reply, the standard parser).
+Before the ten lines, the model writes one short line starting with 'Seen:'. It names, in a fixed order and a few
+words, what it sees: smooth or featured, how round, edge-on or not, spiral arms, bar, bulge. The standard parser
+reads the ten lines; the 'Seen:' line matches none of them. Each question is divided by its sum and the values
+are clipped. There is no optimisation step.
+
+Why: asked for numbers alone, the model wrote the same numbers for every galaxy. A small model's short caption
+does vary from image to image. Written first, it sits in front of the numbers like a reasoning step, so the
+numbers can follow what was seen. The line is kept to a few words so that scoring stays within the time limit."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Stored ten-line call, but the model first writes one short 'Seen:' line naming the visible features in a "
+        "fixed order, then the ten lines (standard parser); no optimisation.")
+
+
+def format_block():
+    return "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+
+
+SEEN = ("\n\nBefore those ten lines, write one first line that starts with 'Seen:' followed by at most twelve words "
+        "naming what you see in the image, in this order: smooth or featured, how round or elongated, edge-on or "
+        "not, spiral arms or not, bar or not, bulge size. Base the percentages on what you saw. After the 'Seen:' "
+        "line, write exactly these ten lines and nothing else, each N a whole number from 0 to 100, the numbers on "
+        "each line adding up to 100:\n")
+
+
+def instruction():
+    base = api.stored_prompt() or api.SEED_INSTRUCTIONS
+    return str(base).rstrip() + SEEN + format_block()
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(instruction()))
+
+    def forward(self, image):
+        return api.result(api.clip(api.normalise(api.clip(api.parse(api.ask(self.predict, image))))))
+```
+
+### Candidate 4: Per-answer "how many of five" digit calls for smooth-or-featured (expected value, divided by their sum) plus a disk-edge-on split digit, with GEPA rewriting the four instructions
+Based on: 7595eacd4c4d
+```python
+"""Four one-token calls per galaxy. There is one call per smooth-or-featured answer: how many of five imagined
+volunteers would answer smooth, features or disk, or star or artifact. One digit 0-5 comes back, and the
+instruction says each digit's share (0%, 20%, ... 100%). Each value is the expected share over the model's
+probabilities of the six digit tokens, and the three are divided by their sum. One more call asks how many of
+the five would answer that the galaxy is a disk seen edge-on, the others answering no. Its value is the expected
+split over the digits (digit d stands for d of five yes and the other five minus d no). The other questions are
+left without a value.
+
+dspy.GEPA rewrites the four instructions on the program pool with a text-only proposer. The proposer sees what
+each digit stands for, the model's replies, the metric feedback and the volunteers' true percentages, never the
+images. It is asked to make the model's expected count follow how volunteers split. The digit-reply line is
+appended to every rewritten instruction, so the readout cannot break. The unoptimised program is handed over
+first, then the best one after every round."""
+
+import random
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Per smooth-or-featured answer 'how many of five volunteers' (expected value over digit probabilities, "
+        "divided by their sum) plus a disk-edge-on split digit; GEPA rewrites the four instructions; handover "
+        "after every round.")
+
+FIVE = 5
+DIGITS = [str(d) for d in range(FIVE + 1)]
+SF = api.FIRST_QUESTION
+EDGE = "disk-edge-on"
+
+PREAMBLE = ("This is an image of a galaxy from the Sloan Digital Sky Survey, as Galaxy Zoo volunteers saw it: small "
+            "and a little blurry, centred in the frame. Imagine that five volunteers looked at it. Volunteers often "
+            "disagree when a feature is faint, small or unclear, so the five are often split. ")
+
+ASKED_SF = ("They were asked whether the galaxy is simply smooth, shows features or a disk, or is a star or "
+            "artifact. ")
+
+SCALE_ONE = ("\nReply with one digit from 0 to 5 and nothing else: how many of the five volunteers would give this "
+             "answer. 0 means none of them (0%), 1 means 20%, 2 means 40%, 3 means 60%, 4 means 80%, 5 means all "
+             "five (100%).")
+
+SCALE_SPLIT = ("\nReply with one digit from 0 to 5 and nothing else: how many of the five volunteers would answer "
+               "yes, edge-on; the others answer no. 0 means none of them (0%), 1 means 20%, 2 means 40%, 3 means "
+               "60%, 4 means 80%, 5 means all five (100%).")
+
+START = {
+    "smooth": PREAMBLE + ASKED_SF + "How many of the five would answer 'smooth': a featureless, fuzzy round or oval "
+                                    "glow fading out evenly from a bright centre, with no disk, arms, bar or clumps?",
+    "featured": PREAMBLE + ASKED_SF + "How many of the five would answer 'features or disk': spiral arms, a bar, a "
+                                      "flat disk (perhaps seen edge-on as a thin streak), clumps, a ring or a dust "
+                                      "lane can be seen?",
+    "artifact": PREAMBLE + ASKED_SF + "How many of the five would answer 'star or artifact': not a galaxy at all, "
+                                      "but a star with spikes, a satellite trail or a broken image?",
+    "edge": PREAMBLE + "They were asked: could this be a disk viewed exactly edge-on, a thin streak, needle or narrow "
+                       "lens shape seen from the side?",
+}
+
+TAILS = {"smooth": SCALE_ONE, "featured": SCALE_ONE, "artifact": SCALE_ONE, "edge": SCALE_SPLIT}
+
+MEANING = {
+    "smooth": "Question smooth-or-featured, answer 'smooth'. The reply is a digit 0-5, how many of five volunteers "
+              "give this answer. Its expected value over the digit probabilities is divided by the sum of the "
+              "three smooth-or-featured answers' expected values.",
+    "featured": "Question smooth-or-featured, answer 'featured-or-disk'. The reply is a digit 0-5, how many of five "
+                "volunteers give this answer. Its expected value is divided by the sum over the three answers.",
+    "artifact": "Question smooth-or-featured, answer 'artifact' (star or bad image). The reply is a digit 0-5, how "
+                "many of five volunteers give this answer. Its expected value is divided by the sum over the three "
+                "answers.",
+    "edge": "Question disk-edge-on. The reply is a digit 0-5, how many of five volunteers answer 'yes, edge-on' (the "
+            "rest answer 'no'). The expected split over the digit probabilities gives both values.",
+}
+
+
+def complete(key, text):
+    text = str(text or "").strip()
+    tail = TAILS[key]
+    if tail.strip() not in text:
+        text = text + tail
+    return text
+
+
+def make(key):
+    return dspy.Predict(api.GalaxyVotes.with_instructions(complete(key, START[key])))
+
+
+def read(probs, token):
+    if not isinstance(probs, dict):
+        return api.NO_VALUE
+    v = probs.get(token)
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return float(v)
+    return api.NO_VALUE
+
+
+def split(probs):
+    total, named, other = 0.0, 0.0, 0.0
+    for d in range(FIVE + 1):
+        p = read(probs, str(d))
+        if p is None:
+            continue
+        total += p
+        named += p * d / FIVE
+        other += p * (FIVE - d) / FIVE
+    if total <= 0:
+        return [api.NO_VALUE, api.NO_VALUE]
+    return [named / total, other / total]
+
+
+def share(predictor, image):
+    return split(api.ask_probabilities(predictor, image, DIGITS, max_tokens=1))[0]
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.smooth = make("smooth")
+        self.featured = make("featured")
+        self.artifact = make("artifact")
+        self.edge = make("edge")
+
+    def forward(self, image):
+        sf = [share(self.smooth, image), share(self.featured, image), share(self.artifact, image)]
+        edge = split(api.ask_probabilities(self.edge, image, DIGITS, max_tokens=1))
+        vals = api.values({SF: sf, EDGE: edge})
+        return api.result(api.clip(api.normalise(vals)))
+
+
+class Rewrite(dspy.Signature):
+    """You write the instruction for a small vision-language model (about 2 billion parameters). It looks at one
+    SDSS galaxy image and replies with one digit from 0 to 5: how many of five imagined Galaxy Zoo volunteers would
+    give one answer, as explained in 'meaning'. The expected digit over the model's probabilities is read as the
+    share of volunteers who chose that answer. A good instruction makes that expected count follow how volunteers
+    really split. The count should be high where nearly all volunteers agree on the answer, low where nearly none
+    choose it, and in between where the galaxy is faint, small or ambiguous. Say concretely what the answer looks
+    like in a small, blurry survey image, and which galaxies are borderline. You see the current instruction and
+    some of the model's replies, with the scoring feedback and the volunteers' true percentages. Write an improved
+    instruction, short and concrete, still about the same answer and still asking how many of five volunteers
+    would give it. Do not add the reply line; it is appended automatically."""
+
+    meaning: str = dspy.InputField(desc="what the digit stands for and how it is read")
+    current_instruction: str = dspy.InputField()
+    examples: str = dspy.InputField(desc="the model's replies with feedback and the volunteers' true percentages")
+    new_instruction: str = dspy.OutputField(desc="the complete new instruction text and nothing else")
+
+
+def describe(i, item):
+    outputs = item.get("Generated Outputs", "") if isinstance(item, dict) else ""
+    if isinstance(outputs, dict):
+        outputs = "\n".join(str(v) for v in outputs.values())
+    feedback = item.get("Feedback", "") if isinstance(item, dict) else ""
+    return ("Example " + str(i + 1) + "\nModel reply:\n" + str(outputs)[:400]
+            + "\nFeedback:\n" + str(feedback)[:1500])
+
+
+def component_of(name):
+    for key in sorted(START, key=len, reverse=True):
+        if key in str(name):
+            return key
+    return None
+
+
+class TextProposer:
+    def __init__(self):
+        self.rewrite = dspy.Predict(Rewrite)
+
+    def __call__(self, candidate, reflective_dataset, components_to_update):
+        out = {}
+        for name in components_to_update:
+            key = component_of(name)
+            if key is None:
+                out[name] = candidate[name]
+                continue
+            items = list(reflective_dataset.get(name, []))[:6]
+            shown = "\n\n".join(describe(i, it) for i, it in enumerate(items))
+            try:
+                with dspy.context(lm=api.proposer_lm(), adapter=dspy.ChatAdapter()):
+                    r = self.rewrite(meaning=MEANING[key], current_instruction=candidate[name], examples=shown)
+                text = str(getattr(r, "new_instruction", "") or "").strip()
+            except Exception:
+                text = ""
+            out[name] = complete(key, text) if text and len(text) < 4000 else candidate[name]
+        return out
+
+
+def feedback_metric(gold, pred, trace=None, pred_name=None, pred_trace=None):
+    m = api.metric(gold, pred, trace, pred_name, pred_trace)
+    score = getattr(m, "score", None)
+    score = float(m) if score is None else float(score)
+    fb = str(getattr(m, "feedback", "") or "")
+    fb = fb + "\nThe volunteers' true percentages:\n" + str(gold.answer)
+    return dspy.Prediction(score=score, feedback=fb)
+
+
+def optimise(program):
+    api.handover(program)
+    pool = api.pool()
+    random.Random(7).shuffle(pool)
+    n_held = min(32, max(4, len(pool) // 3))
+    held, rest = pool[:n_held], pool[n_held:]
+    if not rest:
+        return program
+    best = program
+    proposer = TextProposer()
+    rnd = 0
+    while api.time_left() > 120:
+        extra = 120 if api.time_left() > 400 else 40
+        chosen = random.Random(100 + rnd).sample(rest, min(60, len(rest)))
+        try:
+            gepa = dspy.GEPA(metric=feedback_metric, max_metric_calls=n_held + extra,
+                             reflection_lm=api.proposer_lm(), instruction_proposer=proposer,
+                             reflection_minibatch_size=6, num_threads=16, track_stats=False)
+            best = gepa.compile(best, trainset=chosen, valset=held)
+            api.handover(best)
+        except Exception:
+            break
+        rnd += 1
+    return best
+```

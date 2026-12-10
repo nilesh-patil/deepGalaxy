@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked. Question: smooth-or-featured. Smooth and round, featured or a disk, or a star/artifact?\nAnswers: smooth / featured-or-disk / artifact. Closest split of the votes (percent per answer, same order):\nA=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\nReply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked. Question: disk-edge-on. Is it a disk seen edge-on?\nAsked only after smooth-or-featured=featured-or-disk.\nAnswers: yes / no. Closest split of the votes (percent per answer, same order):\nA=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\nReply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked. Question: has-spiral-arms. Any spiral arms?\nAsked only after bar=yes or bar=no.\nAnswers: yes / no. Closest split of the votes (percent per answer, same order):\nA=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\nReply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked. Question: bar. A bar through the centre?\nAsked only after disk-edge-on=no.\nAnswers: yes / no. Closest split of the votes (percent per answer, same order):\nA=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\nReply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked. Question: bulge-size. How prominent is the central bulge?\nAsked only after has-spiral-arms=no or spiral-arm-count=1 or spiral-arm-count=2 or spiral-arm-count=3 or spiral-arm-count=4 or spiral-arm-count=more-than-4 or spiral-arm-count=cant-tell.\nAnswers: dominant / obvious / just-noticeable / no. Closest split of the votes (percent per answer, same order):\nA=100/0/0/0 B=67/33/0/0 C=67/0/33/0 D=67/0/0/33 E=33/67/0/0 F=33/33/33/0 G=33/33/0/33 H=33/0/67/0 I=33/0/33/33 J=33/0/0/67 K=0/100/0/0 L=0/67/33/0 M=0/67/0/33 N=0/33/67/0 O=0/33/33/33 P=0/33/0/67 Q=0/0/100/0 R=0/0/67/33 S=0/0/33/67 T=0/0/0/100\nReply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked. Question: something-odd. Anything odd (ring, lens, merger, dust lane, irregular)?\nAsked only after bulge-size=dominant or bulge-size=obvious or bulge-size=just-noticeable or bulge-size=no or how-rounded=round or how-rounded=in-between or how-rounded=cigar or bulge-shape=round or bulge-shape=boxy or bulge-shape=no-bulge.\nAnswers: yes / no. Closest split of the votes (percent per answer, same order):\nA=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\nReply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked. Question: how-rounded. How rounded: completely, in between, or cigar-shaped?\nAsked only after smooth-or-featured=smooth.\nAnswers: round / in-between / cigar. Closest split of the votes (percent per answer, same order):\nA=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\nReply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked. Question: bulge-shape. Shape of the bulge of the edge-on disk?\nAsked only after disk-edge-on=yes.\nAnswers: round / boxy / no-bulge. Closest split of the votes (percent per answer, same order):\nA=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\nReply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked. Question: spiral-winding. How tightly wound are the arms?\nAsked only after has-spiral-arms=yes.\nAnswers: tight / medium / loose. Closest split of the votes (percent per answer, same order):\nA=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\nReply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers were asked. Question: spiral-arm-count. How many spiral arms?\nAsked only after spiral-winding=tight or spiral-winding=medium or spiral-winding=loose.\nAnswers: 1 / 2 / 3 / 4 / more-than-4 / cant-tell. Closest split of the votes (percent per answer, same order):\nA=100/0/0/0/0/0 B=0/100/0/0/0/0 C=0/0/100/0/0/0 D=0/0/0/100/0/0 E=0/0/0/0/100/0 F=0/0/0/0/0/100\nReply with one letter.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

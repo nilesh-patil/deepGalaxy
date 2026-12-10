@@ -1,0 +1,30 @@
+{
+ "call": 9,
+ "key": "611d7aea1dc6f3dda04f",
+ "state": "cnn-search generation 9",
+ "instructions_sha256": "31d24969a4bffbd0",
+ "reply_chars": 9131,
+ "value": 0.8839105285876202,
+ "r": 0.18232718712492446,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 82752,
+ "gpu_seconds": 332.5,
+ "reached_training": true,
+ "file": "calls/call_009.py",
+ "file_sha256": "e62a63705537375b",
+ "declared": {
+  "idea": "ImageNet-pretrained ConvNeXtSmall instead of ConvNeXtTiny on the best rung (160 px tight crop, masked MSE, EMA weights for prediction): does the larger modern backbone pay off once its weights are averaged",
+  "category": "architecture",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtSmall (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 2",
+ "train_seconds": 260.4,
+ "params": 49479294,
+ "val_pool_rmse_2000": 0.18270138932724522,
+ "n_scored": 1700,
+ "feedback": "value 0.8839; r = 0.1823 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 82752 images in its 300 s"
+}

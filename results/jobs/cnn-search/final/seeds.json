@@ -1,0 +1,17 @@
+{
+ "first_seed": 0,
+ "literals": [
+  {
+   "text": "keras.utils.set_random_seed(0)",
+   "count": 1,
+   "becomes": "keras.utils.set_random_seed({seed})"
+  },
+  {
+   "text": "np.random.default_rng(0)",
+   "count": 1,
+   "becomes": "np.random.default_rng({seed})"
+  }
+ ],
+ "governs": "initial weights of the new head and dropout (set_random_seed); the order of the training images (default_rng)",
+ "not_seeded": "augmentation draws: each loader process seeds its generator from the operating system for every batch"
+}

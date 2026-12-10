@@ -1,0 +1,656 @@
+### Candidate 1: Keep the two-framing average (direct estimate plus a crowd of glancing volunteers) that scored best, but cut the cost of each reply so it fits the scoring limit with room to spare
+The leader, 519c1aa867ee, finished scoring in 1191 s against a 1200 s limit. Each reply now uses a compact numbered ten-line format, read by a numbered-line parser that falls back to the standard one. The format and the question meanings sit in a fixed input field, so GEPA rewrites only the two framings and cannot drop the format.
+Based on: 519c1aa867ee
+```python
+"""Two greedy requests per galaxy with different framings (a direct estimate; a crowd of mostly non-expert
+volunteers glancing at the image). Both reply in a compact numbered format ("1 smooth=N featured-or-disk=N
+artifact=N", ...), which costs fewer new tokens than the named ten-line format, so two calls per galaxy fit the
+scoring clock with a margin. The question meanings and the reply format are handed in as a fixed input field, so
+the instruction text GEPA rewrites is only the framing and the format cannot be lost. Replies are read line by
+line by number with api.parse_question (falling back to api.parse for a question whose numbered line is missing),
+each reading divided per question by its sum, the two averaged place by place, divided by the sum again and
+clipped. The optimisation step hands over the zero-shot program, then runs dspy.GEPA in timed rounds."""
+
+import random
+import re
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Two framings (direct, glancing crowd) averaged, compact numbered reply format fixed in an input field with a numbered-line parser for speed; GEPA rewrites only the framings."
+
+MAX_REPLY = 180
+N_DEV = 20
+N_TRAIN = 300
+RESERVE = 40
+ROUND_SECONDS = 450
+
+QLIST = list(api.QUESTIONS)
+
+DESCRIBE = {
+    "smooth-or-featured": "is the galaxy simply smooth and rounded with no sign of a disk, does it have features "
+                          "or a disk, or is the image a star or artifact?",
+    "disk-edge-on": "could this be a disk viewed edge-on?",
+    "has-spiral-arms": "is there any sign of a spiral arm pattern?",
+    "bar": "is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "how prominent is the central bulge, compared with the rest of the galaxy?",
+    "how-rounded": "how rounded is it?",
+    "bulge-shape": "does the galaxy have a bulge at its centre? If so, what shape?",
+    "spiral-winding": "how tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "how many spiral arms are there?",
+    "something-odd": "is there anything odd about the galaxy?",
+}
+
+LINE = re.compile(r"^\s*[Qq]?\s*(\d{1,2})\s*[.):\-]?\s+(.*\S)\s*$")
+
+
+def reply_format():
+    meaning = "\n".join(f"{i + 1} = {q}: {DESCRIBE.get(q, q)} (answers: {', '.join(api.QUESTIONS[q])})"
+                        for i, q in enumerate(QLIST))
+    lines = "\n".join(f"{i + 1} " + " ".join(f"{a}=N" for a in api.QUESTIONS[q]) for i, q in enumerate(QLIST))
+    return ("The ten questions, by number:\n" + meaning + "\nReply with exactly these ten numbered lines and nothing "
+            "else, each N a whole number from 0 to 100, the numbers on each line adding up to 100:\n" + lines)
+
+
+FORMAT = reply_format()
+
+DIRECT = ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered up to ten "
+          "questions about it. For every question, estimate what percentage of the volunteers who were asked it "
+          "chose each answer for this particular galaxy, judging from the image. Volunteers seldom all agree: "
+          "unless the image is very clear, give the less likely answers a real share too. Answer every line.")
+
+CROWD = ("This is an image of a galaxy from the Sloan Digital Sky Survey, exactly as it was shown on the Galaxy Zoo "
+         "website. Picture a crowd of volunteers, most of them not astronomers, each looking at this small image "
+         "for a few seconds and clicking an answer to each question they are asked. Think about how unsure such a "
+         "crowd would be about this particular image, how faint or small it looks and which details only some of "
+         "them would notice, and write how their clicks split, as percentages, for every question. Answer every "
+         "line.")
+
+
+def signature(text):
+    return api.GalaxyVotes.with_instructions(text).append(
+        "questions", dspy.InputField(desc="the questions and the reply format"), type_=str)
+
+
+def read_reply(text):
+    text = (text or "").replace("*", "").replace("%", "")
+    numbered = {}
+    for line in text.splitlines():
+        m = LINE.match(line)
+        if not m:
+            continue
+        i = int(m.group(1)) - 1
+        if 0 <= i < len(QLIST) and QLIST[i] not in numbered:
+            numbered[QLIST[i]] = m.group(2)
+    standard = api.parse(text)
+    found = {}
+    for q in QLIST:
+        vals = api.parse_question(numbered[q], q) if q in numbered else None
+        if vals is None or all(v is None for v in vals):
+            vals = standard[api.question_slice(q)]
+        found[q] = list(vals)
+    return api.normalise(api.values(found))
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.direct = dspy.Predict(signature(DIRECT), max_tokens=MAX_REPLY)
+        self.crowd = dspy.Predict(signature(CROWD), max_tokens=MAX_REPLY)
+
+    def forward(self, image):
+        readings = []
+        for predictor in (self.direct, self.crowd):
+            try:
+                reply = api.ask(predictor, image, questions=FORMAT)
+            except Exception:
+                continue
+            readings.append(read_reply(reply))
+        if not readings:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.normalise(api.mean(readings))))
+
+
+def score_metric(gold, pred, trace=None):
+    return float(api.metric(gold, pred))
+
+
+def evaluate(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=score_metric, num_threads=16,
+                              display_progress=False, max_errors=len(devset) + 1)
+    result = evaluator(program)
+    value = getattr(result, "score", result)
+    if isinstance(value, (tuple, list)):
+        value = value[0]
+    return float(value)
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    n_dev = min(N_DEV, max(4, len(pool) // 2))
+    devset, rest = pool[:n_dev], pool[n_dev:]
+    if len(rest) < 3:
+        return program
+
+    start = time.time()
+    try:
+        evaluate(program, devset)
+    except Exception:
+        return program
+    per_galaxy = max((time.time() - start) / n_dev, 0.05)
+
+    best, rnd = program, 0
+    while True:
+        span = min(api.time_left() - RESERVE, ROUND_SECONDS)
+        if span < 60:
+            break
+        budget = int(span / (0.9 * per_galaxy + 1.0))
+        if budget < 2 * n_dev + 10:
+            break
+        rnd += 1
+        trainset = list(rest)
+        random.Random(rnd).shuffle(trainset)
+        trainset = trainset[:N_TRAIN]
+        try:
+            gepa = dspy.GEPA(metric=api.metric, reflection_lm=api.proposer_lm(), max_metric_calls=budget,
+                             reflection_minibatch_size=3, num_threads=16, track_stats=False, seed=rnd)
+            best = gepa.compile(best, trainset=trainset, valset=devset)
+        except Exception:
+            break
+        api.handover(best)
+    return best
+```
+
+### Candidate 2: One ten-line call per galaxy with labeled pool galaxies (image plus real vote fractions) placed before the question, chosen by random search over draws
+Every scored program so far has a constant-answer RMSE near 0.30, worse than the 0.279 of the plain answer means. That points to a level bias in the model's numbers. Real examples are the one permitted way to show the model realistic vote splits. A probe call checks first whether several images per request are refused; if they are, the zero-shot program stays the candidate.
+Based on: 72e2c46aa422
+```python
+"""One request per galaxy: a hand-written instruction asking for the ten-line format (read with api.parse, divided
+per question by its sum, clipped), with labeled pool galaxies (their image and their vote fractions written out
+in the ten-line format, the pool's own `answer` text) placed before the question as earlier turns. The point is
+to show the model what real vote splits look like, since every program so far is off in its average levels. The
+optimisation step hands over the zero-shot program, checks with one call that a request with an example image
+is taken, then does a random search over draws of one to three pool galaxies, each draw scored with api.metric
+on the same held-out pool galaxies, handing over every improvement."""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Single ten-line call with one to three labeled pool galaxies (image plus real vote split) as examples, chosen by random search on api.metric, to anchor the model's levels."
+
+MAX_REPLY = 260
+N_DEV = 40
+DEMO_COUNTS = (1, 2, 3, 2)
+RESERVE = 25
+
+DESCRIBE = {
+    "smooth-or-featured": "is the galaxy simply smooth and rounded with no sign of a disk, does it have features "
+                          "or a disk, or is the image a star or artifact?",
+    "disk-edge-on": "could this be a disk viewed edge-on?",
+    "has-spiral-arms": "is there any sign of a spiral arm pattern?",
+    "bar": "is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "how prominent is the central bulge, compared with the rest of the galaxy?",
+    "how-rounded": "how rounded is it?",
+    "bulge-shape": "does the galaxy have a bulge at its centre? If so, what shape?",
+    "spiral-winding": "how tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "how many spiral arms are there?",
+    "something-odd": "is there anything odd about the galaxy?",
+}
+
+
+def output_name():
+    try:
+        return next(iter(api.GalaxyVotes.output_fields))
+    except Exception:
+        return "answer"
+
+
+OUT = output_name()
+
+
+def instructions():
+    meaning = "\n".join(f"- {q}: {DESCRIBE.get(q, q)}" for q in api.QUESTIONS)
+    lines = "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered up to ten "
+            "questions about it:\n" + meaning + "\n"
+            "For every question, estimate what percentage of the volunteers who were asked it chose each answer for "
+            "this particular galaxy, judging from the image. Volunteers seldom all agree: unless the image is very "
+            "clear, give the less likely answers a real share too. Write one line for each question the volunteers "
+            "would have been asked about this galaxy (a question is asked only when an earlier answer leads to it; "
+            "when unsure, write the line), each N a whole number from 0 to 100, the numbers on each line adding up "
+            "to 100, in this format and nothing else:\n" + lines)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(instructions()), max_tokens=MAX_REPLY)
+
+    def forward(self, image):
+        try:
+            reply = api.ask(self.predict, image)
+        except Exception:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.normalise(api.parse(reply or ""))))
+
+
+def with_demos(program, examples):
+    candidate = program.deepcopy()
+    candidate.predict.demos = [ex.copy(**{OUT: ex.answer}) for ex in examples]
+    return candidate
+
+
+def score_metric(gold, pred, trace=None):
+    return float(api.metric(gold, pred))
+
+
+def evaluate(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=score_metric, num_threads=16,
+                              display_progress=False, max_errors=len(devset) + 1)
+    result = evaluator(program)
+    value = getattr(result, "score", result)
+    if isinstance(value, (tuple, list)):
+        value = value[0]
+    return float(value)
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    n_dev = min(N_DEV, max(4, len(pool) // 2))
+    devset, rest = pool[:n_dev], pool[n_dev:]
+    rest = [ex for ex in rest if ex.answer]
+    if len(rest) < 3:
+        return program
+
+    # One call with an example image first: if such a request is refused, keep the zero-shot program.
+    try:
+        api.ask(with_demos(program, rest[:1]).predict, devset[0].image)
+    except Exception:
+        return program
+
+    start = time.time()
+    try:
+        best_score = evaluate(program, devset)
+    except Exception:
+        return program
+    last_eval = time.time() - start
+    best = program
+
+    draw = 0
+    while api.time_left() > 1.6 * last_eval + RESERVE:
+        draw += 1
+        k = min(DEMO_COUNTS[draw % len(DEMO_COUNTS)], len(rest))
+        examples = random.Random(draw).sample(rest, k)
+        candidate = with_demos(program, examples)
+        start = time.time()
+        try:
+            score = evaluate(candidate, devset)
+        except Exception:
+            continue
+        last_eval = max(last_eval, time.time() - start)
+        if score > best_score:
+            best, best_score = candidate, score
+            api.handover(best)
+    return best
+```
+
+### Candidate 3: Draft, then look again and revise; the plain mean of draft and revision; GEPA rewrites both instructions
+This tests sequential self-correction instead of two independent framings. The second call sees the first call's numbers and is asked to check each leading share against what is clearly visible in the image, giving split votes where a feature is faint. Both replies use the compact numbered format so two calls per galaxy stay within the scoring limit.
+Based on: 519c1aa867ee
+```python
+"""Two greedy requests per galaxy, one after the other. The first writes a draft in a compact numbered format
+("1 smooth=N featured-or-disk=N artifact=N", ...). The second gets the image again with the draft as an input
+field and is asked to check every line against what is clearly visible, since hurried non-expert volunteers split
+more where a feature is faint or small, and to write the corrected lines. Both replies are read by number with
+api.parse_question (api.parse as fallback), each divided per question by its sum, the two averaged place by place,
+divided by the sum again and clipped. The question meanings and reply format are a fixed input field, so GEPA (in
+timed rounds, handing over after each) rewrites only the two instructions."""
+
+import random
+import re
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Draft then look-again revision (second call sees the first's numbers), plain mean of both readings, compact numbered format; GEPA rewrites both instructions."
+
+MAX_REPLY = 180
+N_DEV = 20
+N_TRAIN = 300
+RESERVE = 40
+ROUND_SECONDS = 450
+
+QLIST = list(api.QUESTIONS)
+
+DESCRIBE = {
+    "smooth-or-featured": "is the galaxy simply smooth and rounded with no sign of a disk, does it have features "
+                          "or a disk, or is the image a star or artifact?",
+    "disk-edge-on": "could this be a disk viewed edge-on?",
+    "has-spiral-arms": "is there any sign of a spiral arm pattern?",
+    "bar": "is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "how prominent is the central bulge, compared with the rest of the galaxy?",
+    "how-rounded": "how rounded is it?",
+    "bulge-shape": "does the galaxy have a bulge at its centre? If so, what shape?",
+    "spiral-winding": "how tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "how many spiral arms are there?",
+    "something-odd": "is there anything odd about the galaxy?",
+}
+
+LINE = re.compile(r"^\s*[Qq]?\s*(\d{1,2})\s*[.):\-]?\s+(.*\S)\s*$")
+
+
+def reply_format():
+    meaning = "\n".join(f"{i + 1} = {q}: {DESCRIBE.get(q, q)} (answers: {', '.join(api.QUESTIONS[q])})"
+                        for i, q in enumerate(QLIST))
+    lines = "\n".join(f"{i + 1} " + " ".join(f"{a}=N" for a in api.QUESTIONS[q]) for i, q in enumerate(QLIST))
+    return ("The ten questions, by number:\n" + meaning + "\nReply with exactly these ten numbered lines and nothing "
+            "else, each N a whole number from 0 to 100, the numbers on each line adding up to 100:\n" + lines)
+
+
+FORMAT = reply_format()
+
+DRAFT = ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered up to ten "
+         "questions about it. For every question, estimate what percentage of the volunteers who were asked it "
+         "chose each answer for this particular galaxy, judging from the image. Answer every line.")
+
+REVISE = ("This is an image of a galaxy from the Sloan Digital Sky Survey, as it was shown to Galaxy Zoo volunteers. "
+          "Under 'draft' is a first estimate of how the volunteers' answers split, as percentages. Look at the image "
+          "again and check every line: is the share given to the leading answer justified by what is clearly "
+          "visible? The volunteers were mostly not astronomers and looked for a few seconds, so where a feature is "
+          "faint, small or ambiguous their answers split more evenly, and only very clear images get nearly "
+          "unanimous answers. Write the corrected estimate for every question. Answer every line.")
+
+
+def with_format(text):
+    return api.GalaxyVotes.with_instructions(text).append(
+        "questions", dspy.InputField(desc="the questions and the reply format"), type_=str)
+
+
+def revise_signature():
+    return with_format(REVISE).append(
+        "draft", dspy.InputField(desc="a first estimate to check"), type_=str)
+
+
+def read_reply(text):
+    text = (text or "").replace("*", "").replace("%", "")
+    numbered = {}
+    for line in text.splitlines():
+        m = LINE.match(line)
+        if not m:
+            continue
+        i = int(m.group(1)) - 1
+        if 0 <= i < len(QLIST) and QLIST[i] not in numbered:
+            numbered[QLIST[i]] = m.group(2)
+    standard = api.parse(text)
+    found = {}
+    for q in QLIST:
+        vals = api.parse_question(numbered[q], q) if q in numbered else None
+        if vals is None or all(v is None for v in vals):
+            vals = standard[api.question_slice(q)]
+        found[q] = list(vals)
+    return api.normalise(api.values(found))
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.draft = dspy.Predict(with_format(DRAFT), max_tokens=MAX_REPLY)
+        self.revise = dspy.Predict(revise_signature(), max_tokens=MAX_REPLY)
+
+    def forward(self, image):
+        readings = []
+        try:
+            first = api.ask(self.draft, image, questions=FORMAT) or ""
+        except Exception:
+            first = ""
+        if first.strip():
+            readings.append(read_reply(first))
+        draft = "\n".join(line.strip() for line in first.strip().splitlines()[:12])[:800] or "(none)"
+        try:
+            second = api.ask(self.revise, image, questions=FORMAT, draft=draft)
+            readings.append(read_reply(second))
+        except Exception:
+            pass
+        if not readings:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.normalise(api.mean(readings))))
+
+
+def score_metric(gold, pred, trace=None):
+    return float(api.metric(gold, pred))
+
+
+def evaluate(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=score_metric, num_threads=16,
+                              display_progress=False, max_errors=len(devset) + 1)
+    result = evaluator(program)
+    value = getattr(result, "score", result)
+    if isinstance(value, (tuple, list)):
+        value = value[0]
+    return float(value)
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    n_dev = min(N_DEV, max(4, len(pool) // 2))
+    devset, rest = pool[:n_dev], pool[n_dev:]
+    if len(rest) < 3:
+        return program
+
+    start = time.time()
+    try:
+        evaluate(program, devset)
+    except Exception:
+        return program
+    per_galaxy = max((time.time() - start) / n_dev, 0.05)
+
+    best, rnd = program, 0
+    while True:
+        span = min(api.time_left() - RESERVE, ROUND_SECONDS)
+        if span < 60:
+            break
+        budget = int(span / (0.9 * per_galaxy + 1.0))
+        if budget < 2 * n_dev + 10:
+            break
+        rnd += 1
+        trainset = list(rest)
+        random.Random(rnd).shuffle(trainset)
+        trainset = trainset[:N_TRAIN]
+        try:
+            gepa = dspy.GEPA(metric=api.metric, reflection_lm=api.proposer_lm(), max_metric_calls=budget,
+                             reflection_minibatch_size=3, num_threads=16, track_stats=False, seed=rnd)
+            best = gepa.compile(best, trainset=trainset, valset=devset)
+        except Exception:
+            break
+        api.handover(best)
+    return best
+```
+
+### Candidate 4: Two sampled replies of one crowd-framed request, averaged, with the instruction chosen by zero-shot MIPROv2
+This varies two things at once. Spread comes from sampling (harness seeds 0 and 1) instead of from two hand-written framings. The optimiser is MIPROv2 instruction search instead of GEPA, with COPRO as a fallback. Both replies use the compact numbered format with a capped length so the 300 galaxies fit the scoring limit.
+Based on: 1924c3f9cb72
+```python
+"""One request per galaxy (the crowd framing: hurried, mostly non-expert volunteers), sent as two sampled replies
+at temperature 0.8 with the harness's seeds, each in a compact numbered format ("1 smooth=N featured-or-disk=N
+artifact=N", ...) capped at 180 new tokens. Each reply is read by number with api.parse_question (api.parse as
+fallback) and divided per question by its sum; the two are averaged place by place, divided by the sum again and
+clipped. The question meanings and reply format are a fixed input field. The optimisation step hands over the
+zero-shot program, then searches the instruction with zero-shot dspy.MIPROv2 (no demos, proposer as prompt
+model, minibatch trials sized from a timed evaluation); if MIPROv2 cannot run, dspy.COPRO is used instead."""
+
+import random
+import re
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Two sampled replies (seeds 0, 1; T=0.8) of a crowd-framed compact-format request averaged; the instruction chosen by zero-shot MIPROv2 (COPRO fallback)."
+
+MAX_REPLY = 180
+N_SAMPLES = 2
+TEMPERATURE = 0.8
+N_DEV = 24
+N_TRAIN = 200
+N_CANDIDATES = 6
+MINIBATCH = 12
+FULL_EVAL_STEPS = 5
+
+QLIST = list(api.QUESTIONS)
+
+DESCRIBE = {
+    "smooth-or-featured": "is the galaxy simply smooth and rounded with no sign of a disk, does it have features "
+                          "or a disk, or is the image a star or artifact?",
+    "disk-edge-on": "could this be a disk viewed edge-on?",
+    "has-spiral-arms": "is there any sign of a spiral arm pattern?",
+    "bar": "is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "how prominent is the central bulge, compared with the rest of the galaxy?",
+    "how-rounded": "how rounded is it?",
+    "bulge-shape": "does the galaxy have a bulge at its centre? If so, what shape?",
+    "spiral-winding": "how tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "how many spiral arms are there?",
+    "something-odd": "is there anything odd about the galaxy?",
+}
+
+LINE = re.compile(r"^\s*[Qq]?\s*(\d{1,2})\s*[.):\-]?\s+(.*\S)\s*$")
+
+
+def reply_format():
+    meaning = "\n".join(f"{i + 1} = {q}: {DESCRIBE.get(q, q)} (answers: {', '.join(api.QUESTIONS[q])})"
+                        for i, q in enumerate(QLIST))
+    lines = "\n".join(f"{i + 1} " + " ".join(f"{a}=N" for a in api.QUESTIONS[q]) for i, q in enumerate(QLIST))
+    return ("The ten questions, by number:\n" + meaning + "\nReply with exactly these ten numbered lines and nothing "
+            "else, each N a whole number from 0 to 100, the numbers on each line adding up to 100:\n" + lines)
+
+
+FORMAT = reply_format()
+
+CROWD = ("This is an image of a galaxy from the Sloan Digital Sky Survey, exactly as it was shown on the Galaxy Zoo "
+         "website. Picture a crowd of volunteers, most of them not astronomers, each looking at this small image "
+         "for a few seconds and clicking an answer to each question they are asked. Think about how unsure such a "
+         "crowd would be about this particular image, how faint or small it looks and which details only some of "
+         "them would notice, and write how their clicks split, as percentages, for every question. Answer every "
+         "line.")
+
+
+def read_reply(text):
+    text = (text or "").replace("*", "").replace("%", "")
+    numbered = {}
+    for line in text.splitlines():
+        m = LINE.match(line)
+        if not m:
+            continue
+        i = int(m.group(1)) - 1
+        if 0 <= i < len(QLIST) and QLIST[i] not in numbered:
+            numbered[QLIST[i]] = m.group(2)
+    standard = api.parse(text)
+    found = {}
+    for q in QLIST:
+        vals = api.parse_question(numbered[q], q) if q in numbered else None
+        if vals is None or all(v is None for v in vals):
+            vals = standard[api.question_slice(q)]
+        found[q] = list(vals)
+    return api.normalise(api.values(found))
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        signature = api.GalaxyVotes.with_instructions(CROWD).append(
+            "questions", dspy.InputField(desc="the questions and the reply format"), type_=str)
+        self.predict = dspy.Predict(signature, max_tokens=MAX_REPLY)
+
+    def forward(self, image):
+        try:
+            replies = api.ask_samples(self.predict, image, N_SAMPLES, temperature=TEMPERATURE, questions=FORMAT)
+        except Exception:
+            replies = []
+        readings = [read_reply(r) for r in replies if r]
+        if not readings:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.normalise(api.mean(readings))))
+
+
+def score_metric(gold, pred, trace=None):
+    return float(api.metric(gold, pred))
+
+
+def evaluate(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=score_metric, num_threads=16,
+                              display_progress=False, max_errors=len(devset) + 1)
+    result = evaluator(program)
+    value = getattr(result, "score", result)
+    if isinstance(value, (tuple, list)):
+        value = value[0]
+    return float(value)
+
+
+def run_mipro(program, trainset, devset, n_trials, minibatch):
+    tele = dspy.MIPROv2(metric=score_metric, prompt_model=api.proposer_lm(), task_model=api.lm(), auto=None,
+                        num_candidates=N_CANDIDATES, num_threads=16, max_bootstrapped_demos=0,
+                        max_labeled_demos=0, init_temperature=1.0, verbose=False, seed=0)
+    kwargs = dict(trainset=trainset, valset=devset, num_trials=n_trials, minibatch=True,
+                  minibatch_size=minibatch, minibatch_full_eval_steps=FULL_EVAL_STEPS,
+                  program_aware_proposer=False, data_aware_proposer=False, tip_aware_proposer=True,
+                  fewshot_aware_proposer=False)
+    try:
+        return tele.compile(program, requires_permission_to_run=False, **kwargs)
+    except TypeError:
+        return tele.compile(program, **kwargs)
+
+
+def run_copro(program, devset):
+    tele = dspy.COPRO(prompt_model=api.proposer_lm(), metric=score_metric, breadth=4, depth=2,
+                      init_temperature=1.0)
+    return tele.compile(program, trainset=devset[:12],
+                        eval_kwargs=dict(num_threads=16, display_progress=False))
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    n_dev = min(N_DEV, max(4, len(pool) // 2))
+    devset, trainset = pool[:n_dev], pool[n_dev:n_dev + N_TRAIN]
+    if len(trainset) < 3:
+        return program
+
+    start = time.time()
+    try:
+        evaluate(program, devset)
+    except Exception:
+        return program
+    t_full = time.time() - start
+
+    minibatch = min(MINIBATCH, n_dev)
+    t_trial = t_full * minibatch / n_dev + t_full / FULL_EVAL_STEPS + 2.0
+    left = api.time_left() - 60 - 150 - t_full
+    if left < 60:
+        return program
+    n_trials = max(3, min(40, int(left / (1.4 * t_trial))))
+
+    try:
+        best = run_mipro(program, trainset, devset, n_trials, minibatch)
+    except Exception:
+        try:
+            best = run_copro(program, devset)
+        except Exception:
+            return program
+    api.handover(best)
+    return best
+```

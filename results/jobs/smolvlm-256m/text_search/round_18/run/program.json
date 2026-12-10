@@ -1,0 +1,389 @@
+{
+  "ask['smooth-or-featured|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: smooth-or-featured\nOrder: forward\nAnswers: smooth, featured-or-disk, artifact\nFirst one letter: how 4 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: smooth-or-featured\nOrder: reversed\nAnswers: artifact, featured-or-disk, smooth\nFirst one letter: how 4 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: disk-edge-on\nOrder: forward\nAnswers: yes, no\nFirst one letter: how 9 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: disk-edge-on\nOrder: reversed\nAnswers: no, yes\nFirst one letter: how 9 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: has-spiral-arms\nOrder: forward\nAnswers: yes, no\nFirst one letter: how 9 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: has-spiral-arms\nOrder: reversed\nAnswers: no, yes\nFirst one letter: how 9 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bar\nOrder: forward\nAnswers: yes, no\nFirst one letter: how 9 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bar\nOrder: reversed\nAnswers: no, yes\nFirst one letter: how 9 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-size\nOrder: forward\nAnswers: dominant, obvious, just-noticeable, no\nFirst one letter: how 3 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-size\nOrder: reversed\nAnswers: no, just-noticeable, obvious, dominant\nFirst one letter: how 3 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: something-odd\nOrder: forward\nAnswers: yes, no\nFirst one letter: how 9 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: something-odd\nOrder: reversed\nAnswers: no, yes\nFirst one letter: how 9 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: how-rounded\nOrder: forward\nAnswers: round, in-between, cigar\nFirst one letter: how 4 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: how-rounded\nOrder: reversed\nAnswers: cigar, in-between, round\nFirst one letter: how 4 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-shape\nOrder: forward\nAnswers: round, boxy, no-bulge\nFirst one letter: how 4 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-shape\nOrder: reversed\nAnswers: no-bulge, boxy, round\nFirst one letter: how 4 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-winding\nOrder: forward\nAnswers: tight, medium, loose\nFirst one letter: how 4 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-winding\nOrder: reversed\nAnswers: loose, medium, tight\nFirst one letter: how 4 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nOrder: forward\nAnswers: 1, 2, 3, 4, more-than-4, cant-tell\nFirst one letter: how 1 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nOrder: reversed\nAnswers: cant-tell, more-than-4, 4, 3, 2, 1\nFirst one letter: how 1 Galaxy Zoo volunteers split over these answers, in the order listed, for this galaxy. Letters A, B, ... list the splits by count per answer, first listed answer's count from high to low, then the next. '-' if not asked. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer in Galaxy Zoo order (its share in ninths), or '-' if not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

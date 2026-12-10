@@ -1,0 +1,579 @@
+{
+  "ask['('smooth-or-featured', 'smooth')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: smooth-or-featured] [answer: smooth] Volunteers were asked 'smooth or featured' with the answers smooth, featured-or-disk, artifact. What share of the volunteers chose 'smooth'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('smooth-or-featured', 'featured-or-disk')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: smooth-or-featured] [answer: featured-or-disk] Volunteers were asked 'smooth or featured' with the answers smooth, featured-or-disk, artifact. What share of the volunteers chose 'featured-or-disk'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('smooth-or-featured', 'artifact')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: smooth-or-featured] [answer: artifact] Volunteers were asked 'smooth or featured' with the answers smooth, featured-or-disk, artifact. What share of the volunteers chose 'artifact'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('disk-edge-on', 'yes')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: disk-edge-on] [answer: yes] Volunteers were asked 'disk edge on' with the answers yes, no. What share of the volunteers chose 'yes'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('disk-edge-on', 'no')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: disk-edge-on] [answer: no] Volunteers were asked 'disk edge on' with the answers yes, no. What share of the volunteers chose 'no'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('has-spiral-arms', 'yes')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: has-spiral-arms] [answer: yes] Volunteers were asked 'has spiral arms' with the answers yes, no. What share of the volunteers chose 'yes'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('has-spiral-arms', 'no')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: has-spiral-arms] [answer: no] Volunteers were asked 'has spiral arms' with the answers yes, no. What share of the volunteers chose 'no'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bar', 'yes')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bar] [answer: yes] Volunteers were asked 'bar' with the answers yes, no. What share of the volunteers chose 'yes'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bar', 'no')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bar] [answer: no] Volunteers were asked 'bar' with the answers yes, no. What share of the volunteers chose 'no'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-size', 'dominant')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-size] [answer: dominant] Volunteers were asked 'bulge size' with the answers dominant, obvious, just-noticeable, no. What share of the volunteers chose 'dominant'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-size', 'obvious')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-size] [answer: obvious] Volunteers were asked 'bulge size' with the answers dominant, obvious, just-noticeable, no. What share of the volunteers chose 'obvious'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-size', 'just-noticeable')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-size] [answer: just-noticeable] Volunteers were asked 'bulge size' with the answers dominant, obvious, just-noticeable, no. What share of the volunteers chose 'just-noticeable'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-size', 'no')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-size] [answer: no] Volunteers were asked 'bulge size' with the answers dominant, obvious, just-noticeable, no. What share of the volunteers chose 'no'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('something-odd', 'yes')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: something-odd] [answer: yes] Volunteers were asked 'something odd' with the answers yes, no. What share of the volunteers chose 'yes'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('something-odd', 'no')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: something-odd] [answer: no] Volunteers were asked 'something odd' with the answers yes, no. What share of the volunteers chose 'no'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('how-rounded', 'round')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: how-rounded] [answer: round] Volunteers were asked 'how rounded' with the answers round, in-between, cigar. What share of the volunteers chose 'round'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('how-rounded', 'in-between')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: how-rounded] [answer: in-between] Volunteers were asked 'how rounded' with the answers round, in-between, cigar. What share of the volunteers chose 'in-between'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('how-rounded', 'cigar')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: how-rounded] [answer: cigar] Volunteers were asked 'how rounded' with the answers round, in-between, cigar. What share of the volunteers chose 'cigar'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-shape', 'round')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-shape] [answer: round] Volunteers were asked 'bulge shape' with the answers round, boxy, no-bulge. What share of the volunteers chose 'round'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-shape', 'boxy')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-shape] [answer: boxy] Volunteers were asked 'bulge shape' with the answers round, boxy, no-bulge. What share of the volunteers chose 'boxy'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-shape', 'no-bulge')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-shape] [answer: no-bulge] Volunteers were asked 'bulge shape' with the answers round, boxy, no-bulge. What share of the volunteers chose 'no-bulge'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-winding', 'tight')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-winding] [answer: tight] Volunteers were asked 'spiral winding' with the answers tight, medium, loose. What share of the volunteers chose 'tight'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-winding', 'medium')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-winding] [answer: medium] Volunteers were asked 'spiral winding' with the answers tight, medium, loose. What share of the volunteers chose 'medium'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-winding', 'loose')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-winding] [answer: loose] Volunteers were asked 'spiral winding' with the answers tight, medium, loose. What share of the volunteers chose 'loose'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-arm-count', '1')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-arm-count] [answer: 1] Volunteers were asked 'spiral arm count' with the answers 1, 2, 3, 4, more-than-4, cant-tell. What share of the volunteers chose '1'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-arm-count', '2')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-arm-count] [answer: 2] Volunteers were asked 'spiral arm count' with the answers 1, 2, 3, 4, more-than-4, cant-tell. What share of the volunteers chose '2'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-arm-count', '3')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-arm-count] [answer: 3] Volunteers were asked 'spiral arm count' with the answers 1, 2, 3, 4, more-than-4, cant-tell. What share of the volunteers chose '3'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-arm-count', '4')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-arm-count] [answer: 4] Volunteers were asked 'spiral arm count' with the answers 1, 2, 3, 4, more-than-4, cant-tell. What share of the volunteers chose '4'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-arm-count', 'more-than-4')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-arm-count] [answer: more-than-4] Volunteers were asked 'spiral arm count' with the answers 1, 2, 3, 4, more-than-4, cant-tell. What share of the volunteers chose 'more-than-4'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-arm-count', 'cant-tell')']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-arm-count] [answer: cant-tell] Volunteers were asked 'spiral arm count' with the answers 1, 2, 3, 4, more-than-4, cant-tell. What share of the volunteers chose 'cant-tell'? Options:\nA: 0%\nB: 10%\nC: 20%\nD: 30%\nE: 40%\nF: 50%\nG: 60%\nH: 70%\nI: 80%\nJ: 90%\nK: 100%\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

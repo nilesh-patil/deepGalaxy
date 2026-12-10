@@ -1,0 +1,54 @@
+{
+ "label": "scored early by accident: a driver restart ended the search before its last run and the best run so far was scored on the test subset; not a result of the experiment, never shown to the proposer, used in no decision",
+ "runs_in_search_at_that_point": 10,
+ "numbers": {
+  "f20_val_rmse": 0.19194710129190704,
+  "f20_route": "head",
+  "f20_round": 10,
+  "f_rounds_run": 10,
+  "f_rounds_text": 1,
+  "f_rounds_head": 9,
+  "f_generation_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2
+  ],
+  "f_workers": [
+   "first",
+   "w4"
+  ],
+  "f_final_vm": "w4",
+  "b_beside": "first",
+  "b_on": "the best text-route round of the search (round 1, val 0.2632)",
+  "b_text_round": 1,
+  "f20_test_rmse": 0.19031737389397713,
+  "f20_test_n": 2000,
+  "f20_test_unparsed": 0,
+  "f20_test_checks": {
+   "rmse": 0.1903,
+   "rmse_constant": 0.2765,
+   "mean_answer_correlation": 0.5845,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  }
+ },
+ "failed_stages": {
+  "f search": "stopped early after 10 runs, see f/log_generations.txt"
+ },
+ "checks": {
+  "premature_f20_test": {
+   "rmse": 0.1903172454356555,
+   "rmse_constant": 0.2764553197378263,
+   "mean_answer_correlation": 0.5845489609661048,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  }
+ }
+}

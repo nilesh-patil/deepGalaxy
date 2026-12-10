@@ -1,0 +1,579 @@
+{
+  "ask['smooth-or-featured__smooth']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question smooth-or-featured answer smooth] Galaxy Zoo question 'smooth-or-featured' (answers: smooth, featured-or-disk, artifact). Of nine volunteers asked this, how many answered 'smooth'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured__featured-or-disk']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question smooth-or-featured answer featured-or-disk] Galaxy Zoo question 'smooth-or-featured' (answers: smooth, featured-or-disk, artifact). Of nine volunteers asked this, how many answered 'featured-or-disk'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured__artifact']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question smooth-or-featured answer artifact] Galaxy Zoo question 'smooth-or-featured' (answers: smooth, featured-or-disk, artifact). Of nine volunteers asked this, how many answered 'artifact'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question disk-edge-on answer yes] Galaxy Zoo question 'disk-edge-on' (answers: yes, no). Of nine volunteers asked this, how many answered 'yes'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question disk-edge-on answer no] Galaxy Zoo question 'disk-edge-on' (answers: yes, no). Of nine volunteers asked this, how many answered 'no'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question has-spiral-arms answer yes] Galaxy Zoo question 'has-spiral-arms' (answers: yes, no). Of nine volunteers asked this, how many answered 'yes'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question has-spiral-arms answer no] Galaxy Zoo question 'has-spiral-arms' (answers: yes, no). Of nine volunteers asked this, how many answered 'no'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question bar answer yes] Galaxy Zoo question 'bar' (answers: yes, no). Of nine volunteers asked this, how many answered 'yes'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question bar answer no] Galaxy Zoo question 'bar' (answers: yes, no). Of nine volunteers asked this, how many answered 'no'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size__dominant']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question bulge-size answer dominant] Galaxy Zoo question 'bulge-size' (answers: dominant, obvious, just-noticeable, no). Of nine volunteers asked this, how many answered 'dominant'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size__obvious']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question bulge-size answer obvious] Galaxy Zoo question 'bulge-size' (answers: dominant, obvious, just-noticeable, no). Of nine volunteers asked this, how many answered 'obvious'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size__just-noticeable']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question bulge-size answer just-noticeable] Galaxy Zoo question 'bulge-size' (answers: dominant, obvious, just-noticeable, no). Of nine volunteers asked this, how many answered 'just-noticeable'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question bulge-size answer no] Galaxy Zoo question 'bulge-size' (answers: dominant, obvious, just-noticeable, no). Of nine volunteers asked this, how many answered 'no'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question something-odd answer yes] Galaxy Zoo question 'something-odd' (answers: yes, no). Of nine volunteers asked this, how many answered 'yes'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question something-odd answer no] Galaxy Zoo question 'something-odd' (answers: yes, no). Of nine volunteers asked this, how many answered 'no'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded__round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question how-rounded answer round] Galaxy Zoo question 'how-rounded' (answers: round, in-between, cigar). Of nine volunteers asked this, how many answered 'round'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded__in-between']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question how-rounded answer in-between] Galaxy Zoo question 'how-rounded' (answers: round, in-between, cigar). Of nine volunteers asked this, how many answered 'in-between'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded__cigar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question how-rounded answer cigar] Galaxy Zoo question 'how-rounded' (answers: round, in-between, cigar). Of nine volunteers asked this, how many answered 'cigar'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape__round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question bulge-shape answer round] Galaxy Zoo question 'bulge-shape' (answers: round, boxy, no-bulge). Of nine volunteers asked this, how many answered 'round'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape__boxy']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question bulge-shape answer boxy] Galaxy Zoo question 'bulge-shape' (answers: round, boxy, no-bulge). Of nine volunteers asked this, how many answered 'boxy'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape__no-bulge']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question bulge-shape answer no-bulge] Galaxy Zoo question 'bulge-shape' (answers: round, boxy, no-bulge). Of nine volunteers asked this, how many answered 'no-bulge'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding__tight']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question spiral-winding answer tight] Galaxy Zoo question 'spiral-winding' (answers: tight, medium, loose). Of nine volunteers asked this, how many answered 'tight'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding__medium']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question spiral-winding answer medium] Galaxy Zoo question 'spiral-winding' (answers: tight, medium, loose). Of nine volunteers asked this, how many answered 'medium'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding__loose']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question spiral-winding answer loose] Galaxy Zoo question 'spiral-winding' (answers: tight, medium, loose). Of nine volunteers asked this, how many answered 'loose'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count__1']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question spiral-arm-count answer 1] Galaxy Zoo question 'spiral-arm-count' (answers: 1, 2, 3, 4, more-than-4, cant-tell). Of nine volunteers asked this, how many answered '1'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count__2']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question spiral-arm-count answer 2] Galaxy Zoo question 'spiral-arm-count' (answers: 1, 2, 3, 4, more-than-4, cant-tell). Of nine volunteers asked this, how many answered '2'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count__3']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question spiral-arm-count answer 3] Galaxy Zoo question 'spiral-arm-count' (answers: 1, 2, 3, 4, more-than-4, cant-tell). Of nine volunteers asked this, how many answered '3'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count__4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question spiral-arm-count answer 4] Galaxy Zoo question 'spiral-arm-count' (answers: 1, 2, 3, 4, more-than-4, cant-tell). Of nine volunteers asked this, how many answered '4'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count__more-than-4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question spiral-arm-count answer more-than-4] Galaxy Zoo question 'spiral-arm-count' (answers: 1, 2, 3, 4, more-than-4, cant-tell). Of nine volunteers asked this, how many answered 'more-than-4'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count__cant-tell']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "[question spiral-arm-count answer cant-tell] Galaxy Zoo question 'spiral-arm-count' (answers: 1, 2, 3, 4, more-than-4, cant-tell). Of nine volunteers asked this, how many answered 'cant-tell'? Reply with one digit, 0 to 9.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

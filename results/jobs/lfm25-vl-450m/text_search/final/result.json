@@ -1,0 +1,92 @@
+{
+ "expected": {
+  "final_program": "after GEPA",
+  "other_program": "before GEPA",
+  "runs": [
+   {
+    "program": "after GEPA",
+    "split": "val",
+    "n": 2000,
+    "seconds_per_galaxy": 2.2623,
+    "expected_gpu_hours": 1.34
+   },
+   {
+    "program": "after GEPA",
+    "split": "test_subset",
+    "n": 2000,
+    "seconds_per_galaxy": 2.2623,
+    "expected_gpu_hours": 1.34
+   },
+   {
+    "program": "after GEPA",
+    "split": "test",
+    "n": 18797,
+    "seconds_per_galaxy": 2.2623,
+    "expected_gpu_hours": 11.896,
+    "parts": 4
+   }
+  ],
+  "skipped_runs": [
+   {
+    "program": "before GEPA",
+    "split": "val",
+    "state": "same program as the final",
+    "same_as": "final_val"
+   }
+  ],
+  "expected_gpu_hours": 14.576,
+  "expected_full_test_gpu_hours": 11.896,
+  "guard_gpu_hours": 25.0,
+  "guard_on": "the full-test pass alone",
+  "within_guard": true,
+  "basis": "seconds per galaxy on the second 300 (score phase), one model load of 300 s per run"
+ },
+ "runs": {
+  "final_val": {
+   "program": "after GEPA",
+   "split": "val",
+   "state": "done",
+   "rmse": 0.2062668800977351,
+   "n": 2000,
+   "unparsed": 0,
+   "seconds_score": 4548.3,
+   "parts": 1,
+   "error": null
+  },
+  "final_test_subset": {
+   "program": "after GEPA",
+   "split": "test_subset",
+   "state": "done",
+   "rmse": 0.2068817643177482,
+   "n": 2000,
+   "unparsed": 0,
+   "seconds_score": 4597.3,
+   "parts": 1,
+   "error": null
+  },
+  "final_test": {
+   "program": "after GEPA",
+   "split": "test",
+   "state": "done",
+   "rmse": 0.2067168452604206,
+   "n": 18797,
+   "unparsed": 0,
+   "seconds_score": 11277.6,
+   "parts": 4,
+   "error": null
+  },
+  "other_val": {
+   "program": "before GEPA",
+   "split": "val",
+   "state": "same program as the final",
+   "same_as": "final_val",
+   "rmse": null,
+   "parts": 0
+  }
+ },
+ "adapter_sha256": {
+  "adapter/README.md": "df0180e53a4fee0b9a6fa27531f64e79507a2e5685c385d11b4d4dc6918c35cd",
+  "adapter/adapter_config.json": "21ae0bc4ec4f6ee606dfca99879adb98efab980f0c112f7bc88acf90b24629bd",
+  "adapter/adapter_model.safetensors": "1e98cbee803fc42c60cafcf38bfdd1ddd731d982423cd6f4252992103135b160"
+ }
+}

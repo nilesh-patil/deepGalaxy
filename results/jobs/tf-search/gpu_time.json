@@ -1,0 +1,104 @@
+{
+ "vm_hours": {
+  "what": "hours the VMs created under this job's name were running, from each start to each stop, all stages of the job together (set-up, prompt optimisation, search runs, the two-hour run, scoring, waiting); VMs were handed from job to job, so this is not the time of this job alone",
+  "vms": [
+   {
+    "vm": "first",
+    "starts": 1,
+    "hours": 5.825
+   },
+   {
+    "vm": "w3",
+    "starts": 1,
+    "hours": 2.976
+   }
+  ],
+  "total_hours": 8.801,
+  "also_ran_on_vms_of": [
+   "lfm25-vl-450m",
+   "smolvlm-256m"
+  ],
+  "its_vms_also_ran": []
+ },
+ "later_runs": {
+  "f_bestval": {
+   "vm": "later-run VM 16",
+   "what": "wall clock of the run's training step and of its scoring step in the queue of the VM it ran on, from the start of each step to its end (model build, compilation, the readings and the copies included)",
+   "training_step": "bestval",
+   "training_seconds": 7702,
+   "training_rc": 0,
+   "training_starts": 1,
+   "not_included": "set-up of the VM, cache builds, speed checks and trial runs: 6300 seconds on that VM, shared by the 5 runs trained there",
+   "scoring_step": "score_s0",
+   "scoring_seconds": 798,
+   "scoring_rc": 0,
+   "scoring_starts": 1
+  },
+  "shared_f_bestval": {
+   "vm": "later-run VM 16",
+   "what": "wall clock of the run's training step and of its scoring step in the queue of the VM it ran on, from the start of each step to its end (model build, compilation, the readings and the copies included)",
+   "training_step": "sl_bestval",
+   "training_seconds": 8406,
+   "training_rc": 0,
+   "training_starts": 1,
+   "not_included": "set-up of the VM, cache builds, speed checks and trial runs: 6300 seconds on that VM, shared by the 5 runs trained there",
+   "scoring_step": "tta_tf",
+   "scoring_seconds": 4597,
+   "scoring_rc": 0,
+   "scoring_starts": 1
+  },
+  "shared_f_bestval_seed1": {
+   "vm": "later-run VM 15",
+   "what": "wall clock of the run's training step and of its scoring step in the queue of the VM it ran on, from the start of each step to its end (model build, compilation, the readings and the copies included)",
+   "training_step": "sl_bestval_s1_tf",
+   "training_seconds": 8374,
+   "training_rc": 0,
+   "training_starts": 1,
+   "not_included": "set-up of the VM, cache builds, speed checks and trial runs: 2583 seconds on that VM, shared by the 4 runs trained there",
+   "scoring_step": "sl_score_s1_tf",
+   "scoring_seconds": 1447,
+   "scoring_rc": 0,
+   "scoring_starts": 1,
+   "scoring_seconds_note": "the VM's own timing of the step: the machine driving it lost contact with the VM while the step ran"
+  },
+  "shared_f_moredata_all": {
+   "vm": "later-run VM 16",
+   "what": "wall clock of the run's training step and of its scoring step in the queue of the VM it ran on, from the start of each step to its end (model build, compilation, the readings and the copies included)",
+   "training_step": "sl_moredata_all",
+   "training_seconds": 8487,
+   "training_rc": 0,
+   "training_starts": 1,
+   "not_included": "set-up of the VM, cache builds, speed checks and trial runs: 6300 seconds on that VM, shared by the 5 runs trained there",
+   "scoring_step": "sl_score_all",
+   "scoring_seconds": 1523,
+   "scoring_rc": 0,
+   "scoring_starts": 1
+  },
+  "shared_f_moredata_all_seed1": {
+   "vm": "later-run VM 16",
+   "what": "wall clock of the run's training step and of its scoring step in the queue of the VM it ran on, from the start of each step to its end (model build, compilation, the readings and the copies included)",
+   "training_step": "sl_moredata_all_s1_tf",
+   "training_seconds": 8498,
+   "training_rc": 0,
+   "training_starts": 1,
+   "not_included": "set-up of the VM, cache builds, speed checks and trial runs: 6300 seconds on that VM, shared by the 5 runs trained there",
+   "scoring_step": "sl_score_all_s1_tf",
+   "scoring_seconds": 1529,
+   "scoring_rc": 0,
+   "scoring_starts": 1
+  },
+  "shared_f_moredata_desi": {
+   "vm": "later-run VM 16",
+   "what": "wall clock of the run's training step and of its scoring step in the queue of the VM it ran on, from the start of each step to its end (model build, compilation, the readings and the copies included)",
+   "training_step": "sl_moredata_desi",
+   "training_seconds": 8506,
+   "training_rc": 0,
+   "training_starts": 1,
+   "not_included": "set-up of the VM, cache builds, speed checks and trial runs: 6300 seconds on that VM, shared by the 5 runs trained there",
+   "scoring_step": "sl_score_desi",
+   "scoring_seconds": 1452,
+   "scoring_rc": 0,
+   "scoring_starts": 1
+  }
+ }
+}

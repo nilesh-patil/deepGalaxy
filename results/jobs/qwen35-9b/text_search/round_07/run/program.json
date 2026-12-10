@@ -1,0 +1,28 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers answered ten questions about it. For each question give the share of its volunteers who chose each answer, in tenths, as one letter: A=0%, B=10%, C=20%, D=30%, E=40%, F=50%, G=60%, H=70%, I=80%, J=90%, K=100%. Reply with exactly ten lines, one per question in the order below, each holding one letter per answer in the order listed, separated by single spaces. Write nothing else.\nsmooth-or-featured: smooth, featured-or-disk, artifact\ndisk-edge-on: yes, no\nhas-spiral-arms: yes, no\nbar: yes, no\nbulge-size: dominant, obvious, just-noticeable, no\nsomething-odd: yes, no\nhow-rounded: round, in-between, cigar\nbulge-shape: round, boxy, no-bulge\nspiral-winding: tight, medium, loose\nspiral-arm-count: 1, 2, 3, 4, more-than-4, cant-tell",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

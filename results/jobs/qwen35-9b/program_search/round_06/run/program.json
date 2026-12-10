@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'smooth-or-featured': Is the galaxy simply smooth and rounded with no sign of a disk, does it show features or a disk, or is it a star or image artifact? The possible answers were: smooth, featured-or-disk, artifact.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Which of these splits is closest to how the volunteers' votes were divided? (Answers not listed in an option got no votes in it.)\nA) smooth 100%\nB) smooth 75%, featured-or-disk 25%\nC) smooth 75%, artifact 25%\nD) smooth 50%, featured-or-disk 50%\nE) smooth 50%, featured-or-disk 25%, artifact 25%\nF) smooth 50%, artifact 50%\nG) smooth 25%, featured-or-disk 75%\nH) smooth 25%, featured-or-disk 50%, artifact 25%\nI) smooth 25%, featured-or-disk 25%, artifact 50%\nJ) smooth 25%, artifact 75%\nK) featured-or-disk 100%\nL) featured-or-disk 75%, artifact 25%\nM) featured-or-disk 50%, artifact 50%\nN) featured-or-disk 25%, artifact 75%\nO) artifact 100%\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'disk-edge-on': Could this be a disk viewed edge-on? The possible answers were: yes, no.\nThis question was only put to volunteers who had answered 'featured-or-disk' to 'smooth-or-featured'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Which of these splits is closest to how the volunteers' votes were divided? (Answers not listed in an option got no votes in it.)\nA) yes 100%\nB) yes 90%, no 10%\nC) yes 80%, no 20%\nD) yes 70%, no 30%\nE) yes 60%, no 40%\nF) yes 50%, no 50%\nG) yes 40%, no 60%\nH) yes 30%, no 70%\nI) yes 20%, no 80%\nJ) yes 10%, no 90%\nK) no 100%\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'has-spiral-arms': Is there any sign of a spiral arm pattern? The possible answers were: yes, no.\nThis question was only put to volunteers who had answered 'yes' to 'bar'; or 'no' to 'bar'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Which of these splits is closest to how the volunteers' votes were divided? (Answers not listed in an option got no votes in it.)\nA) yes 100%\nB) yes 90%, no 10%\nC) yes 80%, no 20%\nD) yes 70%, no 30%\nE) yes 60%, no 40%\nF) yes 50%, no 50%\nG) yes 40%, no 60%\nH) yes 30%, no 70%\nI) yes 20%, no 80%\nJ) yes 10%, no 90%\nK) no 100%\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'bar': Is there a sign of a bar feature through the centre of the galaxy? The possible answers were: yes, no.\nThis question was only put to volunteers who had answered 'no' to 'disk-edge-on'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Which of these splits is closest to how the volunteers' votes were divided? (Answers not listed in an option got no votes in it.)\nA) yes 100%\nB) yes 90%, no 10%\nC) yes 80%, no 20%\nD) yes 70%, no 30%\nE) yes 60%, no 40%\nF) yes 50%, no 50%\nG) yes 40%, no 60%\nH) yes 30%, no 70%\nI) yes 20%, no 80%\nJ) yes 10%, no 90%\nK) no 100%\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'bulge-size': How prominent is the central bulge compared with the rest of the galaxy? The possible answers were: dominant, obvious, just-noticeable, no.\nThis question was only put to volunteers who had answered 'no' to 'has-spiral-arms'; or '1' to 'spiral-arm-count'; or '2' to 'spiral-arm-count'; or '3' to 'spiral-arm-count'; or '4' to 'spiral-arm-count'; or 'more-than-4' to 'spiral-arm-count'; or 'cant-tell' to 'spiral-arm-count'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Which of these splits is closest to how the volunteers' votes were divided? (Answers not listed in an option got no votes in it.)\nA) dominant 100%\nB) dominant 67%, obvious 33%\nC) dominant 67%, just-noticeable 33%\nD) dominant 67%, no 33%\nE) dominant 33%, obvious 67%\nF) dominant 33%, obvious 33%, just-noticeable 33%\nG) dominant 33%, obvious 33%, no 33%\nH) dominant 33%, just-noticeable 67%\nI) dominant 33%, just-noticeable 33%, no 33%\nJ) dominant 33%, no 67%\nK) obvious 100%\nL) obvious 67%, just-noticeable 33%\nM) obvious 67%, no 33%\nN) obvious 33%, just-noticeable 67%\nO) obvious 33%, just-noticeable 33%, no 33%\nP) obvious 33%, no 67%\nQ) just-noticeable 100%\nR) just-noticeable 67%, no 33%\nS) just-noticeable 33%, no 67%\nT) no 100%\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'something-odd': something-odd The possible answers were: yes, no.\nThis question was only put to volunteers who had answered 'dominant' to 'bulge-size'; or 'obvious' to 'bulge-size'; or 'just-noticeable' to 'bulge-size'; or 'no' to 'bulge-size'; or 'round' to 'how-rounded'; or 'in-between' to 'how-rounded'; or 'cigar' to 'how-rounded'; or 'round' to 'bulge-shape'; or 'boxy' to 'bulge-shape'; or 'no-bulge' to 'bulge-shape'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Which of these splits is closest to how the volunteers' votes were divided? (Answers not listed in an option got no votes in it.)\nA) yes 100%\nB) yes 90%, no 10%\nC) yes 80%, no 20%\nD) yes 70%, no 30%\nE) yes 60%, no 40%\nF) yes 50%, no 50%\nG) yes 40%, no 60%\nH) yes 30%, no 70%\nI) yes 20%, no 80%\nJ) yes 10%, no 90%\nK) no 100%\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'how-rounded': How rounded is the smooth galaxy (completely round, in between, or cigar-shaped)? The possible answers were: round, in-between, cigar.\nThis question was only put to volunteers who had answered 'smooth' to 'smooth-or-featured'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Which of these splits is closest to how the volunteers' votes were divided? (Answers not listed in an option got no votes in it.)\nA) round 100%\nB) round 75%, in-between 25%\nC) round 75%, cigar 25%\nD) round 50%, in-between 50%\nE) round 50%, in-between 25%, cigar 25%\nF) round 50%, cigar 50%\nG) round 25%, in-between 75%\nH) round 25%, in-between 50%, cigar 25%\nI) round 25%, in-between 25%, cigar 50%\nJ) round 25%, cigar 75%\nK) in-between 100%\nL) in-between 75%, cigar 25%\nM) in-between 50%, cigar 50%\nN) in-between 25%, cigar 75%\nO) cigar 100%\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'bulge-shape': bulge-shape The possible answers were: round, boxy, no-bulge.\nThis question was only put to volunteers who had answered 'yes' to 'disk-edge-on'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Which of these splits is closest to how the volunteers' votes were divided? (Answers not listed in an option got no votes in it.)\nA) round 100%\nB) round 75%, boxy 25%\nC) round 75%, no-bulge 25%\nD) round 50%, boxy 50%\nE) round 50%, boxy 25%, no-bulge 25%\nF) round 50%, no-bulge 50%\nG) round 25%, boxy 75%\nH) round 25%, boxy 50%, no-bulge 25%\nI) round 25%, boxy 25%, no-bulge 50%\nJ) round 25%, no-bulge 75%\nK) boxy 100%\nL) boxy 75%, no-bulge 25%\nM) boxy 50%, no-bulge 50%\nN) boxy 25%, no-bulge 75%\nO) no-bulge 100%\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'spiral-winding': How tightly wound do the spiral arms appear? The possible answers were: tight, medium, loose.\nThis question was only put to volunteers who had answered 'yes' to 'has-spiral-arms'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Which of these splits is closest to how the volunteers' votes were divided? (Answers not listed in an option got no votes in it.)\nA) tight 100%\nB) tight 75%, medium 25%\nC) tight 75%, loose 25%\nD) tight 50%, medium 50%\nE) tight 50%, medium 25%, loose 25%\nF) tight 50%, loose 50%\nG) tight 25%, medium 75%\nH) tight 25%, medium 50%, loose 25%\nI) tight 25%, medium 25%, loose 50%\nJ) tight 25%, loose 75%\nK) medium 100%\nL) medium 75%, loose 25%\nM) medium 50%, loose 50%\nN) medium 25%, loose 75%\nO) loose 100%\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'spiral-arm-count': How many spiral arms are there? The possible answers were: 1, 2, 3, 4, more-than-4, cant-tell.\nThis question was only put to volunteers who had answered 'tight' to 'spiral-winding'; or 'medium' to 'spiral-winding'; or 'loose' to 'spiral-winding'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Which of these splits is closest to how the volunteers' votes were divided? (Answers not listed in an option got no votes in it.)\nA) 1 100%\nB) 2 100%\nC) 3 100%\nD) 4 100%\nE) more-than-4 100%\nF) cant-tell 100%\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

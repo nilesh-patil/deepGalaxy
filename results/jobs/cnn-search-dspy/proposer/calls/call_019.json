@@ -1,0 +1,30 @@
+{
+ "call": 19,
+ "key": "18b74842aac950d0a659",
+ "state": "cnn-search generation 2",
+ "instructions_sha256": "31d24969a4bffbd0",
+ "reply_chars": 9290,
+ "value": 0.0,
+ "r": 0.34394193788451216,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 7552,
+ "gpu_seconds": 402.6,
+ "reached_training": true,
+ "file": "calls/call_019.py",
+ "file_sha256": "98c8e8fc17fa6e55",
+ "declared": {
+  "idea": "rung 0 with its 2018 image pipeline cached once in RAM (flips + rotation moved to the GPU) so the budget goes to training, not jpeg decoding",
+  "category": "engineering",
+  "family": "plain-cnn",
+  "pretrained": "none",
+  "input_px": "75",
+  "loss": "mean squared error on the vote fractions of asked questions, plus the 2018 L1/L2 penalties on weights"
+ },
+ "vm_slot": "trial VM 3",
+ "train_seconds": 290.3,
+ "params": 5187178,
+ "val_pool_rmse_2000": 0.3445803890848498,
+ "n_scored": 1700,
+ "feedback": "value 0.0000; r = 0.3439 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 7552 images in its 300 s"
+}

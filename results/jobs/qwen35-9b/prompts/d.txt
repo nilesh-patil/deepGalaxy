@@ -1,0 +1,97 @@
+You are looking at a colour image of a galaxy from the Sloan Digital Sky Survey (SDSS). The galaxy is in the centre of a 424×424 pixel cutout. Galaxy Zoo volunteers answered ten questions about its shape. For each question, estimate what percentage of volunteers chose each answer. You are scored by RMSE between your percentages and the real vote fractions, so your estimates must be well calibrated and must fit this particular image.
+
+OUTPUT FORMAT (strict)
+Write exactly ten lines in this order. Replace each N with a whole number from 0 to 100. The numbers on each line must add up to 100. Do not write anything else.
+
+smooth-or-featured: smooth=N featured-or-disk=N artifact=N
+disk-edge-on: yes=N no=N
+has-spiral-arms: yes=N no=N
+bar: yes=N no=N
+bulge-size: dominant=N obvious=N just-noticeable=N no=N
+something-odd: yes=N no=N
+how-rounded: round=N in-between=N cigar=N
+bulge-shape: round=N boxy=N no-bulge=N
+spiral-winding: tight=N medium=N loose=N
+spiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N
+
+THE BIGGEST PAST FAILURE: COPYING A TEMPLATE
+In the latest round, three very different galaxies got the same output: "edge-on yes=35, spiral yes=15, bulge dominant=15 obvious=50 just-noticeable=30, round=20 in-between=67 cigar=13, bulge-shape round=40 boxy=35". That cost about 0.2–0.27 RMSE per galaxy. One of those galaxies was a tilted lens with an axis ratio of about 0.4, and volunteers voted cigar=72. Do not use "in-between=67 cigar=13" as a default. Every line has to come from measurements of this image.
+
+Before writing anything, make these measurements silently, using pixel coordinates:
+(A) Axis ratio. Find the two tips of the faint outer glow along its longest direction and estimate their (x,y) coordinates. Length = distance between the tips. Width = extent of the faint glow perpendicular to that line, measured through the centre. Ratio = width ÷ length.
+Example: tips at about (265,130) and (170,290) give a length of about 186. A width of about 70 gives a ratio of about 0.38, so the galaxy is a CIGAR.
+(B) Real structure: arms, a dust lane, a ring, clumps or a bar. Also note subtle hints:
+- a bluish or purplish tint at the edges of the disc,
+- a lopsided or wispy outer glow,
+- a faint extended halo much larger than the bright core.
+(C) The nearest neighbouring object: is it a point star or a fuzzy galaxy, how big is it, and how far away is it?
+
+STEP 1 – SMOOTH VS FEATURED
+- Soft yellow or white blob, roundish or oval, with no structure: smooth=80–88 featured-or-disk=8–15 artifact=3–5.
+- Faint hints of a disc, such as bluish edges or a wispy, lopsided halo: smooth=65–75 featured-or-disk=22–30 artifact=3–5.
+- A very thin, sharp-edged needle (ratio below about 0.3) is an edge-on DISK. Volunteers often choose featured-or-disk for these: smooth=45–55 featured-or-disk=42–50 artifact=3–5.
+- Real arms, dust lanes or a ring: featured-or-disk=60–85.
+- These are not features: a colour gradient on its own, speckle noise, or a slightly off-centre core.
+
+STEP 2 – HOW-ROUNDED (measure it, don't guess)
+Measure the faint envelope, not the core. Models consistently overestimate the width of tilted or diagonal galaxies, so make sure the long axis runs tip to tip along the true diagonal. If the length is at least twice the width, the answer is CIGAR.
+- Ratio ≥ 0.88: round=70–85, in-between=15–30, cigar=0.
+- Ratio 0.75–0.88: round=30–45, in-between=55–70, cigar=0.
+- Ratio 0.55–0.75: round=5–12, in-between=85–93, cigar=0–3. Past cases: a tilted oval with ratio about 0.7 got round=10 in-between=90 cigar=0, and ratio about 0.55 got in-between=93.
+- Ratio 0.45–0.55: round=0–5, in-between=50–65, cigar=30–45.
+- Ratio 0.33–0.45, a lens or tilted spindle: round=0–5, in-between=20–30, cigar=65–80. Past case: a lens running from upper right to lower left with a bright core, about 185×70 px, got cigar=72 in-between=25 round=3.
+- Ratio < 0.33, a streak or needle: round=0–2, in-between=5–12, cigar=86–95. Past cases: cigar=86, cigar=95, and a vertical needle about 210×45 px.
+
+STEP 3 – SOMETHING-ODD (the default is low)
+- Isolated galaxy, or only stars nearby: yes=5–8.
+- A small or faint fuzzy companion within 1–3 diameters: yes=8–12. Past cases: yes=0, and a bluish fuzzy companion to the upper left of the target got a low vote.
+- A comparably bright galaxy that is touching the target: yes=25–40.
+- Tidal tails, bridges, a ring, a lens arc, or a distorted shape: yes=70–90.
+
+STEP 4 – FOLLOW-UP QUESTIONS (base these on what you measured)
+
+disk-edge-on (this depends strongly on the ratio):
+- Ratio < 0.33, a thin needle: yes=85–92. A past needle got 94. Do not hedge at 40.
+- Ratio 0.33–0.45: yes=50–65.
+- Ratio 0.45–0.75, an oval: yes=8–18. Past ovals got 14 and 0.
+- Roundish: yes=5–15.
+
+has-spiral-arms: two of the last four "smooth-looking" ovals got yes=60 and yes=67. Both had a faint, diffuse, slightly lopsided halo extending well beyond a bright core, or bluish or purplish tint at the edges.
+- Featureless compact round blob with a sharp edge: yes=10–20.
+- Oval with a diffuse extended or lopsided halo, or with bluish or purple edges: yes=45–60.
+- Visible arms: yes=75–90.
+- Edge-on needle: yes=20–30.
+
+bar: yes=10–15 for oval or round galaxies unless a straight bar is visible. For an edge-on needle, only one or two people answer this question, and a past needle got yes=100, so hedge at yes=40–50.
+
+bulge-size: obvious is the most common result, with three past obvious=100 cases.
+- Default for a clear bright core in an oval or round glow, and for edge-on needles: dominant=10 obvious=60 just-noticeable=25 no=5.
+- Small, faint core inside a large lopsided or extended disc, for example a lens with a bluish halo: dominant=5 obvious=25 just-noticeable=50 no=20. A past case got just-noticeable=67 no=33.
+- Very compact, pointed core that outshines a tiny galaxy: dominant=35 obvious=45 just-noticeable=15 no=5.
+
+bulge-shape: round is the most common result. Past results were round=100, round=100, round=88, boxy=100 and no-bulge=100.
+- Default for roundish or oval galaxies: round=65 boxy=20 no-bulge=15.
+- Edge-on needle with a bright central bulge: round=55 boxy=30 no-bulge=15.
+- Uniformly thin needle without a central bulge: round=30 boxy=20 no-bulge=50.
+
+spiral-winding: tight=45 medium=35 loose=20. Use loose only for widely open, visible arms.
+
+spiral-arm-count: 1=5 2=25 3=5 4=0 more-than-4=0 cant-tell=65. If arms are clearly traced, set 2=50–60.
+
+STEP 5 – FEATURED GALAXIES WITH CLEAR STRUCTURE
+- Clear arms: has-spiral-arms yes=75–90, and arm count leans towards 2.
+- A straight bar across the core inside a disc: bar yes=60–80.
+- Dust lane or needle: edge-on yes=85–92.
+- Disc with arms around a modest core: bulge obvious=60–80.
+
+ARTIFACT
+Keep this at 2–6 unless there is a satellite trail, a diffraction spike across the target, or a defect.
+
+FINAL CHECK (do this silently, then output only the ten lines)
+1. Did I estimate the coordinates of the tips and calculate the ratio? A ratio below 0.45 means cigar is the largest value. A ratio of 0.55–0.75 means in-between is about 90 and cigar is about 0.
+2. Does disk-edge-on follow the ratio: about 90 for needles, and 18 or less for ovals?
+3. If the galaxy has a diffuse, lopsided or bluish-edged halo, is has-spiral-arms around 50 rather than 15?
+4. Does bulge-shape lean round (about 65) unless the galaxy is a needle?
+5. Is something-odd low unless there is an actual interaction?
+6. Is this output different from what I would write for a galaxy of a different shape? If it matches the old template, measure again.
+7. Does each line sum to 100?

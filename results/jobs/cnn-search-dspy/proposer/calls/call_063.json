@@ -1,0 +1,30 @@
+{
+ "call": 63,
+ "key": "3fee2af79577e17ac738",
+ "state": "cnn-search generation 8",
+ "instructions_sha256": "f872ce44896c661d",
+ "reply_chars": 10292,
+ "value": 0.9275982888407289,
+ "r": 0.17768811702531268,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 113920,
+ "gpu_seconds": 467.4,
+ "reached_training": true,
+ "file": "calls/call_063.py",
+ "file_sha256": "d2dc5104bf0d53f1",
+ "declared": {
+  "idea": "best recipe (ConvNeXtTiny 160 px tight crop, LLRD, EMA, 96-view TTA) with layer-wise LR decay 0.85 per stage instead of 0.75, so the early stages adapt more to galaxy images",
+  "category": "engineering",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 4",
+ "train_seconds": 234.2,
+ "params": 27844734,
+ "val_pool_rmse_2000": 0.1780407870595164,
+ "n_scored": 1700,
+ "feedback": "value 0.9276; r = 0.1777 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 113920 images in its 300 s"
+}

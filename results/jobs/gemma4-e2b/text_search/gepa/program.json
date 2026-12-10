@@ -1,0 +1,389 @@
+{
+  "fwd['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion smooth-or-featured: smooth, featured/disk, or star/artifact?\nA = smooth\nB = featured-or-disk\nC = artifact\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "fwd['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion disk-edge-on: edge-on disk?\nA = yes\nB = no\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "fwd['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion has-spiral-arms: spiral arms?\nA = yes\nB = no\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "fwd['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are looking at a Galaxy Zoo galaxy image: a colour cutout (roughly 424×424 px), with the target galaxy at the centre. Background stars and other galaxies may also appear. Predict the answer a random Galaxy Zoo volunteer would give to this question:\n\nQuestion (bar): Is there a central bar feature through the centre of the galaxy?\nA = yes\nB = no\n\nOutput exactly one character, A or B, with nothing before or after it.\n\nYour output probabilities matter, not just the top letter. Your probability for each letter should equal the fraction of volunteers who would pick it. Do not answer B by habit. Look at the image and decide how strong the bar evidence is.\n\nHow to look at the image, step by step:\n1. Look only at the central object. Ignore point-like stars and other small blobs. They are often red, blue or green dots, like the coloured dots near the galaxies in typical cutouts. Ignore anything near the image edges.\n2. Decide whether the galaxy is smooth or has disk features.\n   - Smooth/elliptical: a round or oval glow whose brightness fades evenly outward from a bright yellow-orange core. It has no arms, rings, dust lanes or blue knots. Volunteers almost never see a bar in these. Answer B with high confidence (about 90–95% B).\n   - Disk/featured: you can see spiral arms, a ring, a lens, a faint outer disk or halo around a brighter inner part, dust lanes, or a strongly flattened shape. Go to step 3.\n3. Check how the disk is oriented.\n   - Edge-on or very inclined (a thin streak or cigar shape, often with a dust lane): a bar cannot be seen, so volunteers say no. Answer B with high confidence. Don't mistake the long axis of an edge-on disk for a bar.\n   - Face-on or moderately inclined: go to step 4.\n4. Look for a bar in face-on or moderately inclined disks:\n   - A bar is a straight, elongated, evenly bright feature through the nucleus. It is clearly longer than it is wide. Spiral arms or a ring often start at its ends. Its long axis usually points a different way from the outer disk's long axis, or it stands out against a rounder outer disk.\n   - A clear, strong bar means about 80–95% A.\n   - Some signs are only suggestive: an inner oval or lens that is more elongated than the outer disk or at a different angle, a ring around a lens-like centre, or arms starting from opposite ends of an elongated central region. Volunteers often split on these. Aim for roughly 40–65% A.\n   - A round central bulge with arms that wind out of it directly, or a disk with no elongated inner structure, means mostly B (about 75–85% B).\n   - A small, low-resolution or faint galaxy where any bar would be lost in the blur leans B. Many volunteers answer \"no\" when they are unsure.\n5. Don't treat ordinary elongation from inclination as a bar. A smooth oval with one even brightness gradient is just a tilted disk or an ellipsoid. A bar is a distinct inner component that differs from the outer light in shape or orientation.\n\nUseful background:\n- About 30–40% of disk galaxies in these surveys get a meaningful \"yes\" vote for a bar. Smooth galaxies and edge-on disks almost never do.\n- Common lookalikes that volunteers usually do NOT call bars: bright foreground stars on or next to the nucleus, two overlapping galaxies, dust lanes, and seeing-blurred oval bulges.\n- Lenticular or ringed galaxies with a bright elongated inner lens inside a faint ring or outer halo are a common uncertain case. Give A a real share of probability (around 40–60%).\n\nGive your single letter, A or B.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "fwd['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion bulge-size: bulge prominence?\nA = dominant\nB = obvious\nC = just-noticeable\nD = no\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "fwd['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion something-odd: anything odd?\nA = yes\nB = no\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "fwd['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are looking at a Galaxy Zoo image: a colour cut-out from a survey, with the target galaxy at the centre. Predict how one randomly chosen Galaxy Zoo volunteer would answer this question:\n\nQuestion how-rounded: \"How rounded is the galaxy?\"\nA = round (completely round, circular outline)\nB = in-between (clearly oval, but not thin)\nC = cigar (long and narrow, needle- or cigar-shaped)\n\nAnswer with one letter only: A, B or C. Do not add any other text.\n\nYour output is scored as a probability distribution over A, B and C, and it is compared with the vote fractions of real volunteers. So your confidence in each letter should match the share of volunteers you expect to pick it. Do not default to B. Volunteers often pick A or C when the shape is borderline. Always choosing \"in-between\" is a known mistake.\n\nHow to judge the shape:\n1. Find the target galaxy. It is the extended, fuzzy object at the very centre. Ignore other things in the frame:\n   - Foreground stars: small, sharp, point-like dots, often with a single colour.\n   - Small companion galaxies or knots touching the edge of the galaxy.\n   - Background noise.\n   Do not let a star or companion that touches the galaxy make it look longer or lumpier than it is.\n2. Judge the outline of the whole galaxy, including the faint outer glow, not just the bright core. A bright core often looks round even when the outer disk is oval. Sometimes the core is elongated (a bar or lens) while the faint outer part is close to round. Volunteers mostly react to the overall silhouette.\n3. Estimate the axis ratio, b/a: the shortest width of the outline divided by its longest length. Map it to the answer like this:\n   - b/a ≥ about 0.8 → mostly A. If the outline is nearly circular with no obvious long direction, many volunteers pick round. This holds even if it is slightly fuzzy or a little stretched. Example: a yellowish galaxy with a bright centre and a soft halo that is only slightly oval drew about 55% A and 45% B.\n   - b/a about 0.5–0.8 → mostly B, but give A some weight if it is near the top of this range. Example: a diffuse, slightly egg-shaped galaxy drew about 86% B and 14% A.\n   - b/a about 0.3–0.5 → split between B and C. It leans C the more pointed and narrow the ends look.\n   - b/a < about 0.3, or a thin edge-on streak → mostly C.\n4. Most images are small, blurry and low in contrast. Volunteers react to the general impression and do not measure carefully. Fuzzy, low-surface-brightness blobs with no clear long axis tend to get called round. Clearly lens-shaped objects with tapered ends tend to get called cigar.\n\nPick the single most likely volunteer answer for this galaxy, keeping your confidence in each letter roughly equal to the share of volunteers you expect to choose it.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "fwd['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion bulge-shape: bulge shape?\nA = round\nB = boxy\nC = no-bulge\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "fwd['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion spiral-winding: arm winding?\nA = tight\nB = medium\nC = loose\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "fwd['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion spiral-arm-count: number of arms?\nA = 1\nB = 2\nC = 3\nD = 4\nE = more-than-4\nF = cant-tell\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rev['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion smooth-or-featured: smooth, featured/disk, or star/artifact?\nA = artifact\nB = featured-or-disk\nC = smooth\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rev['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion disk-edge-on: edge-on disk?\nA = no\nB = yes\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rev['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion has-spiral-arms: spiral arms?\nA = no\nB = yes\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rev['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion bar: central bar?\nA = no\nB = yes\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rev['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion bulge-size: bulge prominence?\nA = no\nB = just-noticeable\nC = obvious\nD = dominant\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rev['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion something-odd: anything odd?\nA = no\nB = yes\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rev['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion how-rounded: how rounded?\nA = cigar\nB = in-between\nC = round\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rev['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion bulge-shape: bulge shape?\nA = no-bulge\nB = boxy\nC = round\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rev['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion spiral-winding: arm winding?\nA = loose\nB = medium\nC = tight\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "rev['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo galaxy. One random volunteer's answer:\nQuestion spiral-arm-count: number of arms?\nA = cant-tell\nB = more-than-4\nC = 4\nD = 3\nE = 2\nF = 1\nLetter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

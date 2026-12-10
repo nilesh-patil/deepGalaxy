@@ -1,0 +1,29 @@
+{
+ "call": 4,
+ "key": "256544e118a9ecdf5fe0",
+ "state": "cnn-search generation 1",
+ "instructions_sha256": "31d24969a4bffbd0",
+ "reply_chars": 8021,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "\nline 539, in compute_output_spec\n    jax_out = jax.eval_shape(\n              ^^^^^^^^^^^^^^^\n  File \"~/galaxy/.pixi/envs/jax/lib/python3.12/site-packages/keras/src/backend/jax/ops/core.py\", line 533, in wrapped_fn\n    return fn(*rec_args, **kwargs, **static_kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/galaxy/.pixi/envs/jax/lib/python3.12/site-packages/keras/src/utils/traceback_utils.py\", line 124, in error_handler\n    raise e.with_traceback(filtered_tb) from None\n        ^^^^^^^^^^^\n  File \"~/galaxy/.pixi/envs/jax/lib/python3.12/site-packages/keras/src/layers/input_spec.py\", line 287, in _check_input_spec\n    raise ValueError(\nValueError: Exception encountered when calling Functional.call().\n\n\u001b[1mInput 0 with name 'image' of layer 'effnetv2b0_gz' is incompatible with the layer: expected shape=(None, 224, 224, 3), found shape=(64, 248, 248, 3)\u001b[0m\n\nArguments received by Functional.call():\n  \u2022 inputs=jnp.ndarray(shape=(64, 248, 248, 3), dtype=float32)\n  \u2022 training=False\n  \u2022 mask=None\n--------------------\nFor simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.\n~/galaxy/.pixi/envs/jax/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '",
+ "images_seen": null,
+ "gpu_seconds": 1500.2,
+ "reached_training": true,
+ "file": "calls/call_004.py",
+ "file_sha256": "e31ec0fa6aec4da1",
+ "declared": {
+  "idea": "ImageNet-pretrained EfficientNetV2B0 fine-tuned at 224 px (full-jpeg loader, GPU rotation/flip/crop, AdamW + warmup-cosine on wall clock, per-question softmax, 8-view dihedral TTA), loss still masked MSE",
+  "category": "architecture",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: keras.applications EfficientNetV2B0 weights='imagenet'",
+  "input_px": "224",
+  "loss": "mean squared error on the vote fractions of asked questions (per-question softmax outputs)"
+ },
+ "vm_slot": "trial VM 4",
+ "train_seconds": null,
+ "params": null,
+ "val_pool_rmse_2000": null,
+ "feedback": "value 0.0000; failure: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/galaxy/.pixi/envs/jax/lib/python3.12/site-packages/keras/src/utils/traceback_utils.py\", line 124, in error_handler\n    raise e.with_traceback(filtered_tb) from None\n        ^^^^^^^^^^^\n  File \"~/galaxy/.pixi/envs/jax/lib/python3.12/site-packages/keras/src/layers/input_spec.py\", line 287, in _check_input_spec\n    raise ValueError(\nValueError: Exception encountered when calling Functional.call().\n\n\u001b[1mInput 0 with name 'image' of layer 'effnetv2b0_gz' is incompatible with the layer: expected shape=(None, 224, 224, 3), found shape=(64, 248, 248, 3)\u001b[0m\n\nArguments received by Functional.call():\n  \u2022 inputs=jnp.ndarray(shape=(64, 248, 248, 3), dtype=float32)\n  \u2022 training=False\n  \u2022 mask=None\n--------------------\nFor simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.\n~/galaxy/.pixi/envs/jax/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '"
+}

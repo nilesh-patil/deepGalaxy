@@ -1,0 +1,30 @@
+{
+ "call": 55,
+ "key": "2fd811732beae788d5d3",
+ "state": "cnn-search generation 3",
+ "instructions_sha256": "f872ce44896c661d",
+ "reply_chars": 11059,
+ "value": 0.9196018476543815,
+ "r": 0.17853723474148694,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 123200,
+ "gpu_seconds": 449.5,
+ "reached_training": true,
+ "file": "calls/call_055.py",
+ "file_sha256": "23cd34b8e9604706",
+ "declared": {
+  "idea": "best ConvNeXtTiny recipe (42% full-res crop, layer-wise LR decay, EMA, 96-view TTA) with the Dirichlet-multinomial loss on vote counts instead of masked MSE",
+  "category": "loss",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: keras.applications ConvNeXtTiny imagenet",
+  "input_px": "160",
+  "loss": "Dirichlet-multinomial negative log-likelihood of the vote counts per question (concentrations 1..100), summed over questions; unasked questions add nothing"
+ },
+ "vm_slot": "trial VM 1",
+ "train_seconds": 238.3,
+ "params": 27844734,
+ "val_pool_rmse_2000": 0.17904647079206557,
+ "n_scored": 1700,
+ "feedback": "value 0.9196; r = 0.1785 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 123200 images in its 300 s"
+}

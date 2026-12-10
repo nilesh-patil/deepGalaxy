@@ -1,0 +1,109 @@
+{
+ "expected": {
+  "final_program": "before GEPA",
+  "other_program": "after GEPA",
+  "runs": [
+   {
+    "program": "before GEPA",
+    "split": "val",
+    "n": 2000,
+    "seconds_per_galaxy": 2.1237,
+    "expected_gpu_hours": 1.263
+   },
+   {
+    "program": "before GEPA",
+    "split": "test_subset",
+    "n": 2000,
+    "seconds_per_galaxy": 2.1237,
+    "expected_gpu_hours": 1.263
+   },
+   {
+    "program": "before GEPA",
+    "split": "test",
+    "n": 18797,
+    "seconds_per_galaxy": 2.1237,
+    "expected_gpu_hours": 11.172,
+    "parts": 4
+   }
+  ],
+  "skipped_runs": [
+   {
+    "program": "after GEPA",
+    "split": "val",
+    "state": "same program as the final",
+    "same_as": "final_val"
+   }
+  ],
+  "expected_gpu_hours": 13.698,
+  "expected_full_test_gpu_hours": 11.172,
+  "guard_gpu_hours": 25.0,
+  "guard_on": "the full-test pass alone",
+  "within_guard": true,
+  "basis": "seconds per galaxy on the second 300 (score phase), one model load of 300 s per run"
+ },
+ "runs": {
+  "final_val": {
+   "program": "before GEPA",
+   "split": "val",
+   "state": "done",
+   "rmse": 0.19121354952955655,
+   "n": 2000,
+   "unparsed": 0,
+   "seconds_score": 5635.1,
+   "parts": 1,
+   "error": null
+  },
+  "final_test_subset": {
+   "program": "before GEPA",
+   "split": "test_subset",
+   "state": "done",
+   "rmse": 0.18984091773099923,
+   "n": 2000,
+   "unparsed": 0,
+   "seconds_score": 8591.9,
+   "parts": 1,
+   "error": null
+  },
+  "final_test": {
+   "program": "before GEPA",
+   "split": "test",
+   "state": "done",
+   "rmse": 0.19079058805184607,
+   "n": 18797,
+   "unparsed": 0,
+   "seconds_score": 29268.8,
+   "parts": 4,
+   "error": null
+  },
+  "other_val": {
+   "program": "after GEPA",
+   "split": "val",
+   "state": "same program as the final",
+   "same_as": "final_val",
+   "rmse": null,
+   "parts": 0
+  }
+ },
+ "adapter_sha256": {
+  "adapter/README.md": "1532d682aca6935ed2944054e5a7e49ca2d9299b3a6119bb40efa6ab1ee6bc13",
+  "adapter/adapter_config.json": "c7e9fdda204537c7e7d92a0bc0fdd8198560de8a024cc7b25bcf1683688c6457",
+  "adapter/adapter_model.safetensors": "b0ea5c743188ce42cf31c6b2e2d37a4d79b3080887f6d8958cffa3026d381ce3"
+ },
+ "stopped_earlier_before_full_test": {
+  "split": "test",
+  "galaxies": 18797,
+  "from": "final_test_subset",
+  "seconds_per_galaxy_measured": 4.2959,
+  "seconds_per_galaxy_planned": 2.1237,
+  "load_seconds": 300,
+  "expected_full_test_gpu_hours_measured": 22.514,
+  "guard_gpu_hours": 25.0,
+  "within_guard": true,
+  "accepted_over_the_guard": false,
+  "held_by_file": true,
+  "stopped": true,
+  "reasons": [
+   "runs/phase3/b_hold_full_test names this job"
+  ]
+ }
+}

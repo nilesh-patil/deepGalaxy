@@ -1,0 +1,85 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is the galaxy simply smooth and rounded with no sign of a disk, does it show features or a disk, or is it a star or an image artifact?\nThe possible answers were:\nA) smooth: a smooth, featureless, rounded or elliptical glow\nB) featured-or-disk: shows a disk, arms, a bar, clumps or other features\nC) artifact: a star, a satellite trail or a bad image, not a galaxy\nWhich answer would a volunteer most likely choose for this galaxy? Reply with the letter of that answer only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Could this be a disk viewed exactly edge-on (a thin streak or lens shape seen from the side)?\nThe possible answers were:\nA) yes\nB) no\nWhich answer would a volunteer most likely choose for this galaxy? Reply with the letter of that answer only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there any sign of a spiral arm pattern?\nThe possible answers were:\nA) yes\nB) no\nWhich answer would a volunteer most likely choose for this galaxy? Reply with the letter of that answer only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there a bar (a straight elongated bright feature) running through the centre of the galaxy?\nThe possible answers were:\nA) yes\nB) no\nWhich answer would a volunteer most likely choose for this galaxy? Reply with the letter of that answer only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

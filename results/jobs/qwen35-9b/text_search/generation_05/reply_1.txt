@@ -1,0 +1,753 @@
+### Candidate 1: Merge the two best ideas: the best file's faster learning rate (2e-4, warmup 10) at 416 px, plus whole-tree supervision in the first request's target (0bf8414bab14)
+Based on: 0bf8414bab14
+```python
+"""One call per question, read from the probabilities of the first option letter. The first question's training
+target also supervises every other question this galaxy's volunteers were asked. This file merges the two best
+files so far.
+
+Why. The best file (0.2238) is the ten-volunteer readout at 416 px with vision LoRA, trained at lr 2e-4 with 10
+warmup steps. The second best (0.2260) added whole-tree lines to the first request's target, but it ran at 384 px
+and lr 1e-4. Each change helped on its own, and they act on different things:
+* the learning rate sets how far the adapter moves in about 320 steps;
+* the whole-tree lines add supervision per image.
+So this file uses both, at the best file's resolution. Batch 4 with gradient checkpointing keeps the longer first
+request (about 550 tokens) inside memory.
+
+Target. Each request's target starts with ten stratified volunteers' letters for its question, written in a
+hashed order. For smooth-or-featured (every galaxy's first call), more lines follow: one per other question that
+had votes for this galaxy, holding five stratified volunteers' letters.
+
+Readout. Each reached question is one call with max_tokens=1. Its first-token probabilities over the option
+letters are the values, divided by the question's sum and clipped. Every option with a probability above zero
+opens its follow-ups. An option without a probability stays without a value.
+"""
+
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Ten-volunteer first-letter readout at 416px vision LoRA with lr 2e-4/warmup 10 (best) + whole-tree five-volunteer lines in the first request's target (second best); 1-token readout."
+
+CONFIG = {
+    "image_size": 416,
+    "train_vision": True,
+    "lora_rank": 16,
+    "lora_layers": "all",
+    "lr": 2e-4,
+    "batch_size": 4,
+    "grad_accum": 1,
+    "grad_checkpoint": True,
+    "augment": "flip_rot90",
+    "warmup_steps": 10,
+}
+
+LETTERS = string.ascii_uppercase
+VOLUNTEERS = 10
+AUX = 5
+QUESTION_IDS = tuple(api.QUESTIONS)
+QID = re.compile(r"Question id: ([A-Za-z0-9_-]+)")
+
+GLOSS = {
+    "smooth-or-featured": "Is the galaxy simply smooth, does it show a disk or features, or is it a star or artifact?",
+    "disk-edge-on": "Is the disk seen exactly edge-on?",
+    "has-spiral-arms": "Are there spiral arms?",
+    "bar": "Is there a bar through the centre?",
+    "bulge-size": "How prominent is the central bulge?",
+    "something-odd": "Is there anything odd, such as a merger, ring, dust lane or disturbance?",
+    "how-rounded": "How round is the smooth galaxy?",
+    "bulge-shape": "What shape is the bulge of the edge-on disk?",
+    "spiral-winding": "How tightly wound are the spiral arms?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    options = "\n".join(LETTERS[i] + ": " + a for i, a in enumerate(answers))
+    gloss = GLOSS.get(question, "")
+    text = ("SDSS galaxy image. Question id: " + question + ".\n"
+            "Ten Galaxy Zoo volunteers were asked '" + question.replace("-", " ") + "'"
+            + (" (" + gloss + ")" if gloss else "") + ". Options:\n" + options
+            + "\nFirst write the letters the ten volunteers chose, in the order they answered, separated by single "
+            "spaces.")
+    if question == api.FIRST_QUESTION:
+        others = ", ".join(q for q in QUESTION_IDS if q != question)
+        text += (" Then, for each later question that volunteers were asked about this galaxy, in the order "
+                 + others + ", write one more line: the question id, a colon, and the letters (A, B, C ... in the "
+                 "order of that question's answers) of five volunteers who were asked it.")
+    else:
+        text += " Write nothing else."
+    return text
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        options = [LETTERS[i] for i in range(len(api.QUESTIONS[question]))]
+        try:
+            probs = api.ask_probabilities(self.ask[question], image, options, max_tokens=1)
+        except Exception:
+            probs = None
+        if not isinstance(probs, dict):
+            return [api.NO_VALUE] * len(options)
+        vals = []
+        for o in options:
+            p = probs.get(o)
+            try:
+                vals.append(api.NO_VALUE if p is None else float(p))
+            except Exception:
+                vals.append(api.NO_VALUE)
+        return vals
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = self.read(q, image)
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is None or v > 0:
+                    todo += [f for f in api.FOLLOW_UP.get((q, a), ()) if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def question_of(request_text):
+    m = QID.search(request_text or "")
+    if m and m.group(1) in api.QUESTIONS:
+        return m.group(1)
+    return None
+
+
+def shares_of(question, fractions):
+    vals = list(fractions[api.question_slice(question)])
+    if any(v is None for v in vals):
+        return None
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    if total <= 0:
+        return None
+    return [v / total for v in vals]
+
+
+def position(fractions, salt):
+    """A fixed position in [0, 1) from the galaxy's fractions and a salt (a deterministic arithmetic hash)."""
+    x = 0.0
+    for j, v in enumerate(fractions):
+        if v is not None:
+            x += float(v) * (j + 1.6180339887)
+    x += salt * 0.7548776662
+    return (x * 7919.0) % 1.0
+
+
+def pick(shares, p):
+    """The index of the answer whose interval of the cumulative shares holds p (answers with zero share skipped)."""
+    cum, chosen = 0.0, None
+    for i, s in enumerate(shares):
+        if s <= 0:
+            continue
+        cum += s
+        chosen = i
+        if p < cum:
+            break
+    return chosen if chosen is not None else 0
+
+
+def target_reply(request_text, fractions):
+    """Every request asks about one question, named in the request text ("Question id: <question>").
+
+    The target starts with ten capital letters separated by single spaces. Each is the letter (A, B, C ... in the
+    order of api.QUESTIONS[question]) of the answer whose interval of the cumulative vote shares holds the position
+    (u + j) / 10, j = 0 ... 9. The shares are each clipped to [0, 1] and divided by the question's sum, and answers
+    with zero share are skipped. The letters are written in the order j = (s + 3 t) mod 10 for t = 0 ... 9, with
+    s = floor(10 v). u and v are frac(7919 * (sum over the galaxy's known fractions f_j of f_j * (j + 1.618...)
+    + salt * 0.7548...)), with salt = question index + 1 for u and question index + 41.5 for v.
+
+    When the question is api.FIRST_QUESTION, further lines follow, one per other question in the order of
+    api.QUESTIONS that volunteers were asked for this galaxy. Each line is "<question>: " followed by five letters
+    for the positions (j + 0.5) / 5, j = 0 ... 4, in that order, separated by single spaces. A question nobody was
+    asked for this galaxy (its fractions are None, or they sum to 0) gets no such line.
+
+    Everything is a fixed arithmetic function of the arguments with no randomness, so the same arguments always
+    give the same text. When the requested question cannot be read from the request, or nobody was asked it for
+    this galaxy, the target is ten letters "A" and nothing more."""
+    question = question_of(request_text)
+    shares = shares_of(question, fractions) if question is not None else None
+    if shares is None:
+        return " ".join(LETTERS[0] for _ in range(VOLUNTEERS))
+    qi = QUESTION_IDS.index(question)
+    u = position(fractions, qi + 1)
+    start = int(VOLUNTEERS * position(fractions, qi + 41.5)) % VOLUNTEERS
+    letters = []
+    for t in range(VOLUNTEERS):
+        j = (start + 3 * t) % VOLUNTEERS
+        letters.append(LETTERS[pick(shares, (u + j) / VOLUNTEERS)])
+    lines = [" ".join(letters)]
+    if question == api.FIRST_QUESTION:
+        for q in QUESTION_IDS:
+            if q == question:
+                continue
+            s = shares_of(q, fractions)
+            if s is None:
+                continue
+            lines.append(q + ": " + " ".join(LETTERS[pick(s, (j + 0.5) / AUX)] for j in range(AUX)))
+    return "\n".join(lines)
+```
+
+### Candidate 2: Upsample images to 512 px (256 image tokens) with vision LoRA, so small bars, arms and bulges span more vision tokens; best file's recipe otherwise
+Based on: cb4f22963dc8
+```python
+"""One call per question with the ten-volunteer target and first-letter probability readout of the best file.
+The image is upsampled from its native 424 px to 512 px.
+
+Why. Results so far rise with image detail:
+* 416 px with vision LoRA beat 256 px and 288 px;
+* the readout is a one-token prefill, so a bigger image costs little at scoring.
+The features that separate galaxies (bars, arm count, winding, bulge shape) are a few pixels wide in the small
+central object. At 416 px a vision token covers 32 x 32 pixels, so they fall inside one or two tokens. Upsampling
+to 512 px adds no new information, but the encoder then sees the centre at a larger scale, over 256 tokens instead
+of 169, and with vision LoRA it can adapt to that scale. The price is fewer galaxies in the 1200 s (batch 4 with
+gradient checkpointing). The learning rate (2e-4, warmup 10) is the best file's, so it keeps learning fast.
+
+Readout. Each reached question is one call with max_tokens=1. Its option-letter probabilities are the values,
+divided by the question's sum and clipped. Every option with a probability above zero opens its follow-ups. An
+option without a probability stays without a value. The longer requests should take about 700 s of the 1200 s to
+score.
+"""
+
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Best ten-volunteer first-letter readout with images upsampled to 512px (256 vision tokens) and vision LoRA, lr 2e-4: small morphology spans more tokens; 1-token readout."
+
+CONFIG = {
+    "image_size": 512,
+    "train_vision": True,
+    "lora_rank": 16,
+    "lora_layers": "all",
+    "lr": 2e-4,
+    "batch_size": 4,
+    "grad_accum": 1,
+    "grad_checkpoint": True,
+    "augment": "flip_rot90",
+    "warmup_steps": 10,
+}
+
+LETTERS = string.ascii_uppercase
+VOLUNTEERS = 10
+QUESTION_IDS = tuple(api.QUESTIONS)
+QID = re.compile(r"Question id: ([A-Za-z0-9_-]+)")
+
+GLOSS = {
+    "smooth-or-featured": "Is the galaxy simply smooth, does it show a disk or features, or is it a star or artifact?",
+    "disk-edge-on": "Is the disk seen exactly edge-on?",
+    "has-spiral-arms": "Are there spiral arms?",
+    "bar": "Is there a bar through the centre?",
+    "bulge-size": "How prominent is the central bulge?",
+    "something-odd": "Is there anything odd, such as a merger, ring, dust lane or disturbance?",
+    "how-rounded": "How round is the smooth galaxy?",
+    "bulge-shape": "What shape is the bulge of the edge-on disk?",
+    "spiral-winding": "How tightly wound are the spiral arms?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    options = "\n".join(LETTERS[i] + ": " + a for i, a in enumerate(answers))
+    gloss = GLOSS.get(question, "")
+    return ("SDSS galaxy image. Question id: " + question + ".\n"
+            "Ten Galaxy Zoo volunteers were asked '" + question.replace("-", " ") + "'"
+            + (" (" + gloss + ")" if gloss else "") + ". Options:\n" + options
+            + "\nWrite the letters the ten volunteers chose, in the order they answered, separated by single "
+            "spaces, and nothing else.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        options = [LETTERS[i] for i in range(len(api.QUESTIONS[question]))]
+        try:
+            probs = api.ask_probabilities(self.ask[question], image, options, max_tokens=1)
+        except Exception:
+            probs = None
+        if not isinstance(probs, dict):
+            return [api.NO_VALUE] * len(options)
+        vals = []
+        for o in options:
+            p = probs.get(o)
+            try:
+                vals.append(api.NO_VALUE if p is None else float(p))
+            except Exception:
+                vals.append(api.NO_VALUE)
+        return vals
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = self.read(q, image)
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is None or v > 0:
+                    todo += [f for f in api.FOLLOW_UP.get((q, a), ()) if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def question_of(request_text):
+    m = QID.search(request_text or "")
+    if m and m.group(1) in api.QUESTIONS:
+        return m.group(1)
+    return None
+
+
+def shares_of(question, fractions):
+    vals = list(fractions[api.question_slice(question)])
+    if any(v is None for v in vals):
+        return None
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    if total <= 0:
+        return None
+    return [v / total for v in vals]
+
+
+def position(fractions, salt):
+    """A fixed position in [0, 1) from the galaxy's fractions and a salt (a deterministic arithmetic hash)."""
+    x = 0.0
+    for j, v in enumerate(fractions):
+        if v is not None:
+            x += float(v) * (j + 1.6180339887)
+    x += salt * 0.7548776662
+    return (x * 7919.0) % 1.0
+
+
+def pick(shares, p):
+    """The index of the answer whose interval of the cumulative shares holds p (answers with zero share skipped)."""
+    cum, chosen = 0.0, None
+    for i, s in enumerate(shares):
+        if s <= 0:
+            continue
+        cum += s
+        chosen = i
+        if p < cum:
+            break
+    return chosen if chosen is not None else 0
+
+
+def target_reply(request_text, fractions):
+    """Every request asks about one question, named in the request text ("Question id: <question>"). The target
+    is ten capital letters separated by single spaces. Each is the letter (A, B, C ... in the order of
+    api.QUESTIONS[question]) of the answer whose interval of the cumulative vote shares holds the position
+    (u + j) / 10, j = 0 ... 9. The shares are each clipped to [0, 1] and divided by the question's sum, and answers
+    with zero share are skipped. The letters are written in the order j = (s + 3 t) mod 10 for t = 0 ... 9, with
+    s = floor(10 v). u and v are frac(7919 * (sum over the galaxy's known fractions f_j of f_j * (j + 1.618...)
+    + salt * 0.7548...)), with salt = question index + 1 for u and question index + 41.5 for v. These are fixed
+    arithmetic functions of the arguments with no randomness, so the same arguments always give the same text.
+    When the question cannot be read from the request, or nobody was asked it for this galaxy (its fractions are
+    None) or its shares sum to 0, the target is ten letters "A"."""
+    question = question_of(request_text)
+    shares = shares_of(question, fractions) if question is not None else None
+    if shares is None:
+        return " ".join(LETTERS[0] for _ in range(VOLUNTEERS))
+    qi = QUESTION_IDS.index(question)
+    u = position(fractions, qi + 1)
+    start = int(VOLUNTEERS * position(fractions, qi + 41.5)) % VOLUNTEERS
+    letters = []
+    for t in range(VOLUNTEERS):
+        j = (start + 3 * t) % VOLUNTEERS
+        letters.append(LETTERS[pick(shares, (u + j) / VOLUNTEERS)])
+    return " ".join(letters)
+```
+
+### Candidate 3: Two calls per question, with the options lettered forward and reversed; the plain mean of the two first-letter readouts cancels letter-position bias and averages two views (320 px to fit the clock)
+Based on: c218e6586fbd
+```python
+"""Each question is asked twice: once with its options lettered in their usual order, once with the letters
+reversed. The values are the plain mean of the two first-letter probability readouts.
+
+Why. The first-letter readout learns a categorical distribution over letters. Part of its error is bias tied to
+the letters themselves: "A" is the most frequent letter in the training targets, and the base model favours
+early letters. Asking with the letters reversed moves each answer to another letter, so that bias enters the two
+calls with opposite signs. The two requests also differ in text and in which hashed volunteers their targets
+list, so their errors are partly independent, and the plain mean averages them out. In training, each image
+gives the adapter both views of every question it walks.
+
+Cost. Twice the calls, so the images are 320 px (100 tokens) with vision LoRA. 288 px scored 3,000 calls in 333 s,
+so about 6,000 calls here should take about 750 s. Training uses batch 6 with gradient checkpointing and the best
+file's learning rate (2e-4, warmup 10).
+
+Readout. Each call has max_tokens=1. Its letter probabilities are mapped back to the answers, in the order of
+api.QUESTIONS, and divided by the question's sum. The two calls are averaged place by place by api.mean, and the
+result is clipped. An answer with an option probability above zero in either call opens its follow-ups. A place
+neither call gave stays without a value.
+"""
+
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Per question, two first-letter readouts (options lettered forward and reversed), plain mean of both: cancels letter bias and averages two views; ten-volunteer targets, 320px vision LoRA, lr 2e-4."
+
+CONFIG = {
+    "image_size": 320,
+    "train_vision": True,
+    "lora_rank": 16,
+    "lora_layers": "all",
+    "lr": 2e-4,
+    "batch_size": 6,
+    "grad_accum": 1,
+    "grad_checkpoint": True,
+    "augment": "flip_rot90",
+    "warmup_steps": 10,
+}
+
+LETTERS = string.ascii_uppercase
+VOLUNTEERS = 10
+ORDERS = ("forward", "reversed")
+QUESTION_IDS = tuple(api.QUESTIONS)
+QID = re.compile(r"Question id: ([A-Za-z0-9_-]+)")
+OID = re.compile(r"Letter order: (forward|reversed)")
+
+GLOSS = {
+    "smooth-or-featured": "Is the galaxy simply smooth, does it show a disk or features, or is it a star or artifact?",
+    "disk-edge-on": "Is the disk seen exactly edge-on?",
+    "has-spiral-arms": "Are there spiral arms?",
+    "bar": "Is there a bar through the centre?",
+    "bulge-size": "How prominent is the central bulge?",
+    "something-odd": "Is there anything odd, such as a merger, ring, dust lane or disturbance?",
+    "how-rounded": "How round is the smooth galaxy?",
+    "bulge-shape": "What shape is the bulge of the edge-on disk?",
+    "spiral-winding": "How tightly wound are the spiral arms?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def letter_of(answer_index, k, order):
+    """The letter that stands for answer i (in the order of api.QUESTIONS) under the given letter order."""
+    return LETTERS[answer_index if order == "forward" else k - 1 - answer_index]
+
+
+def instructions(question, order):
+    answers = api.QUESTIONS[question]
+    k = len(answers)
+    listed = sorted(range(k), key=lambda i: letter_of(i, k, order))
+    options = "\n".join(letter_of(i, k, order) + ": " + answers[i] for i in listed)
+    gloss = GLOSS.get(question, "")
+    return ("SDSS galaxy image. Question id: " + question + ". Letter order: " + order + ".\n"
+            "Ten Galaxy Zoo volunteers were asked '" + question.replace("-", " ") + "'"
+            + (" (" + gloss + ")" if gloss else "") + ". Options:\n" + options
+            + "\nWrite the letters the ten volunteers chose, in the order they answered, separated by single "
+            "spaces, and nothing else.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q + "|" + o: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q, o)))
+                    for q in api.QUESTIONS for o in ORDERS}
+
+    def read(self, question, order, image):
+        """The answers' first-letter probabilities in the order of api.QUESTIONS[question]."""
+        k = len(api.QUESTIONS[question])
+        letters = [letter_of(i, k, order) for i in range(k)]
+        try:
+            probs = api.ask_probabilities(self.ask[question + "|" + order], image, sorted(letters), max_tokens=1)
+        except Exception:
+            probs = None
+        if not isinstance(probs, dict):
+            return [api.NO_VALUE] * k
+        vals = []
+        for c in letters:
+            p = probs.get(c)
+            try:
+                vals.append(api.NO_VALUE if p is None else float(p))
+            except Exception:
+                vals.append(api.NO_VALUE)
+        return vals
+
+    def forward(self, image):
+        found = {o: {} for o in ORDERS}
+        todo, asked = [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            for o in ORDERS:
+                found[o][q] = self.read(q, o, image)
+            for i, a in enumerate(api.QUESTIONS[q]):
+                opened = any(found[o][q][i] is None or found[o][q][i] > 0 for o in ORDERS)
+                if opened:
+                    todo += [f for f in api.FOLLOW_UP.get((q, a), ()) if f not in asked]
+        lists = [api.normalise(api.values(found[o])) for o in ORDERS]
+        return api.result(api.clip(api.mean(lists)))
+
+
+def request_of(request_text):
+    m = QID.search(request_text or "")
+    question = m.group(1) if m and m.group(1) in api.QUESTIONS else None
+    n = OID.search(request_text or "")
+    order = n.group(1) if n else "forward"
+    return question, order
+
+
+def shares_of(question, fractions):
+    vals = list(fractions[api.question_slice(question)])
+    if any(v is None for v in vals):
+        return None
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    if total <= 0:
+        return None
+    return [v / total for v in vals]
+
+
+def position(fractions, salt):
+    """A fixed position in [0, 1) from the galaxy's fractions and a salt (a deterministic arithmetic hash)."""
+    x = 0.0
+    for j, v in enumerate(fractions):
+        if v is not None:
+            x += float(v) * (j + 1.6180339887)
+    x += salt * 0.7548776662
+    return (x * 7919.0) % 1.0
+
+
+def pick(shares, p):
+    """The index of the answer whose interval of the cumulative shares holds p (answers with zero share skipped)."""
+    cum, chosen = 0.0, None
+    for i, s in enumerate(shares):
+        if s <= 0:
+            continue
+        cum += s
+        chosen = i
+        if p < cum:
+            break
+    return chosen if chosen is not None else 0
+
+
+def target_reply(request_text, fractions):
+    """Every request names one question ("Question id: <question>") and a letter order ("Letter order: forward" or
+    "reversed"; forward when not found).
+
+    The target is ten capital letters separated by single spaces. Each letter stands for the answer whose interval
+    of the cumulative vote shares holds the position (u + j) / 10, j = 0 ... 9. The shares are each clipped to
+    [0, 1] and divided by the question's sum, and answers with zero share are skipped. Answer i (in the order of
+    api.QUESTIONS[question]) is written as letter i under the forward order and as letter k - 1 - i under the
+    reversed order, k being the number of answers. The letters are written in the order j = (s + 3 t) mod 10 for
+    t = 0 ... 9, with s = floor(10 v). u and v are frac(7919 * (sum over the galaxy's known fractions f_j of
+    f_j * (j + 1.618...) + salt * 0.7548...)), with salt = question index + 1 (+ 20 for the reversed order) for u
+    and question index + 41.5 (+ 20 for the reversed order) for v. These are fixed arithmetic functions of the
+    arguments with no randomness, so the same arguments always give the same text.
+
+    When the question cannot be read from the request, or nobody was asked it for this galaxy (its fractions are
+    None) or its shares sum to 0, the target is ten letters "A"."""
+    question, order = request_of(request_text)
+    shares = shares_of(question, fractions) if question is not None else None
+    if shares is None:
+        return " ".join(LETTERS[0] for _ in range(VOLUNTEERS))
+    k = len(shares)
+    qi = QUESTION_IDS.index(question)
+    extra = 0 if order == "forward" else 20
+    u = position(fractions, qi + 1 + extra)
+    start = int(VOLUNTEERS * position(fractions, qi + 41.5 + extra)) % VOLUNTEERS
+    letters = []
+    for t in range(VOLUNTEERS):
+        j = (start + 3 * t) % VOLUNTEERS
+        letters.append(letter_of(pick(shares, (u + j) / VOLUNTEERS), k, order))
+    return " ".join(letters)
+```
+
+### Candidate 4: Best file with batch 3 at lr 1.5e-4, so about 1.7x more optimiser steps (~530) in the same 1200 s; tests whether the run is limited by update count rather than galaxies seen
+Based on: cb4f22963dc8
+```python
+"""One call per question with the ten-volunteer target and first-letter probability readout of the best file
+(416 px, vision LoRA, full glossed request). Only the optimiser schedule changes: smaller batches, more updates.
+
+Why. Raising the learning rate from 1e-4 to 2e-4 helped (0.2272 -> 0.2238) at the same ~320 steps. The loss was
+still falling at the end, so the adapter is short of movement, not only of data. With gradient checkpointing on a
+9B model the GPU is compute-bound, so pairs per second change little with batch size. Batch 3 instead of 5 gives
+about 530 optimiser steps instead of about 320 over nearly the same galaxies. The learning rate is 1.5e-4, scaled
+down for the noisier small batches. The ten-letter stratified target keeps each pair's label low-noise, which
+should make small batches tolerable. Warmup is 15 steps.
+
+Readout. Each reached question is one call with max_tokens=1. Its option-letter probabilities are the values,
+divided by the question's sum and clipped. Every option with a probability above zero opens its follow-ups. An
+option without a probability stays without a value.
+"""
+
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Best ten-volunteer first-letter readout (416px, vision LoRA) with batch 3 and lr 1.5e-4: ~1.7x more optimiser steps in the same clock; 1-token readout."
+
+CONFIG = {
+    "image_size": 416,
+    "train_vision": True,
+    "lora_rank": 16,
+    "lora_layers": "all",
+    "lr": 1.5e-4,
+    "batch_size": 3,
+    "grad_accum": 1,
+    "grad_checkpoint": True,
+    "augment": "flip_rot90",
+    "warmup_steps": 15,
+}
+
+LETTERS = string.ascii_uppercase
+VOLUNTEERS = 10
+QUESTION_IDS = tuple(api.QUESTIONS)
+QID = re.compile(r"Question id: ([A-Za-z0-9_-]+)")
+
+GLOSS = {
+    "smooth-or-featured": "Is the galaxy simply smooth, does it show a disk or features, or is it a star or artifact?",
+    "disk-edge-on": "Is the disk seen exactly edge-on?",
+    "has-spiral-arms": "Are there spiral arms?",
+    "bar": "Is there a bar through the centre?",
+    "bulge-size": "How prominent is the central bulge?",
+    "something-odd": "Is there anything odd, such as a merger, ring, dust lane or disturbance?",
+    "how-rounded": "How round is the smooth galaxy?",
+    "bulge-shape": "What shape is the bulge of the edge-on disk?",
+    "spiral-winding": "How tightly wound are the spiral arms?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    options = "\n".join(LETTERS[i] + ": " + a for i, a in enumerate(answers))
+    gloss = GLOSS.get(question, "")
+    return ("SDSS galaxy image. Question id: " + question + ".\n"
+            "Ten Galaxy Zoo volunteers were asked '" + question.replace("-", " ") + "'"
+            + (" (" + gloss + ")" if gloss else "") + ". Options:\n" + options
+            + "\nWrite the letters the ten volunteers chose, in the order they answered, separated by single "
+            "spaces, and nothing else.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        options = [LETTERS[i] for i in range(len(api.QUESTIONS[question]))]
+        try:
+            probs = api.ask_probabilities(self.ask[question], image, options, max_tokens=1)
+        except Exception:
+            probs = None
+        if not isinstance(probs, dict):
+            return [api.NO_VALUE] * len(options)
+        vals = []
+        for o in options:
+            p = probs.get(o)
+            try:
+                vals.append(api.NO_VALUE if p is None else float(p))
+            except Exception:
+                vals.append(api.NO_VALUE)
+        return vals
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = self.read(q, image)
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is None or v > 0:
+                    todo += [f for f in api.FOLLOW_UP.get((q, a), ()) if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def question_of(request_text):
+    m = QID.search(request_text or "")
+    if m and m.group(1) in api.QUESTIONS:
+        return m.group(1)
+    return None
+
+
+def shares_of(question, fractions):
+    vals = list(fractions[api.question_slice(question)])
+    if any(v is None for v in vals):
+        return None
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    if total <= 0:
+        return None
+    return [v / total for v in vals]
+
+
+def position(fractions, salt):
+    """A fixed position in [0, 1) from the galaxy's fractions and a salt (a deterministic arithmetic hash)."""
+    x = 0.0
+    for j, v in enumerate(fractions):
+        if v is not None:
+            x += float(v) * (j + 1.6180339887)
+    x += salt * 0.7548776662
+    return (x * 7919.0) % 1.0
+
+
+def pick(shares, p):
+    """The index of the answer whose interval of the cumulative shares holds p (answers with zero share skipped)."""
+    cum, chosen = 0.0, None
+    for i, s in enumerate(shares):
+        if s <= 0:
+            continue
+        cum += s
+        chosen = i
+        if p < cum:
+            break
+    return chosen if chosen is not None else 0
+
+
+def target_reply(request_text, fractions):
+    """Every request asks about one question, named in the request text ("Question id: <question>"). The target
+    is ten capital letters separated by single spaces. Each is the letter (A, B, C ... in the order of
+    api.QUESTIONS[question]) of the answer whose interval of the cumulative vote shares holds the position
+    (u + j) / 10, j = 0 ... 9. The shares are each clipped to [0, 1] and divided by the question's sum, and answers
+    with zero share are skipped. The letters are written in the order j = (s + 3 t) mod 10 for t = 0 ... 9, with
+    s = floor(10 v). u and v are frac(7919 * (sum over the galaxy's known fractions f_j of f_j * (j + 1.618...)
+    + salt * 0.7548...)), with salt = question index + 1 for u and question index + 41.5 for v. These are fixed
+    arithmetic functions of the arguments with no randomness, so the same arguments always give the same text.
+    When the question cannot be read from the request, or nobody was asked it for this galaxy (its fractions are
+    None) or its shares sum to 0, the target is ten letters "A"."""
+    question = question_of(request_text)
+    shares = shares_of(question, fractions) if question is not None else None
+    if shares is None:
+        return " ".join(LETTERS[0] for _ in range(VOLUNTEERS))
+    qi = QUESTION_IDS.index(question)
+    u = position(fractions, qi + 1)
+    start = int(VOLUNTEERS * position(fractions, qi + 41.5)) % VOLUNTEERS
+    letters = []
+    for t in range(VOLUNTEERS):
+        j = (start + 3 * t) % VOLUNTEERS
+        letters.append(LETTERS[pick(shares, (u + j) / VOLUNTEERS)])
+    return " ".join(letters)
+```

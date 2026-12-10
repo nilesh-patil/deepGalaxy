@@ -1,0 +1,56 @@
+{
+ "label": "scored early by accident: a driver restart ended the search before its last run and the best run so far was scored on the test subset; not a result of the experiment, never shown to the proposer, used in no decision",
+ "runs_in_search_at_that_point": 13,
+ "numbers": {
+  "f20_val_rmse": 0.18494344268991067,
+  "f20_route": "head",
+  "f20_round": 12,
+  "f_rounds_run": 13,
+  "f_rounds_text": 1,
+  "f_rounds_head": 12,
+  "f_generation_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   3,
+   3
+  ],
+  "f_workers": [
+   "first",
+   "w2",
+   "w3"
+  ],
+  "f_final_vm": "w2",
+  "b_beside": "first",
+  "b_on": "the best text-route round of the search (round 1, val 0.2695)",
+  "b_text_round": 1,
+  "f20_test_rmse": 0.18304280512856985,
+  "f20_test_n": 2000,
+  "f20_test_unparsed": 0,
+  "f20_test_checks": {
+   "rmse": 0.183,
+   "rmse_constant": 0.2764,
+   "mean_answer_correlation": 0.6227,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  }
+ },
+ "failed_stages": {
+  "f search": "stopped early after 13 runs, see f/log_generations.txt",
+  "collect qwen35-08b-w4": "Command '['tar', 'xzf', '-', '-C', '~/projects/deepGalaxy/runs/qwen35-08b/vm', '--strip-components=1']' returned non-zero exit status 2."
+ },
+ "checks": {
+  "premature_f20_test": {
+   "rmse": 0.18304291173867118,
+   "rmse_constant": 0.2764314357792052,
+   "mean_answer_correlation": 0.622740074688319,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  }
+ }
+}

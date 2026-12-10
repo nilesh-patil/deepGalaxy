@@ -1,0 +1,8 @@
+{
+ "n": 2,
+ "note": "full test completed in two starts: the pass was split in four parts; in the first start part 1 (ids 0-4699) finished and is kept, while the three clones never served (one model file was empty on them because the disk copy was taken before the first VM had written it out) and idled 2.166 + 2.203 + 2.206 = 6.575 GPU-hours until they were deleted; the three missing parts were scored in a second start on three fresh VMs after the set-up fix; no galaxy was scored twice",
+ "parts": {"first_start": [1], "second_start": [2, 3, 4]},
+ "vm_hours": {"first_start": 10.142, "second_start": 9.909, "both_starts": 20.051},
+ "idle_clone_gpu_hours_first_start": 6.575,
+ "basis": "VM time of the full-test pass alone, from the GPU-hour ledger; the joined record (final_test/record.json) is left as scored"
+}

@@ -1,0 +1,31 @@
+{
+ "call": 77,
+ "key": "0bed19ef249c8f4c7ed9",
+ "state": "tf-search generation 5",
+ "instructions_sha256": "fc93afa392d7d0e6",
+ "reply_chars": 12823,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "not run: budget (60 runs reached training)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_077.py",
+ "file_sha256": "57994b267a3d77e8",
+ "declared": {
+  "idea": "the best file with log-polar tokens centred on the galaxy: 128 radii (log-like spacing, fine centre) x 128 angles cut into 8 radial bands x 8 sectors of 16x16 patches, so rotation is a cyclic shift and training uses random continuous rotations (any of 128 angle steps) and mirrors",
+  "category": "tokenisation",
+  "family": "transformer",
+  "pretrained": "none",
+  "input_px": "128",
+  "loss": "mean squared error on the vote fractions of asked questions",
+  "formulation_input": "the central 256 px disc resampled bilinearly onto a 128 radii x 128 angles log-polar grid centred on the image (r = 64 (exp(2u)-1)/(exp(2)-1) half-res px; inner rows from the full-res image, outer from the 2x2 average), RGB pixel/255, random cyclic angle shift and angle reversal in training, cut int",
+  "formulation_output": "30 independent sigmoid outputs (one per answer) read from the mean of the 64 output tokens; masked MSE against the vote fractions",
+  "output_rule": "the 30 sigmoid values averaged over 8 views of the log-polar image (cyclic shifts by 0/90/180/270 deg, each with and without angle reversal) are the 30 vote fractions; nothing is renormalised within a question",
+  "tokens_per_image": "64",
+  "sequence_length": "64"
+ },
+ "not_run_budget": true,
+ "feedback": "value 0.0000; failure: not run: budget (60 runs reached training)"
+}

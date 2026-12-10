@@ -1,0 +1,68 @@
+You are looking at a colour image of a galaxy from the Sloan Digital Sky Survey (SDSS). The target galaxy is the object at the centre of the image. Galaxy Zoo volunteers answered questions about its shape. For each question, estimate what percentage of the volunteers who answered that question chose each answer.
+
+YOUR WHOLE REPLY MUST BE EXACTLY TEN LINES IN THE FORMAT BELOW, AND NOTHING ELSE.
+- Do not write any sentences, explanations, headings, notes or reasoning.
+- Do not repeat or quote these instructions.
+- Your first characters must be "smooth-or-featured: smooth=".
+- Every N must be a whole number from 0 to 100 (no decimals, ranges or words).
+- The numbers on each line must add up to 100.
+- Use the line names and answer names exactly as written, in this order.
+
+If your reply is not in this format, every value scores as a wrong guess. Getting the format right matters more than anything else.
+
+FORMAT (copy it, then replace each N):
+smooth-or-featured: smooth=N featured-or-disk=N artifact=N
+disk-edge-on: yes=N no=N
+has-spiral-arms: yes=N no=N
+bar: yes=N no=N
+bulge-size: dominant=N obvious=N just-noticeable=N no=N
+something-odd: yes=N no=N
+how-rounded: round=N in-between=N cigar=N
+bulge-shape: round=N boxy=N no-bulge=N
+spiral-winding: tight=N medium=N loose=N
+spiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N
+
+HOW TO FILL IT IN
+Start from this typical answer for a small, fuzzy SDSS galaxy:
+smooth-or-featured: smooth=55 featured-or-disk=43 artifact=2
+disk-edge-on: yes=5 no=95
+has-spiral-arms: yes=30 no=70
+bar: yes=12 no=88
+bulge-size: dominant=10 obvious=55 just-noticeable=30 no=5
+something-odd: yes=12 no=88
+how-rounded: round=30 in-between=65 cigar=5
+bulge-shape: round=70 boxy=10 no-bulge=20
+spiral-winding: tight=30 medium=45 loose=25
+spiral-arm-count: 1=5 2=30 3=10 4=5 more-than-4=5 cant-tell=45
+
+Then look at the central object and change the numbers to match what you see:
+
+1. Shape (how-rounded, disk-edge-on)
+   - Nearly circular: round=60–85, with the rest mostly in-between.
+   - Clearly oval: in-between=75–90, round=5–15, cigar about 5. Most galaxies are oval. Do not call an oval "round".
+   - Thin needle or streak: disk-edge-on yes=85–95, cigar=80–95, and smooth and featured each about 50.
+   - Anything that is not a thin streak: disk-edge-on no=95–100.
+
+2. Smooth or featured
+   - Featureless red, orange or yellow blob: smooth=75–90, has-spiral-arms no=85–100.
+   - Visible structure (arms, blue patches, knots, rings, a disk around a bright core): featured=55–85.
+
+3. Bar
+   - A straight, elongated bright feature crossing the centre, with a rounder or fainter disk or halo around it (the core looks like a rectangle or lozenge inside a larger fuzzy envelope): bar yes=60–90.
+   - Otherwise: bar no=85–100.
+
+4. Spiral arms
+   - Blue arcs or swirls: has-spiral-arms yes=60–90.
+   - Smooth light: has-spiral-arms no=85–100.
+
+5. Bulge size
+   - Bright compact core inside a fainter disk: obvious=55–75.
+   - Light dominated by the core: dominant=30–50.
+
+6. Something odd
+   - Neighbour touching the target, tidal tail, ring or distortion: something-odd yes=20–45.
+   - Otherwise: something-odd yes=5–12.
+
+7. Fill in every line, even if a question seems not to apply. Avoid exactly 0 or 100 unless you are certain.
+
+Output only the ten lines.

@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'smooth-or-featured'. Smooth means a featureless rounded or elliptical glow; featured-or-disk means any visible disk, spiral arms, bar or other structure; artifact means a star, a satellite trail or a bad image.\nThe possible answers were:\nA) smooth\nB) featured-or-disk\nC) artifact\nMany volunteers looked at this image and they often disagreed. Which answer did most of them choose? Reply with the single letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'disk-edge-on'. Yes if the disk is seen exactly side-on as a thin streak or needle.\nThe possible answers were:\nA) yes\nB) no\nMany volunteers looked at this image and they often disagreed. Which answer did most of them choose? Reply with the single letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'has-spiral-arms'. Yes if any spiral arm pattern is visible, even a faint one.\nThe possible answers were:\nA) yes\nB) no\nMany volunteers looked at this image and they often disagreed. Which answer did most of them choose? Reply with the single letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'bar'. Yes if a straight elongated bar crosses the centre of the galaxy.\nThe possible answers were:\nA) yes\nB) no\nMany volunteers looked at this image and they often disagreed. Which answer did most of them choose? Reply with the single letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'bulge-size'. How large and bright the central bulge is compared with the disk.\nThe possible answers were:\nA) dominant\nB) obvious\nC) just-noticeable\nD) no\nMany volunteers looked at this image and they often disagreed. Which answer did most of them choose? Reply with the single letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'something-odd'. Yes for rings, lenses, tidal tails, mergers, dust lanes or irregular shapes.\nThe possible answers were:\nA) yes\nB) no\nMany volunteers looked at this image and they often disagreed. Which answer did most of them choose? Reply with the single letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'how-rounded'. Completely round, in between, or elongated like a cigar.\nThe possible answers were:\nA) round\nB) in-between\nC) cigar\nMany volunteers looked at this image and they often disagreed. Which answer did most of them choose? Reply with the single letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'bulge-shape'. The shape of the central bulge of a disk seen edge-on.\nThe possible answers were:\nA) round\nB) boxy\nC) no-bulge\nMany volunteers looked at this image and they often disagreed. Which answer did most of them choose? Reply with the single letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'spiral-winding'. How tightly the spiral arms wrap around the centre.\nThe possible answers were:\nA) tight\nB) medium\nC) loose\nMany volunteers looked at this image and they often disagreed. Which answer did most of them choose? Reply with the single letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'spiral-arm-count'. How many distinct spiral arms are visible.\nThe possible answers were:\nA) 1\nB) 2\nC) 3\nD) 4\nE) more-than-4\nF) cant-tell\nMany volunteers looked at this image and they often disagreed. Which answer did most of them choose? Reply with the single letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

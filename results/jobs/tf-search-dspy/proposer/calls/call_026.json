@@ -1,0 +1,30 @@
+{
+ "call": 26,
+ "key": "fe19ac458729512aac88",
+ "state": "tf-search generation 5",
+ "instructions_sha256": "f2961f66917655fd",
+ "reply_chars": 13035,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "refused by the source check: FORMULATION_INPUT must be one line of text (at most 400 characters)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_026.py",
+ "file_sha256": "0854b90e77f6cad3",
+ "declared": {
+  "idea": "the best file with random token dropping in training: each image keeps a random 40 of its 64 shifted-patch tokens (dropped before the projection, kept tokens keep their positions), all 64 at test; cheaper steps plus a token-level augmentation",
+  "category": "tokenisation",
+  "family": "transformer",
+  "pretrained": "none",
+  "input_px": "128",
+  "loss": "mean squared error on the vote fractions of asked questions",
+  "formulation_input": "central 256 px at half resolution (128 px, RGB, pixel/255), random dihedral transform in training, concatenated with 4 copies shifted 8 px along the diagonals (15 channels), cut into an 8x8 grid of 16 px patches; in training a random 40 of the 64 flattened 3840-number patches are kept; each is layer",
+  "formulation_output": "30 independent sigmoid outputs (one per answer) read from the mean of the output tokens; masked MSE against the vote fractions",
+  "output_rule": "with all 64 tokens kept, the 30 sigmoid values averaged over the 8 dihedral views (4 rotations x flip) of the image are the 30 vote fractions; nothing is renormalised within a question",
+  "tokens_per_image": "64",
+  "sequence_length": "64"
+ },
+ "feedback": "value 0.0000; failure: refused by the source check: FORMULATION_INPUT must be one line of text (at most 400 characters)"
+}

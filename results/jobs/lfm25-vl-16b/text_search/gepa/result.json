@@ -1,0 +1,24 @@
+{
+ "before_rmse_second_300": 0.20766611032277163,
+ "before_is": "the kept reading's score on the second 300",
+ "before_used": "kept reading",
+ "kept_reading_rmse": 0.20766611032277163,
+ "kept_reading_ids": {
+  "n": 300,
+  "ids_sha256": "a3e3e02d73664555"
+ },
+ "after_ids": {
+  "n": 300,
+  "ids_sha256": "a3e3e02d73664555"
+ },
+ "before_again_ids": null,
+ "same_galaxies": true,
+ "after_rmse_second_300": 0.2075746528464477,
+ "after_unparsed": 0,
+ "gate_calls": 28,
+ "metric_calls_limit": 600,
+ "final_program": "after GEPA",
+ "rule": "the program after GEPA if its RMSE on the second 300 is not higher than before, else before",
+ "no_instruction_changed": true,
+ "no_instruction_changed_means": "GEPA proposed no instruction that was kept: the program after GEPA has the instructions of the program before (both are scored all the same)"
+}

@@ -1,0 +1,30 @@
+{
+ "call": 44,
+ "key": "793bea9edbb3ea8b0b38",
+ "state": "tf-search generation 7",
+ "instructions_sha256": "bc72b0f730c6b7b0",
+ "reply_chars": 18476,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "refused by the source check: uses convolution or pooling other than the single patch projection (one Conv1D/Conv2D layer with stride = kernel, or Dense) (found 'ops.conv')",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_044.py",
+ "file_sha256": "2e4c404fc6ae7be8",
+ "declared": {
+  "idea": "the best file with random token dropping in training: each step keeps a random 32 of the 64 shifted-patch tokens (half the GPU work per image, so about twice the images), all 64 tokens in the last 10% of the budget and at test",
+  "category": "tokenisation",
+  "family": "transformer",
+  "pretrained": "none",
+  "input_px": "128",
+  "loss": "mean squared error on the vote fractions of asked questions",
+  "formulation_input": "central 256 px at half resolution (128 px, RGB), random dihedral transform, + 4 copies shifted 8 px diagonally (15 channels), 8x8 grid of 16 px patches, layer norm + linear embedding, learned positions; training keeps a random 32 of the 64 tokens (all 64 in the last 10% and at test)",
+  "formulation_output": "30 independent sigmoid outputs (one per answer) read from the mean of the output tokens; masked MSE against the vote fractions",
+  "output_rule": "the 30 sigmoid values (all 64 tokens) averaged over the 8 dihedral views (4 rotations x flip) of the image are the 30 vote fractions; nothing is renormalised within a question",
+  "tokens_per_image": "64",
+  "sequence_length": "64"
+ },
+ "feedback": "value 0.0000; failure: refused by the source check: uses convolution or pooling other than the single patch projection (one Conv1D/Conv2D layer with stride = kernel, or Dense) (found 'ops.conv')"
+}

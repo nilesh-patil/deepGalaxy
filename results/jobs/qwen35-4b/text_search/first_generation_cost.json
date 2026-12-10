@@ -1,0 +1,14 @@
+{
+ "job": "qwen35-4b",
+ "candidates": 4,
+ "pool_vm_hours": 7.182,
+ "gpu_hours_per_candidate": 1.796,
+ "seconds": {
+  "generation": 7178,
+  "proposer": 325
+ },
+ "workers": 4,
+ "candidates_done": 2,
+ "candidates_failed": 2,
+ "basis": "VM uptime of the pool from its first VM's creation to the end of generation 1 (set-up, model loads, proposer turn and idle time included), divided by the generation's candidates"
+}

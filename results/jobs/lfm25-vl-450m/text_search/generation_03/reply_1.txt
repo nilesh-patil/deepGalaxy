@@ -1,0 +1,548 @@
+### Candidate 1: Walk the question tree, so training pairs exist mostly where a question was really asked, and read each two-answer question with one split digit (26 calls instead of 30). This means fewer, more useful pairs per galaxy and more galaxies seen in 20 minutes.
+Based on: 382abaa41ebe
+```python
+"""One-token digit calls with the expected value over digit-token probabilities (the 0.2296 readout). Two changes
+cut the training pairs per galaxy and point them at cells that are scored.
+
+1. Two-answer questions (disk-edge-on, has-spiral-arms, bar, something-odd, ...) take ONE call. The digit d stands
+   for a whole split: d/9 for the first answer and (9 - d)/9 for the second. Each answer's value is the expected
+   value of its share over the digit-token probabilities, the same kind of code readout as the accepted
+   code-letter program. Questions with three or more answers keep one digit call per answer. That is 26 calls
+   instead of 30.
+
+2. The program walks the question tree level by level and asks the questions of a level in parallel. It starts
+   from every question that no answer leads to (api.FIRST_QUESTION first). It asks a follow-up only when the
+   value of the answer that leads to it is missing or above 0.
+
+   At scoring time the trained model's expected value is practically never exactly 0, so every question is
+   asked, as in the 0.2296 program. When the training pairs are made, the stand-in replies with the target digit.
+   A digit of 0 for the leading answer stops the walk there. So questions that nobody (or almost nobody) was
+   asked about a galaxy produce no training pair. In the 30-call program those pairs were a large share of all
+   pairs, trained on equal-share filler targets and never scored. Here the 20 minutes go to scored cells and to
+   more distinct galaxies.
+
+Values are divided per question by their sum and clipped. A question the walk never reached stays without a value.
+"""
+
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Tree-walked one-token digit calls (expected value over digit probabilities); 2-answer questions as one split digit; training pairs only where the tree reaches, so more galaxies and no filler targets."
+
+CONFIG = {'image_size': 224, 'lora_rank': 16, 'lora_layers': 'all', 'train_vision': False, 'lr': 0.0005,
+          'batch_size': 32, 'augment': 'flip_rot90', 'warmup_steps': 40}
+
+DIGITS = [str(d) for d in range(10)]
+
+QUESTION_TEXT = {
+    "smooth-or-featured": "Smooth and rounded, featured or a disk, or a star/artifact?",
+    "disk-edge-on": "Is it a disk seen edge-on?",
+    "has-spiral-arms": "Any sign of spiral arms?",
+    "bar": "Is there a bar through the centre?",
+    "bulge-size": "How prominent is the central bulge?",
+    "something-odd": "Anything odd about it?",
+    "how-rounded": "How rounded is the smooth galaxy?",
+    "edge-on-bulge": "Bulge shape of the edge-on disk?",
+    "spiral-winding": "How tightly wound are the arms?",
+    "spiral-arm-count": "How many spiral arms?",
+}
+
+
+def text_of(q):
+    return QUESTION_TEXT.get(q, q.replace("-", " ") + "?")
+
+
+def is_split(q):
+    return len(api.QUESTIONS[q]) == 2
+
+
+def split_marker(q):
+    return f"split of question '{q}'"
+
+
+def digit_marker(q, a):
+    return f"answer '{a}' of question '{q}'"
+
+
+def split_instructions(q):
+    a0, a1 = api.QUESTIONS[q]
+    return (f"SDSS galaxy image. Galaxy Zoo question: '{text_of(q)}' Answers: {a0}, {a1}. Give the "
+            f"{split_marker(q)} as one digit 0-9: how many ninths of the volunteers chose '{a0}' (0 none, 9 all); "
+            f"the rest chose '{a1}'.")
+
+
+def digit_instructions(q, a):
+    answers = ", ".join(api.QUESTIONS[q])
+    return (f"SDSS galaxy image. Galaxy Zoo question: '{text_of(q)}' Answers: {answers}. What share of volunteers "
+            f"chose the {digit_marker(q, a)}? Reply with one digit 0-9 (0 none, 9 all, steps of one ninth).")
+
+
+def key(q, a):
+    return q + "|" + a
+
+
+def roots():
+    children = {f for fs in api.FOLLOW_UP.values() for f in fs}
+    rest = [q for q in api.QUESTIONS if q not in children and q != api.FIRST_QUESTION]
+    return [api.FIRST_QUESTION] + rest
+
+
+def tasks_of(q):
+    if is_split(q):
+        return [(q, None)]
+    return [(q, a) for a in api.QUESTIONS[q]]
+
+
+def question_values(q, got):
+    if is_split(q):
+        v = got.get((q, None))
+        return list(v) if v is not None else [api.NO_VALUE] * 2
+    return [got.get((q, a)) for a in api.QUESTIONS[q]]
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.split = {q: dspy.Predict(api.GalaxyVotes.with_instructions(split_instructions(q)))
+                      for q in api.QUESTIONS if is_split(q)}
+        self.rate = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(digit_instructions(q, a)))
+                     for q, a in api.ANSWERS if not is_split(q)}
+
+    def forward(self, image):
+        lm = api.lm()
+
+        def run(task):
+            q, a = task
+            pred = self.split[q] if a is None else self.rate[key(q, a)]
+            with dspy.context(lm=lm):
+                try:
+                    probs = api.ask_probabilities(pred, image, DIGITS, max_tokens=2)
+                except Exception:
+                    return task, None
+            ps = [float(probs.get(o) or 0.0) for o in DIGITS]
+            total = sum(ps)
+            if total <= 0:
+                return task, None
+            first = sum(d * p for d, p in enumerate(ps)) / (9 * total)
+            if a is None:
+                second = sum((9 - d) * p for d, p in enumerate(ps)) / (9 * total)
+                return task, [first, second]
+            return task, first
+
+        found, asked = {}, set()
+        frontier = roots()
+        with ThreadPoolExecutor(max_workers=16) as ex:
+            while frontier:
+                asked.update(frontier)
+                tasks = [t for q in frontier for t in tasks_of(q)]
+                got = dict(ex.map(run, tasks))
+                nxt = []
+                for q in frontier:
+                    vals = question_values(q, got)
+                    found[q] = vals
+                    for a, v in zip(api.QUESTIONS[q], vals):
+                        if v is None or v > 0:
+                            for f in api.FOLLOW_UP.get((q, a), ()):
+                                if f not in asked and f not in nxt:
+                                    nxt.append(f)
+                frontier = nxt
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    values = fractions[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def target_reply(request_text, fractions):
+    """The single digit this program's request asks for.
+
+    A split request (it contains "split of question '<question>'", for the two-answer questions) gets
+    round(9 * share of the question's first answer). The share is the vote fraction, clipped and divided by the
+    question's sum. A question nobody was asked for this galaxy (its fractions are None) gets equal shares: the
+    digit round(9 * 0.5) = "4".
+
+    A digit request (it contains "answer '<answer>' of question '<question>'", for questions with three or more
+    answers) gets round(9 * share) of that answer. A question nobody was asked gets equal shares: round(9 / k),
+    with k the question's number of answers.
+
+    A request that names neither (none here) gets the digit of equal shares of the first question, round(9 / k).
+    Because the program walks the tree, a request about a question nobody was asked is rare in training."""
+    for q in api.QUESTIONS:
+        if is_split(q) and split_marker(q) in request_text:
+            return str(int(round(9 * shares(q, fractions)[0])))
+    for q, a in api.ANSWERS:
+        if not is_split(q) and digit_marker(q, a) in request_text:
+            return str(int(round(9 * shares(q, fractions)[api.QUESTIONS[q].index(a)])))
+    return str(int(round(9 / len(api.QUESTIONS[api.FIRST_QUESTION]))))
+```
+
+### Candidate 2: Keep the best 30-call digit program unchanged and train the vision tower too, at a gentle setting (rank 16, lr 3e-4, long warmup, 224 px, batch 32), to find out whether frozen vision features are what limits the score without the collapse seen at rank 32 and native size.
+Based on: 382abaa41ebe
+```python
+"""One request per (question, answer): 30 one-token requests per galaxy, all in parallel. Each asks for the share
+of volunteers who chose that answer as a single digit 0-9. The adapter is trained with the digit
+round(9 * share). The readout is the expected value over the ten digit-token probabilities, divided by 9, then
+divided per question by the sum and clipped.
+
+The program is the 0.2296 program, character for character, apart from this docstring and the config. The
+config trains the vision tower as well (train_vision). Bars, spiral arms and edge-on disks are faint, small
+structures, and a frozen general-purpose encoder may not separate them.
+
+The earlier vision run (rank 32, lr 3e-4, batch 16, native size) collapsed to a constant after only 1,111 steps.
+The 256 px single-call run with vision training did not collapse. This config keeps the cheap 224 px images and
+batch 32 of the best run, uses rank 16, and takes a long 100-step warmup so the encoder's LoRA starts gently.
+"""
+
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "The 0.2296 30-digit expected-value program with the vision tower trained gently (rank 16, lr 3e-4, 100 warmup steps, 224px, batch 32)."
+
+CONFIG = {'image_size': 224, 'lora_rank': 16, 'lora_layers': 'all', 'train_vision': True, 'lr': 0.0003,
+          'batch_size': 32, 'augment': 'flip_rot90', 'warmup_steps': 100}
+
+DIGITS = [str(d) for d in range(10)]
+
+QUESTION_TEXT = {
+    "smooth-or-featured": "Smooth and rounded, featured or a disk, or a star/artifact?",
+    "disk-edge-on": "Is it a disk seen edge-on?",
+    "has-spiral-arms": "Any sign of spiral arms?",
+    "bar": "Is there a bar through the centre?",
+    "bulge-size": "How prominent is the central bulge?",
+    "something-odd": "Anything odd about it?",
+    "how-rounded": "How rounded is the smooth galaxy?",
+    "edge-on-bulge": "Bulge shape of the edge-on disk?",
+    "spiral-winding": "How tightly wound are the arms?",
+    "spiral-arm-count": "How many spiral arms?",
+}
+
+
+def marker(question, answer):
+    return f"answer '{answer}' of question '{question}'"
+
+
+def instructions(question, answer):
+    answers = ", ".join(api.QUESTIONS[question])
+    text = QUESTION_TEXT.get(question, question.replace("-", " ") + "?")
+    return (f"SDSS galaxy image. Galaxy Zoo question: '{text}' Answers: {answers}. What share of volunteers chose "
+            f"the {marker(question, answer)}? Reply with one digit 0-9 (0 none, 9 all, steps of one ninth).")
+
+
+def key(question, answer):
+    return question + "|" + answer
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.rate = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q, a)))
+                     for q, a in api.ANSWERS}
+
+    def forward(self, image):
+        lm = api.lm()
+
+        def run(qa):
+            q, a = qa
+            with dspy.context(lm=lm):
+                try:
+                    probs = api.ask_probabilities(self.rate[key(q, a)], image, DIGITS, max_tokens=2)
+                except Exception:
+                    return qa, api.NO_VALUE
+            ps = [(int(o), float(probs.get(o) or 0.0)) for o in DIGITS]
+            total = sum(p for _, p in ps)
+            if total <= 0:
+                return qa, api.NO_VALUE
+            return qa, sum(d * p for d, p in ps) / (9 * total)
+
+        with ThreadPoolExecutor(max_workers=16) as ex:
+            got = dict(ex.map(run, list(api.ANSWERS)))
+        per_q = {q: [got[(q, a)] for a in api.QUESTIONS[q]] for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(per_q))))
+
+
+def target_reply(request_text, fractions):
+    """The single digit this program's request asks for. The request names one (question, answer) pair by the
+    phrase "answer '<answer>' of question '<question>'", and the digit is round(9 * share), where share is that
+    answer's vote fraction among the question's answers (clipped to [0, 1] and divided by the question's sum).
+    A question nobody was asked for this galaxy (its fractions are None) gets equal shares: the digit
+    round(9 / k), with k the question's number of answers. A request that names no pair (none here) gets the
+    digit of equal shares of the first question."""
+    found = None
+    for q, a in api.ANSWERS:
+        if marker(q, a) in request_text:
+            found = (q, a)
+            break
+    if found is None:
+        q = api.FIRST_QUESTION
+        return str(int(round(9 / len(api.QUESTIONS[q]))))
+    q, a = found
+    values = fractions[api.question_slice(q)]
+    k = len(api.QUESTIONS[q])
+    if any(v is None for v in values):
+        share = 1.0 / k
+    else:
+        values = [min(1.0, max(0.0, v)) for v in values]
+        total = sum(values)
+        share = values[api.QUESTIONS[q].index(a)] / total if total > 0 else 1.0 / k
+    return str(int(round(9 * share)))
+```
+
+### Candidate 3: Push throughput on the best 30-call digit program as far as it goes (160 px images, minimal request text, batch 48, lr 6e-4). Going from native size to 224 px cost nothing and bought 1.5× the pairs, so this tests whether more galaxies keep helping as resolution drops further.
+Based on: 382abaa41ebe
+```python
+"""One request per (question, answer): 30 one-token requests per galaxy, all in parallel. Each asks for the share
+of volunteers who chose that answer as a single digit 0-9 (ninths). The readout is the expected value over the
+ten digit-token probabilities, divided by 9, then divided per question by the sum and clipped.
+
+Moving from native size to 224 px cost no accuracy (0.2303 -> 0.2296) and gave 1.5 times the training pairs, so
+training is limited by throughput, not by image detail. Classic Galaxy Zoo CNNs work on crops of about 70 px of
+the galaxy, and 160 px of the whole frame keeps a similar scale. This file goes further in the same direction:
+
+* images resized to 160 px (fewer image tokens per pair and per scoring call);
+* the shortest request that still names the pair, since the fine-tuned model does not need prose;
+* batch 48 with lr 6e-4.
+"""
+
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "The 30-digit expected-value program pushed for throughput: 160px images, minimal request text, batch 48, lr 6e-4 (more distinct galaxies in 20 min)."
+
+CONFIG = {'image_size': 160, 'lora_rank': 16, 'lora_layers': 'all', 'train_vision': False, 'lr': 0.0006,
+          'batch_size': 48, 'augment': 'flip_rot90', 'warmup_steps': 60}
+
+DIGITS = [str(d) for d in range(10)]
+
+
+def marker(question, answer):
+    return f"answer '{answer}' of question '{question}'"
+
+
+def instructions(question, answer):
+    answers = ", ".join(api.QUESTIONS[question])
+    return (f"Galaxy Zoo ({answers}). Volunteers choosing the {marker(question, answer)}, in ninths: one digit 0-9.")
+
+
+def key(question, answer):
+    return question + "|" + answer
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.rate = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q, a)))
+                     for q, a in api.ANSWERS}
+
+    def forward(self, image):
+        lm = api.lm()
+
+        def run(qa):
+            q, a = qa
+            with dspy.context(lm=lm):
+                try:
+                    probs = api.ask_probabilities(self.rate[key(q, a)], image, DIGITS, max_tokens=2)
+                except Exception:
+                    return qa, api.NO_VALUE
+            ps = [(int(o), float(probs.get(o) or 0.0)) for o in DIGITS]
+            total = sum(p for _, p in ps)
+            if total <= 0:
+                return qa, api.NO_VALUE
+            return qa, sum(d * p for d, p in ps) / (9 * total)
+
+        with ThreadPoolExecutor(max_workers=16) as ex:
+            got = dict(ex.map(run, list(api.ANSWERS)))
+        per_q = {q: [got[(q, a)] for a in api.QUESTIONS[q]] for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(per_q))))
+
+
+def target_reply(request_text, fractions):
+    """The single digit this program's request asks for. The request names one (question, answer) pair by the
+    phrase "answer '<answer>' of question '<question>'", and the digit is round(9 * share), where share is that
+    answer's vote fraction among the question's answers (clipped to [0, 1] and divided by the question's sum).
+    A question nobody was asked for this galaxy (its fractions are None) gets equal shares: the digit
+    round(9 / k), with k the question's number of answers. A request that names no pair (none here) gets the
+    digit of equal shares of the first question."""
+    found = None
+    for q, a in api.ANSWERS:
+        if marker(q, a) in request_text:
+            found = (q, a)
+            break
+    if found is None:
+        q = api.FIRST_QUESTION
+        return str(int(round(9 / len(api.QUESTIONS[q]))))
+    q, a = found
+    values = fractions[api.question_slice(q)]
+    k = len(api.QUESTIONS[q])
+    if any(v is None for v in values):
+        share = 1.0 / k
+    else:
+        values = [min(1.0, max(0.0, v)) for v in values]
+        total = sum(values)
+        share = values[api.QUESTIONS[q].index(a)] / total if total > 0 else 1.0 / k
+    return str(int(round(9 * share)))
+```
+
+### Candidate 4: Ten one-token calls per galaxy, one per question: two-answer questions give a split digit, and questions with more answers give the letter of the answer most volunteers chose, read as probabilities. This tests whether 3× more galaxies, trained as classification, beats per-answer regression bins.
+Based on: 88a5bca238ea
+```python
+"""One request per question: 10 one-token requests per galaxy, all in parallel. That is a third of the pairs per
+galaxy of the 30-digit program, so training sees about three times as many distinct galaxies in 20 minutes. Each
+pair is a classification target that a small model learns quickly.
+
+* A two-answer question asks for its split as one digit d: d/9 of the volunteers chose the first answer and
+  (9 - d)/9 the second. Each answer's value is the expected value of its share over the digit-token
+  probabilities. Each digit stands for a whole split, as in the accepted code-letter program.
+* A question with three or more answers lists them as letters (A, B, C, ...) and asks which answer most
+  volunteers chose. The adapter is trained with the letter of the largest vote fraction. Each letter stands for
+  the split where that answer has all the votes, so the expected value of an answer's share over the
+  letter-token probabilities is that letter's probability. A model trained with cross-entropy on noisy
+  plurality labels spreads its probability over the answers an image leaves open, which tracks how volunteers
+  split.
+
+Values are divided per question by their sum and clipped. There are no legends, so the requests stay short
+(the code-letter program's long legends slowed its training).
+"""
+
+import string
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Ten one-token calls per galaxy: 2-answer questions as a split digit (expected value), multi-answer questions as the plurality answer's letter read as probabilities; 3x the galaxies of the 30-digit program."
+
+CONFIG = {'image_size': 224, 'lora_rank': 16, 'lora_layers': 'all', 'train_vision': False, 'lr': 0.0004,
+          'batch_size': 32, 'augment': 'flip_rot90', 'warmup_steps': 40}
+
+DIGITS = [str(d) for d in range(10)]
+
+QUESTION_TEXT = {
+    "smooth-or-featured": "Smooth and rounded, featured or a disk, or a star/artifact?",
+    "disk-edge-on": "Is it a disk seen edge-on?",
+    "has-spiral-arms": "Any sign of spiral arms?",
+    "bar": "Is there a bar through the centre?",
+    "bulge-size": "How prominent is the central bulge?",
+    "something-odd": "Anything odd about it?",
+    "how-rounded": "How rounded is the smooth galaxy?",
+    "edge-on-bulge": "Bulge shape of the edge-on disk?",
+    "spiral-winding": "How tightly wound are the arms?",
+    "spiral-arm-count": "How many spiral arms?",
+}
+
+
+def text_of(q):
+    return QUESTION_TEXT.get(q, q.replace("-", " ") + "?")
+
+
+def is_split(q):
+    return len(api.QUESTIONS[q]) == 2
+
+
+def letters(q):
+    return list(string.ascii_uppercase[:len(api.QUESTIONS[q])])
+
+
+def split_marker(q):
+    return f"split of question '{q}'"
+
+
+def pick_marker(q):
+    return f"answer most volunteers chose for question '{q}'"
+
+
+def split_instructions(q):
+    a0, a1 = api.QUESTIONS[q]
+    return (f"SDSS galaxy image. Galaxy Zoo question: '{text_of(q)}' Answers: {a0}, {a1}. Give the "
+            f"{split_marker(q)} as one digit 0-9: how many ninths of the volunteers chose '{a0}' (0 none, 9 all); "
+            f"the rest chose '{a1}'.")
+
+
+def pick_instructions(q):
+    listed = ", ".join(f"{L} {a}" for L, a in zip(letters(q), api.QUESTIONS[q]))
+    return (f"SDSS galaxy image. Galaxy Zoo question: '{text_of(q)}' Answers: {listed}. Which is the "
+            f"{pick_marker(q)}? Reply with one letter.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(
+            split_instructions(q) if is_split(q) else pick_instructions(q))) for q in api.QUESTIONS}
+
+    def forward(self, image):
+        lm = api.lm()
+
+        def run(q):
+            k = len(api.QUESTIONS[q])
+            opts = DIGITS if is_split(q) else letters(q)
+            with dspy.context(lm=lm):
+                try:
+                    probs = api.ask_probabilities(self.ask[q], image, opts, max_tokens=2)
+                except Exception:
+                    return q, [api.NO_VALUE] * k
+            ps = [float(probs.get(o) or 0.0) for o in opts]
+            total = sum(ps)
+            if total <= 0:
+                return q, [api.NO_VALUE] * k
+            if is_split(q):
+                first = sum(d * p for d, p in enumerate(ps)) / (9 * total)
+                second = sum((9 - d) * p for d, p in enumerate(ps)) / (9 * total)
+                return q, [first, second]
+            return q, [p / total for p in ps]
+
+        with ThreadPoolExecutor(max_workers=len(api.QUESTIONS)) as ex:
+            found = dict(ex.map(run, list(api.QUESTIONS)))
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    values = fractions[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def target_reply(request_text, fractions):
+    """The single token this program's request asks for.
+
+    A split request (it contains "split of question '<question>'", for the two-answer questions) gets the digit
+    round(9 * share of the first answer). The share is the vote fraction, clipped and divided by the question's
+    sum. A question nobody was asked for this galaxy (its fractions are None) gets equal shares: the digit
+    round(9 * 0.5) = "4".
+
+    A pick request (it contains "answer most volunteers chose for question '<question>'", for questions with three
+    or more answers) gets the letter (A for the first answer of api.QUESTIONS[question], B for the second, ...) of
+    the answer with the largest share; a tie goes to the earlier answer. A question nobody was asked gets equal
+    shares, so the tie gives "A".
+
+    A request that names neither (none here) gets "A"."""
+    for q in api.QUESTIONS:
+        if is_split(q) and split_marker(q) in request_text:
+            return str(int(round(9 * shares(q, fractions)[0])))
+        if not is_split(q) and pick_marker(q) in request_text:
+            sh = shares(q, fractions)
+            best = max(range(len(sh)), key=lambda j: (sh[j], -j))
+            return letters(q)[best]
+    return "A"
+```

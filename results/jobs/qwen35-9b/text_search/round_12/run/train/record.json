@@ -1,0 +1,52 @@
+{
+ "config": {
+  "model": "qwen3.5-9b",
+  "route": "text",
+  "prompt": "seed",
+  "answer_format": "named",
+  "image_size": 416,
+  "processor_kwargs": {},
+  "lora_rank": 32,
+  "lora_layers": "all",
+  "train_vision": true,
+  "lr": 0.0002,
+  "head_lr": 0.001,
+  "head_width": 512,
+  "batch_size": 6,
+  "grad_accum": 1,
+  "grad_checkpoint": true,
+  "augment": "flip_rot90",
+  "warmup_steps": 10,
+  "weight_decay": 0.0,
+  "max_new_tokens": 256,
+  "seed": 0
+ },
+ "model_repo": "Qwen/Qwen3.5-9B",
+ "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+ "four_bit": true,
+ "pairs": 82369,
+ "galaxies": 20000,
+ "steps": 313,
+ "requests_seen": 1878,
+ "train_seconds": 1201.8,
+ "load_seconds": 23.7,
+ "first_loss": 0.52869,
+ "last_loss": 0.24943,
+ "peak_gpu_gb_reserved": 17.66,
+ "readings": [],
+ "ids_read": {
+  "train": {
+   "images_opened": 2022,
+   "distinct_ids": 1918,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "cdbd73e9c387963f"
+  }
+ },
+ "environment": {
+  "pixi_lock_sha256": "pre-pixi",
+  "packages": "cloud/requirements.txt (+ cloud/requirements-cnn.txt for cnn/), as listed in the job's pip_freeze.txt"
+ },
+ "splits": "81f1a89d728db5ab"
+}

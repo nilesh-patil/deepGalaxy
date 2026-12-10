@@ -1,0 +1,30 @@
+{
+ "call": 81,
+ "key": "4ef81258e24d4eea9368",
+ "state": "tf-search generation 1",
+ "instructions_sha256": "60db75d663ad36d9",
+ "reply_chars": 15659,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "refused by the source check: uses convolution or pooling other than the single patch projection (one Conv1D/Conv2D layer with stride = kernel, or Dense) (found 'ops.conv')",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_081.py",
+ "file_sha256": "78e3a1ff61ad8d41",
+ "declared": {
+  "idea": "polar tokenisation: galaxy resampled to a 64 radius x 384 angle grid so rotation is a cyclic roll (continuous rotation aug + rotation TTA), rest as best file",
+  "category": "tokenisation",
+  "family": "transformer",
+  "pretrained": "none",
+  "input_px": "160",
+  "loss": "per-question cross-entropy against the vote fractions of asked questions, averaged over asked (galaxy, question) pairs",
+  "formulation_input": "half-res disc of radius 80 px resampled to a 64x384 (radius x angle) polar grid; shifted-patch tokens of 16x24 cells (4x16 grid), LayerNorm, one Dense, learned positions",
+  "formulation_output": "30 logits from the mean of the 64 output tokens, one softmax per question, cross-entropy against vote fractions; random angle roll and mirror as augmentation",
+  "output_rule": "per-question softmax probabilities averaged over 8 views (4 angle rolls x mirror) are the 30 vote fractions",
+  "tokens_per_image": "64",
+  "sequence_length": "64"
+ },
+ "feedback": "value 0.0000; failure: refused by the source check: uses convolution or pooling other than the single patch projection (one Conv1D/Conv2D layer with stride = kernel, or Dense) (found 'ops.conv')"
+}

@@ -1,0 +1,105 @@
+{
+ "config": {
+  "model": "smolvlm-256m",
+  "route": "text",
+  "prompt": "seed",
+  "answer_format": "named",
+  "image_size": null,
+  "processor_kwargs": {
+   "size": {
+    "longest_edge": 512
+   }
+  },
+  "lora_rank": 128,
+  "lora_layers": "all",
+  "train_vision": false,
+  "lr": 0.001,
+  "head_lr": 0.001,
+  "head_width": 512,
+  "batch_size": 48,
+  "grad_accum": 1,
+  "grad_checkpoint": false,
+  "augment": "flip_rot90",
+  "warmup_steps": 60,
+  "weight_decay": 0.0,
+  "max_new_tokens": 256,
+  "seed": 0
+ },
+ "model_repo": "HuggingFaceTB/SmolVLM-256M-Instruct",
+ "model_revision": "d039ab0d4b9311b617e8ffec1d06c8464364aeb3",
+ "four_bit": false,
+ "pairs": 1089170,
+ "galaxies": 108917,
+ "steps": 5983,
+ "requests_seen": 287184,
+ "train_seconds": 7202.1,
+ "load_seconds": 4.9,
+ "first_loss": 2.68288,
+ "last_loss": 0.41661,
+ "peak_gpu_gb_reserved": 13.12,
+ "readings": [
+  {
+   "reading": 1,
+   "seconds": 901.1,
+   "steps": 743,
+   "images_seen": 35664
+  },
+  {
+   "reading": 2,
+   "seconds": 1800.5,
+   "steps": 1492,
+   "images_seen": 71616
+  },
+  {
+   "reading": 3,
+   "seconds": 2700.1,
+   "steps": 2241,
+   "images_seen": 107568
+  },
+  {
+   "reading": 4,
+   "seconds": 3600.2,
+   "steps": 2990,
+   "images_seen": 143520
+  },
+  {
+   "reading": 5,
+   "seconds": 4500.8,
+   "steps": 3739,
+   "images_seen": 179472
+  },
+  {
+   "reading": 6,
+   "seconds": 5400.6,
+   "steps": 4487,
+   "images_seen": 215376
+  },
+  {
+   "reading": 7,
+   "seconds": 6300.4,
+   "steps": 5235,
+   "images_seen": 251280
+  },
+  {
+   "reading": 8,
+   "seconds": 7202.1,
+   "steps": 5983,
+   "images_seen": 287184
+  }
+ ],
+ "ids_read": {
+  "train": {
+   "images_opened": 288384,
+   "distinct_ids": 103861,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "0388fa8bc8b6f1b3"
+  }
+ },
+ "environment": {
+  "pixi_lock_sha256": "pre-pixi",
+  "packages": "cloud/requirements.txt (+ cloud/requirements-cnn.txt for cnn/), as listed in the job's pip_freeze.txt"
+ },
+ "splits": "81f1a89d728db5ab"
+}

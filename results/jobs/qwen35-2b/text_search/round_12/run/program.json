@@ -1,0 +1,579 @@
+{
+  "ask['('smooth-or-featured', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: smooth-or-featured] [volunteer: 1] Volunteers were asked 'smooth or featured'. Give the answer volunteer 1, picked at random, gave. Options:\nA: smooth\nB: featured-or-disk\nC: artifact\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('smooth-or-featured', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: smooth-or-featured] [volunteer: 2] Volunteers were asked 'smooth or featured'. Give the answer volunteer 2, picked at random, gave. Options:\nA: smooth\nB: featured-or-disk\nC: artifact\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('smooth-or-featured', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: smooth-or-featured] [volunteer: 3] Volunteers were asked 'smooth or featured'. Give the answer volunteer 3, picked at random, gave. Options:\nA: smooth\nB: featured-or-disk\nC: artifact\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('disk-edge-on', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: disk-edge-on] [volunteer: 1] Volunteers were asked 'disk edge on'. Give the answer volunteer 1, picked at random, gave. Options:\nA: yes\nB: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('disk-edge-on', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: disk-edge-on] [volunteer: 2] Volunteers were asked 'disk edge on'. Give the answer volunteer 2, picked at random, gave. Options:\nA: yes\nB: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('disk-edge-on', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: disk-edge-on] [volunteer: 3] Volunteers were asked 'disk edge on'. Give the answer volunteer 3, picked at random, gave. Options:\nA: yes\nB: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('has-spiral-arms', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: has-spiral-arms] [volunteer: 1] Volunteers were asked 'has spiral arms'. Give the answer volunteer 1, picked at random, gave. Options:\nA: yes\nB: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('has-spiral-arms', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: has-spiral-arms] [volunteer: 2] Volunteers were asked 'has spiral arms'. Give the answer volunteer 2, picked at random, gave. Options:\nA: yes\nB: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('has-spiral-arms', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: has-spiral-arms] [volunteer: 3] Volunteers were asked 'has spiral arms'. Give the answer volunteer 3, picked at random, gave. Options:\nA: yes\nB: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bar', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: bar] [volunteer: 1] Volunteers were asked 'bar'. Give the answer volunteer 1, picked at random, gave. Options:\nA: yes\nB: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bar', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: bar] [volunteer: 2] Volunteers were asked 'bar'. Give the answer volunteer 2, picked at random, gave. Options:\nA: yes\nB: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bar', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: bar] [volunteer: 3] Volunteers were asked 'bar'. Give the answer volunteer 3, picked at random, gave. Options:\nA: yes\nB: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-size', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: bulge-size] [volunteer: 1] Volunteers were asked 'bulge size'. Give the answer volunteer 1, picked at random, gave. Options:\nA: dominant\nB: obvious\nC: just-noticeable\nD: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-size', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: bulge-size] [volunteer: 2] Volunteers were asked 'bulge size'. Give the answer volunteer 2, picked at random, gave. Options:\nA: dominant\nB: obvious\nC: just-noticeable\nD: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-size', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: bulge-size] [volunteer: 3] Volunteers were asked 'bulge size'. Give the answer volunteer 3, picked at random, gave. Options:\nA: dominant\nB: obvious\nC: just-noticeable\nD: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('something-odd', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: something-odd] [volunteer: 1] Volunteers were asked 'something odd'. Give the answer volunteer 1, picked at random, gave. Options:\nA: yes\nB: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('something-odd', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: something-odd] [volunteer: 2] Volunteers were asked 'something odd'. Give the answer volunteer 2, picked at random, gave. Options:\nA: yes\nB: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('something-odd', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: something-odd] [volunteer: 3] Volunteers were asked 'something odd'. Give the answer volunteer 3, picked at random, gave. Options:\nA: yes\nB: no\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('how-rounded', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: how-rounded] [volunteer: 1] Volunteers were asked 'how rounded'. Give the answer volunteer 1, picked at random, gave. Options:\nA: round\nB: in-between\nC: cigar\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('how-rounded', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: how-rounded] [volunteer: 2] Volunteers were asked 'how rounded'. Give the answer volunteer 2, picked at random, gave. Options:\nA: round\nB: in-between\nC: cigar\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('how-rounded', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: how-rounded] [volunteer: 3] Volunteers were asked 'how rounded'. Give the answer volunteer 3, picked at random, gave. Options:\nA: round\nB: in-between\nC: cigar\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-shape', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: bulge-shape] [volunteer: 1] Volunteers were asked 'bulge shape'. Give the answer volunteer 1, picked at random, gave. Options:\nA: round\nB: boxy\nC: no-bulge\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-shape', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: bulge-shape] [volunteer: 2] Volunteers were asked 'bulge shape'. Give the answer volunteer 2, picked at random, gave. Options:\nA: round\nB: boxy\nC: no-bulge\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-shape', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: bulge-shape] [volunteer: 3] Volunteers were asked 'bulge shape'. Give the answer volunteer 3, picked at random, gave. Options:\nA: round\nB: boxy\nC: no-bulge\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-winding', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: spiral-winding] [volunteer: 1] Volunteers were asked 'spiral winding'. Give the answer volunteer 1, picked at random, gave. Options:\nA: tight\nB: medium\nC: loose\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-winding', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: spiral-winding] [volunteer: 2] Volunteers were asked 'spiral winding'. Give the answer volunteer 2, picked at random, gave. Options:\nA: tight\nB: medium\nC: loose\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-winding', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: spiral-winding] [volunteer: 3] Volunteers were asked 'spiral winding'. Give the answer volunteer 3, picked at random, gave. Options:\nA: tight\nB: medium\nC: loose\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-arm-count', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: spiral-arm-count] [volunteer: 1] Volunteers were asked 'spiral arm count'. Give the answer volunteer 1, picked at random, gave. Options:\nA: 1\nB: 2\nC: 3\nD: 4\nE: more-than-4\nF: cant-tell\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-arm-count', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: spiral-arm-count] [volunteer: 2] Volunteers were asked 'spiral arm count'. Give the answer volunteer 2, picked at random, gave. Options:\nA: 1\nB: 2\nC: 3\nD: 4\nE: more-than-4\nF: cant-tell\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-arm-count', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image from Galaxy Zoo. [question: spiral-arm-count] [volunteer: 3] Volunteers were asked 'spiral arm count'. Give the answer volunteer 3, picked at random, gave. Options:\nA: 1\nB: 2\nC: 3\nD: 4\nE: more-than-4\nF: cant-tell\nX: question not asked\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

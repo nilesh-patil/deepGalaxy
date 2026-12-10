@@ -1,0 +1,30 @@
+{
+ "call": 52,
+ "key": "1aeca16a6c80a4d786dd",
+ "state": "cnn-search generation 3",
+ "instructions_sha256": "f872ce44896c661d",
+ "reply_chars": 11268,
+ "value": 0.920193517131964,
+ "r": 0.17847440716308963,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 117376,
+ "gpu_seconds": 653.1,
+ "reached_training": true,
+ "file": "calls/call_052.py",
+ "file_sha256": "2ba53e9fa58c36e0",
+ "declared": {
+  "idea": "best recipe (ConvNeXtTiny imagenet 160 px, tight full-res crop, LLRD, EMA, head LayerNorm) with 192-view TTA: 8 PIL base angles instead of 4",
+  "category": "data",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: keras.applications ConvNeXtTiny imagenet weights",
+  "input_px": "160",
+  "loss": "masked mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 2",
+ "train_seconds": 239.0,
+ "params": 27844734,
+ "val_pool_rmse_2000": 0.17873430638335253,
+ "n_scored": 1700,
+ "feedback": "value 0.9202; r = 0.1785 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 117376 images in its 300 s"
+}

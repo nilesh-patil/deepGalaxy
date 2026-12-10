@@ -1,0 +1,197 @@
+{
+ "state": "done",
+ "idea": "log-polar tokens centred on the galaxy (rows = radius, columns = angle) so a rotation is a cyclic shift along the sequence's angle axis: random continuous rotations as exact augmentation, spirals become near-straight bands, the core is sampled finely",
+ "category": "tokenisation",
+ "family": "transformer",
+ "pretrained": "none",
+ "input_px": 128,
+ "loss": "mean squared error on the vote fractions of asked questions",
+ "train_seconds_budget": 7200.0,
+ "backend": "jax",
+ "versions": {
+  "keras": "3.16.0",
+  "jax": "0.12.1"
+ },
+ "gpu": [
+  "cuda:0"
+ ],
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "jax",
+  "pixi_lock_sha256": "129f2261f8ef0e5cadf1237b97ec9270f002bd614661325a674d43ac885ba52c"
+ },
+ "arm": "transformer",
+ "formulation_input": "424 px image resampled (bilinear, 2x2 supersampled) to a 128 radius x 128 angle grid about the centre, r = 20(9.8^u-1) px (0.4-176); RGB/255; train: random angle shift + angle reversal; with 4 diagonal 8-sample shifted copies (wrap in angle, zero in radius; 15 ch), cut into 8x8 patches of 16x16, each 3840-vector layer-normed then linearly embedded; learned positions",
+ "formulation_output": "30 independent sigmoid outputs (one per answer) read from the mean of the 64 output tokens; masked MSE against the vote fractions",
+ "output_rule": "the 30 sigmoid values averaged over 8 views (4 rotations = cyclic shifts of 0, 40, 72, 104 angle bins, x mirror) of the polar image are the 30 vote fractions; nothing is renormalised within a question",
+ "tokens_per_image": 64,
+ "sequence_length": 64,
+ "train_seconds": 7186.6,
+ "steps": 419218,
+ "images_seen": 53659904,
+ "params": 3432798,
+ "images_per_second": 7466.7,
+ "seconds_to_first_step": 37.1,
+ "images_per_second_after_first_step": 7505.4,
+ "jit_inside_budget": true,
+ "first_loss": 0.0934,
+ "last_loss": 0.00299,
+ "peak_gpu_gb_in_use": 8.54,
+ "peak_gpu_gb_reserved": 9.5,
+ "gpu_gb_process_end_of_training": 9.71,
+ "layer_types": {
+  "Add": 12,
+  "AddPositions": 1,
+  "CyclicShiftedPatches": 1,
+  "Dense": 14,
+  "Dropout": 6,
+  "EinsumDense": 24,
+  "GlobalAveragePooling1D": 1,
+  "InputLayer": 1,
+  "LayerNormalization": 14,
+  "MultiHeadAttention": 6,
+  "Rescaling": 1,
+  "Softmax": 6
+ },
+ "own_layer_classes": [
+  "AddPositions",
+  "CyclicShiftedPatches"
+ ],
+ "attention_layers": 6,
+ "convolution_layers": 0,
+ "attention_sequence_lengths": [
+  64
+ ],
+ "params_checked": 3432798,
+ "transformer_check": "passed",
+ "val": {
+  "rmse": 0.22056375462291178,
+  "rmse_votes10": 0.11165021019861221,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.0653452842784113,
+   "disk-edge-on": 0.14816038276341936,
+   "has-spiral-arms": 0.23712390297411567,
+   "bar": 0.20815644090875665,
+   "bulge-size": 0.23983748679344474,
+   "something-odd": 0.09175936602878283,
+   "how-rounded": 0.14766841807995731,
+   "bulge-shape": 0.3400595613206904,
+   "spiral-winding": 0.36266486371167345,
+   "spiral-arm-count": 0.2567306888608231
+  },
+  "n_galaxies": 300,
+  "n_cells": 7329,
+  "n_cells_votes10": 3976,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "val_checks": {
+  "rmse": 0.22056375462291178,
+  "rmse_constant": 0.27969886745038863,
+  "mean_answer_correlation": 0.5537626241902328,
+  "answers_never_changing": 0,
+  "share_identical": 0.0033333333333333335,
+  "n": 300
+ },
+ "val_predict_seconds": 11.5,
+ "test_subset": {
+  "rmse": 0.2156564285726588,
+  "rmse_votes10": 0.11568076223570556,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.07304788309445279,
+   "disk-edge-on": 0.15360734481079327,
+   "has-spiral-arms": 0.236674292176933,
+   "bar": 0.19640231140495315,
+   "bulge-size": 0.23775953003302663,
+   "something-odd": 0.09236226038725726,
+   "how-rounded": 0.14184136441044118,
+   "bulge-shape": 0.3254597937920781,
+   "spiral-winding": 0.3550479057038923,
+   "spiral-arm-count": 0.24896229526447383
+  },
+  "n_galaxies": 2000,
+  "n_cells": 48739,
+  "n_cells_votes10": 26620,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1,
+  "n": 2000,
+  "predict_seconds": 18.8
+ },
+ "test_subset_checks": {
+  "rmse": 0.2156564285726588,
+  "rmse_constant": 0.27686110331536007,
+  "mean_answer_correlation": 0.5597651964241924,
+  "answers_never_changing": 0,
+  "share_identical": 0.0005,
+  "n": 2000
+ },
+ "test": {
+  "rmse": 0.2176485831001927,
+  "rmse_votes10": 0.11584711625463533,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.07354104072444936,
+   "disk-edge-on": 0.1497705941468392,
+   "has-spiral-arms": 0.2376836194126448,
+   "bar": 0.19696735528344367,
+   "bulge-size": 0.24149217949369553,
+   "something-odd": 0.09439185914062369,
+   "how-rounded": 0.14112916188124588,
+   "bulge-shape": 0.32562423975097443,
+   "spiral-winding": 0.3646381884068189,
+   "spiral-arm-count": 0.24970026577334148
+  },
+  "n_galaxies": 18797,
+  "n_cells": 457013,
+  "n_cells_votes10": 250675,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1,
+  "n": 18797,
+  "predict_seconds": 164.6
+ },
+ "test_checks": {
+  "rmse": 0.2176485831001927,
+  "rmse_constant": 0.27808642229409053,
+  "mean_answer_correlation": 0.5622809449379721,
+  "answers_never_changing": 0,
+  "share_identical": 5.319997872000851e-05,
+  "n": 18797
+ },
+ "ids_read": {
+  "train": {
+   "images_opened": 170377,
+   "distinct_ids": 170377,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "9946d76e7b99aa0d"
+  },
+  "val": {
+   "images_opened": 300,
+   "distinct_ids": 300,
+   "in_validation_pool": 300,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+  },
+  "test": {
+   "images_opened": 18797,
+   "distinct_ids": 18797,
+   "in_validation_pool": 0,
+   "in_official_test_split": 18797,
+   "in_test_subset": 2000,
+   "sha256_of_sorted_ids": "f5316a281a6b7282"
+  },
+  "test_subset": {
+   "images_opened": 2000,
+   "distinct_ids": 2000,
+   "in_validation_pool": 0,
+   "in_official_test_split": 2000,
+   "in_test_subset": 2000,
+   "sha256_of_sorted_ids": "8a08fc0ebc7c8adf"
+  }
+ }
+}

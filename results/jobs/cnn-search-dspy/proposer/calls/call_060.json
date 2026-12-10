@@ -1,0 +1,26 @@
+{
+ "call": 60,
+ "key": "0c48a7b850919efc4ae1",
+ "state": "cnn-search generation 5",
+ "instructions_sha256": "f872ce44896c661d",
+ "reply_chars": 10326,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "not run: budget (GPU-hours: 7.74 used, 5 runs going, another would not fit in 10)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_060.py",
+ "file_sha256": "73be43a6c8048ef5",
+ "declared": {
+  "idea": "best ConvNeXtTiny recipe (tight full-res crop, layer-wise LR decay, EMA, head LayerNorm) with 192-view TTA: 8 PIL angles every 11.25 deg x 3 crop scales x 8 dihedral views instead of 4 angles (96 views)",
+  "category": "engineering",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "not_run_budget": true,
+ "feedback": "value 0.0000; failure: not run: budget (GPU-hours: 7.74 used, 5 runs going, another would not fit in 10)"
+}

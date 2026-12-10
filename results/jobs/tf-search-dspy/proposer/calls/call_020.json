@@ -1,0 +1,30 @@
+{
+ "call": 20,
+ "key": "33bfd2dd83b061962deb",
+ "state": "tf-search generation 5",
+ "instructions_sha256": "f2961f66917655fd",
+ "reply_chars": 14884,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "refused by the source check: FORMULATION_INPUT must be one line of text (at most 400 characters)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_020.py",
+ "file_sha256": "b30f33bd411118f1",
+ "declared": {
+  "idea": "the best file with polar tokenisation: the view resampled on a 64-radius x 256-angle polar grid around the centre, cut into 8x8 patches of 8 radii x 32 angles (with the shifted patch copies, angle axis wrapping), and a random angle offset in training so any rotation is a free shift",
+  "category": "tokenisation",
+  "family": "transformer",
+  "pretrained": "none",
+  "input_px": "128",
+  "loss": "mean squared error on the vote fractions of asked questions",
+  "formulation_input": "central 256 px at half resolution (128 px, RGB, pixel/255), random dihedral transform in training, bilinearly resampled onto a polar grid of 64 radii x 256 angles centred on the galaxy (random angle offset in training), concatenated with 4 copies shifted half a patch along the polar diagonals (angle",
+  "formulation_output": "30 independent sigmoid outputs (one per answer) read from the mean of the 64 output tokens; masked MSE against the vote fractions",
+  "output_rule": "the 30 sigmoid values averaged over the 8 dihedral views (4 rotations x flip) of the image, with no angle offset, are the 30 vote fractions; nothing is renormalised within a question",
+  "tokens_per_image": "64",
+  "sequence_length": "64"
+ },
+ "feedback": "value 0.0000; failure: refused by the source check: FORMULATION_INPUT must be one line of text (at most 400 characters)"
+}

@@ -1,0 +1,90 @@
+{
+ "job": "lfm25-vl-16b",
+ "steps": [
+  {
+   "step": "recording (2-hour run)",
+   "seconds": 1800.0,
+   "gpu_hours": 0.5
+  },
+  {
+   "step": "training (2-hour run)",
+   "seconds": 7201.0,
+   "gpu_hours": 2.0
+  },
+  {
+   "step": "reading 1 (second 300)",
+   "seconds": 580.9,
+   "gpu_hours": 0.161
+  },
+  {
+   "step": "reading 2 (second 300)",
+   "seconds": 577.8,
+   "gpu_hours": 0.16
+  },
+  {
+   "step": "reading 3 (second 300)",
+   "seconds": 601.7,
+   "gpu_hours": 0.167
+  },
+  {
+   "step": "reading 4 (second 300)",
+   "seconds": 576.8,
+   "gpu_hours": 0.16
+  },
+  {
+   "step": "reading 5 (second 300)",
+   "seconds": 588.4,
+   "gpu_hours": 0.163
+  },
+  {
+   "step": "reading 6 (second 300)",
+   "seconds": 598.3,
+   "gpu_hours": 0.166
+  },
+  {
+   "step": "GEPA (optimise and score after)",
+   "seconds": 2166.6,
+   "gpu_hours": 0.602,
+   "metric_calls_limit": 600,
+   "model_calls": {
+    "trial": 0,
+    "optimise": 6421,
+    "score": 9000
+   },
+   "reflection_calls": 28,
+   "reflection_calls_refused": 0
+  },
+  {
+   "step": "final scoring final_val",
+   "seconds": 4014.3,
+   "gpu_hours": 1.115,
+   "n": 2000,
+   "parts": 1
+  },
+  {
+   "step": "final scoring final_test_subset",
+   "seconds": 5191.3,
+   "gpu_hours": 1.442,
+   "n": 2000,
+   "parts": 1
+  },
+  {
+   "step": "final scoring final_test",
+   "seconds": 13129.6,
+   "gpu_hours": 3.647,
+   "n": 18797,
+   "parts": 4
+  },
+  {
+   "step": "final scoring other_val",
+   "seconds": 4779.4,
+   "gpu_hours": 1.328,
+   "n": 2000,
+   "parts": 1
+  }
+ ],
+ "gpu_hours_of_steps": 11.611,
+ "vm_uptime_gpu_hours": 23.855,
+ "vms": 4,
+ "basis": "steps: their own measured seconds (one L4 each); VM uptime: every VM of the job's final steps from the cloud's operation history after the 2-hour run's start mark (set-up, model loads, copies and idle time included)"
+}

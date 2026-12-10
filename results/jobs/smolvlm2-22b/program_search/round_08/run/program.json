@@ -1,0 +1,66 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a small, blurry Sloan Digital Sky Survey image. Galaxy Zoo volunteers were asked whether the central galaxy is smooth, shows features or a disk, or is a star or image artifact. Your answer probabilities should match how volunteers split their votes.\n\nHow volunteers vote on images like this:\n- Smooth (the usual answer, often 70–90% of votes): a fuzzy glow that fades evenly from a bright centre outwards, with no arms, rings, clumps or dark lanes. This includes round blobs, ovals, and even long, thin, cigar-shaped or edge-on galaxies that are smooth along their length. Volunteers mostly vote smooth for these (about 75–90%). Being small, faint or blurry is not a reason to doubt smooth.\n- Featured or disk (wins only when structure is clearly visible): spiral arms, a bar, a ring, a dark dust lane, bright knots or clumps, or a lopsided, distorted or tidal shape such as a merger or a disturbed, irregular galaxy. With clear structure, volunteers give 70–90% featured.\n- Mixed (about 60–70% smooth, 25–35% featured): an oval glow with a bright core and a faint, slightly lumpy or uneven outer halo, or a hint of arm-like or bar-like structure that you cannot quite see.\n- Star or artifact: almost never chosen, nearly always 0–7% of votes. Only pick it when there is no galaxy at all, for example a sharp point-like star with diffraction spikes, a satellite trail or bright stripe, saturated or garbled pixels, or an empty frame. Any fuzzy extended galaxy is not an artifact, even with stars or neighbours nearby. Keep this answer's probability very low.\n\nJudge only the central object, and answer as the typical volunteer would.\n\nThe possible answers were:\nA) smooth\nB) featured-or-disk\nC) artifact\nWhich answer would a volunteer most likely choose for this galaxy? Reply with the letter of that answer only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a small, blurry image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who had already said the galaxy was smooth (no disk features) or that it is a disk seen at an angle were asked how rounded its overall outline is. Judge only the outer shape of the light: the faint outer glow, not the bright core. Ignore color, spiral arms, bars, and neighboring stars or galaxies.\n\nHow volunteers vote:\n- Round: the outline is a true circle. Its width and height look essentially equal, with an axis ratio of about 0.85 or more, and it looks the same whichever way you turn it. Face-on spiral disks that look circular also count as round.\n- In-between: any noticeable oval or egg shape, even a mild one. The long side is roughly 1.2 to 2.5 times the short side. This is the most common answer. Volunteers pick in-between whenever they can see any stretch in one direction, including tilted disks and slightly flattened elliptical blobs.\n- Cigar: very elongated, like a needle, streak, or thin lens. The long side is about 3 or more times the short side. Edge-on disks are almost always cigar.\n\nCommon mistake to avoid: a bright, round-looking core does NOT make the galaxy round. A compact central blob often sits inside a visibly oval outer glow, and volunteers then choose in-between. Before answering round, check that the faint outer edge is also circular. If you are unsure between round and in-between, lean toward in-between. Cigar is rare, so choose it only when the galaxy is clearly thin and long.\n\nAmbiguous cases where volunteers split are:\n- Nearly circular smooth blobs that are only slightly oval, which split between round and in-between.\n- Moderately inclined disks that are fairly elongated, which split between in-between and cigar.\n- Very small or faint galaxies whose shape is hard to see.\n\nGive a confident answer for clearly circular galaxies, clearly oval ones, and clearly needle-like ones.\n\nThe possible answers were:\nA) round\nB) in-between\nC) cigar\nWhich answer would a volunteer most likely choose for this galaxy? Reply with the letter of that answer only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a small, blurry image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked whether the galaxy is a disk seen exactly edge-on, from the side.\n\nFirst judge the outline of the galaxy's light, ignoring the faint fuzzy edges.\n\n- **Round, or nearly round** (width about the same as length): this cannot be edge-on. Volunteers answer \"no\" essentially 100% of the time. This applies to smooth blobs and to face-on spirals with visible arms, rings, or a bar. Be fully certain of \"no\".\n- **Mildly oval** (length up to about twice the width, rounded ends): almost always \"no\". Only about 0–10% of volunteers say \"yes\".\n- **Clearly elongated but still puffy** (two to three times longer than wide, soft ends, no visible features): this is the main ambiguous case. A smooth elongated elliptical and a thick tilted disk look alike here. Most volunteers still say \"no\", but roughly 10–30% say \"yes\".\n- **Very thin streak** (needle, knife-edge, or spindle shape many times longer than wide, often with pointed ends, a dark dust lane along its length, or a small bulge poking out of the middle of a flat line): volunteers say \"yes\" with high confidence.\n\nEdge-on disks are rare, so \"no\" is the default. The more round the galaxy is, the closer to 0% \"yes\" it should be. Give real weight to \"yes\" only when the galaxy is a thin line.\n\nThe possible answers were:\nA) yes\nB) no\nWhich answer would a volunteer most likely choose for this galaxy? Reply with the letter of that answer only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

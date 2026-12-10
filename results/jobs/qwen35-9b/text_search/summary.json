@@ -1,0 +1,89 @@
+{
+ "model": "qwen3.5-9b",
+ "complete": true,
+ "rounds_run": 20,
+ "generation_sizes": [
+  4,
+  4,
+  4,
+  4,
+  4
+ ],
+ "winner_round": 19,
+ "winner_candidate": "2fc6728ed459",
+ "winner_val_rmse": 0.21667420727823364,
+ "winner_is_given": false,
+ "given_val_rmse": null,
+ "best_after_each_candidate": [
+  null,
+  null,
+  null,
+  0.2945852150856881,
+  0.2524361812703865,
+  0.2524361812703865,
+  0.2524361812703865,
+  0.24180034967992514,
+  0.2376791832375272,
+  0.227172289157876,
+  0.227172289157876,
+  0.227172289157876,
+  0.227172289157876,
+  0.2260230506094656,
+  0.2260230506094656,
+  0.2237590429559773,
+  0.2237590429559773,
+  0.2237590429559773,
+  0.21667420727823364,
+  0.21667420727823364
+ ],
+ "failed_by_reason": {
+  "out of GPU memory in training": 3,
+  "too slow to score": 1
+ },
+ "repairs": 1,
+ "limits": {
+  "trial_seconds": 240,
+  "trial_n": 20,
+  "optimise_seconds": 0,
+  "score_seconds": 1200,
+  "val_n": 300,
+  "train_seconds": 1200,
+  "record_n": 20000,
+  "record_seconds": 300
+ },
+ "synthetic": false,
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "proposer": "reflection-a",
+ "environment": "candidate code: locked pixi search environment; training and the endpoint: the environment of the model's stage b (runs/<job>/environment.txt)",
+ "winner_seconds_per_image": 2.489,
+ "given_seconds_per_image": null,
+ "workers": [
+  [
+   "first",
+   "asia-southeast1-c"
+  ],
+  [
+   "w2",
+   "asia-southeast1-a"
+  ],
+  [
+   "w3",
+   "asia-southeast1-a"
+  ],
+  [
+   "w4",
+   "asia-southeast1-a"
+  ]
+ ],
+ "variant": "B",
+ "given": {
+  "program": "the winning program of variant A, as saved",
+  "from": "runs/qwen35-9b/text_search/given_a",
+  "state": "runs/qwen35-9b/text_search/given_a/program.json",
+  "config": {},
+  "config_from": "the default text-route config (the model has no stage b)"
+ }
+}

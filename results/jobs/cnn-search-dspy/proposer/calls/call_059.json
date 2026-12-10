@@ -1,0 +1,26 @@
+{
+ "call": 59,
+ "key": "3190eddbd43ff3a5b58b",
+ "state": "cnn-search generation 1",
+ "instructions_sha256": "f872ce44896c661d",
+ "reply_chars": 12978,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "not run: budget (GPU-hours: 7.74 used, 5 runs going, another would not fit in 10)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_059.py",
+ "file_sha256": "8d21414a8a54e7d0",
+ "declared": {
+  "idea": "best recipe (ConvNeXtTiny 160 px, tight full-res crop, LLRD, EMA, 96-view TTA) with a Dirichlet-multinomial loss on vote counts instead of masked MSE",
+  "category": "loss",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: keras.applications ConvNeXtTiny imagenet",
+  "input_px": "160",
+  "loss": "Dirichlet-multinomial negative log-likelihood of the vote counts, summed over questions (unasked questions add nothing)"
+ },
+ "not_run_budget": true,
+ "feedback": "value 0.0000; failure: not run: budget (GPU-hours: 7.74 used, 5 runs going, another would not fit in 10)"
+}

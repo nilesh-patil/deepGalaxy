@@ -1,0 +1,28 @@
+{
+  "votes": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered these questions about it:\n1. smooth-or-featured (smooth and rounded, or featured / a disk, or a star or artifact); answers in this order: smooth, featured-or-disk, artifact\n2. disk-edge-on (is the disk seen edge-on); answers in this order: yes, no\n3. has-spiral-arms (is there a spiral arm pattern); answers in this order: yes, no\n4. bar (is there a bar through the centre); answers in this order: yes, no\n5. bulge-size (how prominent is the central bulge); answers in this order: dominant, obvious, just-noticeable, no\n6. something-odd (is there anything odd); answers in this order: yes, no\n7. how-rounded (how rounded is the smooth galaxy); answers in this order: round, in-between, cigar\n8. bulge-shape (bulge-shape); answers in this order: round, boxy, no-bulge\n9. spiral-winding (how tightly wound are the arms); answers in this order: tight, medium, loose\n10. spiral-arm-count (how many spiral arms); answers in this order: 1, 2, 3, 4, more-than-4, cant-tell\nFor each question estimate what percentage of volunteers chose each answer. Reply with exactly ten lines, one per question in the order above. Each line holds only the whole-number percentages of that question's answers, in the order given, separated by single spaces and adding up to 100 (for example: 80 15 5). Write nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

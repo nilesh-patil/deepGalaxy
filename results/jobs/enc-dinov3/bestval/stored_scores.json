@@ -1,0 +1,128 @@
+{
+ "run": "runs/enc-dinov3/f_bestval",
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "jax",
+  "pixi_lock_sha256": "856f861ed4195edf3feeb77ee7cb4b1de05a4147150ca2104c3501270daf406b"
+ },
+ "note": "weights as the earlier run stored them; this run only rebuilt the model and its predict",
+ "checkpoints": {
+  "best_on_val_pool": {
+   "reading": 24,
+   "minute": 119.68,
+   "weights_file": "reading_24.npz",
+   "val": {
+    "rmse": 0.17720679707263465,
+    "rmse_votes10": 0.08298807722906498,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.057138332994272865,
+     "disk-edge-on": 0.12196436912704703,
+     "has-spiral-arms": 0.1915448017586443,
+     "bar": 0.17036862979791523,
+     "bulge-size": 0.19991985862412207,
+     "something-odd": 0.07094905392748266,
+     "how-rounded": 0.11419617288467589,
+     "bulge-shape": 0.2795371685102645,
+     "spiral-winding": 0.2851958764700457,
+     "spiral-arm-count": 0.19854767895318112
+    },
+    "n_galaxies": 300,
+    "n_cells": 7329,
+    "n_cells_votes10": 3976,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1
+   },
+   "val_pool": {
+    "rmse": 0.17439655416277108,
+    "rmse_votes10": 0.08710255435180926,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.061126925445214315,
+     "disk-edge-on": 0.11964541100333245,
+     "has-spiral-arms": 0.18511356393421535,
+     "bar": 0.16068902909415958,
+     "bulge-size": 0.19452904178757674,
+     "something-odd": 0.07653204809051554,
+     "how-rounded": 0.10944017763399252,
+     "bulge-shape": 0.26492639832459763,
+     "spiral-winding": 0.2906168779604226,
+     "spiral-arm-count": 0.19826244912492957
+    },
+    "n_galaxies": 2000,
+    "n_cells": 48881,
+    "n_cells_votes10": 26417,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1,
+    "n": 2000
+   },
+   "val_pool_rmse_in_the_earlier_run": 0.17439655416277108,
+   "largest_difference_from_the_earlier_predictions": 0.0,
+   "test_subset": {
+    "rmse": 0.1727447795836498,
+    "rmse_votes10": 0.08709127237140077,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.05927407510578419,
+     "disk-edge-on": 0.12437127335444309,
+     "has-spiral-arms": 0.1846899409677088,
+     "bar": 0.15650719305033692,
+     "bulge-size": 0.1907996237761284,
+     "something-odd": 0.07329875194795386,
+     "how-rounded": 0.10832978262291358,
+     "bulge-shape": 0.27279213217416004,
+     "spiral-winding": 0.284919076496105,
+     "spiral-arm-count": 0.1968586851186899
+    },
+    "n_galaxies": 2000,
+    "n_cells": 48739,
+    "n_cells_votes10": 26620,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1,
+    "n": 2000,
+    "predict_seconds": 13.6
+   },
+   "test_subset_checks": {
+    "rmse": 0.1727447795836498,
+    "rmse_constant": 0.2763522302233952,
+    "mean_answer_correlation": 0.6717002321178577,
+    "answers_never_changing": 0,
+    "share_identical": 0.0005,
+    "n": 2000
+   },
+   "test": {
+    "rmse": 0.17491078947047972,
+    "rmse_votes10": 0.08844658285072793,
+    "rmse_per_question": {
+     "smooth-or-featured": 0.06172158327491852,
+     "disk-edge-on": 0.12197136410655048,
+     "has-spiral-arms": 0.19084135301872326,
+     "bar": 0.15986688278905645,
+     "bulge-size": 0.19279087778686352,
+     "something-odd": 0.0745804450553089,
+     "how-rounded": 0.10959066898975191,
+     "bulge-shape": 0.2683794255325435,
+     "spiral-winding": 0.28905067303594056,
+     "spiral-arm-count": 0.20149529292056598
+    },
+    "n_galaxies": 18797,
+    "n_cells": 457013,
+    "n_cells_votes10": 250675,
+    "n_missing": 0,
+    "n_galaxies_with_missing": 0,
+    "scorer_version": 1,
+    "n": 18797,
+    "predict_seconds": 124.5
+   },
+   "test_checks": {
+    "rmse": 0.17491078947047972,
+    "rmse_constant": 0.27746510232878807,
+    "mean_answer_correlation": 0.6701367196841425,
+    "answers_never_changing": 0,
+    "share_identical": 5.319997872000851e-05,
+    "n": 18797
+   }
+  }
+ }
+}

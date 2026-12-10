@@ -1,0 +1,24 @@
+{"event": "created", "worker": "first", "zone": "me-central2-a", "tries": 1, "seconds_to_ready": 221, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 4710 MiB, 23034 MiB", "push_seconds": 6.8, "setup_seconds": 112.1, "model_load_seconds": 103.7}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 13498 MiB, 23034 MiB", "push_seconds": 10.2, "setup_seconds": 13.3, "endpoint_found_seconds": 14.8}
+{"event": "prepared", "worker": "w2", "gpu": "NVIDIA L4, 4710 MiB, 23034 MiB", "push_seconds": 10.1, "setup_seconds": 75.6, "model_load_seconds": 95.3}
+{"event": "prepared", "worker": "w3", "gpu": "NVIDIA L4, 4710 MiB, 23034 MiB", "push_seconds": 9.7, "setup_seconds": 77.6, "model_load_seconds": 106.9}
+{"event": "deleted, no candidate for 10 minutes", "worker": "w2"}
+{"event": "deleted, no candidate for 10 minutes", "worker": "w3"}
+{"event": "deleted, no candidate for 10 minutes", "worker": "w4"}
+{"event": "joined a running generation", "worker": "w3", "generation": 3}
+{"event": "joined a running generation", "worker": "w4", "generation": 3}
+{"event": "prepared", "worker": "w4", "gpu": "NVIDIA L4, 4710 MiB, 23034 MiB", "push_seconds": 8.2, "setup_seconds": 65.7, "model_load_seconds": 88.6}
+{"event": "deleted after the search", "worker": "w2"}
+{"event": "deleted after the search", "worker": "w3"}
+{"event": "deleted after the search", "worker": "w4"}
+{"event": "snapshot deleted after the search", "snapshot": "first-disk", "ok": true}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 4710 MiB, 23034 MiB", "push_seconds": 8.5, "setup_seconds": 12.2, "model_load_seconds": 77.2}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 17700 MiB, 23034 MiB", "push_seconds": 9.3, "setup_seconds": 10.8, "endpoint_found_seconds": 21.0}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 17700 MiB, 23034 MiB", "push_seconds": 8.4, "setup_seconds": 9.1, "endpoint_found_seconds": 12.2}
+{"event": "prepared", "worker": "w2", "gpu": "NVIDIA L4, 4710 MiB, 23034 MiB", "push_seconds": 8.7, "setup_seconds": 11.4, "model_load_seconds": 78.3}
+{"event": "prepared", "worker": "w4", "gpu": "NVIDIA L4, 4710 MiB, 23034 MiB", "push_seconds": 9.3, "setup_seconds": 11.6, "model_load_seconds": 79.4}
+{"event": "prepared", "worker": "w3", "gpu": "NVIDIA L4, 4710 MiB, 23034 MiB", "push_seconds": 8.9, "setup_seconds": 11.2, "model_load_seconds": 82.1}
+{"event": "deleted after its part of a split pass", "worker": "w2"}
+{"event": "deleted after its part of a split pass", "worker": "w3"}
+{"event": "deleted after its part of a split pass", "worker": "w4"}

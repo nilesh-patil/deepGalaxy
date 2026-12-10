@@ -1,0 +1,239 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'smooth-or-featured': Is the galaxy simply smooth and rounded with no sign of a disk, does it show features or a disk, or is it a star or image artifact? The possible answers were: smooth, featured-or-disk, artifact.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Reply exactly in the form given under reply_with.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Reply With:",
+          "description": "the form of the reply"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'disk-edge-on': Could this be a disk viewed edge-on? The possible answers were: yes, no.\nThis question was only put to volunteers who had answered 'featured-or-disk' to 'smooth-or-featured'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Reply exactly in the form given under reply_with.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Reply With:",
+          "description": "the form of the reply"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'has-spiral-arms': Is there any sign of a spiral arm pattern? The possible answers were: yes, no.\nThis question was only put to volunteers who had answered 'yes' to 'bar'; or 'no' to 'bar'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Reply exactly in the form given under reply_with.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Reply With:",
+          "description": "the form of the reply"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'bar': Is there a sign of a bar feature through the centre of the galaxy? The possible answers were: yes, no.\nThis question was only put to volunteers who had answered 'no' to 'disk-edge-on'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Reply exactly in the form given under reply_with.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Reply With:",
+          "description": "the form of the reply"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'bulge-size': How prominent is the central bulge compared with the rest of the galaxy? The possible answers were: dominant, obvious, just-noticeable, no.\nThis question was only put to volunteers who had answered 'no' to 'has-spiral-arms'; or '1' to 'spiral-arm-count'; or '2' to 'spiral-arm-count'; or '3' to 'spiral-arm-count'; or '4' to 'spiral-arm-count'; or 'more-than-4' to 'spiral-arm-count'; or 'cant-tell' to 'spiral-arm-count'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Reply exactly in the form given under reply_with.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Reply With:",
+          "description": "the form of the reply"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'something-odd': something-odd The possible answers were: yes, no.\nThis question was only put to volunteers who had answered 'dominant' to 'bulge-size'; or 'obvious' to 'bulge-size'; or 'just-noticeable' to 'bulge-size'; or 'no' to 'bulge-size'; or 'round' to 'how-rounded'; or 'in-between' to 'how-rounded'; or 'cigar' to 'how-rounded'; or 'round' to 'bulge-shape'; or 'boxy' to 'bulge-shape'; or 'no-bulge' to 'bulge-shape'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Reply exactly in the form given under reply_with.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Reply With:",
+          "description": "the form of the reply"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'how-rounded': How rounded is the smooth galaxy (completely round, in between, or cigar-shaped)? The possible answers were: round, in-between, cigar.\nThis question was only put to volunteers who had answered 'smooth' to 'smooth-or-featured'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Reply exactly in the form given under reply_with.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Reply With:",
+          "description": "the form of the reply"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'bulge-shape': bulge-shape The possible answers were: round, boxy, no-bulge.\nThis question was only put to volunteers who had answered 'yes' to 'disk-edge-on'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Reply exactly in the form given under reply_with.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Reply With:",
+          "description": "the form of the reply"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'spiral-winding': How tightly wound do the spiral arms appear? The possible answers were: tight, medium, loose.\nThis question was only put to volunteers who had answered 'yes' to 'has-spiral-arms'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Reply exactly in the form given under reply_with.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Reply With:",
+          "description": "the form of the reply"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at it and answered the question 'spiral-arm-count': How many spiral arms are there? The possible answers were: 1, 2, 3, 4, more-than-4, cant-tell.\nThis question was only put to volunteers who had answered 'tight' to 'spiral-winding'; or 'medium' to 'spiral-winding'; or 'loose' to 'spiral-winding'. Think only of those volunteers.\nVolunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually split between answers. Reply exactly in the form given under reply_with.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Reply With:",
+          "description": "the form of the reply"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

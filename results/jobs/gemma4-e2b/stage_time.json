@@ -1,0 +1,50 @@
+{
+ "what": "elapsed seconds of the prompt stages of this job, from the raw logs and run records of the job; see search/stage_time.py for what each number spans",
+ "prompt_optimisation": {
+  "span": "seconds from the first to the last time-stamped line of the optimiser's log: the optimisation loop with its metric calls on the served model and the proposer's replies; the 300-galaxy validation scoring before and after it and the start of the model server are not inside",
+  "d": [
+   {
+    "log": "d/log.txt in the job's folder",
+    "finished": true,
+    "seconds_first_to_last_log_line": 1953,
+    "metric_calls_reached": 596,
+    "metric_calls_budget": 600,
+    "iterations": 13,
+    "proposer_replies": 13,
+    "proposer_reply_seconds": 488.3
+   }
+  ],
+  "b": [
+   {
+    "log": "b/log.txt in the job's folder",
+    "finished": true,
+    "seconds_first_to_last_log_line": 2903,
+    "metric_calls_reached": 546,
+    "metric_calls_budget": 600,
+    "iterations": 13,
+    "proposer_replies": 13,
+    "proposer_reply_seconds": 454.0
+   }
+  ]
+ },
+ "text_route_reading": {
+  "run": 1,
+  "record": "runs/gemma4-e2b/vm/gemma4-e2b/f/round_01/record.json",
+  "n": 300,
+  "seconds": 289.468,
+  "images_per_second": 1.036,
+  "batch_size": 32,
+  "new_tokens_per_image": 191.2,
+  "prompt_tokens": 515,
+  "train_seconds": 1200.5,
+  "load_seconds": 69.2
+ },
+ "adapter_of_stage_b": {
+  "run": 1,
+  "file": "runs/gemma4-e2b/vm/gemma4-e2b/f/round_01/adapter/adapter_model.safetensors",
+  "on_this_machine": true,
+  "bytes": 96693360,
+  "tensors": 410,
+  "complete": true
+ }
+}

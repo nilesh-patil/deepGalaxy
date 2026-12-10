@@ -1,0 +1,266 @@
+### Candidate 1: Single call, short instruction, ten-line percentage reply, image downsized to 224 px
+
+This trains the model to write the vote shares directly, using the standard format and parser. The request is short and the image small, so 20 minutes covers as many galaxies as possible. This is the baseline direction: one cheap greedy call per galaxy.
+
+Based on: given
+
+```python
+"""Variant B, direction 1: one greedy call per galaxy, the ten-line reply of the earlier stages.
+
+The stored prompt is long and its reasoning style is lost once the adapter is trained on bare replies.
+Fine-tuning learns the mapping and the base rates itself. So the request here is a short instruction plus
+the ten format lines, and the reply is just the ten lines of whole percentages.
+
+The image is downsized to 224 px. That cuts the image tokens about threefold, so more training galaxies fit
+in the 1200 s training clock. The galaxy fills the centre of the 424 px cutout, and 224 px keeps its
+arms and bar visible. Gradient checkpointing keeps a 9B model with batch 8 inside one L4.
+
+Replies are read by the standard parser, each question is divided by its sum, and values are clipped.
+"""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Single short-prompt call; LoRA trained on the plain ten-line percentage reply; images at 224 px for more training galaxies per 20 min."
+
+CONFIG = {"image_size": 224, "lr": 0.0003, "grad_checkpoint": True, "augment": "flip_rot90"}
+
+INSTRUCTIONS = (
+    "This is an image of a galaxy from the Sloan Digital Sky Survey. Give the percentage of Galaxy Zoo volunteers "
+    "who chose each answer of the ten questions below (a follow-up question counts only the volunteers who reached "
+    "it). Reply with exactly these ten lines and nothing else, each N a whole number from 0 to 100:\n"
+    + "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(INSTRUCTIONS))
+
+    def forward(self, image):
+        try:
+            text = api.ask(self.predict, image)
+        except Exception:
+            text = ""
+        return api.result(api.clip(api.normalise(api.parse(text or ""))))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    vals = fractions[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in vals):
+        return [1.0 / k] * k
+    vals = [min(1.0, max(0.0, v)) for v in vals]
+    total = sum(vals)
+    return [v / total for v in vals] if total > 0 else [1.0 / k] * k
+
+
+def line(question, fractions):
+    return question + ": " + " ".join(
+        a + "=" + str(int(round(100 * v))) for a, v in zip(api.QUESTIONS[question], shares(question, fractions)))
+
+
+def target_reply(request_text, fractions):
+    """The only request of this program asks for the ten-line reply, so the target is always the ten lines
+    "<question>: <answer>=N ..." in the order of api.QUESTIONS. N is the volunteers' percentage for that answer,
+    rounded to a whole number. For a question nobody was asked for this galaxy (its fractions are None) the line
+    gives every answer an equal share (100/k, rounded to a whole number)."""
+    return "\n".join(line(q, fractions) for q in api.QUESTIONS)
+```
+
+### Candidate 2: One single-letter call per answer (30 per galaxy), read as the expected value over the letter-token probabilities
+
+Cross-entropy on one letter per answer trains the next-token distribution to spread over the eleven 10%-steps. Its expected value then estimates the galaxy's mean vote share, which is what RMSE rewards, instead of the single greedy guess that text digits give. The calls only prefill (one letter out), so 30 per galaxy should stay within the scoring clock.
+
+Based on: new
+
+```python
+"""Variant B, direction 2: read answer-token probabilities, one request per answer.
+
+Each of the 30 answers gets its own short request: the image, the question with its answers, the answer
+asked about, and an 11-letter scale (A=0% ... K=100% in steps of ten). The trained reply is the one letter
+of the volunteers' share, rounded to the nearest ten percent.
+
+The adapter is trained with cross-entropy on that one letter, so the model's distribution over the eleven
+letters learns how uncertain the share is for this image. The program reads the probabilities of the
+letters and takes the expected value of the stated percentages (letter index x 10%), turned into a fraction.
+Each question's values are then divided by their sum and clipped.
+
+Every answer is asked, because nearly every galaxy has at least some votes on each branch. Requests are
+short and images are 224 px, so training pairs are cheap. The calls generate only a letter, so 30 per
+galaxy stays within the scoring clock.
+"""
+
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "30 one-letter calls (share of each answer on an 11-step scale); expected value over letter-token probabilities from a LoRA trained on the letter; 224 px."
+
+CONFIG = {"image_size": 224, "batch_size": 16, "lr": 0.0003, "grad_checkpoint": True}
+
+LETTERS = string.ascii_uppercase[:11]
+SCALE = " ".join(c + "=" + str(10 * i) + "%" for i, c in enumerate(LETTERS))
+ASKED = re.compile(r"Asked: ([^\n=]+?) = ([^\n]+)")
+
+
+def instruction(question, answer):
+    answers = ", ".join(api.QUESTIONS[question])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked '"
+            + question + "' (answers: " + answers + "). What share of the volunteers asked this question chose '"
+            + answer + "'? Reply with one letter only, on this scale: " + SCALE + ".\n"
+            + "Asked: " + question + " = " + answer)
+
+
+def expected(probs):
+    """The expected value of the stated percentages over the letters' probabilities, as a fraction."""
+    total, acc = 0.0, 0.0
+    for option, p in (probs or {}).items():
+        key = str(option).strip()
+        if key in LETTERS and p is not None and p > 0:
+            total += p
+            acc += p * LETTERS.index(key) / 10
+    if total <= 0:
+        return api.NO_VALUE
+    return acc / total
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {"a" + str(i): dspy.Predict(api.GalaxyVotes.with_instructions(instruction(q, a)))
+                    for i, (q, a) in enumerate(api.ANSWERS)}
+
+    def forward(self, image):
+        vals = []
+        options = list(LETTERS)
+        for i in range(len(api.ANSWERS)):
+            try:
+                probs = api.ask_probabilities(self.ask["a" + str(i)], image, options)
+            except Exception:
+                probs = {}
+            vals.append(expected(probs))
+        return api.result(api.clip(api.normalise(vals)))
+
+
+def target_reply(request_text, fractions):
+    """Every request asks for the share of one answer (named on its line "Asked: <question> = <answer>") as one
+    letter of the scale A=0%, B=10%, ..., K=100%. The target is the letter of the volunteers' fraction for that
+    answer (clipped to [0, 1]), rounded to the nearest ten percent (halves up). For a question nobody was asked
+    for this galaxy (its fractions are None) the target is the letter of an equal share 1/k, rounded the same way
+    (50% -> F for two answers, 33% -> D for three, and so on)."""
+    m = ASKED.search(request_text or "")
+    question, answer = m.group(1).strip(), m.group(2).strip()
+    index = api.ANSWERS.index((question, answer))
+    sl = api.question_slice(question)
+    k = len(api.QUESTIONS[question])
+    vals = fractions[sl]
+    if any(v is None for v in vals):
+        share = 1.0 / k
+    else:
+        share = min(1.0, max(0.0, fractions[index]))
+    step = int(share * 10 + 0.5)
+    return LETTERS[min(10, max(0, step))]
+```
+
+### Candidate 3: Compact numbers-only reply at native resolution, four sampled replies (temperature 1) averaged
+
+Sampling the trained model at temperature 1 draws from its learned distribution of answers, so the mean of several samples moves greedy point estimates toward the conditional mean. A numbers-only reply is about a third as long, which leaves room for the extra samples in the scoring clock. Native resolution and rank 32 test whether image detail and adapter capacity help more than training on more galaxies.
+
+Based on: new
+
+```python
+"""Variant B, direction 3: compact numeric reply, sampled at temperature 1 and averaged.
+
+The reply is ten lines of bare percentages, one line per question in the order of api.QUESTIONS, answers in
+the stated order (e.g. "70 25 5"). It is about a third the length of the named format, so training is
+cheaper and four sampled replies per galaxy fit the scoring clock.
+
+After cross-entropy training, sampling at temperature 1 draws from the model's learned distribution of
+answers. The plain mean of four replies is then closer to the expected vote share than one greedy reply.
+Each reply is read by its own parser (percentages to fractions) and normalised per question; the replies
+are averaged place by place and clipped.
+
+The image is kept at native resolution (424 px) for bars and arms, and the LoRA rank is 32. Gradient
+checkpointing keeps it inside one L4.
+"""
+
+import re
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Numbers-only ten-line reply (no names), native resolution, rank-32 LoRA; mean of 4 temperature-1 samples per galaxy."
+
+CONFIG = {"lora_rank": 32, "batch_size": 8, "lr": 0.0002, "grad_checkpoint": True, "augment": "flip_rot90"}
+
+N_SAMPLES = 4
+
+INSTRUCTIONS = (
+    "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered the ten "
+    "questions below; a follow-up question counts only the volunteers who reached it. Reply with exactly ten lines, "
+    "one per question in this order, each holding only the whole-number percentages of volunteers who chose its "
+    "answers, in the order given, separated by spaces (for example: 70 25 5). No other text.\n"
+    + "\n".join(str(i + 1) + ". " + q + " (" + ", ".join(api.QUESTIONS[q]) + ")"
+                for i, q in enumerate(api.QUESTIONS))
+)
+
+NUMBER = re.compile(r"\d+(?:\.\d+)?")
+
+
+def read(text):
+    """Ten lines of percentages -> 30 fractions; a line whose count of numbers is wrong gives no values."""
+    lines = [ln for ln in (text or "").strip().splitlines() if ln.strip()]
+    per = {}
+    for q, ln in zip(api.QUESTIONS, lines):
+        nums = NUMBER.findall(ln)
+        if len(nums) == len(api.QUESTIONS[q]):
+            per[q] = [float(n) / 100 for n in nums]
+    return api.values(per)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(INSTRUCTIONS))
+
+    def forward(self, image):
+        try:
+            replies = api.ask_samples(self.predict, image, n=N_SAMPLES, temperature=1.0)
+        except Exception:
+            replies = []
+        if not replies:
+            try:
+                replies = [api.ask(self.predict, image)]
+            except Exception:
+                replies = [""]
+        lists = [api.clip(api.normalise(read(r or ""))) for r in replies]
+        return api.result(api.clip(api.mean(lists)))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    vals = fractions[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in vals):
+        return [1.0 / k] * k
+    vals = [min(1.0, max(0.0, v)) for v in vals]
+    total = sum(vals)
+    return [v / total for v in vals] if total > 0 else [1.0 / k] * k
+
+
+def target_reply(request_text, fractions):
+    """The only request of this program asks for ten lines of bare percentages, so the target is always ten lines,
+    one per question in the order of api.QUESTIONS. Each line holds the volunteers' percentage for each answer, in
+    the order of that question's answers, rounded to whole numbers and separated by single spaces (e.g. "70 25 5").
+    For a question nobody was asked for this galaxy (its fractions are None) the line gives every answer an equal
+    share (100/k rounded, e.g. "50 50" or "33 33 33")."""
+    return "\n".join(" ".join(str(int(round(100 * v))) for v in shares(q, fractions)) for q in api.QUESTIONS)
+```

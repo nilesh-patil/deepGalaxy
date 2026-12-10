@@ -1,0 +1,28 @@
+{
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it; a follow-up was asked only of volunteers whose earlier answer led to it. For each question give the letter of the split of the votes (percent per answer, answers in the order listed) closest to the real one, from the table for its number of answers.\n2 answers: A=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\n3 answers: A=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\n4 answers: A=100/0/0/0 B=50/50/0/0 C=50/0/50/0 D=50/0/0/50 E=0/100/0/0 F=0/50/50/0 G=0/50/0/50 H=0/0/100/0 I=0/0/50/50 J=0/0/0/100\n6 answers: A=100/0/0/0/0/0 B=0/100/0/0/0/0 C=0/0/100/0/0/0 D=0/0/0/100/0/0 E=0/0/0/0/100/0 F=0/0/0/0/0/100\nQuestions, in this order:\n1 smooth-or-featured: smooth / featured-or-disk / artifact\n2 disk-edge-on: yes / no\n3 has-spiral-arms: yes / no\n4 bar: yes / no\n5 bulge-size: dominant / obvious / just-noticeable / no\n6 something-odd: yes / no\n7 how-rounded: round / in-between / cigar\n8 bulge-shape: round / boxy / no-bulge\n9 spiral-winding: tight / medium / loose\n10 spiral-arm-count: 1 / 2 / 3 / 4 / more-than-4 / cant-tell\nReply with exactly ten capital letters separated by single spaces, one per question in this order, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

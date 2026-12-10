@@ -1,0 +1,820 @@
+### Candidate 1: Token-probability readout: one call per question, one plain answer word per answer, with a pacer that keeps scoring inside the time limit
+Based on: e8912c65d8a7
+
+Answer words carry meaning, where letters carry first-letter bias. Questions are asked in order of weight in the score. The pacer counts finished calls and caps calls per galaxy so that 300 galaxies fit in about 950 s. Questions left out stay without a value. This removes the "too slow" failure of the letter version.
+
+```python
+"""One call per question. The reply's first-token probabilities over one plain answer word per answer
+(smooth / features / star, yes / no, round / between / cigar ...) are divided by their sum and taken as the vote
+fractions. Questions are asked in order of weight in the score.
+
+A pacer counts the calls the endpoint finishes. While the program is being scored, it lets each galaxy ask only
+as many questions as keeps 300 galaxies inside about 950 s. A question not asked stays without a value. There is
+no optimisation step.
+
+Answer words carry meaning for a small model; letters carry a first-letter bias that can swamp the image."""
+
+import collections
+import math
+import threading
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("One call per question with a one-word answer; the fractions are the first-token probabilities of the "
+        "answer words (divided by their sum); questions asked by weight, as many per galaxy as a pacer allows.")
+
+TARGET_SECONDS = 950.0
+GALAXIES = 300
+WINDOW = 90.0
+MIN_CALLS = 32
+MIN_SPAN = 20.0
+FIRST_CALLS = 5
+LETTERS = "ABCDEFGHIJ"
+
+PRIORITY = ("smooth-or-featured", "disk-edge-on", "something-odd", "how-rounded", "has-spiral-arms", "bar",
+            "bulge-size", "edge-on-bulge", "spiral-arm-count", "spiral-winding")
+
+ASKED = {
+    "smooth-or-featured": "They were asked: is the galaxy simply smooth and rounded, with no sign of a disk?",
+    "disk-edge-on": "Volunteers who saw features or a disk were asked: could this be a disk viewed edge-on "
+                    "(a thin streak or a narrow lens shape seen from the side)?",
+    "has-spiral-arms": "Volunteers who saw a disk that is not edge-on were asked: is there any sign of a spiral "
+                       "arm pattern?",
+    "bar": "Volunteers who saw a disk that is not edge-on were asked: is there a sign of a bar (a straight, "
+           "elongated bright feature) through the centre of the galaxy?",
+    "bulge-size": "Volunteers who saw a disk that is not edge-on were asked: how prominent is the central bulge "
+                  "(the bright round centre) compared with the rest of the galaxy?",
+    "something-odd": "They were asked: is there anything odd, such as a ring, a dust lane, an irregular or "
+                     "disturbed shape, a merger or a tidal tail?",
+    "how-rounded": "Volunteers who saw a smooth galaxy were asked: how rounded is it?",
+    "edge-on-bulge": "Volunteers who saw an edge-on disk were asked: does it have a bulge at its centre, and if "
+                     "so, what shape is it?",
+    "spiral-winding": "Volunteers who saw spiral arms were asked: how tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "Volunteers who saw spiral arms were asked: how many spiral arms are there?",
+}
+
+WORDS = {
+    "smooth": ("smooth", "smooth and rounded, no disk, arms or other features"),
+    "featured-or-disk": ("features", "shows a disk, spiral arms, a bar or other features"),
+    "artifact": ("star", "a star, an image artifact, or no galaxy at all"),
+    "yes": ("yes", "yes"),
+    "no": ("no", "no"),
+    "round": ("round", "completely round"),
+    "completely-round": ("round", "completely round"),
+    "in-between": ("between", "in between: somewhat elongated"),
+    "cigar-shaped": ("cigar", "cigar-shaped: very elongated"),
+    "cigar": ("cigar", "cigar-shaped: very elongated"),
+    "rounded": ("round", "a rounded bulge"),
+    "boxy": ("boxy", "a boxy bulge"),
+    "none": ("none", "no bulge"),
+    "no-bulge": ("none", "no bulge"),
+    "dominant": ("large", "the bulge dominates the galaxy"),
+    "obvious": ("clear", "an obvious bulge"),
+    "just-noticeable": ("small", "a just noticeable bulge"),
+    "tight": ("tight", "tightly wound arms"),
+    "medium": ("medium", "medium wound arms"),
+    "loose": ("loose", "loosely wound arms"),
+    "1": ("one", "one arm"),
+    "2": ("two", "two arms"),
+    "3": ("three", "three arms"),
+    "4": ("four", "four arms"),
+    "more-than-4": ("many", "more than four arms"),
+    "cant-tell": ("unclear", "cannot tell how many arms"),
+}
+
+SPECIAL = {("bulge-size", "no"): ("none", "no bulge at all")}
+
+
+def options(question):
+    answers = api.QUESTIONS[question]
+    pairs = [SPECIAL.get((question, a)) or WORDS.get(a) for a in answers]
+    words = [p[0] for p in pairs if p]
+    if len(words) == len(answers) and len(set(words)) == len(words):
+        return [(p[0], p[1]) for p in pairs]
+    return [(LETTERS[i], a.replace("-", " ")) for i, a in enumerate(answers)]
+
+
+OPTIONS = {q: options(q) for q in api.QUESTIONS}
+ORDER = tuple(q for q in PRIORITY if q in api.QUESTIONS) + tuple(q for q in api.QUESTIONS if q not in PRIORITY)
+
+
+def instructions(question):
+    opts = OPTIONS[question]
+    lines = "\n".join(w + ": " + m for w, m in opts)
+    say = ", ".join(w for w, _ in opts[:-1]) + " or " + opts[-1][0]
+    asked = ASKED.get(question, "They were asked: '" + question.replace("-", " ") + "'")
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers looked at it. "
+            + asked + "\nThe possible answers:\n" + lines + "\n"
+            "Which answer would a volunteer most likely give for this galaxy? Reply with one word only: "
+            + say + ".")
+
+
+class Pace:
+    """Times of the calls finished in the last WINDOW seconds, shared by every thread."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.done = collections.deque()
+
+    def record(self):
+        with self.lock:
+            self.done.append(time.monotonic())
+
+    def rate(self):
+        now = time.monotonic()
+        with self.lock:
+            while self.done and now - self.done[0] > WINDOW:
+                self.done.popleft()
+            n = len(self.done)
+            first = self.done[0] if self.done else now
+        span = now - first
+        if n < MIN_CALLS or span < MIN_SPAN:
+            return None
+        return n / span
+
+
+PACE = Pace()
+
+
+def scoring():
+    return math.isinf(api.time_left())
+
+
+def allowed_calls(default, most):
+    if not scoring():
+        return most
+    r = PACE.rate()
+    if r is None:
+        return min(default, most)
+    return max(1, min(most, int(r * TARGET_SECONDS / GALAXIES)))
+
+
+def number(probs, key):
+    if not isinstance(probs, dict):
+        return api.NO_VALUE
+    v = probs.get(key)
+    if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v):
+        return float(v)
+    return api.NO_VALUE
+
+
+def read(predictor, image, question):
+    keys = [w for w, _ in OPTIONS[question]]
+    try:
+        probs = api.ask_probabilities(predictor, image, keys, max_tokens=3)
+    except Exception:
+        probs = None
+    PACE.record()
+    vals = [number(probs, k) for k in keys]
+    if all(v is not None for v in vals) and sum(vals) <= 0:
+        return [api.NO_VALUE] * len(keys)
+    return vals
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def forward(self, image):
+        n = allowed_calls(FIRST_CALLS, len(ORDER))
+        found = {q: read(self.ask[q], image, q) for q in ORDER[:n]}
+        return api.result(api.clip(api.normalise(api.values(found))))
+```
+
+### Candidate 2: The same per-question word-probability readout, with each top question's instruction searched by MIPROv2 (zero-shot) on a one-question sub-program
+Based on: new
+
+Evaluating a sub-program costs one short call per galaxy, so the search stays cheap. The reply rule sits in a separate input field, so a rewritten instruction cannot break the answer words. The program is handed over after each question. Scoring uses the same pacer as Candidate 1.
+
+```python
+"""One call per question. The reply's first-token probabilities over one answer word per answer are divided by
+their sum, and questions are asked by weight under a pacer that keeps scoring inside about 950 s. The instruction
+of each of the heaviest questions is chosen by dspy.MIPROv2 in zero-shot mode, with the proposer as prompt model.
+
+MIPROv2 runs on a sub-program that asks that one question only (one short call per galaxy, so many trials fit).
+The reply rule ("Reply with one word only: ...") is a separate input field, so a rewritten instruction cannot
+break the answer words. The program is handed over after each question."""
+
+import collections
+import copy
+import math
+import random
+import threading
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Per-question one-word answers read as first-token probabilities, paced; the instruction of each heavy "
+        "question chosen by zero-shot MIPROv2 on a cheap one-question sub-program, handover after each.")
+
+TARGET_SECONDS = 950.0
+GALAXIES = 300
+WINDOW = 90.0
+MIN_CALLS = 32
+MIN_SPAN = 20.0
+FIRST_CALLS = 5
+LETTERS = "ABCDEFGHIJ"
+
+PRIORITY = ("smooth-or-featured", "disk-edge-on", "something-odd", "how-rounded", "has-spiral-arms", "bar",
+            "bulge-size", "edge-on-bulge", "spiral-arm-count", "spiral-winding")
+TUNED = ("smooth-or-featured", "disk-edge-on", "something-odd", "how-rounded")
+
+ASKED = {
+    "smooth-or-featured": "They were asked: is the galaxy simply smooth and rounded, with no sign of a disk?",
+    "disk-edge-on": "Volunteers who saw features or a disk were asked: could this be a disk viewed edge-on "
+                    "(a thin streak or a narrow lens shape seen from the side)?",
+    "has-spiral-arms": "Volunteers who saw a disk that is not edge-on were asked: is there any sign of a spiral "
+                       "arm pattern?",
+    "bar": "Volunteers who saw a disk that is not edge-on were asked: is there a sign of a bar (a straight, "
+           "elongated bright feature) through the centre of the galaxy?",
+    "bulge-size": "Volunteers who saw a disk that is not edge-on were asked: how prominent is the central bulge "
+                  "(the bright round centre) compared with the rest of the galaxy?",
+    "something-odd": "They were asked: is there anything odd, such as a ring, a dust lane, an irregular or "
+                     "disturbed shape, a merger or a tidal tail?",
+    "how-rounded": "Volunteers who saw a smooth galaxy were asked: how rounded is it?",
+    "edge-on-bulge": "Volunteers who saw an edge-on disk were asked: does it have a bulge at its centre, and if "
+                     "so, what shape is it?",
+    "spiral-winding": "Volunteers who saw spiral arms were asked: how tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "Volunteers who saw spiral arms were asked: how many spiral arms are there?",
+}
+
+WORDS = {
+    "smooth": ("smooth", "smooth and rounded, no disk, arms or other features"),
+    "featured-or-disk": ("features", "shows a disk, spiral arms, a bar or other features"),
+    "artifact": ("star", "a star, an image artifact, or no galaxy at all"),
+    "yes": ("yes", "yes"),
+    "no": ("no", "no"),
+    "round": ("round", "completely round"),
+    "completely-round": ("round", "completely round"),
+    "in-between": ("between", "in between: somewhat elongated"),
+    "cigar-shaped": ("cigar", "cigar-shaped: very elongated"),
+    "cigar": ("cigar", "cigar-shaped: very elongated"),
+    "rounded": ("round", "a rounded bulge"),
+    "boxy": ("boxy", "a boxy bulge"),
+    "none": ("none", "no bulge"),
+    "no-bulge": ("none", "no bulge"),
+    "dominant": ("large", "the bulge dominates the galaxy"),
+    "obvious": ("clear", "an obvious bulge"),
+    "just-noticeable": ("small", "a just noticeable bulge"),
+    "tight": ("tight", "tightly wound arms"),
+    "medium": ("medium", "medium wound arms"),
+    "loose": ("loose", "loosely wound arms"),
+    "1": ("one", "one arm"),
+    "2": ("two", "two arms"),
+    "3": ("three", "three arms"),
+    "4": ("four", "four arms"),
+    "more-than-4": ("many", "more than four arms"),
+    "cant-tell": ("unclear", "cannot tell how many arms"),
+}
+
+SPECIAL = {("bulge-size", "no"): ("none", "no bulge at all")}
+
+
+def options(question):
+    answers = api.QUESTIONS[question]
+    pairs = [SPECIAL.get((question, a)) or WORDS.get(a) for a in answers]
+    words = [p[0] for p in pairs if p]
+    if len(words) == len(answers) and len(set(words)) == len(words):
+        return [(p[0], p[1]) for p in pairs]
+    return [(LETTERS[i], a.replace("-", " ")) for i, a in enumerate(answers)]
+
+
+OPTIONS = {q: options(q) for q in api.QUESTIONS}
+ORDER = tuple(q for q in PRIORITY if q in api.QUESTIONS) + tuple(q for q in api.QUESTIONS if q not in PRIORITY)
+
+
+def rule(question):
+    opts = OPTIONS[question]
+    return "Reply with one word only: " + ", ".join(w for w, _ in opts[:-1]) + " or " + opts[-1][0] + "."
+
+
+RULES = {q: rule(q) for q in api.QUESTIONS}
+
+
+def instructions(question):
+    lines = "\n".join(w + ": " + m for w, m in OPTIONS[question])
+    asked = ASKED.get(question, "They were asked: '" + question.replace("-", " ") + "'")
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers looked at it. "
+            + asked + "\nThe possible answers:\n" + lines + "\n"
+            "Which answer would a volunteer most likely give for this galaxy?")
+
+
+def signature(question):
+    return api.GalaxyVotes.with_instructions(instructions(question)).append(
+        "reply_with", dspy.InputField(desc="how to write the reply"), type_=str)
+
+
+class Pace:
+    """Times of the calls finished in the last WINDOW seconds, shared by every thread."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.done = collections.deque()
+
+    def record(self):
+        with self.lock:
+            self.done.append(time.monotonic())
+
+    def rate(self):
+        now = time.monotonic()
+        with self.lock:
+            while self.done and now - self.done[0] > WINDOW:
+                self.done.popleft()
+            n = len(self.done)
+            first = self.done[0] if self.done else now
+        span = now - first
+        if n < MIN_CALLS or span < MIN_SPAN:
+            return None
+        return n / span
+
+
+PACE = Pace()
+
+
+def scoring():
+    return math.isinf(api.time_left())
+
+
+def allowed_calls(default, most):
+    if not scoring():
+        return most
+    r = PACE.rate()
+    if r is None:
+        return min(default, most)
+    return max(1, min(most, int(r * TARGET_SECONDS / GALAXIES)))
+
+
+def number(probs, key):
+    if not isinstance(probs, dict):
+        return api.NO_VALUE
+    v = probs.get(key)
+    if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v):
+        return float(v)
+    return api.NO_VALUE
+
+
+def read(predictor, image, question):
+    keys = [w for w, _ in OPTIONS[question]]
+    try:
+        probs = api.ask_probabilities(predictor, image, keys, max_tokens=3, reply_with=RULES[question])
+    except Exception:
+        probs = None
+    PACE.record()
+    vals = [number(probs, k) for k in keys]
+    if all(v is not None for v in vals) and sum(vals) <= 0:
+        return [api.NO_VALUE] * len(keys)
+    return vals
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(signature(q)) for q in api.QUESTIONS}
+
+    def forward(self, image):
+        n = allowed_calls(FIRST_CALLS, len(ORDER))
+        found = {q: read(self.ask[q], image, q) for q in ORDER[:n]}
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+class OneQuestion(dspy.Module):
+    """Asks one question only; the other places stay without a value (the same for every instruction tried)."""
+
+    def __init__(self, question, predictor):
+        super().__init__()
+        self.question = question
+        self.ask = {question: predictor}
+
+    def forward(self, image):
+        q = self.question
+        return api.result(api.clip(api.normalise(api.values({q: read(self.ask[q], image, q)}))))
+
+
+def score_metric(gold, pred, trace=None, pred_name=None, pred_trace=None):
+    m = api.metric(gold, pred, trace, pred_name, pred_trace)
+    s = getattr(m, "score", None)
+    return float(m) if s is None else float(s)
+
+
+def tune(program, question, learn, judge, small):
+    sub = OneQuestion(question, copy.deepcopy(program.ask[question]))
+    opt = dspy.MIPROv2(metric=score_metric, prompt_model=api.proposer_lm(), task_model=api.lm(), auto=None,
+                       num_candidates=2 if small else 6, max_bootstrapped_demos=0, max_labeled_demos=0,
+                       num_threads=16, verbose=False, track_stats=False)
+    kwargs = dict(trainset=learn, valset=judge, num_trials=2 if small else 10, minibatch=True,
+                  minibatch_size=min(20, len(judge)), minibatch_full_eval_steps=5,
+                  program_aware_proposer=False, data_aware_proposer=False, fewshot_aware_proposer=False,
+                  tip_aware_proposer=True)
+    try:
+        best = opt.compile(sub, requires_permission_to_run=False, **kwargs)
+    except TypeError:
+        best = opt.compile(sub, **kwargs)
+    return best.ask[question].signature.instructions
+
+
+def optimise(program):
+    api.handover(program)
+    pool = api.pool()
+    small = len(pool) < 100
+    random.Random(5).shuffle(pool)
+    n_judge = 8 if small else 40
+    judge, learn = pool[:n_judge], pool[n_judge:n_judge + 200]
+    if not learn:
+        return program
+    questions = [q for q in TUNED if q in api.QUESTIONS]
+    if small:
+        questions = questions[:1]
+    need = 60 if small else 330
+    for q in questions:
+        if api.time_left() < need:
+            break
+        if small:
+            text = tune(program, q, learn, judge, small)
+        else:
+            try:
+                text = tune(program, q, learn, judge, small)
+            except Exception:
+                continue
+        if text:
+            program.ask[q].signature = program.ask[q].signature.with_instructions(text)
+            api.handover(program)
+    return program
+```
+
+### Candidate 3: The single ten-line call, plus one labeled example galaxy placed before the question, chosen from the pool by LabeledFewShot and compared on held-out pool galaxies
+Based on: e69a20235c52
+
+A real example of crowd percentages may stop the round-number constant reply. It also teaches the model to stop after ten lines. Two guards keep scoring safe:
+- If multi-image requests are refused, the program falls back to the plain request.
+- A pacer drops the example while the program falls behind pace.
+
+```python
+"""The stage-d single call (the image, then the stored prompt, the ten-line reply, the standard parser). One
+labeled example galaxy (a pool galaxy with its volunteers' percentages written out) is placed before the question.
+The example is chosen by dspy.LabeledFewShot over pool galaxies, alternating mostly-smooth and mostly-featured
+ones; each choice is compared with dspy.Evaluate on held-out pool galaxies, and the best is handed over.
+
+A real example of crowd percentages should pull the small model off its round, constant replies and make it stop
+after ten lines. Two guards protect the scoring run. If the processor refuses a request with two images, the plain
+request is sent instead. While the program is being scored, the example is dropped whenever the pace would not
+finish 300 galaxies in about 1000 s."""
+
+import collections
+import math
+import random
+import threading
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("The stored single ten-line call plus one labeled pool galaxy as an example before the question, chosen "
+        "by LabeledFewShot and compared on held-out pool galaxies; example dropped if refused or behind pace.")
+
+TARGET_SECONDS = 1000.0
+GALAXIES = 300
+WINDOW = 120.0
+MIN_CALLS = 24
+MIN_SPAN = 30.0
+
+
+class Pace:
+    """Times of the galaxies finished in the last WINDOW seconds, shared by every thread."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.done = collections.deque()
+
+    def record(self):
+        with self.lock:
+            self.done.append(time.monotonic())
+
+    def rate(self):
+        now = time.monotonic()
+        with self.lock:
+            while self.done and now - self.done[0] > WINDOW:
+                self.done.popleft()
+            n = len(self.done)
+            first = self.done[0] if self.done else now
+        span = now - first
+        if n < MIN_CALLS or span < MIN_SPAN:
+            return None
+        return n / span
+
+
+PACE = Pace()
+
+
+class Refusals:
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.count = 0
+
+    def note(self):
+        with self.lock:
+            self.count += 1
+
+    def many(self):
+        with self.lock:
+            return self.count >= 2
+
+
+REFUSALS = Refusals()
+
+
+def behind():
+    if not math.isinf(api.time_left()):
+        return False
+    r = PACE.rate()
+    return r is not None and r < GALAXIES / TARGET_SECONDS
+
+
+def plain(predictor):
+    return dspy.Predict(predictor.signature)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        text = None
+        if self.predict.demos and not REFUSALS.many() and not behind():
+            try:
+                text = api.ask(self.predict, image)
+            except Exception:
+                REFUSALS.note()
+                text = None
+        if text is None:
+            try:
+                text = api.ask(plain(self.predict), image)
+            except Exception:
+                text = ""
+        PACE.record()
+        return api.result(api.clip(api.normalise(api.parse(text or ""))))
+
+
+def score_metric(gold, pred, trace=None, pred_name=None, pred_trace=None):
+    m = api.metric(gold, pred, trace, pred_name, pred_trace)
+    s = getattr(m, "score", None)
+    return float(m) if s is None else float(s)
+
+
+def share(example, i):
+    fr = example.fractions
+    if not fr or fr[i] is None:
+        return 0.0
+    return float(fr[i])
+
+
+def interleave(a, b):
+    out = []
+    for x, y in zip(a, b):
+        out += [x, y]
+    return out + a[len(b):] + b[len(a):]
+
+
+def evaluate(ev, program):
+    r = ev(program)
+    return float(getattr(r, "score", r))
+
+
+def optimise(program):
+    api.handover(program)
+    pool = api.pool()
+    small = len(pool) < 100
+    random.Random(11).shuffle(pool)
+    n_judge = 6 if small else 24
+    judge, rest = pool[:n_judge], pool[n_judge:]
+    if not rest:
+        return program
+    smooth = [e for e in rest if share(e, 0) > 0.6]
+    featured = [e for e in rest if share(e, 1) > 0.6]
+    choices = interleave(featured, smooth) or rest
+    ev = dspy.Evaluate(devset=judge, metric=score_metric, num_threads=16, display_progress=False)
+    t = time.monotonic()
+    best, best_score = program, evaluate(ev, program)
+    took = time.monotonic() - t
+    for i, ex in enumerate(choices):
+        if small and i >= 1:
+            break
+        if api.time_left() < 1.3 * took + 20:
+            break
+        cand = dspy.LabeledFewShot(k=1).compile(program, trainset=[ex])
+        t = time.monotonic()
+        s = evaluate(ev, cand)
+        took = time.monotonic() - t
+        if s > best_score:
+            best, best_score = cand, s
+            api.handover(best)
+    return best
+```
+
+### Candidate 4: Lettered multiple choice read as answer-letter probabilities, averaged over two calls with the options in opposite orders, paced
+Based on: e8912c65d8a7
+
+Small models favour the letter "A". Averaging the original and reversed option orders (a plain mean of repeated calls) cancels that position bias. It also softens overconfident answers whenever the two calls disagree. The heaviest questions get both orders first, then the rest get one call each, within the pacer's per-galaxy budget.
+
+```python
+"""Each question is a lettered multiple choice; the fractions are the model's first-token probabilities of the
+answer letters. A question is asked twice, once with the options in their usual order and once reversed. Each
+call's values are divided by their sum, and the two are averaged place by place (a plain mean of repeated calls).
+
+The average cancels the small model's bias toward the first letter and softens overconfident answers where the
+two orders disagree. The four heaviest questions get both orders first, then every other question gets one call,
+then the second orders, as far as a pacer allows. The pacer keeps the scoring of 300 galaxies inside about 950 s.
+A question not asked stays without a value. There is no optimisation step."""
+
+import collections
+import math
+import threading
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Lettered multiple choice read as letter probabilities, each question asked in normal and reversed "
+        "option order and the two averaged to cancel letter bias; heaviest questions first, paced.")
+
+TARGET_SECONDS = 950.0
+GALAXIES = 300
+WINDOW = 90.0
+MIN_CALLS = 32
+MIN_SPAN = 20.0
+FIRST_CALLS = 5
+DOUBLE = 4
+LETTERS = "ABCDEFGHIJ"
+
+PRIORITY = ("smooth-or-featured", "disk-edge-on", "something-odd", "how-rounded", "has-spiral-arms", "bar",
+            "bulge-size", "edge-on-bulge", "spiral-arm-count", "spiral-winding")
+
+ASKED = {
+    "smooth-or-featured": "They were asked: is the galaxy simply smooth and rounded, with no sign of a disk?",
+    "disk-edge-on": "Volunteers who saw features or a disk were asked: could this be a disk viewed edge-on "
+                    "(a thin streak or a narrow lens shape seen from the side)?",
+    "has-spiral-arms": "Volunteers who saw a disk that is not edge-on were asked: is there any sign of a spiral "
+                       "arm pattern?",
+    "bar": "Volunteers who saw a disk that is not edge-on were asked: is there a sign of a bar (a straight, "
+           "elongated bright feature) through the centre of the galaxy?",
+    "bulge-size": "Volunteers who saw a disk that is not edge-on were asked: how prominent is the central bulge "
+                  "(the bright round centre) compared with the rest of the galaxy?",
+    "something-odd": "They were asked: is there anything odd, such as a ring, a dust lane, an irregular or "
+                     "disturbed shape, a merger or a tidal tail?",
+    "how-rounded": "Volunteers who saw a smooth galaxy were asked: how rounded is it?",
+    "edge-on-bulge": "Volunteers who saw an edge-on disk were asked: does it have a bulge at its centre, and if "
+                     "so, what shape is it?",
+    "spiral-winding": "Volunteers who saw spiral arms were asked: how tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "Volunteers who saw spiral arms were asked: how many spiral arms are there?",
+}
+
+MEANING = {
+    "smooth": "smooth and rounded, no disk, arms or other features",
+    "featured-or-disk": "features or a disk (spiral arms, a bar, a visible disk)",
+    "artifact": "a star, an image artifact, or no galaxy at all",
+    "yes": "yes",
+    "no": "no",
+    "round": "completely round",
+    "completely-round": "completely round",
+    "in-between": "in between: somewhat elongated",
+    "cigar-shaped": "cigar-shaped: very elongated",
+    "rounded": "a rounded bulge",
+    "boxy": "a boxy bulge",
+    "none": "no bulge",
+    "no-bulge": "no bulge",
+    "dominant": "dominant: the bulge dominates the galaxy",
+    "obvious": "obvious bulge",
+    "just-noticeable": "just noticeable bulge",
+    "tight": "tightly wound arms",
+    "medium": "medium wound arms",
+    "loose": "loosely wound arms",
+    "more-than-4": "more than four arms",
+    "cant-tell": "cannot tell how many arms",
+}
+
+SPECIAL = {("bulge-size", "no"): "no bulge at all"}
+
+
+def meaning(question, answer):
+    return SPECIAL.get((question, answer)) or MEANING.get(answer) or answer.replace("-", " ")
+
+
+def letter_order(question, reverse):
+    order = list(range(len(api.QUESTIONS[question])))
+    if reverse:
+        order.reverse()
+    return order
+
+
+def instructions(question, reverse):
+    answers = api.QUESTIONS[question]
+    order = letter_order(question, reverse)
+    lines = "\n".join(LETTERS[j] + ") " + meaning(question, answers[i]) for j, i in enumerate(order))
+    letters = ", ".join(LETTERS[:len(answers)])
+    asked = ASKED.get(question, "They were asked: '" + question.replace("-", " ") + "'")
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers looked at it. "
+            + asked + "\nThe possible answers:\n" + lines + "\n"
+            "Which answer would a volunteer most likely give for this galaxy? Reply with the letter of that "
+            "answer only (" + letters + ").")
+
+
+ORDER = tuple(q for q in PRIORITY if q in api.QUESTIONS) + tuple(q for q in api.QUESTIONS if q not in PRIORITY)
+STEPS = (tuple(s for q in ORDER[:DOUBLE] for s in ((q, False), (q, True)))
+         + tuple((q, False) for q in ORDER[DOUBLE:])
+         + tuple((q, True) for q in ORDER[DOUBLE:]))
+
+
+def key(question, reverse):
+    return question + (" reversed" if reverse else " usual")
+
+
+class Pace:
+    """Times of the calls finished in the last WINDOW seconds, shared by every thread."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.done = collections.deque()
+
+    def record(self):
+        with self.lock:
+            self.done.append(time.monotonic())
+
+    def rate(self):
+        now = time.monotonic()
+        with self.lock:
+            while self.done and now - self.done[0] > WINDOW:
+                self.done.popleft()
+            n = len(self.done)
+            first = self.done[0] if self.done else now
+        span = now - first
+        if n < MIN_CALLS or span < MIN_SPAN:
+            return None
+        return n / span
+
+
+PACE = Pace()
+
+
+def scoring():
+    return math.isinf(api.time_left())
+
+
+def allowed_calls(default, most):
+    if not scoring():
+        return most
+    r = PACE.rate()
+    if r is None:
+        return min(default, most)
+    return max(1, min(most, int(r * TARGET_SECONDS / GALAXIES)))
+
+
+def number(probs, letter):
+    if not isinstance(probs, dict):
+        return api.NO_VALUE
+    v = probs.get(letter)
+    if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v):
+        return float(v)
+    return api.NO_VALUE
+
+
+def read(predictor, image, question, reverse):
+    order = letter_order(question, reverse)
+    letters = [LETTERS[j] for j in range(len(order))]
+    try:
+        probs = api.ask_probabilities(predictor, image, letters, max_tokens=3)
+    except Exception:
+        probs = None
+    PACE.record()
+    vals = [api.NO_VALUE] * len(order)
+    for j, i in enumerate(order):
+        vals[i] = number(probs, LETTERS[j])
+    if all(v is not None for v in vals) and sum(vals) <= 0:
+        return [api.NO_VALUE] * len(order)
+    return vals
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {key(q, r): dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q, r)))
+                    for q in api.QUESTIONS for r in (False, True)}
+
+    def forward(self, image):
+        n = allowed_calls(FIRST_CALLS, len(STEPS))
+        reads = []
+        for q, r in STEPS[:n]:
+            vals = read(self.ask[key(q, r)], image, q, r)
+            reads.append(api.normalise(api.values({q: vals})))
+        if not reads:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.normalise(api.mean(reads))))
+```

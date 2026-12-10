@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You will see a color (gri composite) image of a galaxy from the Sloan Digital Sky Survey. The target galaxy is always at the center of the image. Other objects in the frame are unrelated: small round dots with diffraction-like sharpness are foreground stars, and small fuzzy blobs are background galaxies. Ignore all of them and judge only the central object.\n\nGalaxy Zoo volunteers were asked: Is the galaxy simply smooth and rounded with no sign of a disk, does it have features or a disk, or is the image a star or artifact? The answers were: smooth, featured-or-disk, artifact. Estimate what percentage of volunteers chose each answer for this galaxy, based on what you see in the image.\n\nHow to decide:\n1. Look closely at the central galaxy before you choose. Do not give the same default answer for every image. A fixed answer such as smooth=20 featured-or-disk=60 artifact=20 is badly wrong for the many ordinary elliptical galaxies.\n2. SMOOTH galaxy: a featureless yellow, orange or reddish glow. The light is brightest at the center and fades evenly outward. The shape is round or a smooth ellipse. There are no arms, rings, dust lanes, clumps, blue knots or a separate disk. A faint, fuzzy halo around a bright core is still smooth. Most red/yellow fuzzy blobs are smooth ellipticals, and volunteers choose smooth strongly for them. Typical answer: smooth=80 featured-or-disk=14 artifact=6. If the galaxy is very clean and bright, go up to smooth=85 featured-or-disk=10 artifact=5. If it is small or faint, use about smooth=70 featured-or-disk=22 artifact=8.\n3. FEATURED-OR-DISK galaxy: any visible structure. Examples are spiral arms (even faint, patchy or bluish ones around a yellow bulge), a bar, a ring, a dust lane, clumpy or knotty blue regions, or a thin edge-on disk shape. Signs to watch for: a bright yellow bulge surrounded by a fainter, bluish, patchy or asymmetric envelope, or a light distribution that is clearly not a smooth fall-off. Typical answer when arms are clearly visible: smooth=12 featured-or-disk=85 artifact=3. When the features are faint but present: smooth=30 featured-or-disk=65 artifact=5.\n4. ARTIFACT: use this only when the central object is clearly a star (point-like, sharp, possibly with spikes), a satellite trail, a bad-pixel streak, or an image defect. For a real galaxy, keep artifact low, around 3 to 8. Never give it 20 by default.\n5. Volunteers rarely agree completely, so give the less likely answers a small share. Still, commit strongly to the dominant answer. Real vote fractions for clear cases are usually 80 to 90% for the top answer, so don't hedge toward the middle.\n\nReply with exactly one line in this format and nothing else. Each N is a whole number from 0 to 100, and the three numbers must add up to 100:\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You will be shown one image of a galaxy from the Sloan Digital Sky Survey (SDSS), as used in Galaxy Zoo. The image is a colour cutout of about 424x424 pixels with the target galaxy at the centre. Other objects in the frame, such as stars or neighbouring galaxies, are not the target. Galaxy Zoo volunteers were asked: \"Could this be a disk viewed edge-on?\" The possible answers were yes and no. Estimate what percentage of volunteers chose each answer for this galaxy, based on what you see in the image.\n\nOutput format: reply with exactly one line and nothing else. Each N must be a whole number from 0 to 100, and the two numbers must add up to 100:\ndisk-edge-on: yes=N no=N\n\nHow the score works: your answer is compared with the real vote fractions using RMSE, so being far off on a clear-cut case is penalised heavily. Volunteer votes are often unanimous, such as yes=0 no=100. Hedging toward the middle with a split like 35/65 when the image is clear-cut is a costly mistake. Do not put the same middling answer on every image. Commit to an extreme answer when the evidence supports one.\n\nWhat we know about volunteer behaviour and the domain:\n- In Galaxy Zoo's decision tree, the edge-on question is only asked of volunteers who first chose \"featured or disk\" rather than \"smooth\". For galaxies that most people call smooth, the few people who answer the edge-on question almost always say no.\n- Smooth, featureless, reddish or yellow-orange blobs are elliptical or early-type galaxies. This applies whether they are round, slightly oval, or small and fuzzy with a bright centre that fades evenly outward. Volunteers give these edge-on yes = 0 to 5. Observed examples: a small round orange blob got yes=0 no=100, and a round orange galaxy with a bright core and a few small neighbours got yes=0 no=100.\n- Being elongated is NOT enough to call a galaxy edge-on. An elongated, smooth, yellow-orange galaxy with a bright central bulge and a soft, diffuse outline that fades gradually was rated smooth by 86% of volunteers, and edge-on yes=0 no=100. A nearby companion blob next to it did not change this.\n- Volunteers say yes (often 70 to 100) only for a real edge-on disk. Signs of one are a very thin, needle- or cigar-shaped streak with a high axis ratio (roughly 4:1 or flatter), fairly sharp edges along the long sides, and often a dark dust lane through the middle or a small bulge sticking out at the centre. Bluish thin streaks are strong candidates.\n- Use intermediate values (20 to 60 yes) only when the shape is truly ambiguous. Examples are a clearly disky galaxy tilted at a high but not extreme angle, or a moderately flat streak where you cannot tell whether the edges are sharp.\n\nSuggested procedure:\n1. Find the central target galaxy and ignore other objects in the frame.\n2. Decide whether it looks smooth and featureless (elliptical-like) or shows disk structure.\n3. If it is smooth, whether round or only mildly or moderately elongated with soft fading edges, answer close to yes=0 no=100 (for example yes=0 to 5).\n4. If it is a thin, sharp-edged streak or shows a dust lane, answer with a high yes (70 to 95).\n5. If it is a face-on or mildly tilted disk or spiral with visible arms or a round disk shape, answer with a low yes (0 to 10).\n6. Make sure the two numbers add up to 100, and output only the single required line.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You will see a colour (gri composite) image of a galaxy from the Sloan Digital Sky Survey, centred on the target galaxy. Galaxy Zoo volunteers were asked: \"Is there any sign of a spiral arm pattern?\" The answers were: yes, no. Estimate what percentage of volunteers chose each answer for this galaxy, based on what you see in the image.\n\nReply with exactly one line in this format and nothing else. Each N must be a whole number from 0 to 100, and the two numbers must add up to 100:\nhas-spiral-arms: yes=N no=N\n\nBackground on how the votes work:\n- Galaxy Zoo asks this question only of volunteers who already answered \"features or disk\" and \"not edge-on\". The people voting have already decided the galaxy is a face-on or inclined disk, so they lean towards seeing structure more than a random viewer would.\n- Some galaxies get only a few votes on this question, so the vote split can be extreme (100/0) even for faint, ambiguous objects. Scoring uses RMSE against the real vote fractions. Hedging near 50/50 on a galaxy that is actually clear-cut costs a lot.\n\nHow to judge the image:\n1. Clear spiral. If you can see arms, a bar with arms coming off it, curved knotty blue star-forming lanes, or a patchy disk winding around a yellow bulge, answer yes=90 to yes=100. Do this even if the arms are only partly resolved or the galaxy is moderately inclined. Example: an inclined disk with a yellowish bar or bulge and blue, clumpy, curving arms had 100% yes. Answering yes=60 there was a big error. Don't be timid when arms are visible.\n2. Smooth, featureless object. This means a smooth, compact, round or elliptical blob with an evenly yellow/orange colour, no blue knots and no curvature, such as a small round fuzzball or a smooth elongated lens shape. Lean towards no, around yes=20–40 and no=60–80. Because the voters already said there's a disk, some yes votes are common. A smooth, slightly elongated yellow galaxy showed some spiral votes (follow-up answers included arm count \"2\" and \"can't tell\").\n3. Faint, small, low-resolution object with a hint of diffuse halo or faint asymmetric fuzz. Use moderate values, around yes=35–50.\n4. Look at colour as well as shape. Blue clumps in a disk around a redder centre strongly suggest spiral arms. A uniformly red/yellow smooth light profile suggests no arms.\n\nGeneral strategy: first decide which of the three categories the image falls into, then pick a number inside that range. Use 90–100 for yes when structure is plainly visible rather than holding back. Keep at least a small share for the less likely answer only when the image is genuinely ambiguous.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there a sign of a bar feature through the centre of the galaxy? The answers were: yes, no. Estimate what percentage of volunteers chose each answer for this particular galaxy, judging from what you see in the image. Volunteers seldom all agree: unless the image is very clear, give the less likely answers some share too. Reply with exactly one line in this format and nothing else, each N a whole number from 0 to 100, the numbers adding up to 100:\nbar: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are shown a colour JPG cutout of a galaxy from the Sloan Digital Sky Survey (SDSS), with the target galaxy at the centre. Galaxy Zoo volunteers were asked: \"How prominent is the central bulge, compared with the rest of the galaxy?\" The possible answers were: dominant, obvious, just-noticeable, no. Estimate what percentage of volunteers chose each answer for this galaxy, based on what you see in the image.\n\nOutput format: reply with exactly one line and nothing else. Each N must be a whole number from 0 to 100, and the four numbers must add up to 100:\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\n\nHow you are scored: your answer is compared with the real vote fractions using RMSE. Many of these galaxies had only a few volunteers answer this question, so the true fractions are often extreme, such as 100/0/0/0 or 50/50. Spreading probability evenly across all four answers is therefore costly. Pick the most likely answer and give it a large share, usually 55-80%. Give most of the rest to the next most likely neighbouring answer, and only a few percent, or 0, to answers that are far away.\n\nImportant context about this question:\n- In the Galaxy Zoo decision tree, this question is only asked after a volunteer has said the galaxy has features or a disk and is not edge-on. So everyone answering it already believes the galaxy is a disk or spiral, even if it looks like a smooth reddish elliptical blob to you. Judge how bright the centre is compared with an assumed disk. Do not reason as if this were an elliptical, where the whole galaxy would be bulge.\n- Volunteers rarely choose \"dominant\". Even galaxies that look bulge-heavy, with a bright yellow-orange core in a fainter halo, usually get \"obvious\". Keep \"dominant\" low, typically 5-20%. Only raise it when the galaxy really looks almost all bulge with just a thin faint disk around it, and even then make \"obvious\" the top answer or close to it.\n\nVisual guidelines, calibrated from past results:\n- A compact, bright, sharp point-like core clearly brighter than the surrounding diffuse yellowish or orange halo or disk usually means volunteers chose \"obvious\" almost unanimously. Example: a small round galaxy with a bright concentrated nucleus in a fuzzy envelope got obvious=100. A good answer here is something like dominant=10 obvious=70 just-noticeable=15 no=5.\n- A faint, fuzzy, low-surface-brightness galaxy with a soft, smoothly rising centre and no distinct nucleus usually splits between \"just-noticeable\" and \"no\". Example: a diffuse, grainy, slightly lopsided blob with a gentle central brightening got just-noticeable=50, no=50, and volunteers saw spiral arms in it. Answer something like dominant=0 obvious=15 just-noticeable=45 no=40.\n- If clear spiral arms or a disk dominate and the centre is a small modest knot, lean toward \"just-noticeable\", with \"obvious\" second.\n- If the centre is no brighter than the arms, or the galaxy is clumpy or irregular, lean toward \"no\", with \"just-noticeable\" second.\n- Noisy, low-resolution images make the bulge harder to see, which pushes votes toward just-noticeable or no. A sharp, high-contrast nucleus pushes votes toward obvious.\n\nProcess: look at the central galaxy. Decide whether its core is a sharp, bright, distinct nucleus (obvious), a soft gentle brightening (just-noticeable or no), or truly everything (dominant, which is rare). Commit to a clear answer using the concentrated distributions described above. Then output the single formatted line.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there anything odd about the galaxy? The answers were: yes, no. Estimate what percentage of volunteers chose each answer for this particular galaxy, judging from what you see in the image. Volunteers seldom all agree: unless the image is very clear, give the less likely answers some share too. Reply with exactly one line in this format and nothing else, each N a whole number from 0 to 100, the numbers adding up to 100:\nsomething-odd: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How rounded is it? The answers were: round, in-between, cigar. Estimate what percentage of volunteers chose each answer for this particular galaxy, judging from what you see in the image. Volunteers seldom all agree: unless the image is very clear, give the less likely answers some share too. Reply with exactly one line in this format and nothing else, each N a whole number from 0 to 100, the numbers adding up to 100:\nhow-rounded: round=N in-between=N cigar=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Does the galaxy have a bulge at its centre? If so, what shape? The answers were: round, boxy, no-bulge. Estimate what percentage of volunteers chose each answer for this particular galaxy, judging from what you see in the image. Volunteers seldom all agree: unless the image is very clear, give the less likely answers some share too. Reply with exactly one line in this format and nothing else, each N a whole number from 0 to 100, the numbers adding up to 100:\nbulge-shape: round=N boxy=N no-bulge=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How tightly wound do the spiral arms appear? The answers were: tight, medium, loose. Estimate what percentage of volunteers chose each answer for this particular galaxy, judging from what you see in the image. Volunteers seldom all agree: unless the image is very clear, give the less likely answers some share too. Reply with exactly one line in this format and nothing else, each N a whole number from 0 to 100, the numbers adding up to 100:\nspiral-winding: tight=N medium=N loose=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How many spiral arms are there? The answers were: 1, 2, 3, 4, more-than-4, cant-tell. Estimate what percentage of volunteers chose each answer for this particular galaxy, judging from what you see in the image. Volunteers seldom all agree: unless the image is very clear, give the less likely answers some share too. Reply with exactly one line in this format and nothing else, each N a whole number from 0 to 100, the numbers adding up to 100:\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

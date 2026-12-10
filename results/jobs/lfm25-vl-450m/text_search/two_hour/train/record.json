@@ -1,0 +1,87 @@
+{
+ "config": {
+  "model": "lfm2.5-vl-450m",
+  "route": "text",
+  "prompt": "seed",
+  "answer_format": "named",
+  "image_size": 128,
+  "processor_kwargs": {
+   "min_image_tokens": 16,
+   "max_image_tokens": 16,
+   "do_image_splitting": false
+  },
+  "lora_rank": 16,
+  "lora_layers": "all",
+  "train_vision": false,
+  "lr": 0.0006,
+  "head_lr": 0.001,
+  "head_width": 512,
+  "batch_size": 64,
+  "grad_accum": 1,
+  "grad_checkpoint": false,
+  "augment": "flip_rot90",
+  "warmup_steps": 60,
+  "weight_decay": 0.0,
+  "max_new_tokens": 256,
+  "seed": 0
+ },
+ "model_repo": "LiquidAI/LFM2.5-VL-450M",
+ "model_revision": "fc6221ca597f3315e4f82fc2df606783267b34ba",
+ "four_bit": false,
+ "pairs": 1792473,
+ "galaxies": 94848,
+ "steps": 28465,
+ "requests_seen": 1821760,
+ "train_seconds": 7200.7,
+ "load_seconds": 5.1,
+ "first_loss": 2.77807,
+ "last_loss": 0.38805,
+ "peak_gpu_gb_reserved": 4.52,
+ "readings": [
+  {
+   "reading": 1,
+   "seconds": 1440.1,
+   "steps": 5699,
+   "images_seen": 364736
+  },
+  {
+   "reading": 2,
+   "seconds": 2880.0,
+   "steps": 11406,
+   "images_seen": 729984
+  },
+  {
+   "reading": 3,
+   "seconds": 4320.2,
+   "steps": 17089,
+   "images_seen": 1093696
+  },
+  {
+   "reading": 4,
+   "seconds": 5760.2,
+   "steps": 22773,
+   "images_seen": 1457472
+  },
+  {
+   "reading": 5,
+   "seconds": 7200.7,
+   "steps": 28465,
+   "images_seen": 1821760
+  }
+ ],
+ "ids_read": {
+  "train": {
+   "images_opened": 1823360,
+   "distinct_ids": 94848,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "062b1bdf0169e493"
+  }
+ },
+ "environment": {
+  "pixi_lock_sha256": "pre-pixi",
+  "packages": "cloud/requirements.txt (+ cloud/requirements-cnn.txt for cnn/), as listed in the job's pip_freeze.txt"
+ },
+ "splits": "81f1a89d728db5ab"
+}

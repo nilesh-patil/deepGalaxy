@@ -1,0 +1,28 @@
+{
+ "job": "qwen35-2b",
+ "variant": "B",
+ "candidate": "92814f66a9c9",
+ "round": 17,
+ "file_sha256": "92814f66a9c9df607fec883da1af27d440ebc76977ee714e02c6183cb9cf3066",
+ "passed": true,
+ "final_program": "before GEPA (GEPA kept no new instruction, so the program after is the same program)",
+ "read_against": "results/protocol_dspy_autoresearch.md, 'Variant B' (what is searched, the 2-hour run, one more prompt optimisation and the final) and the rules of variant A it refers to",
+ "what_it_does": "Config: text route, 320 px, LoRA rank 16 on all layers with the vision tower trained, lr 1.5e-4, 60 warm-up steps, batch 8 with 2 accumulation steps, no weight decay, flip and 90-degree rotations. Program: thirty short calls per galaxy, each question asked three times (for three imagined groups of four volunteers) with its answers lettered; the reading is the probability of the first answer token over the option letters; each group's values are divided per question by their sum, the three groups averaged, divided again and clipped. Target reply for training: four letters, placed by the galaxy's vote fractions through a fixed arithmetic rule (a stratified draw ordered by a fixed hash, rotated per group); the letter X where the question was asked of no volunteer.",
+ "rules": {
+  "output_path": "token probabilities of the answer letters only; no regression head, no other output path",
+  "numeric_parameters": "none fitted or carried: the numbers in the file are the config, the counts of three groups and four letters and the constants of a fixed hash",
+  "fallback": "a letter without a probability gives no value (not a number)",
+  "arithmetic": "division of a question's values by their sum, the plain mean of the three groups, division again, clipping",
+  "target_reply": "a fixed function of the request text (question and group named in it) and the galaxy's vote fractions, nothing else; says what it writes for a question nobody was asked",
+  "data": "training on the training split with the validation pool excluded; the recording of target replies stopped at its time limit of 1,800 s with 70,796 galaxies recorded (outside the training clock), so the 2-hour run trained on those; GEPA on the program pool; ids_read of the scoring: the second 300 (300 distinct ids, all in the validation pool), 0 of the test split or test subset",
+  "two_hour_run": "7,200 s; 5 readings by the rule (2.242 s per galaxy on the 300); second 300: 0.2444, 0.2159, 0.2021, 0.1966, 0.1943; kept reading 5, the lowest; no reading collapsed",
+  "gepa": "ran in full (8 proposer calls); no proposed instruction was kept; before and after on the second 300 are two scoring passes of the same program, 0.19425204459910372 and 0.19433934660498675; by the rule (after must not be worse) the final is the program before GEPA, which is the same program"
+ },
+ "notes": [
+  "The winner was chosen on the first 300 as the best of 20 (0.21110 there); 0.1943 on the second 300 is the best of 5 readings on those galaxies. Neither is a result; the validation pool, the test subset and the full test are.",
+  "The record of the GEPA step lists 2,000 program-pool images opened: the harness hands the whole pool to the step; none are validation or test galaxies.",
+  "Because GEPA changed nothing, 'the kept adapter with the other of the two programs' is the same program; its validation-pool row repeats the final's and is marked so.",
+  "Expected scoring at 2.24 s per galaxy: about 15.8 GPU-hours in all, full test about 11.7 (under the 25-hour guard; split)."
+ ],
+ "read_by": "read by hand before any scoring beyond the second 300"
+}

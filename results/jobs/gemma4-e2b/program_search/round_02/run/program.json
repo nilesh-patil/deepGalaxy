@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, shown to Galaxy Zoo volunteers. They were asked: Is the galaxy simply smooth and rounded with no sign of a disk, does it have features or a disk, or is the image a star or artifact?\nOptions:\nA) smooth\nB) featured-or-disk\nC) artifact\nWhich option would a typical volunteer choose? Answer with the single letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, shown to Galaxy Zoo volunteers. They were asked: Could this be a disk viewed edge-on?\nOptions:\nA) yes\nB) no\nWhich option would a typical volunteer choose? Answer with the single letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, shown to Galaxy Zoo volunteers. They were asked: Is there any sign of a spiral arm pattern?\nOptions:\nA) yes\nB) no\nWhich option would a typical volunteer choose? Answer with the single letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, shown to Galaxy Zoo volunteers. They were asked: Is there a sign of a bar feature through the centre of the galaxy?\nOptions:\nA) yes\nB) no\nWhich option would a typical volunteer choose? Answer with the single letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, shown to Galaxy Zoo volunteers. They were asked: How prominent is the central bulge, compared with the rest of the galaxy?\nOptions:\nA) dominant\nB) obvious\nC) just-noticeable\nD) no\nWhich option would a typical volunteer choose? Answer with the single letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, shown to Galaxy Zoo volunteers. They were asked: Is there anything odd about the galaxy?\nOptions:\nA) yes\nB) no\nWhich option would a typical volunteer choose? Answer with the single letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, shown to Galaxy Zoo volunteers. They were asked: How rounded is it?\nOptions:\nA) round\nB) in-between\nC) cigar\nWhich option would a typical volunteer choose? Answer with the single letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, shown to Galaxy Zoo volunteers. They were asked: Does the galaxy have a bulge at its centre? If so, what shape?\nOptions:\nA) round\nB) boxy\nC) no-bulge\nWhich option would a typical volunteer choose? Answer with the single letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, shown to Galaxy Zoo volunteers. They were asked: How tightly wound do the spiral arms appear?\nOptions:\nA) tight\nB) medium\nC) loose\nWhich option would a typical volunteer choose? Answer with the single letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, shown to Galaxy Zoo volunteers. They were asked: How many spiral arms are there?\nOptions:\nA) 1\nB) 2\nC) 3\nD) 4\nE) more-than-4\nF) cant-tell\nWhich option would a typical volunteer choose? Answer with the single letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

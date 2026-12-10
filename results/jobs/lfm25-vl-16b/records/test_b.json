@@ -1,0 +1,60 @@
+{
+ "model": "lfm2.5-vl-1.6b",
+ "model_repo": "LiquidAI/LFM2.5-VL-1.6B",
+ "model_revision": "919fde3d022e3f90a4716006f993938ee8c2eb97",
+ "four_bit": false,
+ "run": "runs/lfm25-vl-16b/f/round_01",
+ "route": "text",
+ "prompt_name": "file",
+ "prompt": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered ten questions about its shape. For each question, estimate what percentage of volunteers chose each answer.\n\nAnswer with exactly ten lines in this format, replacing each N with a whole number from 0 to 100. The numbers on a line must add up to 100.\n\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+ "split": "test_subset",
+ "n": 2000,
+ "batch_size": 64,
+ "load_seconds": 7.5,
+ "peak_gpu_gb_reserved": 8.6,
+ "predict": {
+  "seconds": 369.904,
+  "images_per_second": 5.407,
+  "new_tokens_per_image": 171.0,
+  "prompt_tokens": 425,
+  "batch_size": 64
+ },
+ "result": {
+  "rmse": 0.26597819941942963,
+  "rmse_votes10": 0.23765969931353215,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.12426922853568333,
+   "disk-edge-on": 0.19123472592426552,
+   "has-spiral-arms": 0.300745694124163,
+   "bar": 0.298962864539204,
+   "bulge-size": 0.2576892839728001,
+   "something-odd": 0.18646188605215092,
+   "how-rounded": 0.21473760046332369,
+   "bulge-shape": 0.3047391761192527,
+   "spiral-winding": 0.43426264725866004,
+   "spiral-arm-count": 0.30608252910407774
+  },
+  "n_galaxies": 2000,
+  "n_cells": 48739,
+  "n_cells_votes10": 26620,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "ids_read": {
+  "test_subset": {
+   "images_opened": 2000,
+   "distinct_ids": 2000,
+   "in_validation_pool": 0,
+   "in_official_test_split": 2000,
+   "in_test_subset": 2000,
+   "sha256_of_sorted_ids": "8a08fc0ebc7c8adf"
+  }
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "vlm",
+  "pixi_lock_sha256": "129f2261f8ef0e5cadf1237b97ec9270f002bd614661325a674d43ac885ba52c"
+ }
+}

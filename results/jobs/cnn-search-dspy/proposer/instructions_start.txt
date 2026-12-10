@@ -1,0 +1,14 @@
+Write exactly {k} new training files. They are trained at the same time on {k} identical machines and none of
+them sees the others' results, so spend them on {k} different rungs or directions (a different family, a
+different loss, a different way to use the time budget), not on small variations of one idea. {left} more
+candidates can be tried after these, in later generations that will see these results.
+
+Each file must be complete and must stand on its own. Before its real run a file gets a trial run with a
+{trial} s budget and {trial_val} validation images; it must get through that too (set-up and compilation
+included), and a file that fails its trial can be repaired at most twice. Reply with {k} sections and nothing else, each of the form
+
+### Candidate <n>: <one line: what this file tries and why>
+Based on: <the id of the candidate above whose file you started from, or "new">
+```python
+<the complete file>
+```

@@ -1,0 +1,90 @@
+{
+ "job": "qwen35-4b",
+ "served_name": "qwen3.5-4b@base",
+ "candidate": "ff086c17cd70",
+ "idea": "Per-question letter-probability readout (all ten asked) whose instructions GEPA rewrites in short chained runs, handing over after each.",
+ "has_optimise": true,
+ "optimisers": [
+  "GEPA"
+ ],
+ "stored_prompt_sha256": "a4b4761a93eeb012",
+ "limits": {
+  "trial_n": 20,
+  "trial_seconds": 240,
+  "optimise_seconds": 1200,
+  "score_seconds": 1200,
+  "val_n": 300
+ },
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "scorer": "fec35226a697c964",
+ "synthetic": false,
+ "splits": "81f1a89d728db5ab",
+ "program_pool_sha256": "bf699c946fa4162f9851b3b194e925a669401bb3bbd796536c7c4927c8b6830e",
+ "mode": "score a saved program",
+ "split": "test_subset",
+ "saved_from": "~/galaxy/runs/ps-qwen35-4b/program_search/scored_test_subset/winner",
+ "seconds": {
+  "score": 5899.1
+ },
+ "model_calls": {
+  "score": 20000
+ },
+ "sample_seeds": {
+  "score": []
+ },
+ "state": "done",
+ "result": {
+  "rmse": 0.30396727634628884,
+  "rmse_votes10": 0.29237345160007494,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.24214497009871938,
+   "disk-edge-on": 0.2625476990044095,
+   "has-spiral-arms": 0.32939035302270925,
+   "bar": 0.2641863594642044,
+   "bulge-size": 0.25952416404183604,
+   "something-odd": 0.1748360305706883,
+   "how-rounded": 0.35146762318117675,
+   "bulge-shape": 0.4056554419617241,
+   "spiral-winding": 0.3899420093170533,
+   "spiral-arm-count": 0.339362023938832
+  },
+  "n_galaxies": 2000,
+  "n_cells": 48739,
+  "n_cells_votes10": 26620,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "checks": {
+  "rmse": 0.30396727634628884,
+  "rmse_constant": 0.31738828965725485,
+  "mean_answer_correlation": 0.287724010751506,
+  "answers_never_changing": 0,
+  "share_identical": 0.0005,
+  "n": 2000
+ },
+ "unparsed": 0,
+ "constant_rmse": 0.31738828965725485,
+ "collapsed": false,
+ "ids_read": {
+  "test_subset": {
+   "images_opened": 2000,
+   "distinct_ids": 2000,
+   "in_validation_pool": 0,
+   "in_official_test_split": 2000,
+   "in_test_subset": 2000,
+   "sha256_of_sorted_ids": "8a08fc0ebc7c8adf"
+  },
+  "program_pool": {
+   "images_opened": 2000,
+   "distinct_ids": 2000,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "d191b70a119a9cb2"
+  }
+ }
+}

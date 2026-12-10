@@ -1,0 +1,979 @@
+### Candidate 1: Per answer, ask how many of 9 volunteers chose it and read the expected digit from the 0–9 token probabilities. Numeric tokens avoid the letter-position bias of the menus and spread the values instead of peaking them.
+Based on: new
+```python
+"""Per answer, one call asking how many of 9 volunteers chose that answer, read from the digit-token
+probabilities.
+
+Letter readouts gave peaked values (0.40) and letter menus gave biased ones (0.33). Here every answer of a
+question with three or more answers gets its own short request: the image, then an instruction saying what
+the question means and which earlier answer led to it. A field then asks for one digit: how many of 9
+randomly chosen volunteers picked that answer. The answer's value is the expected digit over the
+probabilities of the tokens "0".."9", taken over the digits that have a probability, divided by 9.
+
+A yes/no question is one request about its first answer. Each digit d states the split d/9 and (9-d)/9, and
+both values are the expected split over the digit probabilities. Each question's values are divided by their
+sum and clipped. The tree is walked: a follow-up is asked where the parent answer's share is at least 20%.
+A per-galaxy cap of 12 short calls keeps scoring inside the clock, and a question the cap leaves out stays
+without a value. Replies are one token long. There is no optimisation step.
+"""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Per answer, one call 'how many of 9 volunteers chose X'; value = expected digit over 0-9 token probabilities /9, normalised per question; yes/no in one call; tree walk, 12-call cap; zero-shot."
+
+DIGITS = [str(d) for d in range(10)]
+OF = 9
+FOLLOW_SHARE = 0.2
+MAX_CALLS = 12
+
+DESCRIBE = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded with no sign of a disk, does it show features or a disk, or is it a star or image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy (completely round, in between, or cigar-shaped)?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre, and if so what shape is it?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+    "merging": "Is the galaxy merging with another galaxy or disturbed (tidal tails, debris)?",
+}
+
+
+def find_parents():
+    found = {}
+    for (q, a), follow in api.FOLLOW_UP.items():
+        for f in follow:
+            found.setdefault(f, []).append((q, a))
+    return found
+
+
+PARENTS = find_parents()
+
+SIG = api.GalaxyVotes.append("reply_with", dspy.InputField(desc="the form of the reply"), type_=str)
+
+
+def condition(question):
+    if question not in PARENTS:
+        return ""
+    led = "; or ".join(f"'{a}' to '{q}'" for q, a in PARENTS[question])
+    return (f"This question was only put to volunteers who had answered {led}. "
+            "Think only of those volunteers.\n")
+
+
+def instructions(question):
+    answers = ", ".join(api.QUESTIONS[question])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at "
+            f"it and answered the question '{question}': {DESCRIBE.get(question, question)} "
+            f"The possible answers were: {answers}.\n"
+            + condition(question) +
+            "Volunteers often disagree, most of all on small, faint or blurry galaxies, so most answers get at "
+            "least a few votes. Picture 9 of those volunteers chosen at random. "
+            "Reply in the form given under reply_with.")
+
+
+def reply_form(question, answer):
+    answers = api.QUESTIONS[question]
+    if len(answers) == 2:
+        return (f"one digit from 0 to 9 and nothing else: how many of the 9 volunteers answered '{answers[0]}' "
+                f"(the others answered '{answers[1]}')")
+    return f"one digit from 0 to 9 and nothing else: how many of the 9 volunteers answered '{answer}'"
+
+
+def probabilities(reply, options):
+    probs = reply
+    if isinstance(reply, dict) and isinstance(reply.get("probabilities"), dict):
+        probs = reply["probabilities"]
+    if not isinstance(probs, dict):
+        return [None] * len(options)
+    out = []
+    for o in options:
+        p = probs.get(o)
+        out.append(float(p) if isinstance(p, (int, float)) and not isinstance(p, bool) else None)
+    return out
+
+
+def follow_ups(question, vals):
+    total = sum(v for v in vals if v is not None)
+    out = []
+    for a, v in zip(api.QUESTIONS[question], vals):
+        if v is None or total <= 0 or v >= FOLLOW_SHARE * total:
+            out += list(api.FOLLOW_UP.get((question, a), ()))
+    return out
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(SIG.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def count(self, question, answer, image):
+        """Expected number of the 9 volunteers, over the digit-token probabilities; None if none was read."""
+        try:
+            reply = api.ask_probabilities(self.ask[question], image, list(DIGITS), max_tokens=1,
+                                          reply_with=reply_form(question, answer))
+        except Exception:
+            return None
+        seen = [(p, d) for d, p in enumerate(probabilities(reply, DIGITS)) if p is not None and p > 0]
+        total = sum(p for p, _ in seen)
+        if total <= 0:
+            return None
+        return sum(p * d for p, d in seen) / total
+
+    def read(self, question, image):
+        answers = api.QUESTIONS[question]
+        if len(answers) == 2:
+            c = self.count(question, answers[0], image)
+            # each digit d states the split d/9 and (9-d)/9; the expected split over the digit probabilities
+            return [None, None] if c is None else [c / OF, (OF - c) / OF]
+        out = []
+        for a in answers:
+            c = self.count(question, a, image)
+            out.append(None if c is None else c / OF)
+        return out
+
+    def forward(self, image):
+        found, todo, asked, calls = {}, [api.FIRST_QUESTION], set(), 0
+        while todo:
+            q = todo.pop(0)
+            if q in asked or q not in self.ask:
+                continue
+            asked.add(q)
+            k = len(api.QUESTIONS[q])
+            need = 1 if k == 2 else k
+            if calls + need > MAX_CALLS:
+                continue
+            calls += need
+            vals = self.read(q, image)
+            found[q] = vals
+            todo += [f for f in follow_ups(q, vals) if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+```
+
+### Candidate 2: GEPA rewrites the ten per-question instructions of a cheap one-call-per-question program. The reply form sits in a fixed input field so GEPA cannot break it, and the result is kept only if it scores no worse and passes a latency check.
+Based on: 787f14380128
+```python
+"""One cheap call per question (digit count for yes/no, an even-first split menu for the rest); GEPA rewrites
+the ten per-question instructions.
+
+Readout: each question is one request, the image, then the instruction, then a reply_with field.
+* A yes/no question asks how many of 9 volunteers chose the first answer, as one digit; digit d states the
+  split d/9 and (9-d)/9.
+* A question with three or more answers lists lettered vote splits. The list starts with the even splits and
+  ends with the one-sided ones, so the model's habit of picking the first letter does not push it to
+  extremes.
+Values are the expected split over the probabilities of the option tokens that have one. Each question's
+values are divided by their sum and clipped. The tree is walked, and a follow-up is asked where the parent
+answer's share is at least 10%.
+
+The reply form lives in an input field, not in the instruction, so GEPA's rewrites cannot break the readout.
+The optimisation step hands over the program as written. It times one evaluation on pool galaxies, sizes a
+dspy.GEPA metric-call budget from that latency, and runs GEPA with api.metric and api.proposer_lm(). It then
+hands over GEPA's program only if it scores at least as well on the held-out pool galaxies and its measured
+latency, scaled to 300 galaxies, stays well inside the scoring limit.
+"""
+
+import math
+import random
+import string
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "One call per question (digit count for yes/no, even-first split menu otherwise, expected value over option tokens); GEPA rewrites the 10 instructions, reply form fixed in an input field; latency-checked handover."
+
+LETTERS = string.ascii_uppercase
+DIGITS = [str(d) for d in range(10)]
+OF = 9
+MAX_OPTIONS = min(20, api.MAX_TOP_LOGPROBS)
+FOLLOW_SHARE = 0.1
+SCORING_CAP = 750.0
+
+DESCRIBE = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded with no sign of a disk, does it show features or a disk, or is it a star or image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy (completely round, in between, or cigar-shaped)?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre, and if so what shape is it?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+    "merging": "Is the galaxy merging with another galaxy or disturbed (tidal tails, debris)?",
+}
+
+
+def find_parents():
+    found = {}
+    for (q, a), follow in api.FOLLOW_UP.items():
+        for f in follow:
+            found.setdefault(f, []).append((q, a))
+    return found
+
+
+PARENTS = find_parents()
+
+SIG = api.GalaxyVotes.append("reply_with", dspy.InputField(desc="the form of the reply"), type_=str)
+
+
+def compositions(total, k):
+    if k == 1:
+        return [(total,)]
+    out = []
+    for first in range(total, -1, -1):
+        for rest in compositions(total - first, k - 1):
+            out.append((first,) + rest)
+    return out
+
+
+def splits(k):
+    units = 1
+    for u in range(1, 11):
+        if math.comb(u + k - 1, k - 1) <= MAX_OPTIONS + 1:
+            units = u
+    comps = compositions(units, k)
+    order = sorted(range(len(comps)), key=lambda i: (max(comps[i]), i))
+    return [tuple(round(100 * n / units) for n in comps[i]) for i in order][:MAX_OPTIONS]
+
+
+SPLITS = {q: splits(len(a)) for q, a in api.QUESTIONS.items() if len(a) > 2}
+
+
+def options_of(question):
+    if len(api.QUESTIONS[question]) == 2:
+        return list(DIGITS)
+    return list(LETTERS[:len(SPLITS[question])])
+
+
+def shares_of(question):
+    if len(api.QUESTIONS[question]) == 2:
+        return [(d / OF, (OF - d) / OF) for d in range(len(DIGITS))]
+    return [tuple(p / 100 for p in s) for s in SPLITS[question]]
+
+
+def reply_form(question):
+    answers = api.QUESTIONS[question]
+    if len(answers) == 2:
+        return ("one digit from 0 to 9 and nothing else: picture 9 of those volunteers chosen at random; how many "
+                f"of the 9 answered '{answers[0]}' (the others answered '{answers[1]}')?")
+    lines = []
+    for i, s in enumerate(SPLITS[question]):
+        parts = [f"{a} {p}%" for a, p in zip(answers, s) if p > 0]
+        lines.append(f"{LETTERS[i]}) " + ", ".join(parts))
+    return ("the letter of the split closest to how the votes were divided, and nothing else (answers not listed "
+            "in a split got no votes in it):\n" + "\n".join(lines))
+
+
+FORMAT = {q: reply_form(q) for q in api.QUESTIONS}
+
+
+def condition(question):
+    if question not in PARENTS:
+        return ""
+    led = "; or ".join(f"'{a}' to '{q}'" for q, a in PARENTS[question])
+    return (f"This question was only put to volunteers who had answered {led}. "
+            "Think only of those volunteers.\n")
+
+
+def instructions(question):
+    answers = ", ".join(api.QUESTIONS[question])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at "
+            f"it and answered the question '{question}': {DESCRIBE.get(question, question)} "
+            f"The possible answers were: {answers}.\n"
+            + condition(question) +
+            "Volunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually "
+            "split between answers. Reply exactly in the form given under reply_with.")
+
+
+def probabilities(reply, options):
+    probs = reply
+    if isinstance(reply, dict) and isinstance(reply.get("probabilities"), dict):
+        probs = reply["probabilities"]
+    if not isinstance(probs, dict):
+        return [None] * len(options)
+    out = []
+    for o in options:
+        p = probs.get(o)
+        out.append(float(p) if isinstance(p, (int, float)) and not isinstance(p, bool) else None)
+    return out
+
+
+def follow_ups(question, vals):
+    total = sum(v for v in vals if v is not None)
+    out = []
+    for a, v in zip(api.QUESTIONS[question], vals):
+        if v is None or total <= 0 or v >= FOLLOW_SHARE * total:
+            out += list(api.FOLLOW_UP.get((question, a), ()))
+    return out
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(SIG.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        k = len(api.QUESTIONS[question])
+        opts = options_of(question)
+        try:
+            reply = api.ask_probabilities(self.ask[question], image, opts, max_tokens=2,
+                                          reply_with=FORMAT[question])
+        except Exception:
+            return [None] * k
+        seen = [(p, s) for p, s in zip(probabilities(reply, opts), shares_of(question)) if p is not None and p > 0]
+        total = sum(p for p, _ in seen)
+        if total <= 0:
+            return [None] * k
+        # expected split over the option-token probabilities
+        return [sum(p * s[j] for p, s in seen) / total for j in range(k)]
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked or q not in self.ask:
+                continue
+            asked.add(q)
+            vals = self.read(q, image)
+            found[q] = vals
+            todo += [f for f in follow_ups(q, vals) if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def score_of(res):
+    s = getattr(res, "score", res)
+    try:
+        return float(s)
+    except Exception:
+        return float("-inf")
+
+
+def timed(evaluate, prog):
+    start = time.time()
+    s = score_of(evaluate(prog))
+    return s, time.time() - start
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    n_dev = min(16, max(4, len(pool) // 3))
+    devset = pool[:n_dev]
+    fitset = pool[n_dev:n_dev + 200]
+    if not fitset:
+        return program
+    evaluate = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16,
+                             display_progress=False, max_errors=10 * len(devset))
+    try:
+        base, latency = timed(evaluate, program)
+    except Exception:
+        return program
+    latency = max(1.0, latency)
+
+    minibatch = 4
+    per_iteration = 2.5 * latency + 40
+    iterations = int((0.75 * api.time_left() - 2 * latency) / per_iteration)
+    if iterations < 2:
+        return program
+    budget = n_dev + iterations * (2 * minibatch + n_dev // 2)
+    try:
+        gepa = dspy.GEPA(
+            metric=api.metric,
+            max_metric_calls=budget,
+            reflection_lm=api.proposer_lm(),
+            reflection_minibatch_size=minibatch,
+            candidate_selection_strategy="pareto",
+            num_threads=16,
+            track_stats=False,
+        )
+        best = gepa.compile(program, trainset=fitset, valset=devset)
+    except Exception:
+        return program
+    if best is None or api.time_left() < 1.5 * latency + 10:
+        return program
+    try:
+        s, took = timed(evaluate, best)
+    except Exception:
+        return program
+    if s >= base and took * 300 / len(devset) <= SCORING_CAP:
+        api.handover(best)
+        return best
+    return program
+```
+
+### Candidate 3: One shared predictor whose single instruction is tuned by MIPROv2 (zero-shot, instructions only), with COPRO as a fallback. Every question goes through that predictor with fixed question and reply-form input fields, so the optimiser has one prompt to learn and the readout stays fixed.
+Based on: new
+```python
+"""One shared predictor for all ten questions; its one instruction is proposed and chosen by MIPROv2
+(zero-shot), with COPRO as a fallback.
+
+Each question is one request through the same predictor: the image, then the shared instruction, then two
+input fields:
+* question: what the question means, its answers, and which earlier answer led to it;
+* reply_with: the reply form.
+A yes/no question asks for one digit, how many of 9 volunteers chose the first answer; digit d states the
+split d/9 and (9-d)/9. Other questions list lettered vote splits, the even splits first. Values are the
+expected split over the probabilities of the option tokens that have one. Each question's values are divided
+by their sum and clipped. The tree is walked, and a follow-up is asked where the parent answer's share is at
+least 10%.
+
+With one predictor, an instruction optimiser has a single text to learn, and the reply form in its own field
+stays fixed. The optimisation step hands over the program as written. It times one evaluation and runs
+dspy.MIPROv2 with no demos, using api.proposer_lm() as prompt model and api.metric. The number of trials is
+sized from the latency. If MIPROv2 fails, it runs dspy.COPRO instead, while time allows. The result is handed
+over only if it scores at least as well on held-out pool galaxies and its latency, scaled to 300 galaxies,
+stays well inside the scoring limit.
+"""
+
+import math
+import random
+import string
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Single shared predictor for all questions (question + reply form as input fields; digit/even-first menu readout as expected value); its one instruction tuned by MIPROv2 zero-shot, COPRO fallback."
+
+LETTERS = string.ascii_uppercase
+DIGITS = [str(d) for d in range(10)]
+OF = 9
+MAX_OPTIONS = min(20, api.MAX_TOP_LOGPROBS)
+FOLLOW_SHARE = 0.1
+SCORING_CAP = 750.0
+N_CANDIDATES = 6
+
+DESCRIBE = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded with no sign of a disk, does it show features or a disk, or is it a star or image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy (completely round, in between, or cigar-shaped)?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre, and if so what shape is it?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+    "merging": "Is the galaxy merging with another galaxy or disturbed (tidal tails, debris)?",
+}
+
+INSTRUCTIONS = ("This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked "
+                "at it and answered the question given below. Volunteers often disagree, especially on small, faint "
+                "or blurry galaxies, so the votes are usually split between answers. Estimate how the volunteers' "
+                "votes were divided and reply exactly in the form given under reply_with, with nothing else.")
+
+SIG = (api.GalaxyVotes
+       .append("question", dspy.InputField(desc="the question the volunteers answered"), type_=str)
+       .append("reply_with", dspy.InputField(desc="the form of the reply"), type_=str))
+
+
+def find_parents():
+    found = {}
+    for (q, a), follow in api.FOLLOW_UP.items():
+        for f in follow:
+            found.setdefault(f, []).append((q, a))
+    return found
+
+
+PARENTS = find_parents()
+
+
+def compositions(total, k):
+    if k == 1:
+        return [(total,)]
+    out = []
+    for first in range(total, -1, -1):
+        for rest in compositions(total - first, k - 1):
+            out.append((first,) + rest)
+    return out
+
+
+def splits(k):
+    units = 1
+    for u in range(1, 11):
+        if math.comb(u + k - 1, k - 1) <= MAX_OPTIONS + 1:
+            units = u
+    comps = compositions(units, k)
+    order = sorted(range(len(comps)), key=lambda i: (max(comps[i]), i))
+    return [tuple(round(100 * n / units) for n in comps[i]) for i in order][:MAX_OPTIONS]
+
+
+SPLITS = {q: splits(len(a)) for q, a in api.QUESTIONS.items() if len(a) > 2}
+
+
+def options_of(question):
+    if len(api.QUESTIONS[question]) == 2:
+        return list(DIGITS)
+    return list(LETTERS[:len(SPLITS[question])])
+
+
+def shares_of(question):
+    if len(api.QUESTIONS[question]) == 2:
+        return [(d / OF, (OF - d) / OF) for d in range(len(DIGITS))]
+    return [tuple(p / 100 for p in s) for s in SPLITS[question]]
+
+
+def reply_form(question):
+    answers = api.QUESTIONS[question]
+    if len(answers) == 2:
+        return ("one digit from 0 to 9 and nothing else: picture 9 of those volunteers chosen at random; how many "
+                f"of the 9 answered '{answers[0]}' (the others answered '{answers[1]}')?")
+    lines = []
+    for i, s in enumerate(SPLITS[question]):
+        parts = [f"{a} {p}%" for a, p in zip(answers, s) if p > 0]
+        lines.append(f"{LETTERS[i]}) " + ", ".join(parts))
+    return ("the letter of the split closest to how the votes were divided, and nothing else (answers not listed "
+            "in a split got no votes in it):\n" + "\n".join(lines))
+
+
+def question_text(question):
+    answers = ", ".join(api.QUESTIONS[question])
+    text = f"'{question}': {DESCRIBE.get(question, question)} The possible answers were: {answers}."
+    if question in PARENTS:
+        led = "; or ".join(f"'{a}' to '{q}'" for q, a in PARENTS[question])
+        text += f" This question was only put to volunteers who had answered {led}; think only of those volunteers."
+    return text
+
+
+FORMAT = {q: reply_form(q) for q in api.QUESTIONS}
+QUESTION_TEXT = {q: question_text(q) for q in api.QUESTIONS}
+
+
+def probabilities(reply, options):
+    probs = reply
+    if isinstance(reply, dict) and isinstance(reply.get("probabilities"), dict):
+        probs = reply["probabilities"]
+    if not isinstance(probs, dict):
+        return [None] * len(options)
+    out = []
+    for o in options:
+        p = probs.get(o)
+        out.append(float(p) if isinstance(p, (int, float)) and not isinstance(p, bool) else None)
+    return out
+
+
+def follow_ups(question, vals):
+    total = sum(v for v in vals if v is not None)
+    out = []
+    for a, v in zip(api.QUESTIONS[question], vals):
+        if v is None or total <= 0 or v >= FOLLOW_SHARE * total:
+            out += list(api.FOLLOW_UP.get((question, a), ()))
+    return out
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(SIG.with_instructions(INSTRUCTIONS))
+
+    def read(self, question, image):
+        k = len(api.QUESTIONS[question])
+        opts = options_of(question)
+        try:
+            reply = api.ask_probabilities(self.predict, image, opts, max_tokens=2,
+                                          question=QUESTION_TEXT[question], reply_with=FORMAT[question])
+        except Exception:
+            return [None] * k
+        seen = [(p, s) for p, s in zip(probabilities(reply, opts), shares_of(question)) if p is not None and p > 0]
+        total = sum(p for p, _ in seen)
+        if total <= 0:
+            return [None] * k
+        # expected split over the option-token probabilities
+        return [sum(p * s[j] for p, s in seen) / total for j in range(k)]
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = self.read(q, image)
+            found[q] = vals
+            todo += [f for f in follow_ups(q, vals) if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def score_of(res):
+    s = getattr(res, "score", res)
+    try:
+        return float(s)
+    except Exception:
+        return float("-inf")
+
+
+def timed(evaluate, prog):
+    start = time.time()
+    s = score_of(evaluate(prog))
+    return s, time.time() - start
+
+
+def run_mipro(program, fitset, devset, trials):
+    opt = dspy.MIPROv2(metric=api.metric, prompt_model=api.proposer_lm(), task_model=api.lm(), auto=None,
+                       num_candidates=N_CANDIDATES, max_bootstrapped_demos=0, max_labeled_demos=0,
+                       num_threads=16, verbose=False, track_stats=False)
+    kwargs = dict(trainset=fitset, valset=devset, num_trials=trials, minibatch=True,
+                  minibatch_size=max(2, len(devset) // 2), minibatch_full_eval_steps=5,
+                  max_bootstrapped_demos=0, max_labeled_demos=0,
+                  data_aware_proposer=False, fewshot_aware_proposer=False,
+                  program_aware_proposer=True, tip_aware_proposer=True)
+    start = time.time()
+    try:
+        return opt.compile(program, requires_permission_to_run=False, **kwargs)
+    except TypeError:
+        if time.time() - start > 5:
+            raise
+        return opt.compile(program, **kwargs)
+
+
+def run_copro(program, devset):
+    copro = dspy.COPRO(prompt_model=api.proposer_lm(), metric=api.metric, breadth=4, depth=2,
+                       init_temperature=1.0, track_stats=False)
+    return copro.compile(program, trainset=devset,
+                         eval_kwargs=dict(num_threads=16, display_progress=False))
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    n_dev = min(16, max(4, len(pool) // 3))
+    devset = pool[:n_dev]
+    fitset = pool[n_dev:n_dev + 100]
+    if not fitset:
+        return program
+    evaluate = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16,
+                             display_progress=False, max_errors=10 * len(devset))
+    try:
+        base, latency = timed(evaluate, program)
+    except Exception:
+        return program
+    latency = max(1.0, latency)
+
+    trials = int((0.8 * api.time_left() - 200 - 2 * latency) / (1.3 * latency + 3))
+    trials = min(25, trials)
+    best = None
+    if trials >= 3:
+        try:
+            best = run_mipro(program, fitset, devset, trials)
+        except Exception:
+            best = None
+    if best is None and api.time_left() > 10 * latency + 150:
+        try:
+            best = run_copro(program, devset)
+        except Exception:
+            best = None
+    if best is None or api.time_left() < 1.5 * latency + 10:
+        return program
+    try:
+        s, took = timed(evaluate, best)
+    except Exception:
+        return program
+    if s >= base and took * 300 / len(devset) <= SCORING_CAP:
+        api.handover(best)
+        return best
+    return program
+```
+
+### Candidate 4: Two contrasting labelled pool galaxies per question as examples, each written as its true answer in the same cheap digit/menu form. LabeledFewShot random search on api.metric picks them, under a latency guard.
+Based on: 6f5156fc16f3
+```python
+"""One cheap call per question (digit count for yes/no, an even-first split menu otherwise) with two
+contrasting labelled pool galaxies per question as examples.
+
+Readout as in a plain probability program. A yes/no question asks for one digit, how many of 9 volunteers
+chose the first answer; digit d states the split d/9 and (9-d)/9. Other questions list lettered vote splits,
+the even splits first. Values are the expected split over the option-token probabilities. Each question's
+values are divided by their sum and clipped. The tree is walked, and a follow-up is asked where the parent
+answer's share is at least 10%.
+
+Each question's predictor holds two examples before the galaxy: pool galaxies with at least 10 votes on that
+question, one where the first answer won and one where it lost. The reply of each is its true vote split in
+the same form: the digit of 9 nearest its first-answer share, or the letter of the nearest listed split. The
+examples show the model what real, split votes look like for that question. The optimisation step hands over
+the program without examples. It then draws example sets and places them with dspy.LabeledFewShot. It scores
+each with dspy.Evaluate and api.metric on held-out pool galaxies, and hands over a set only if it beats the
+best so far and its measured latency, scaled to 300 galaxies, stays well inside the scoring limit.
+"""
+
+import math
+import random
+import string
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "One call per question (digit count / even-first split menu, expected value over option tokens) + two contrasting labelled pool galaxies per question in the same reply form; LabeledFewShot random search with latency guard."
+
+OUT = next(iter(api.GalaxyVotes.output_fields))
+LETTERS = string.ascii_uppercase
+DIGITS = [str(d) for d in range(10)]
+OF = 9
+MAX_OPTIONS = min(20, api.MAX_TOP_LOGPROBS)
+FOLLOW_SHARE = 0.1
+MIN_VOTES = 10
+SCORING_CAP = 750.0
+
+DESCRIBE = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded with no sign of a disk, does it show features or a disk, or is it a star or image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy (completely round, in between, or cigar-shaped)?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre, and if so what shape is it?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+    "merging": "Is the galaxy merging with another galaxy or disturbed (tidal tails, debris)?",
+}
+
+
+def find_parents():
+    found = {}
+    for (q, a), follow in api.FOLLOW_UP.items():
+        for f in follow:
+            found.setdefault(f, []).append((q, a))
+    return found
+
+
+PARENTS = find_parents()
+
+SIG = api.GalaxyVotes.append("reply_with", dspy.InputField(desc="the form of the reply"), type_=str)
+
+
+def compositions(total, k):
+    if k == 1:
+        return [(total,)]
+    out = []
+    for first in range(total, -1, -1):
+        for rest in compositions(total - first, k - 1):
+            out.append((first,) + rest)
+    return out
+
+
+def splits(k):
+    units = 1
+    for u in range(1, 11):
+        if math.comb(u + k - 1, k - 1) <= MAX_OPTIONS + 1:
+            units = u
+    comps = compositions(units, k)
+    order = sorted(range(len(comps)), key=lambda i: (max(comps[i]), i))
+    return [tuple(round(100 * n / units) for n in comps[i]) for i in order][:MAX_OPTIONS]
+
+
+SPLITS = {q: splits(len(a)) for q, a in api.QUESTIONS.items() if len(a) > 2}
+
+
+def options_of(question):
+    if len(api.QUESTIONS[question]) == 2:
+        return list(DIGITS)
+    return list(LETTERS[:len(SPLITS[question])])
+
+
+def shares_of(question):
+    if len(api.QUESTIONS[question]) == 2:
+        return [(d / OF, (OF - d) / OF) for d in range(len(DIGITS))]
+    return [tuple(p / 100 for p in s) for s in SPLITS[question]]
+
+
+def reply_form(question):
+    answers = api.QUESTIONS[question]
+    if len(answers) == 2:
+        return ("one digit from 0 to 9 and nothing else: picture 9 of those volunteers chosen at random; how many "
+                f"of the 9 answered '{answers[0]}' (the others answered '{answers[1]}')?")
+    lines = []
+    for i, s in enumerate(SPLITS[question]):
+        parts = [f"{a} {p}%" for a, p in zip(answers, s) if p > 0]
+        lines.append(f"{LETTERS[i]}) " + ", ".join(parts))
+    return ("the letter of the split closest to how the votes were divided, and nothing else (answers not listed "
+            "in a split got no votes in it):\n" + "\n".join(lines))
+
+
+FORMAT = {q: reply_form(q) for q in api.QUESTIONS}
+
+
+def condition(question):
+    if question not in PARENTS:
+        return ""
+    led = "; or ".join(f"'{a}' to '{q}'" for q, a in PARENTS[question])
+    return (f"This question was only put to volunteers who had answered {led}. "
+            "Think only of those volunteers.\n")
+
+
+def instructions(question):
+    answers = ", ".join(api.QUESTIONS[question])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Many Galaxy Zoo volunteers looked at "
+            f"it and answered the question '{question}': {DESCRIBE.get(question, question)} "
+            f"The possible answers were: {answers}.\n"
+            + condition(question) +
+            "Volunteers often disagree, especially on small, faint or blurry galaxies, so the votes are usually "
+            "split between answers. Reply exactly in the form given under reply_with.")
+
+
+def probabilities(reply, options):
+    probs = reply
+    if isinstance(reply, dict) and isinstance(reply.get("probabilities"), dict):
+        probs = reply["probabilities"]
+    if not isinstance(probs, dict):
+        return [None] * len(options)
+    out = []
+    for o in options:
+        p = probs.get(o)
+        out.append(float(p) if isinstance(p, (int, float)) and not isinstance(p, bool) else None)
+    return out
+
+
+def follow_ups(question, vals):
+    total = sum(v for v in vals if v is not None)
+    out = []
+    for a, v in zip(api.QUESTIONS[question], vals):
+        if v is None or total <= 0 or v >= FOLLOW_SHARE * total:
+            out += list(api.FOLLOW_UP.get((question, a), ()))
+    return out
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(SIG.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        k = len(api.QUESTIONS[question])
+        opts = options_of(question)
+        try:
+            reply = api.ask_probabilities(self.ask[question], image, opts, max_tokens=2,
+                                          reply_with=FORMAT[question])
+        except Exception:
+            return [None] * k
+        seen = [(p, s) for p, s in zip(probabilities(reply, opts), shares_of(question)) if p is not None and p > 0]
+        total = sum(p for p, _ in seen)
+        if total <= 0:
+            return [None] * k
+        # expected split over the option-token probabilities
+        return [sum(p * s[j] for p, s in seen) / total for j in range(k)]
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked or q not in self.ask:
+                continue
+            asked.add(q)
+            vals = self.read(q, image)
+            found[q] = vals
+            todo += [f for f in follow_ups(q, vals) if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+class Holder(dspy.Module):
+    """One predictor in a module of its own, so LabeledFewShot fills that predictor alone."""
+
+    def __init__(self, predictor=None):
+        super().__init__()
+        self.predict = predictor if predictor is not None else dspy.Predict(SIG)
+
+    def forward(self, image):
+        return self.predict(image=image)
+
+
+def usable(ex, question):
+    fr = ex.fractions[api.question_slice(question)]
+    if any(v is None for v in fr):
+        return False
+    votes = getattr(ex, "votes", None) or {}
+    return (votes.get(question) or 0) >= MIN_VOTES
+
+
+def true_reply(ex, question):
+    """The example galaxy's true vote split written in the question's reply form."""
+    fr = ex.fractions[api.question_slice(question)]
+    if len(fr) == 2:
+        return DIGITS[min(OF, max(0, round(OF * fr[0])))]
+    best_i, best_d = 0, None
+    for i, s in enumerate(SPLITS[question]):
+        d = sum((100 * f - p) ** 2 for f, p in zip(fr, s))
+        if best_d is None or d < best_d:
+            best_i, best_d = i, d
+    return LETTERS[best_i]
+
+
+def demo(ex, question):
+    return dspy.Example(image=ex.image, galaxy_id=ex.galaxy_id, reply_with=FORMAT[question],
+                        **{OUT: true_reply(ex, question)}).with_inputs("image", "reply_with")
+
+
+def place(program, question, exs):
+    held = dspy.LabeledFewShot(k=len(exs)).compile(Holder(program.ask[question]),
+                                                   trainset=[demo(e, question) for e in exs])
+    program.ask[question] = held.predict
+
+
+def draw(rng, high, low):
+    if high and low:
+        return [rng.choice(high), rng.choice(low)]
+    both = high or low
+    if len(both) >= 2:
+        return rng.sample(both, 2)
+    return list(both)
+
+
+def score_of(res):
+    s = getattr(res, "score", res)
+    try:
+        return float(s)
+    except Exception:
+        return float("-inf")
+
+
+def optimise(program):
+    api.handover(program)
+    pool = api.pool()
+    rng = random.Random(0)
+    rng.shuffle(pool)
+    n_dev = min(24, max(4, len(pool) // 2))
+    devset = [ex.with_inputs("image") for ex in pool[:n_dev]]
+    rest = pool[n_dev:]
+    sides = {}
+    for q in api.QUESTIONS:
+        ok = [ex for ex in rest if usable(ex, q)]
+        high = [ex for ex in ok if ex.fractions[api.question_slice(q)][0] >= 0.5]
+        low = [ex for ex in ok if ex.fractions[api.question_slice(q)][0] < 0.5]
+        sides[q] = (high, low)
+
+    evaluate = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16,
+                             display_progress=False, max_errors=10 * len(devset))
+    start = time.time()
+    try:
+        best, best_score = program, score_of(evaluate(program))
+    except Exception:
+        return program
+    last = time.time() - start
+    tries = 0
+    while tries < 14 and api.time_left() > 2.5 * last + 30:
+        tries += 1
+        try:
+            cand = Program()
+            for q in api.QUESTIONS:
+                exs = draw(rng, *sides[q])
+                if exs:
+                    place(cand, q, exs)
+            start = time.time()
+            s = score_of(evaluate(cand))
+            took = time.time() - start
+        except Exception:
+            continue
+        last = max(last, took)
+        if took * 300 / len(devset) > SCORING_CAP:
+            continue
+        if s > best_score:
+            best, best_score = cand, s
+            api.handover(best)
+    return best
+```

@@ -1,0 +1,14 @@
+{
+ "job": "smolvlm2-22b",
+ "candidates": 4,
+ "pool_vm_hours": 5.02,
+ "gpu_hours_per_candidate": 1.255,
+ "seconds": {
+  "generation": 5492,
+  "proposer": 462
+ },
+ "workers": 4,
+ "candidates_done": 1,
+ "candidates_failed": 3,
+ "basis": "VM uptime of the pool from its first VM's creation to the end of generation 1 (set-up, model loads, proposer turn and idle time included), divided by the generation's candidates"
+}

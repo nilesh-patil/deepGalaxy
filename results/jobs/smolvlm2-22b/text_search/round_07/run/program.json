@@ -1,0 +1,579 @@
+{
+  "ask['smooth-or-featured/smooth']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'smooth-or-featured' (Is the galaxy simply smooth and rounded, does it show features or a disk, or is it a star or artifact?) chose one of: smooth, featured-or-disk, artifact. On a scale from 0 (none of them) to 9 (all of them), how many chose 'smooth'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=smooth-or-featured answer=smooth]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured/featured-or-disk']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'smooth-or-featured' (Is the galaxy simply smooth and rounded, does it show features or a disk, or is it a star or artifact?) chose one of: smooth, featured-or-disk, artifact. On a scale from 0 (none of them) to 9 (all of them), how many chose 'featured-or-disk'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=smooth-or-featured answer=featured-or-disk]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured/artifact']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'smooth-or-featured' (Is the galaxy simply smooth and rounded, does it show features or a disk, or is it a star or artifact?) chose one of: smooth, featured-or-disk, artifact. On a scale from 0 (none of them) to 9 (all of them), how many chose 'artifact'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=smooth-or-featured answer=artifact]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on/yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'disk-edge-on' (Could this be a disk viewed edge-on?) chose one of: yes, no. On a scale from 0 (none of them) to 9 (all of them), how many chose 'yes'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=disk-edge-on answer=yes]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'disk-edge-on' (Could this be a disk viewed edge-on?) chose one of: yes, no. On a scale from 0 (none of them) to 9 (all of them), how many chose 'no'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=disk-edge-on answer=no]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms/yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'has-spiral-arms' (Is there any sign of a spiral arm pattern?) chose one of: yes, no. On a scale from 0 (none of them) to 9 (all of them), how many chose 'yes'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=has-spiral-arms answer=yes]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'has-spiral-arms' (Is there any sign of a spiral arm pattern?) chose one of: yes, no. On a scale from 0 (none of them) to 9 (all of them), how many chose 'no'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=has-spiral-arms answer=no]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar/yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'bar' (Is there a bar feature through the centre of the galaxy?) chose one of: yes, no. On a scale from 0 (none of them) to 9 (all of them), how many chose 'yes'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=bar answer=yes]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'bar' (Is there a bar feature through the centre of the galaxy?) chose one of: yes, no. On a scale from 0 (none of them) to 9 (all of them), how many chose 'no'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=bar answer=no]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size/dominant']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'bulge-size' (How prominent is the central bulge, compared with the rest of the galaxy?) chose one of: dominant, obvious, just-noticeable, no. On a scale from 0 (none of them) to 9 (all of them), how many chose 'dominant'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=bulge-size answer=dominant]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size/obvious']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'bulge-size' (How prominent is the central bulge, compared with the rest of the galaxy?) chose one of: dominant, obvious, just-noticeable, no. On a scale from 0 (none of them) to 9 (all of them), how many chose 'obvious'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=bulge-size answer=obvious]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size/just-noticeable']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'bulge-size' (How prominent is the central bulge, compared with the rest of the galaxy?) chose one of: dominant, obvious, just-noticeable, no. On a scale from 0 (none of them) to 9 (all of them), how many chose 'just-noticeable'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=bulge-size answer=just-noticeable]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'bulge-size' (How prominent is the central bulge, compared with the rest of the galaxy?) chose one of: dominant, obvious, just-noticeable, no. On a scale from 0 (none of them) to 9 (all of them), how many chose 'no'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=bulge-size answer=no]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd/yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'something-odd' (Is there anything odd about the galaxy?) chose one of: yes, no. On a scale from 0 (none of them) to 9 (all of them), how many chose 'yes'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=something-odd answer=yes]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd/no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'something-odd' (Is there anything odd about the galaxy?) chose one of: yes, no. On a scale from 0 (none of them) to 9 (all of them), how many chose 'no'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=something-odd answer=no]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded/round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'how-rounded' (How rounded is the smooth galaxy: completely round, in between, or cigar-shaped?) chose one of: round, in-between, cigar. On a scale from 0 (none of them) to 9 (all of them), how many chose 'round'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=how-rounded answer=round]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded/in-between']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'how-rounded' (How rounded is the smooth galaxy: completely round, in between, or cigar-shaped?) chose one of: round, in-between, cigar. On a scale from 0 (none of them) to 9 (all of them), how many chose 'in-between'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=how-rounded answer=in-between]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded/cigar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'how-rounded' (How rounded is the smooth galaxy: completely round, in between, or cigar-shaped?) chose one of: round, in-between, cigar. On a scale from 0 (none of them) to 9 (all of them), how many chose 'cigar'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=how-rounded answer=cigar]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape/round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'bulge-shape' (Does the edge-on galaxy have a bulge at its centre, and if so what shape?) chose one of: round, boxy, no-bulge. On a scale from 0 (none of them) to 9 (all of them), how many chose 'round'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=bulge-shape answer=round]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape/boxy']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'bulge-shape' (Does the edge-on galaxy have a bulge at its centre, and if so what shape?) chose one of: round, boxy, no-bulge. On a scale from 0 (none of them) to 9 (all of them), how many chose 'boxy'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=bulge-shape answer=boxy]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape/no-bulge']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'bulge-shape' (Does the edge-on galaxy have a bulge at its centre, and if so what shape?) chose one of: round, boxy, no-bulge. On a scale from 0 (none of them) to 9 (all of them), how many chose 'no-bulge'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=bulge-shape answer=no-bulge]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding/tight']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'spiral-winding' (How tightly wound do the spiral arms appear?) chose one of: tight, medium, loose. On a scale from 0 (none of them) to 9 (all of them), how many chose 'tight'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=spiral-winding answer=tight]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding/medium']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'spiral-winding' (How tightly wound do the spiral arms appear?) chose one of: tight, medium, loose. On a scale from 0 (none of them) to 9 (all of them), how many chose 'medium'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=spiral-winding answer=medium]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding/loose']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'spiral-winding' (How tightly wound do the spiral arms appear?) chose one of: tight, medium, loose. On a scale from 0 (none of them) to 9 (all of them), how many chose 'loose'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=spiral-winding answer=loose]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/1']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'spiral-arm-count' (How many spiral arms are there?) chose one of: 1, 2, 3, 4, more-than-4, cant-tell. On a scale from 0 (none of them) to 9 (all of them), how many chose '1'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=spiral-arm-count answer=1]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/2']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'spiral-arm-count' (How many spiral arms are there?) chose one of: 1, 2, 3, 4, more-than-4, cant-tell. On a scale from 0 (none of them) to 9 (all of them), how many chose '2'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=spiral-arm-count answer=2]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/3']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'spiral-arm-count' (How many spiral arms are there?) chose one of: 1, 2, 3, 4, more-than-4, cant-tell. On a scale from 0 (none of them) to 9 (all of them), how many chose '3'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=spiral-arm-count answer=3]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'spiral-arm-count' (How many spiral arms are there?) chose one of: 1, 2, 3, 4, more-than-4, cant-tell. On a scale from 0 (none of them) to 9 (all of them), how many chose '4'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=spiral-arm-count answer=4]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/more-than-4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'spiral-arm-count' (How many spiral arms are there?) chose one of: 1, 2, 3, 4, more-than-4, cant-tell. On a scale from 0 (none of them) to 9 (all of them), how many chose 'more-than-4'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=spiral-arm-count answer=more-than-4]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count/cant-tell']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the question 'spiral-arm-count' (How many spiral arms are there?) chose one of: 1, 2, 3, 4, more-than-4, cant-tell. On a scale from 0 (none of them) to 9 (all of them), how many chose 'cant-tell'? Reply with a single digit from 0 to 9, or - if nobody would have been asked this question.\n[question=spiral-arm-count answer=cant-tell]",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

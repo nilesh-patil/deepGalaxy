@@ -1,0 +1,315 @@
+### Candidate 1: Few-shot calibration of the single call. The stored prompt is told to reply with the bare ten lines, and LabeledFewShot random search picks one or two pool galaxies (with their vote fractions written out) as examples, keeping only sets whose speed fits the scoring limit. This tests whether seeing real vote splits fixes the model's poor calibration.
+Based on: e69a20235c52
+```python
+"""The single call of the earlier DSPy prompt stage, told to reply with only the ten answer lines, plus one or two
+pool galaxies with their vote fractions written out (the pool's ``answer`` field) as examples before the question.
+The examples are chosen by a random search over LabeledFewShot draws, each scored with ``api.metric`` on a
+held-out slice of the pool. The zero-shot program is handed over first. A drawn example set is only kept if it
+beats the best so far and its measured speed, projected to the 300 scored galaxies, stays safely under the
+scoring limit (example images make each request longer)."""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Single call (stored prompt, bare ten-line reply) plus 1-2 pool galaxies with their vote fractions as examples, chosen by LabeledFewShot random search on a pool hold-out."
+
+IN_FIELD = next(iter(api.GalaxyVotes.input_fields))
+OUT_FIELD = next(iter(api.GalaxyVotes.output_fields))
+THREADS = 16
+N_SCORED = 300
+SCORING_LIMIT = 900.0  # seconds the projected scoring may take, a margin under the harness's limit
+
+
+def prompt():
+    base = api.stored_prompt() or api.SEED_INSTRUCTIONS
+    lines = "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+    return (base + "\n\nReply with only the answer lines, one line per question, in this format and nothing "
+            "else (no reasoning, no explanation), each N a whole number from 0 to 100:\n" + lines)
+
+
+def as_demo(example):
+    extra = {}
+    if OUT_FIELD != "answer":
+        extra[OUT_FIELD] = example.answer
+    if IN_FIELD != "image":
+        extra[IN_FIELD] = example.image
+    return example.copy(**extra) if extra else example
+
+
+def batches(n):
+    return -(-n // THREADS)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt()))
+
+    def forward(self, image):
+        return api.result(api.clip(api.parse(api.ask(self.predict, image))))
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [as_demo(ex) for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    n_val = min(32, max(4, len(pool) // 4))
+    valset, trainset = pool[:n_val], pool[n_val:]
+    evaluate = dspy.Evaluate(devset=valset, metric=api.metric, num_threads=THREADS, display_progress=False)
+
+    def run(candidate):
+        start = time.time()
+        res = evaluate(candidate)
+        return float(getattr(res, "score", res)), time.time() - start
+
+    best = program
+    best_score, took = run(program)
+    trial = 0
+    while api.time_left() > 1.5 * took + 20 and len(trainset) >= 2:
+        trial += 1
+        k = 2 if trial % 2 else 1
+        demos = random.Random(trial).sample(trainset, k)
+        candidate = dspy.LabeledFewShot(k=k).compile(program, trainset=demos)
+        score, took = run(candidate)
+        projected = took * batches(N_SCORED) / batches(len(valset))
+        if score > best_score and projected < SCORING_LIMIT:
+            best, best_score = candidate, score
+            api.handover(best)
+    return best
+```
+
+### Candidate 2: Removing letter-position bias from the probability readout, which had the most per-galaxy signal so far. Each question is asked twice with the answers in opposite orders, and the two normalised readouts are averaged. The tree is walked only to answers at least as likely as an even split, so the extra calls fit the time.
+Based on: 08a03532642c
+```python
+"""One call per question, each answer labelled with a letter, the vote fractions read from the model's
+probabilities for the first written letter (expected value over answer tokens). Every question is asked twice,
+once with the answers in their order and once reversed, and the two readouts (each divided by its sum) are
+averaged place by place, so a preference for the letter 'A' or for the first-listed answer cancels out. The tree
+is walked: a follow-up question is asked when its parent answer is at least as likely as an even split of its
+question (or unread). No optimisation step."""
+
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Per-question lettered choice read from first-token probabilities, asked in both answer orders and averaged to cancel position bias; tree walked to answers at least as likely as an even split."
+
+LETTERS = string.ascii_uppercase
+
+PARENTS = {}
+for parent_answer, follow_ups in api.FOLLOW_UP.items():
+    for follow_up in follow_ups:
+        PARENTS.setdefault(follow_up, []).append(parent_answer)
+
+HINTS = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded with no sign of a disk or features, does it show features or a disk, or is the image a star or artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on (a thin line or flat ellipse seen from the side)?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar (a straight elongated feature) through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd (a ring, lens, disturbance, dust lane, irregular shape, merger, overlapping object)?",
+    "how-rounded": "How rounded is the galaxy: completely round, in between, or cigar-shaped?",
+    "bulge-shape": "Seen edge-on, does the galaxy have a bulge at its centre, and if so what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def instructions(question, answers):
+    lines = [
+        "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers, members of the "
+        "public looking at this same small image, were asked a question about it. Volunteers often disagree, "
+        "especially for faint, small or ambiguous galaxies.",
+        f"Question '{question}': " + HINTS.get(question, question.replace("-", " ") + "?"),
+    ]
+    if PARENTS.get(question):
+        reached = " or ".join(f"'{a}' to '{q}'" for q, a in PARENTS[question])
+        lines.append(f"This question was only asked of volunteers who had answered {reached}; answer as one of "
+                     "those volunteers would.")
+    lines.append("The answers:")
+    for letter, answer in zip(LETTERS, answers):
+        lines.append(f"{letter}) {answer}")
+    lines.append("Think of one volunteer picked at random. Reply with only the single capital letter of the "
+                 "answer that volunteer gave, nothing else.")
+    return "\n".join(lines)
+
+
+def predictor(question, answers):
+    return dspy.Predict(api.GalaxyVotes.with_instructions(instructions(question, answers)))
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask_a = {q: predictor(q, tuple(a)) for q, a in api.QUESTIONS.items()}
+        self.ask_b = {q: predictor(q, tuple(reversed(a))) for q, a in api.QUESTIONS.items()}
+
+    def read(self, pred, image, question, answers):
+        letters = list(LETTERS[:len(answers)])
+        probs = api.ask_probabilities(pred, image, letters, max_tokens=4)
+        by_answer = {a: probs.get(letter) for a, letter in zip(answers, letters)}
+        vals = api.values({question: [by_answer[a] for a in api.QUESTIONS[question]]})
+        return api.normalise(vals)
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            answers = tuple(api.QUESTIONS[q])
+            first = self.read(self.ask_a[q], image, q, answers)
+            second = self.read(self.ask_b[q], image, q, tuple(reversed(answers)))
+            mine = api.mean([first, second])[api.question_slice(q)]
+            found[q] = mine
+            k = len(answers)
+            for answer, v in zip(answers, mine):
+                if v is None or v >= 1 / k:
+                    todo += [f for f in api.FOLLOW_UP[(q, answer)] if f not in asked]
+        return api.result(api.clip(api.values(found)))
+```
+
+### Candidate 3: Self-consistency averaging that fits the time limit. A short instruction forces bare ten-line replies so that three sampled replies per galaxy finish in time (the earlier sampled attempt failed only because the stored prompt's replies were long). Averaging the samples pulls the model's all-or-nothing splits toward the volunteers' real disagreement.
+Based on: 250662c8ae54
+```python
+"""One request per galaxy with the seed instructions plus a strict instruction to reply with only the ten answer
+lines (short replies, so several samples fit the scoring time). Three sampled replies (seeds set by the
+harness) are parsed, each question divided by its sum, averaged place by place, and clipped. No optimisation
+step: this measures self-consistency averaging with short replies."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Seed instructions forced to a bare ten-line reply; three sampled replies averaged per value to soften all-or-nothing splits."
+
+N_SAMPLES = 3
+TEMPERATURE = 0.8
+
+
+def prompt():
+    lines = "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+    return (api.SEED_INSTRUCTIONS + "\n\nVolunteers often disagree, so a split is rarely all-or-nothing. "
+            "Reply with only these ten lines, in this order and format and nothing else (no reasoning, no "
+            "explanation, no other text), each N a whole number from 0 to 100, the numbers of a line adding up "
+            "to 100:\n" + lines)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt()))
+
+    def forward(self, image):
+        replies = api.ask_samples(self.predict, image, N_SAMPLES, temperature=TEMPERATURE)
+        vals = api.mean([api.normalise(api.parse(r)) for r in replies])
+        return api.result(api.clip(vals))
+```
+
+### Candidate 4: GEPA rewriting the instructions of the probability readout, which is the cheap and informative readout. It runs in short chained GEPA runs, each handing over its result, so the 1200 s limit always leaves an improved program (the last GEPA candidate never handed over anything).
+Based on: 08a03532642c
+```python
+"""Per-question lettered multiple choice, all ten questions asked, the vote fractions read from the model's
+first-token probabilities over the answer letters and divided by their sum. GEPA (reflection with the proposer
+model, using the metric's per-question feedback) rewrites the ten instructions. It runs as a chain of short GEPA
+runs, each started from the previous best and each handing its result over, so the clock never leaves the step
+without a handed-over program. A GEPA run that fails ends the step with the last good program."""
+
+import random
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Per-question letter-probability readout (all ten asked) whose instructions GEPA rewrites in short chained runs, handing over after each."
+
+LETTERS = string.ascii_uppercase
+
+PARENTS = {}
+for parent_answer, follow_ups in api.FOLLOW_UP.items():
+    for follow_up in follow_ups:
+        PARENTS.setdefault(follow_up, []).append(parent_answer)
+
+HINTS = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded with no sign of a disk or features, does it show features or a disk, or is the image a star or artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on (a thin line or flat ellipse seen from the side)?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar (a straight elongated feature) through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd (a ring, lens, disturbance, dust lane, irregular shape, merger, overlapping object)?",
+    "how-rounded": "How rounded is the galaxy: completely round, in between, or cigar-shaped?",
+    "bulge-shape": "Seen edge-on, does the galaxy have a bulge at its centre, and if so what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    lines = [
+        "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers, members of the "
+        "public looking at this same small image, were asked a question about it. Volunteers often disagree, "
+        "especially for faint, small or ambiguous galaxies.",
+        f"Question '{question}': " + HINTS.get(question, question.replace("-", " ") + "?"),
+    ]
+    if PARENTS.get(question):
+        reached = " or ".join(f"'{a}' to '{q}'" for q, a in PARENTS[question])
+        lines.append(f"This question was only asked of volunteers who had answered {reached}; answer as one of "
+                     "those volunteers would.")
+    lines.append("The answers:")
+    for letter, answer in zip(LETTERS, answers):
+        lines.append(f"{letter}) {answer}")
+    lines.append("Think of one volunteer picked at random. Reply with only the single capital letter of the "
+                 "answer that volunteer gave, nothing else.")
+    return "\n".join(lines)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def forward(self, image):
+        found = {}
+        for q, answers in api.QUESTIONS.items():
+            letters = list(LETTERS[:len(answers)])
+            probs = api.ask_probabilities(self.ask[q], image, letters, max_tokens=4)
+            found[q] = [probs.get(letter) for letter in letters]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def optimise(program):
+    api.handover(program)
+    pool = api.pool()
+    random.Random(0).shuffle(pool)
+    n_val = min(20, max(3, len(pool) // 4))
+    valset = pool[:n_val]
+    trainset = pool[n_val:n_val + 300]
+    current = program
+    run = 0
+    while api.time_left() > 200:
+        run += 1
+        try:
+            gepa = dspy.GEPA(
+                metric=api.metric,
+                reflection_lm=api.proposer_lm(),
+                max_metric_calls=n_val + 60,
+                reflection_minibatch_size=3,
+                num_threads=16,
+                track_stats=False,
+                seed=run,
+            )
+            current = gepa.compile(current, trainset=trainset, valset=valset)
+        except Exception:
+            break
+        api.handover(current)
+    return current
+```

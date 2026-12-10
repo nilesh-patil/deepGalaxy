@@ -1,0 +1,56 @@
+{
+ "config": {
+  "model": "smolvlm2-2.2b",
+  "route": "text",
+  "prompt": "seed",
+  "answer_format": "named",
+  "image_size": null,
+  "processor_kwargs": {
+   "size": {
+    "longest_edge": 384
+   }
+  },
+  "lora_rank": 32,
+  "lora_layers": "all",
+  "train_vision": true,
+  "lr": 0.0001,
+  "head_lr": 0.001,
+  "head_width": 512,
+  "batch_size": 8,
+  "grad_accum": 1,
+  "grad_checkpoint": false,
+  "augment": "flip_rot",
+  "warmup_steps": 20,
+  "weight_decay": 0.0,
+  "max_new_tokens": 256,
+  "seed": 0
+ },
+ "model_repo": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+ "model_revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+ "four_bit": false,
+ "pairs": 485094,
+ "galaxies": 19083,
+ "steps": 894,
+ "requests_seen": 7152,
+ "train_seconds": 1201.5,
+ "load_seconds": 8.1,
+ "first_loss": 0.92349,
+ "last_loss": 0.21988,
+ "peak_gpu_gb_reserved": 21.71,
+ "readings": [],
+ "ids_read": {
+  "train": {
+   "images_opened": 7344,
+   "distinct_ids": 6094,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "5d7509d68f43bc7b"
+  }
+ },
+ "environment": {
+  "pixi_environment": "vlm",
+  "pixi_lock_sha256": "856f861ed4195edf3feeb77ee7cb4b1de05a4147150ca2104c3501270daf406b"
+ },
+ "splits": "81f1a89d728db5ab"
+}

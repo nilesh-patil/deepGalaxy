@@ -1,0 +1,30 @@
+{
+ "call": 47,
+ "key": "13d980a16f0694b430ff",
+ "state": "cnn-search generation 4",
+ "instructions_sha256": "04242e5c8ef3bf0e",
+ "reply_chars": 13304,
+ "value": 0.9127744425485352,
+ "r": 0.1792622160795315,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 115456,
+ "gpu_seconds": 446.7,
+ "reached_training": true,
+ "file": "calls/call_047.py",
+ "file_sha256": "d11616e3cd8f3a8a",
+ "declared": {
+  "idea": "ConvNeXtTiny best recipe (tight full-res crop, layer-wise LR decay, EMA, dense 96-view TTA) plus stochastic depth: drop path rising linearly to 0.1 over the 18 blocks",
+  "category": "architecture",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 1",
+ "train_seconds": 244.7,
+ "params": 27843198,
+ "val_pool_rmse_2000": 0.17953016958260545,
+ "n_scored": 1700,
+ "feedback": "value 0.9128; r = 0.1793 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 115456 images in its 300 s"
+}

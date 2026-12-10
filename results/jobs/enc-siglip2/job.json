@@ -1,0 +1,157 @@
+{
+ "job": "enc-siglip2",
+ "model": "siglip2-base",
+ "state": "done",
+ "failed_stages": {},
+ "state_note": null,
+ "numbers": {
+  "linear_probe_val_rmse": 0.2041578801847235,
+  "linear_probe_val_checks": {
+   "rmse": 0.2041578801847235,
+   "rmse_constant": 0.27868165090418323,
+   "mean_answer_correlation": 0.5575602715728807,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "linear_probe_train_seconds": 1180.3,
+  "linear_probe_images_seen": 301312,
+  "linear_probe_trainable_params": 410654,
+  "linear_probe_ids_read": {
+   "train": {
+    "images_opened": 302778,
+    "distinct_ids": 170375,
+    "in_validation_pool": 0,
+    "in_official_test_split": 0,
+    "in_test_subset": 0,
+    "sha256_of_sorted_ids": "5969b07a71f5557f"
+   },
+   "val": {
+    "images_opened": 300,
+    "distinct_ids": 300,
+    "in_validation_pool": 300,
+    "in_official_test_split": 0,
+    "in_test_subset": 0,
+    "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+   }
+  },
+  "linear_probe_note": "frozen encoder, only the regression head is trained: a probe of the published features, not a model as shipped (an image encoder gives no answer without a trained head). The head has one hidden layer, as in every other run.",
+  "pretrained": "siglip2_base_patch16_256 (KerasHub preset: SigLIP 2 base, patch 16, WebLI image-text pairs)",
+  "encoder_params": 92930304,
+  "linear_probe_test_rmse": 0.20574299709639773,
+  "linear_probe_test_n": 2000,
+  "linear_probe_test_unparsed": 0,
+  "linear_probe_test_checks": {
+   "rmse": 0.2057,
+   "rmse_constant": 0.2761,
+   "mean_answer_correlation": 0.5447,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f20_val_rmse": 0.18012310039283588,
+  "f20_route": "head",
+  "f20_round": 19,
+  "f_rounds_run": 20,
+  "f_rounds_text": 0,
+  "f_rounds_head": 20,
+  "f_generation_sizes": [
+   1,
+   2,
+   3,
+   4,
+   4,
+   4,
+   2
+  ],
+  "f_workers": [
+   "first",
+   "w3",
+   "w4",
+   "reused-from-qwen35-08b"
+  ],
+  "f_final_vm": "first",
+  "f20_test_rmse": 0.17758834585293082,
+  "f20_test_n": 2000,
+  "f20_test_unparsed": 0,
+  "f20_test_checks": {
+   "rmse": 0.1776,
+   "rmse_constant": 0.2763,
+   "mean_answer_correlation": 0.6525,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_val_rmse": 0.17855834362403392,
+  "f_route": "head",
+  "f_train_seconds": 7180.6,
+  "f_images_seen": 1117312,
+  "f_val_checks": {
+   "rmse": 0.17855834362403392,
+   "rmse_constant": 0.27859315876257024,
+   "mean_answer_correlation": 0.6574106098518278,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_ids_read": {
+   "train": {
+    "images_opened": 1118711,
+    "distinct_ids": 170377,
+    "in_validation_pool": 0,
+    "in_official_test_split": 0,
+    "in_test_subset": 0,
+    "sha256_of_sorted_ids": "9946d76e7b99aa0d"
+   },
+   "val": {
+    "images_opened": 300,
+    "distinct_ids": 300,
+    "in_validation_pool": 300,
+    "in_official_test_split": 0,
+    "in_test_subset": 0,
+    "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+   }
+  },
+  "f_test_rmse": 0.17380927277408154,
+  "f_test_n": 2000,
+  "f_test_unparsed": 0,
+  "f_test_checks": {
+   "rmse": 0.1738,
+   "rmse_constant": 0.2764,
+   "mean_answer_correlation": 0.6705,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_full_test_rmse": 0.17576662537682786,
+  "f_full_test_n": 18797,
+  "f_full_test_unparsed": 0,
+  "f_full_test_checks": {
+   "rmse": 0.1758,
+   "rmse_constant": 0.2775,
+   "mean_answer_correlation": 0.6681,
+   "answers_never_changing": 0,
+   "share_identical": 0.0001,
+   "n": 18797
+  }
+ },
+ "checks": {},
+ "data": {
+  "dataset": "mwalmsley/gz2",
+  "revision": "7d1040db6ae5da099c710e3a6114349d846481d4"
+ },
+ "seeds": {
+  "validation_pool": 20180402,
+  "test_subset": 20180403
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "search_runs": 20,
+ "best_round": 19,
+ "kind": "image encoder with a regression head",
+ "framework": "Keras 3 on JAX (KerasHub weights)",
+ "final_environment": "pixi jax 129f2261f8ef",
+ "later_stages": {},
+ "later_run_folders": {},
+ "environment": "pixi (lock hash in each record)"
+}

@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The volunteer_question line gives a question the volunteers were asked and its possible answers; the candidate_answer line names one of those answers. Looking carefully at this particular galaxy, would a typical volunteer choose the candidate answer? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Volunteer Question:",
+          "description": "the question volunteers were asked"
+        },
+        {
+          "prefix": "Candidate Answer:",
+          "description": "one possible answer to that question"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+ "model": "smolvlm-256m",
+ "model_repo": "HuggingFaceTB/SmolVLM-256M-Instruct",
+ "model_revision": "d039ab0d4b9311b617e8ffec1d06c8464364aeb3",
+ "four_bit": false,
+ "run": "runs/smolvlm-256m/f/round_01",
+ "route": "text",
+ "prompt_name": "file",
+ "prompt": "You are looking at a colour image of a galaxy from the Sloan Digital Sky Survey (SDSS). The target galaxy is the object at the centre of the image. Galaxy Zoo volunteers answered questions about its shape. For each question, estimate what percentage of the volunteers who answered that question chose each answer.\n\nYOUR WHOLE REPLY MUST BE EXACTLY TEN LINES IN THE FORMAT BELOW, AND NOTHING ELSE.\n- Do not write any sentences, explanations, headings, notes or reasoning.\n- Do not repeat or quote these instructions.\n- Your first characters must be \"smooth-or-featured: smooth=\".\n- Every N must be a whole number from 0 to 100 (no decimals, ranges or words).\n- The numbers on each line must add up to 100.\n- Use the line names and answer names exactly as written, in this order.\n\nIf your reply is not in this format, every value scores as a wrong guess. Getting the format right matters more than anything else.\n\nFORMAT (copy it, then replace each N):\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N\n\nHOW TO FILL IT IN\nStart from this typical answer for a small, fuzzy SDSS galaxy:\nsmooth-or-featured: smooth=55 featured-or-disk=43 artifact=2\ndisk-edge-on: yes=5 no=95\nhas-spiral-arms: yes=30 no=70\nbar: yes=12 no=88\nbulge-size: dominant=10 obvious=55 just-noticeable=30 no=5\nsomething-odd: yes=12 no=88\nhow-rounded: round=30 in-between=65 cigar=5\nbulge-shape: round=70 boxy=10 no-bulge=20\nspiral-winding: tight=30 medium=45 loose=25\nspiral-arm-count: 1=5 2=30 3=10 4=5 more-than-4=5 cant-tell=45\n\nThen look at the central object and change the numbers to match what you see:\n\n1. Shape (how-rounded, disk-edge-on)\n   - Nearly circular: round=60\u201385, with the rest mostly in-between.\n   - Clearly oval: in-between=75\u201390, round=5\u201315, cigar about 5. Most galaxies are oval. Do not call an oval \"round\".\n   - Thin needle or streak: disk-edge-on yes=85\u201395, cigar=80\u201395, and smooth and featured each about 50.\n   - Anything that is not a thin streak: disk-edge-on no=95\u2013100.\n\n2. Smooth or featured\n   - Featureless red, orange or yellow blob: smooth=75\u201390, has-spiral-arms no=85\u2013100.\n   - Visible structure (arms, blue patches, knots, rings, a disk around a bright core): featured=55\u201385.\n\n3. Bar\n   - A straight, elongated bright feature crossing the centre, with a rounder or fainter disk or halo around it (the core looks like a rectangle or lozenge inside a larger fuzzy envelope): bar yes=60\u201390.\n   - Otherwise: bar no=85\u2013100.\n\n4. Spiral arms\n   - Blue arcs or swirls: has-spiral-arms yes=60\u201390.\n   - Smooth light: has-spiral-arms no=85\u2013100.\n\n5. Bulge size\n   - Bright compact core inside a fainter disk: obvious=55\u201375.\n   - Light dominated by the core: dominant=30\u201350.\n\n6. Something odd\n   - Neighbour touching the target, tidal tail, ring or distortion: something-odd yes=20\u201345.\n   - Otherwise: something-odd yes=5\u201312.\n\n7. Fill in every line, even if a question seems not to apply. Avoid exactly 0 or 100 unless you are certain.\n\nOutput only the ten lines.",
+ "split": "test",
+ "n": 18797,
+ "batch_size": 64,
+ "load_seconds": 10.2,
+ "peak_gpu_gb_reserved": 13.59,
+ "predict": {
+  "seconds": 8207.326,
+  "images_per_second": 2.29,
+  "new_tokens_per_image": 228.955,
+  "prompt_tokens": 1453,
+  "batch_size": 64
+ },
+ "result": {
+  "rmse": 0.30635108911751796,
+  "rmse_votes10": 0.3161990230741999,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.2798334553633617,
+   "disk-edge-on": 0.339118310565784,
+   "has-spiral-arms": 0.4148775325796305,
+   "bar": 0.25681082736750244,
+   "bulge-size": 0.26219163316180466,
+   "something-odd": 0.19904984240708373,
+   "how-rounded": 0.39625539225747386,
+   "bulge-shape": 0.3110440739455843,
+   "spiral-winding": 0.3388314000214586,
+   "spiral-arm-count": 0.24877787209570323
+  },
+  "n_galaxies": 18797,
+  "n_cells": 457013,
+  "n_cells_votes10": 250675,
+  "n_missing": 6911,
+  "n_galaxies_with_missing": 2169,
+  "scorer_version": 1
+ },
+ "ids_read": {
+  "test": {
+   "images_opened": 18797,
+   "distinct_ids": 18797,
+   "in_validation_pool": 0,
+   "in_official_test_split": 18797,
+   "in_test_subset": 2000,
+   "sha256_of_sorted_ids": "f5316a281a6b7282"
+  }
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_lock_sha256": "pre-pixi",
+  "packages": "cloud/requirements.txt (+ cloud/requirements-cnn.txt for cnn/), as listed in the job's pip_freeze.txt"
+ }
+}

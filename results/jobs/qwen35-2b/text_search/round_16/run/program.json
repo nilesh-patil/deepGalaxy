@@ -1,0 +1,579 @@
+{
+  "ask['('smooth-or-featured', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: smooth-or-featured] [volunteer: 1] Volunteers were asked: \"Is the galaxy simply smooth and rounded, with no sign of a disk?\" Give the answer that volunteer number 1, picked at random, gave. Options:\nA: smooth (no features, no disk)\nB: features or disk\nC: star, artifact or bad image\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('smooth-or-featured', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: smooth-or-featured] [volunteer: 2] Volunteers were asked: \"Is the galaxy simply smooth and rounded, with no sign of a disk?\" Give the answer that volunteer number 2, picked at random, gave. Options:\nA: smooth (no features, no disk)\nB: features or disk\nC: star, artifact or bad image\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('smooth-or-featured', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: smooth-or-featured] [volunteer: 3] Volunteers were asked: \"Is the galaxy simply smooth and rounded, with no sign of a disk?\" Give the answer that volunteer number 3, picked at random, gave. Options:\nA: smooth (no features, no disk)\nB: features or disk\nC: star, artifact or bad image\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('disk-edge-on', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: disk-edge-on] [volunteer: 1] Volunteers were asked: \"Could this be a disk viewed edge-on?\" Give the answer that volunteer number 1, picked at random, gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('disk-edge-on', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: disk-edge-on] [volunteer: 2] Volunteers were asked: \"Could this be a disk viewed edge-on?\" Give the answer that volunteer number 2, picked at random, gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('disk-edge-on', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: disk-edge-on] [volunteer: 3] Volunteers were asked: \"Could this be a disk viewed edge-on?\" Give the answer that volunteer number 3, picked at random, gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('has-spiral-arms', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: has-spiral-arms] [volunteer: 1] Volunteers were asked: \"Is there any sign of a spiral arm pattern?\" Give the answer that volunteer number 1, picked at random, gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('has-spiral-arms', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: has-spiral-arms] [volunteer: 2] Volunteers were asked: \"Is there any sign of a spiral arm pattern?\" Give the answer that volunteer number 2, picked at random, gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('has-spiral-arms', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: has-spiral-arms] [volunteer: 3] Volunteers were asked: \"Is there any sign of a spiral arm pattern?\" Give the answer that volunteer number 3, picked at random, gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bar', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bar] [volunteer: 1] Volunteers were asked: \"Is there a sign of a bar feature through the centre of the galaxy?\" Give the answer that volunteer number 1, picked at random, gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bar', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bar] [volunteer: 2] Volunteers were asked: \"Is there a sign of a bar feature through the centre of the galaxy?\" Give the answer that volunteer number 2, picked at random, gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bar', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bar] [volunteer: 3] Volunteers were asked: \"Is there a sign of a bar feature through the centre of the galaxy?\" Give the answer that volunteer number 3, picked at random, gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-size', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-size] [volunteer: 1] Volunteers were asked: \"How prominent is the central bulge, compared with the rest of the galaxy?\" Give the answer that volunteer number 1, picked at random, gave. Options:\nA: dominant bulge\nB: obvious bulge\nC: just noticeable bulge\nD: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-size', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-size] [volunteer: 2] Volunteers were asked: \"How prominent is the central bulge, compared with the rest of the galaxy?\" Give the answer that volunteer number 2, picked at random, gave. Options:\nA: dominant bulge\nB: obvious bulge\nC: just noticeable bulge\nD: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-size', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-size] [volunteer: 3] Volunteers were asked: \"How prominent is the central bulge, compared with the rest of the galaxy?\" Give the answer that volunteer number 3, picked at random, gave. Options:\nA: dominant bulge\nB: obvious bulge\nC: just noticeable bulge\nD: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('something-odd', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: something-odd] [volunteer: 1] Volunteers were asked: \"Is there anything odd about the galaxy (a ring, lens, disturbance, merger, dust lane)?\" Give the answer that volunteer number 1, picked at random, gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('something-odd', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: something-odd] [volunteer: 2] Volunteers were asked: \"Is there anything odd about the galaxy (a ring, lens, disturbance, merger, dust lane)?\" Give the answer that volunteer number 2, picked at random, gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('something-odd', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: something-odd] [volunteer: 3] Volunteers were asked: \"Is there anything odd about the galaxy (a ring, lens, disturbance, merger, dust lane)?\" Give the answer that volunteer number 3, picked at random, gave. Options:\nA: yes\nB: no\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('how-rounded', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: how-rounded] [volunteer: 1] Volunteers were asked: \"How rounded is the smooth galaxy?\" Give the answer that volunteer number 1, picked at random, gave. Options:\nA: completely round / rounded\nB: in between round and cigar\nC: cigar-shaped, very elongated\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('how-rounded', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: how-rounded] [volunteer: 2] Volunteers were asked: \"How rounded is the smooth galaxy?\" Give the answer that volunteer number 2, picked at random, gave. Options:\nA: completely round / rounded\nB: in between round and cigar\nC: cigar-shaped, very elongated\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('how-rounded', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: how-rounded] [volunteer: 3] Volunteers were asked: \"How rounded is the smooth galaxy?\" Give the answer that volunteer number 3, picked at random, gave. Options:\nA: completely round / rounded\nB: in between round and cigar\nC: cigar-shaped, very elongated\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-shape', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-shape] [volunteer: 1] Volunteers were asked: \"Does the edge-on galaxy have a bulge at its centre? If so, what shape?\" Give the answer that volunteer number 1, picked at random, gave. Options:\nA: completely round / rounded\nB: boxy bulge\nC: no bulge\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-shape', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-shape] [volunteer: 2] Volunteers were asked: \"Does the edge-on galaxy have a bulge at its centre? If so, what shape?\" Give the answer that volunteer number 2, picked at random, gave. Options:\nA: completely round / rounded\nB: boxy bulge\nC: no bulge\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('bulge-shape', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: bulge-shape] [volunteer: 3] Volunteers were asked: \"Does the edge-on galaxy have a bulge at its centre? If so, what shape?\" Give the answer that volunteer number 3, picked at random, gave. Options:\nA: completely round / rounded\nB: boxy bulge\nC: no bulge\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-winding', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-winding] [volunteer: 1] Volunteers were asked: \"How tightly wound do the spiral arms appear?\" Give the answer that volunteer number 1, picked at random, gave. Options:\nA: tightly wound\nB: medium winding\nC: loosely wound\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-winding', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-winding] [volunteer: 2] Volunteers were asked: \"How tightly wound do the spiral arms appear?\" Give the answer that volunteer number 2, picked at random, gave. Options:\nA: tightly wound\nB: medium winding\nC: loosely wound\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-winding', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-winding] [volunteer: 3] Volunteers were asked: \"How tightly wound do the spiral arms appear?\" Give the answer that volunteer number 3, picked at random, gave. Options:\nA: tightly wound\nB: medium winding\nC: loosely wound\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-arm-count', 1)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-arm-count] [volunteer: 1] Volunteers were asked: \"How many spiral arms are there?\" Give the answer that volunteer number 1, picked at random, gave. Options:\nA: 1\nB: 2\nC: 3\nD: 4\nE: more than four\nF: can't tell\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-arm-count', 2)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-arm-count] [volunteer: 2] Volunteers were asked: \"How many spiral arms are there?\" Give the answer that volunteer number 2, picked at random, gave. Options:\nA: 1\nB: 2\nC: 3\nD: 4\nE: more than four\nF: can't tell\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['('spiral-arm-count', 3)']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image from Galaxy Zoo. [question: spiral-arm-count] [volunteer: 3] Volunteers were asked: \"How many spiral arms are there?\" Give the answer that volunteer number 3, picked at random, gave. Options:\nA: 1\nB: 2\nC: 3\nD: 4\nE: more than four\nF: can't tell\nX: no volunteer's earlier answers led to this question\nReply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

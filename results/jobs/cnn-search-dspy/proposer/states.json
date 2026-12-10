@@ -1,0 +1,96 @@
+[
+ {
+  "state": "cnn-search generation 1",
+  "job": "cnn-search",
+  "arm": "ladder",
+  "generation": 1,
+  "rows_before": 0,
+  "given": [
+   "cnn/rungs/convnet.py"
+  ],
+  "candidates_left": 19
+ },
+ {
+  "state": "cnn-search generation 2",
+  "job": "cnn-search",
+  "arm": "ladder",
+  "generation": 2,
+  "rows_before": 1,
+  "given": [
+   "cnn/rungs/densenet.py"
+  ],
+  "candidates_left": 18
+ },
+ {
+  "state": "cnn-search generation 3",
+  "job": "cnn-search",
+  "arm": "ladder",
+  "generation": 3,
+  "rows_before": 2,
+  "given": [],
+  "candidates_left": 17
+ },
+ {
+  "state": "cnn-search generation 4",
+  "job": "cnn-search",
+  "arm": "ladder",
+  "generation": 4,
+  "rows_before": 3,
+  "given": [],
+  "candidates_left": 16
+ },
+ {
+  "state": "cnn-search generation 5",
+  "job": "cnn-search",
+  "arm": "ladder",
+  "generation": 5,
+  "rows_before": 4,
+  "given": [],
+  "candidates_left": 15
+ },
+ {
+  "state": "cnn-search generation 6",
+  "job": "cnn-search",
+  "arm": "ladder",
+  "generation": 6,
+  "rows_before": 5,
+  "given": [],
+  "candidates_left": 13
+ },
+ {
+  "state": "cnn-search generation 7",
+  "job": "cnn-search",
+  "arm": "ladder",
+  "generation": 7,
+  "rows_before": 7,
+  "given": [],
+  "candidates_left": 9
+ },
+ {
+  "state": "cnn-search generation 8",
+  "job": "cnn-search",
+  "arm": "ladder",
+  "generation": 8,
+  "rows_before": 11,
+  "given": [],
+  "candidates_left": 5
+ },
+ {
+  "state": "cnn-search generation 9",
+  "job": "cnn-search",
+  "arm": "ladder",
+  "generation": 9,
+  "rows_before": 15,
+  "given": [],
+  "candidates_left": 1
+ },
+ {
+  "state": "cnn-search generation 10",
+  "job": "cnn-search",
+  "arm": "ladder",
+  "generation": 10,
+  "rows_before": 19,
+  "given": [],
+  "candidates_left": 0
+ }
+]

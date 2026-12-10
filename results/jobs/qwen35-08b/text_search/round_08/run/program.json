@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The gz_question line names one question the volunteers were asked, and the gz_answers line lists its possible answers, each with a letter. Reply with the letter of the answer a volunteer would choose for this galaxy, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Gz Question:",
+          "description": "the question asked"
+        },
+        {
+          "prefix": "Gz Answers:",
+          "description": "its answers, each with a letter"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

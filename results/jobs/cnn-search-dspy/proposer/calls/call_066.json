@@ -1,0 +1,26 @@
+{
+ "call": 66,
+ "key": "824f1d1da4c1cc237752",
+ "state": "cnn-search generation 8",
+ "instructions_sha256": "f872ce44896c661d",
+ "reply_chars": 10595,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "not run: budget (GPU-hours: 7.74 used, 5 runs going, another would not fit in 10)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_066.py",
+ "file_sha256": "bd40f348dc6c45bd",
+ "declared": {
+  "idea": "layer-wise LR decay 0.85 per ConvNeXt stage instead of 0.75 on the best recipe (ConvNeXtTiny 160 px, full-res 50% crop, head LN, EMA, 96-view TTA): early stages adapt more to galaxy images",
+  "category": "engineering",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "not_run_budget": true,
+ "feedback": "value 0.0000; failure: not run: budget (GPU-hours: 7.74 used, 5 runs going, another would not fit in 10)"
+}

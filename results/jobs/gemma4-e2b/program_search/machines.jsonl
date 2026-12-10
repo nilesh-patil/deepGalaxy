@@ -1,0 +1,38 @@
+{"event": "created", "worker": "first", "zone": "asia-southeast1-a", "tries": 1, "seconds_to_ready": 46, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 11.4, "setup_seconds": 68.7, "model_load_seconds": 101.1}
+{"event": "prepared", "worker": "w2", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 11.1, "setup_seconds": 75.7, "model_load_seconds": 102.3}
+{"event": "prepared", "worker": "w3", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 8.6, "setup_seconds": 72.2, "model_load_seconds": 97.1}
+{"event": "prepared", "worker": "w4", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 7.9, "setup_seconds": 7.9, "model_load_seconds": 105.6}
+{"event": "deleted after the search", "worker": "w2"}
+{"event": "deleted after the search", "worker": "w3"}
+{"event": "deleted after the search", "worker": "w4"}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 7.5, "setup_seconds": 10.0, "model_load_seconds": 83.1}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 13560 MiB, 23034 MiB", "push_seconds": 10.5, "setup_seconds": 10.0, "endpoint_found_seconds": 16.7}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 13560 MiB, 23034 MiB", "push_seconds": 12.7, "setup_seconds": 11.7, "endpoint_found_seconds": 21.1}
+{"event": "prepared", "worker": "w3", "gpu": "", "push_seconds": 7.3, "setup_seconds": 11.1, "model_load_seconds": 81.1}
+{"event": "prepared", "worker": "w4", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 11.9, "setup_seconds": 13.9, "model_load_seconds": 97.3}
+{"event": "prepared", "worker": "w2", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 12.2, "setup_seconds": 15.5, "model_load_seconds": 96.7}
+{"event": "created", "worker": "first", "zone": "asia-southeast1-a", "tries": 1, "seconds_to_ready": 45, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 9.5, "setup_seconds": 64.3, "model_load_seconds": 96.0}
+{"event": "joined a running generation", "worker": "w2", "generation": 4}
+{"event": "joined a running generation", "worker": "w3", "generation": 4}
+{"event": "joined a running generation", "worker": "w4", "generation": 4}
+{"event": "prepared", "worker": "w2", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 10.9, "setup_seconds": 66.0, "model_load_seconds": 107.7}
+{"event": "prepared", "worker": "w3", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 10.8, "setup_seconds": 64.6, "model_load_seconds": 108.8}
+{"event": "prepared", "worker": "w4", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 11.0, "setup_seconds": 65.1, "model_load_seconds": 110.3}
+{"event": "deleted when the search stopped", "worker": "first"}
+{"event": "deleted when the search stopped", "worker": "w2"}
+{"event": "deleted when the search stopped", "worker": "w3"}
+{"event": "deleted when the search stopped", "worker": "w4"}
+{"event": "created", "worker": "first", "zone": "asia-southeast1-a", "tries": 1, "seconds_to_ready": 82, "provisioning": "standard"}
+{"event": "created", "worker": "first", "zone": "asia-southeast1-b", "tries": 1, "seconds_to_ready": 102, "provisioning": "standard"}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 7.7, "setup_seconds": 65.1, "model_load_seconds": 104.6}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 7.9, "setup_seconds": 66.6, "model_load_seconds": 112.5}
+{"event": "created", "worker": "first", "zone": "asia-southeast1-b", "tries": 1, "seconds_to_ready": 95, "provisioning": "standard"}
+{"event": "prepared", "worker": "w2", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 4.4, "setup_seconds": 61.3, "model_load_seconds": 90.3}
+{"event": "prepared", "worker": "first", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 8.5, "setup_seconds": 62.3, "model_load_seconds": 101.3}
+{"event": "prepared", "worker": "w3", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 8.6, "setup_seconds": 63.8, "model_load_seconds": 101.0}
+{"event": "prepared", "worker": "w4", "gpu": "NVIDIA L4, 9976 MiB, 23034 MiB", "push_seconds": 8.5, "setup_seconds": 65.4, "model_load_seconds": 99.5}
+{"event": "deleted after its part of a split pass", "worker": "w2"}
+{"event": "deleted after its part of a split pass", "worker": "w3"}
+{"event": "deleted after its part of a split pass", "worker": "w4"}

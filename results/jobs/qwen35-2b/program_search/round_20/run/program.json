@@ -1,0 +1,28 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Imagine that twenty Galaxy Zoo volunteers each looked at this image and answered ten questions about its shape. Volunteers often disagree, especially when the image is small, faint or unclear, so the twenty votes are usually split between several answers.\n\nWork in two steps. First write one short sentence, at most 30 words, describing what you can see: the overall shape, whether it looks like a smooth glow or shows a disk, spiral arms, a bar or a central bulge, anything unusual, and how clear the image is. Then write the ten answer lines, one per line, in exactly this format, where each N is how many of the twenty volunteers chose that answer, a whole number from 0 to 20, and the numbers on each line add up to 20:\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N\nFor a follow-up question, count as if all twenty volunteers had been asked it, as if the earlier answer that leads to it were true. Write nothing after the ten lines.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "smooth": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a small, slightly blurry Sloan Digital Sky Survey image, centred on one galaxy, as Galaxy Zoo volunteers saw it. Look only at the central object.\n\nVolunteers call most galaxies in these images \"smooth\". A galaxy is smooth if its light is a soft, even glow, brightest in the middle and fading outward, with no visible internal structure. A smooth galaxy can be round, oval or quite elongated. It can be small, compact or star-like, and it can have a bright core. None of these count as features.\n\nAnswer No only if you can actually see structure:\n- spiral arms or curved streaks winding around the centre, even faint ones in a round, face-on galaxy\n- a straight bar through the centre\n- knots or clumps of light\n- a ring\n- a thin, sharp-edged, edge-on disk or a dark dust lane\n\nAlso answer No if the object is clearly not a galaxy, such as a star with diffraction spikes or a satellite trail.\n\nBe confident when the glow is plainly featureless or the arms are plainly visible. Be hesitant when you only half-see a hint of structure: a faint swirl, a lopsided patch, or a very flattened shape that might be a disk.\n\nIs the central galaxy smooth, with no visible arms, bar, clumps, ring or disk features?\nAnswer with one word: Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "featured": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as Galaxy Zoo volunteers saw it: small and a little blurry, centred in the frame. Look at the object in the centre. Does this galaxy show any features or a disk: spiral arms, a bar, a flat disk (perhaps seen edge-on as a thin streak), clumps, a ring or a dark dust lane?\nAnswer with one word: Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "artifact": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a small, blurry Sloan Digital Sky Survey image of the object at the centre, as Galaxy Zoo volunteers saw it. Nearly every image is a real galaxy. Volunteers almost never call one a star or a bad image: usually 0 to 5 in 100. So the answer is almost always a firm No.\n\nAny soft, fuzzy glow at the centre is a galaxy and gets a confident No. This includes glows that are round, oval, elongated, edge-on thin streaks with a bright middle, spirals, disks, faint smudges, tiny blobs and galaxies with neighbours. A fuzzy glow with a bright core that fades smoothly outward is still a galaxy, not a star.\n\nAnswer Yes only when the central object is clearly one of these:\n- A star: a tiny, hard-edged, pinpoint white dot with no fuzzy extent, often with thin cross-shaped spikes or a ring halo.\n- A satellite or meteor trail: a perfectly straight, sharp line crossing the whole image.\n- A broken image: black or missing blocks, stripes, or a smear of a single pure colour (red, green or blue).\n\nIf you are unsure, the answer is No. Be hesitant only when the centre is a pure point with no glow at all, or most of the image is visibly damaged.\n\nIs the central object a star or a bad image rather than a galaxy?\nAnswer with one word: Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "edge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a galaxy from the Sloan Digital Sky Survey, as Galaxy Zoo volunteers saw it: small, a little blurry, centred in the frame. Look only at the central galaxy and judge its outline. Is it a flat disk seen exactly edge-on?\n\nAnswer Yes only for a very thin streak or needle, at least 4–5 times longer than it is wide, with sharp pointed ends. It may have a dark dust lane along its middle or a small bulge bump at the centre.\n\nAnswer a firm No in these cases:\n- The galaxy looks round or only mildly oval.\n- You can see spiral arms, a ring, a bar or a face-on disk pattern. A visible spiral means it is not edge-on.\n\nMost galaxies are clearly not edge-on, and nearly all volunteers then say no.\n\nThe borderline cases are smooth elongated ovals or cigar shapes about 2–3 times longer than wide, with soft rounded ends. They are also faint, tiny or fuzzy elongated blobs where thinness cannot be judged. About a quarter of volunteers call these edge-on. Lean No for them, but without full certainty.\n\nIs this galaxy a thin edge-on disk?\nAnswer with one word: Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

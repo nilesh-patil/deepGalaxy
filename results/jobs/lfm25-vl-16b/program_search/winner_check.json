@@ -1,0 +1,24 @@
+{
+ "job": "lfm25-vl-16b",
+ "candidate": "b9a023fa0440",
+ "round": 19,
+ "file_sha256": "b9a023fa0440c3cad211a1b1708cbcd3501fc13ec73d69c3279a921fc8e3729c",
+ "program_sha256": "215fbfcb889f1f32a42e56d8929140029dc62e59cf4102981a13593b51bd09f2",
+ "passed": true,
+ "read_against": "results/protocol_dspy_autoresearch.md, 'What a candidate may do' and 'What a candidate may not do'",
+ "what_it_does": "Per galaxy: one greedy call with the stored stage-d prompt (kept over the seed instruction) and one labelled galaxy of the program pool (588010360146755727.jpg) as an example with its vote percentages in the ten-line format; standard parser, each question divided by its sum, clipped.",
+ "rules": {
+  "weights": "no training, adapter or gradient step; the served base model",
+  "numeric_parameters": "none written in the file or carried by the program; the file's numbers are sizes, a seed and time shares of its optimisation step. See the first note on the pool average used inside that step.",
+  "arithmetic": "percentages to fractions, division of a question's values by their sum, clipping",
+  "data": "program pool only (48 held out for comparing choices); the example is an id of vlm/splits/program_pool_ids.txt; ids_read shows 2,000 program-pool ids and the 300 validation ids of the harness's scoring, none of the test split or the test subset",
+  "what_was_learned": "the choice between two instruction texts (the stored one was kept) and the choice of one example"
+ },
+ "notes": [
+  "Inside its optimisation step the file computes the program pool's average vote shares and tries first, as examples, the 40 fully answered galaxies closest to that average. The average orders the candidates and is not kept; the choice among them is made with the model on held-out pool galaxies. As with the smolvlm-256m winner, by the letter only the choice of an example is learned, and in effect an example with typical labels pulls the replies towards typical values. Read as passing; stated so that it can be overruled (next candidate: round 18, 817b5b4b3aad, 0.299661, not marked collapsed).",
+  "On the 300: 0.296804 against 0.296866 for the best constant answer (0.00006 better) and 0.303733 for the given stage-d program, which gives one identical answer to all 300; this winner gives 16 distinct answers, the most frequent to 55 galaxies; mean correlation of an answer with the votes 0.016; marked collapsed.",
+  "6 of the 20 candidates failed, all as too slow to score.",
+  "One call per galaxy: 0.545 s per galaxy on the 300 (163.6 s for 300). Expected for its scoring at that speed: validation pool and test subset 0.30 GPU-hours each, full test 2.85."
+ ],
+ "read_by": "read by hand before any scoring beyond the 300"
+}

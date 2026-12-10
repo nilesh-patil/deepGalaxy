@@ -1,0 +1,28 @@
+{
+  "direct": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo image of an SDSS galaxy. For every question, estimate the percentage of the volunteers asked it who chose each answer.\n- smooth-or-featured: simply smooth and rounded, features or a disk, or a star/artifact?\n- disk-edge-on: could this be a disk viewed edge-on?\n- has-spiral-arms: any sign of a spiral arm pattern?\n- bar: any sign of a bar through the centre?\n- bulge-size: how prominent is the central bulge?\n- something-odd: anything odd?\n- how-rounded: how rounded is it?\n- bulge-shape: is there a central bulge, and what shape?\n- spiral-winding: how tightly wound are the arms?\n- spiral-arm-count: how many spiral arms?\nReply with exactly these ten lines, each N a whole number, each line summing to 100:\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

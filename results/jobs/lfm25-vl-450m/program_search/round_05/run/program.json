@@ -1,0 +1,944 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587729387135369497.jpg",
+        "galaxy_id": "587729387135369497.jpg",
+        "fractions": [
+          0.692307710647583,
+          0.28205129504203796,
+          0.025641025975346565,
+          0.1818181872367859,
+          0.8181818127632141,
+          0.4444444477558136,
+          0.5555555820465088,
+          0.3333333432674408,
+          0.6666666865348816,
+          0.0,
+          0.6666666865348816,
+          0.3333333432674408,
+          0.0,
+          0.10526315867900848,
+          0.8947368264198303,
+          0.1111111119389534,
+          0.8888888955116272,
+          0.0,
+          0.5,
+          0.0,
+          0.5,
+          0.5,
+          0.5,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "votes": {
+          "smooth-or-featured": 39,
+          "disk-edge-on": 11,
+          "has-spiral-arms": 9,
+          "bar": 9,
+          "bulge-size": 9,
+          "something-odd": 38,
+          "how-rounded": 27,
+          "bulge-shape": 2,
+          "spiral-winding": 4,
+          "spiral-arm-count": 4
+        },
+        "answer": "smooth-or-featured: smooth=69 featured-or-disk=28 artifact=3"
+      }
+    ],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is the galaxy simply smooth and rounded, with no sign of a disk, or does it show features or a disk, or is it a star or image artifact?' The answers were: smooth, featured-or-disk, artifact. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:588017990150520995.jpg",
+        "galaxy_id": "588017990150520995.jpg",
+        "fractions": [
+          0.7954545617103577,
+          0.15909090638160706,
+          0.04545454680919647,
+          0.1428571492433548,
+          0.8571428656578064,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.5,
+          0.5,
+          0.0,
+          0.0,
+          0.1190476194024086,
+          0.8809523582458496,
+          0.8285714387893677,
+          0.17142857611179352,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "votes": {
+          "smooth-or-featured": 44,
+          "disk-edge-on": 7,
+          "has-spiral-arms": 6,
+          "bar": 6,
+          "bulge-size": 6,
+          "something-odd": 42,
+          "how-rounded": 35,
+          "bulge-shape": 1,
+          "spiral-winding": 0,
+          "spiral-arm-count": 0
+        },
+        "answer": "disk-edge-on: yes=14 no=86"
+      }
+    ],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Could this be a disk viewed edge-on?' The answers were: yes, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\ndisk-edge-on: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587728930807152792.jpg",
+        "galaxy_id": "587728930807152792.jpg",
+        "fractions": [
+          0.8947368264198303,
+          0.07894736528396606,
+          0.02631578966975212,
+          0.0,
+          1.0,
+          0.3333333432674408,
+          0.6666666865348816,
+          0.3333333432674408,
+          0.6666666865348816,
+          0.0,
+          0.6666666865348816,
+          0.0,
+          0.3333333432674408,
+          0.054054055362939835,
+          0.9459459185600281,
+          0.1764705926179886,
+          0.8235294222831726,
+          0.0,
+          null,
+          null,
+          null,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "votes": {
+          "smooth-or-featured": 38,
+          "disk-edge-on": 3,
+          "has-spiral-arms": 3,
+          "bar": 3,
+          "bulge-size": 3,
+          "something-odd": 37,
+          "how-rounded": 34,
+          "bulge-shape": 0,
+          "spiral-winding": 1,
+          "spiral-arm-count": 1
+        },
+        "answer": "has-spiral-arms: yes=33 no=67"
+      },
+      {
+        "image": "program_pool:587729772069388420.jpg",
+        "galaxy_id": "587729772069388420.jpg",
+        "fractions": [
+          0.804347813129425,
+          0.1304347813129425,
+          0.06521739065647125,
+          0.0,
+          1.0,
+          0.3333333432674408,
+          0.6666666865348816,
+          0.6666666865348816,
+          0.3333333432674408,
+          0.1666666716337204,
+          0.6666666865348816,
+          0.1666666716337204,
+          0.0,
+          0.11627907305955887,
+          0.8837209343910217,
+          0.6756756901741028,
+          0.3243243098258972,
+          0.0,
+          null,
+          null,
+          null,
+          0.5,
+          0.5,
+          0.0,
+          0.5,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "votes": {
+          "smooth-or-featured": 46,
+          "disk-edge-on": 6,
+          "has-spiral-arms": 6,
+          "bar": 6,
+          "bulge-size": 6,
+          "something-odd": 43,
+          "how-rounded": 37,
+          "bulge-shape": 0,
+          "spiral-winding": 2,
+          "spiral-arm-count": 2
+        },
+        "answer": "has-spiral-arms: yes=33 no=67"
+      }
+    ],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there any sign of a spiral arm pattern?' The answers were: yes, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nhas-spiral-arms: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587739609162907698.jpg",
+        "galaxy_id": "587739609162907698.jpg",
+        "fractions": [
+          0.75,
+          0.25,
+          0.0,
+          0.4444444477558136,
+          0.5555555820465088,
+          0.800000011920929,
+          0.20000000298023224,
+          0.20000000298023224,
+          0.800000011920929,
+          0.0,
+          0.0,
+          0.20000000298023224,
+          0.800000011920929,
+          0.1111111119389534,
+          0.8888888955116272,
+          0.0,
+          0.1111111119389534,
+          0.8888888955116272,
+          0.0,
+          0.25,
+          0.75,
+          0.75,
+          0.25,
+          0.0,
+          0.0,
+          0.25,
+          0.0,
+          0.0,
+          0.0,
+          0.75
+        ],
+        "votes": {
+          "smooth-or-featured": 36,
+          "disk-edge-on": 9,
+          "has-spiral-arms": 5,
+          "bar": 5,
+          "bulge-size": 5,
+          "something-odd": 36,
+          "how-rounded": 27,
+          "bulge-shape": 4,
+          "spiral-winding": 4,
+          "spiral-arm-count": 4
+        },
+        "answer": "bar: yes=20 no=80"
+      }
+    ],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there a sign of a bar feature through the centre of the galaxy?' The answers were: yes, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nbar: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587726032777183406.jpg",
+        "galaxy_id": "587726032777183406.jpg",
+        "fractions": [
+          0.29032257199287415,
+          0.7096773982048035,
+          0.0,
+          0.04545454680919647,
+          0.9545454382896423,
+          0.7142857313156128,
+          0.2857142984867096,
+          0.0476190485060215,
+          0.9523809552192688,
+          0.2380952388048172,
+          0.2857142984867096,
+          0.380952388048172,
+          0.095238097012043,
+          0.32258063554763794,
+          0.6774193644523621,
+          0.1111111119389534,
+          0.8888888955116272,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.5333333611488342,
+          0.4000000059604645,
+          0.06666667014360428,
+          0.20000000298023224,
+          0.3333333432674408,
+          0.20000000298023224,
+          0.0,
+          0.06666667014360428,
+          0.20000000298023224
+        ],
+        "votes": {
+          "smooth-or-featured": 31,
+          "disk-edge-on": 22,
+          "has-spiral-arms": 21,
+          "bar": 21,
+          "bulge-size": 21,
+          "something-odd": 31,
+          "how-rounded": 9,
+          "bulge-shape": 1,
+          "spiral-winding": 15,
+          "spiral-arm-count": 15
+        },
+        "answer": "bulge-size: dominant=24 obvious=29 just-noticeable=38 no=10"
+      }
+    ],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How prominent is the central bulge compared with the rest of the galaxy?' The answers were: dominant, obvious, just-noticeable, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nbulge-size: dominant=N obvious=N just-noticeable=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587736477064561024.jpg",
+        "galaxy_id": "587736477064561024.jpg",
+        "fractions": [
+          0.45098039507865906,
+          0.529411792755127,
+          0.019607843831181526,
+          0.03703703731298447,
+          0.9629629850387573,
+          0.4615384638309479,
+          0.5384615659713745,
+          0.07692307978868484,
+          0.9230769276618958,
+          0.0,
+          0.07692307978868484,
+          0.5769230723381042,
+          0.3461538553237915,
+          0.4399999976158142,
+          0.5600000023841858,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.4166666567325592,
+          0.5,
+          0.0833333358168602,
+          0.0833333358168602,
+          0.1666666716337204,
+          0.0833333358168602,
+          0.0,
+          0.0,
+          0.6666666865348816
+        ],
+        "votes": {
+          "smooth-or-featured": 51,
+          "disk-edge-on": 27,
+          "has-spiral-arms": 26,
+          "bar": 26,
+          "bulge-size": 26,
+          "something-odd": 50,
+          "how-rounded": 23,
+          "bulge-shape": 1,
+          "spiral-winding": 12,
+          "spiral-arm-count": 12
+        },
+        "answer": "something-odd: yes=44 no=56"
+      },
+      {
+        "image": "program_pool:587732582053445772.jpg",
+        "galaxy_id": "587732582053445772.jpg",
+        "fractions": [
+          0.9285714030265808,
+          0.0476190485060215,
+          0.02380952425301075,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.5,
+          0.0,
+          0.5,
+          0.0,
+          0.095238097012043,
+          0.9047619104385376,
+          0.05128205195069313,
+          0.9230769276618958,
+          0.025641025975346565,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "votes": {
+          "smooth-or-featured": 42,
+          "disk-edge-on": 2,
+          "has-spiral-arms": 2,
+          "bar": 2,
+          "bulge-size": 2,
+          "something-odd": 42,
+          "how-rounded": 39,
+          "bulge-shape": 0,
+          "spiral-winding": 0,
+          "spiral-arm-count": 0
+        },
+        "answer": "something-odd: yes=10 no=90"
+      }
+    ],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there anything odd about the galaxy?' The answers were: yes, no. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nsomething-odd: yes=N no=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:588010360146952348.jpg",
+        "galaxy_id": "588010360146952348.jpg",
+        "fractions": [
+          0.9200000166893005,
+          0.03999999910593033,
+          0.03999999910593033,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.5,
+          0.5,
+          0.0,
+          0.0,
+          0.10204081982374191,
+          0.8979591727256775,
+          0.957446813583374,
+          0.042553190141916275,
+          0.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "votes": {
+          "smooth-or-featured": 50,
+          "disk-edge-on": 2,
+          "has-spiral-arms": 2,
+          "bar": 2,
+          "bulge-size": 2,
+          "something-odd": 49,
+          "how-rounded": 47,
+          "bulge-shape": 0,
+          "spiral-winding": 0,
+          "spiral-arm-count": 0
+        },
+        "answer": "how-rounded: round=96 in-between=4 cigar=0"
+      },
+      {
+        "image": "program_pool:588013382730121469.jpg",
+        "galaxy_id": "588013382730121469.jpg",
+        "fractions": [
+          0.2571428716182709,
+          0.6857143044471741,
+          0.05714285746216774,
+          0.0416666679084301,
+          0.9583333134651184,
+          0.6521739363670349,
+          0.3478260934352875,
+          0.043478261679410934,
+          0.95652174949646,
+          0.0,
+          0.043478261679410934,
+          0.782608687877655,
+          0.17391304671764374,
+          0.24242424964904785,
+          0.7575757503509521,
+          0.3333333432674408,
+          0.5555555820465088,
+          0.1111111119389534,
+          1.0,
+          0.0,
+          0.0,
+          0.3333333432674408,
+          0.6666666865348816,
+          0.0,
+          0.0,
+          0.4000000059604645,
+          0.13333334028720856,
+          0.06666667014360428,
+          0.0,
+          0.4000000059604645
+        ],
+        "votes": {
+          "smooth-or-featured": 35,
+          "disk-edge-on": 24,
+          "has-spiral-arms": 23,
+          "bar": 23,
+          "bulge-size": 23,
+          "something-odd": 33,
+          "how-rounded": 9,
+          "bulge-shape": 1,
+          "spiral-winding": 15,
+          "spiral-arm-count": 15
+        },
+        "answer": "how-rounded: round=33 in-between=56 cigar=11"
+      }
+    ],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How rounded is the smooth galaxy?' The answers were: round, in-between, cigar. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nhow-rounded: round=N in-between=N cigar=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587739114700734849.jpg",
+        "galaxy_id": "587739114700734849.jpg",
+        "fractions": [
+          0.021276595070958138,
+          0.936170220375061,
+          0.042553190141916275,
+          1.0,
+          0.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          0.04444444552063942,
+          0.9555555582046509,
+          0.0,
+          0.0,
+          1.0,
+          0.8636363744735718,
+          0.13636364042758942,
+          0.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "votes": {
+          "smooth-or-featured": 47,
+          "disk-edge-on": 44,
+          "has-spiral-arms": 0,
+          "bar": 0,
+          "bulge-size": 0,
+          "something-odd": 45,
+          "how-rounded": 1,
+          "bulge-shape": 44,
+          "spiral-winding": 0,
+          "spiral-arm-count": 0
+        },
+        "answer": "bulge-shape: round=86 boxy=14 no-bulge=0"
+      }
+    ],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'bulge shape?' The answers were: round, boxy, no-bulge. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nbulge-shape: round=N boxy=N no-bulge=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587733603730391390.jpg",
+        "galaxy_id": "587733603730391390.jpg",
+        "fractions": [
+          0.23076923191547394,
+          0.7307692170143127,
+          0.03846153989434242,
+          0.07894736528396606,
+          0.9210526347160339,
+          0.9714285731315613,
+          0.02857142873108387,
+          0.1428571492433548,
+          0.8571428656578064,
+          0.0,
+          0.2571428716182709,
+          0.6857143044471741,
+          0.05714285746216774,
+          0.14000000059604645,
+          0.8600000143051147,
+          0.0,
+          1.0,
+          0.0,
+          0.3333333432674408,
+          0.6666666865348816,
+          0.0,
+          0.6764705777168274,
+          0.3235294222831726,
+          0.0,
+          0.0,
+          0.11764705926179886,
+          0.1764705926179886,
+          0.11764705926179886,
+          0.05882352963089943,
+          0.529411792755127
+        ],
+        "votes": {
+          "smooth-or-featured": 52,
+          "disk-edge-on": 38,
+          "has-spiral-arms": 35,
+          "bar": 35,
+          "bulge-size": 35,
+          "something-odd": 50,
+          "how-rounded": 12,
+          "bulge-shape": 3,
+          "spiral-winding": 34,
+          "spiral-arm-count": 34
+        },
+        "answer": "spiral-winding: tight=68 medium=32 loose=0"
+      },
+      {
+        "image": "program_pool:587729407546229070.jpg",
+        "galaxy_id": "587729407546229070.jpg",
+        "fractions": [
+          0.1818181872367859,
+          0.7954545617103577,
+          0.022727273404598236,
+          0.0,
+          1.0,
+          0.17142857611179352,
+          0.8285714387893677,
+          0.9428571462631226,
+          0.05714285746216774,
+          0.22857142984867096,
+          0.6857143044471741,
+          0.08571428805589676,
+          0.0,
+          0.6744186282157898,
+          0.3255814015865326,
+          0.625,
+          0.25,
+          0.125,
+          null,
+          null,
+          null,
+          0.3333333432674408,
+          0.5,
+          0.1666666716337204,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "votes": {
+          "smooth-or-featured": 44,
+          "disk-edge-on": 35,
+          "has-spiral-arms": 35,
+          "bar": 35,
+          "bulge-size": 35,
+          "something-odd": 43,
+          "how-rounded": 8,
+          "bulge-shape": 0,
+          "spiral-winding": 6,
+          "spiral-arm-count": 6
+        },
+        "answer": "spiral-winding: tight=33 medium=50 loose=17"
+      }
+    ],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How tightly wound do the spiral arms appear?' The answers were: tight, medium, loose. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nspiral-winding: tight=N medium=N loose=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587739809419690066.jpg",
+        "galaxy_id": "587739809419690066.jpg",
+        "fractions": [
+          0.6829268336296082,
+          0.31707316637039185,
+          0.0,
+          0.38461539149284363,
+          0.6153846383094788,
+          0.375,
+          0.625,
+          0.125,
+          0.875,
+          0.25,
+          0.5,
+          0.25,
+          0.0,
+          0.2926829159259796,
+          0.707317054271698,
+          0.0,
+          0.4642857015132904,
+          0.5357142686843872,
+          0.6000000238418579,
+          0.0,
+          0.4000000059604645,
+          0.0,
+          0.0,
+          1.0,
+          0.3333333432674408,
+          0.3333333432674408,
+          0.0,
+          0.0,
+          0.0,
+          0.3333333432674408
+        ],
+        "votes": {
+          "smooth-or-featured": 41,
+          "disk-edge-on": 13,
+          "has-spiral-arms": 8,
+          "bar": 8,
+          "bulge-size": 8,
+          "something-odd": 41,
+          "how-rounded": 28,
+          "bulge-shape": 5,
+          "spiral-winding": 3,
+          "spiral-arm-count": 3
+        },
+        "answer": "spiral-arm-count: 1=33 2=33 3=0 4=0 more-than-4=0 cant-tell=33"
+      },
+      {
+        "image": "program_pool:587742903405183263.jpg",
+        "galaxy_id": "587742903405183263.jpg",
+        "fractions": [
+          0.2888889014720917,
+          0.6888889074325562,
+          0.02222222276031971,
+          0.06451612710952759,
+          0.9354838728904724,
+          0.13793103396892548,
+          0.8620689511299133,
+          0.37931033968925476,
+          0.6206896305084229,
+          0.1034482792019844,
+          0.6551724076271057,
+          0.24137930572032928,
+          0.0,
+          0.7045454382896423,
+          0.2954545319080353,
+          0.8461538553237915,
+          0.1538461595773697,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.5,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "votes": {
+          "smooth-or-featured": 45,
+          "disk-edge-on": 31,
+          "has-spiral-arms": 29,
+          "bar": 29,
+          "bulge-size": 29,
+          "something-odd": 44,
+          "how-rounded": 13,
+          "bulge-shape": 2,
+          "spiral-winding": 4,
+          "spiral-arm-count": 4
+        },
+        "answer": "spiral-arm-count: 1=25 2=25 3=0 4=0 more-than-4=0 cant-tell=50"
+      }
+    ],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How many spiral arms are there?' The answers were: 1, 2, 3, 4, more-than-4, cant-tell. Look closely at this particular galaxy and estimate what percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

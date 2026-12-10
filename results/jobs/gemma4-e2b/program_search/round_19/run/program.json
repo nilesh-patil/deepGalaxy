@@ -1,0 +1,146 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:587731500800016388.jpg",
+        "galaxy_id": "587731500800016388.jpg",
+        "fractions": [
+          0.804347813129425,
+          0.1304347813129425,
+          0.06521739065647125,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.8333333134651184,
+          0.1666666716337204,
+          0.0,
+          0.0,
+          1.0,
+          0.45945945382118225,
+          0.5405405163764954,
+          0.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "votes": {
+          "smooth-or-featured": 46,
+          "disk-edge-on": 6,
+          "has-spiral-arms": 6,
+          "bar": 6,
+          "bulge-size": 6,
+          "something-odd": 43,
+          "how-rounded": 37,
+          "bulge-shape": 0,
+          "spiral-winding": 0,
+          "spiral-arm-count": 0
+        },
+        "answer": "smooth-or-featured: smooth=80 featured-or-disk=13 artifact=7\ndisk-edge-on: yes=0 no=100\nhas-spiral-arms: yes=0 no=100\nbar: yes=0 no=100\nbulge-size: dominant=0 obvious=83 just-noticeable=17 no=0\nsomething-odd: yes=0 no=100\nhow-rounded: round=46 in-between=54 cigar=0"
+      },
+      {
+        "image": "program_pool:587741820527903021.jpg",
+        "galaxy_id": "587741820527903021.jpg",
+        "fractions": [
+          0.42500001192092896,
+          0.574999988079071,
+          0.0,
+          0.1304347813129425,
+          0.8695651888847351,
+          0.6499999761581421,
+          0.3499999940395355,
+          0.20000000298023224,
+          0.800000011920929,
+          0.0,
+          0.4000000059604645,
+          0.550000011920929,
+          0.05000000074505806,
+          0.17499999701976776,
+          0.824999988079071,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.23076923191547394,
+          0.38461539149284363,
+          0.38461539149284363,
+          0.0,
+          0.692307710647583,
+          0.0,
+          0.0,
+          0.0,
+          0.3076923191547394
+        ],
+        "votes": {
+          "smooth-or-featured": 40,
+          "disk-edge-on": 23,
+          "has-spiral-arms": 20,
+          "bar": 20,
+          "bulge-size": 20,
+          "something-odd": 40,
+          "how-rounded": 17,
+          "bulge-shape": 3,
+          "spiral-winding": 13,
+          "spiral-arm-count": 13
+        },
+        "answer": "smooth-or-featured: smooth=42 featured-or-disk=58 artifact=0\ndisk-edge-on: yes=13 no=87\nhas-spiral-arms: yes=65 no=35\nbar: yes=20 no=80\nbulge-size: dominant=0 obvious=40 just-noticeable=55 no=5\nsomething-odd: yes=18 no=82\nhow-rounded: round=0 in-between=100 cigar=0\nbulge-shape: round=100 boxy=0 no-bulge=0\nspiral-winding: tight=23 medium=38 loose=38\nspiral-arm-count: 1=0 2=69 3=0 4=0 more-than-4=0 cant-tell=31"
+      }
+    ],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered up to ten questions about it. For every question, estimate what percentage of the volunteers who were asked it chose each answer for this particular galaxy, judging from the image. Volunteers seldom all agree: unless the image is very clear, give the less likely answers a real share too. Earlier galaxies, if shown, come with the volunteers' real percentages; judge this galaxy on its own image.\nThe questions:\n- smooth-or-featured: is the galaxy simply smooth and rounded with no sign of a disk, does it have features or a disk, or is the image a star or artifact?\n- disk-edge-on: could this be a disk viewed edge-on?\n- has-spiral-arms: is there any sign of a spiral arm pattern?\n- bar: is there a sign of a bar feature through the centre of the galaxy?\n- bulge-size: how prominent is the central bulge, compared with the rest of the galaxy?\n- something-odd: is there anything odd about the galaxy?\n- how-rounded: how rounded is it?\n- bulge-shape: does the galaxy have a bulge at its centre? If so, what shape?\n- spiral-winding: how tightly wound do the spiral arms appear?\n- spiral-arm-count: how many spiral arms are there?\nReply with these lines and nothing else, each N a whole number from 0 to 100, the numbers on each line adding up to 100:\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "plain": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered up to ten questions about it. For every question, estimate what percentage of the volunteers who were asked it chose each answer for this particular galaxy, judging from the image. Volunteers seldom all agree: unless the image is very clear, give the less likely answers a real share too. Earlier galaxies, if shown, come with the volunteers' real percentages; judge this galaxy on its own image.\nThe questions:\n- smooth-or-featured: is the galaxy simply smooth and rounded with no sign of a disk, does it have features or a disk, or is the image a star or artifact?\n- disk-edge-on: could this be a disk viewed edge-on?\n- has-spiral-arms: is there any sign of a spiral arm pattern?\n- bar: is there a sign of a bar feature through the centre of the galaxy?\n- bulge-size: how prominent is the central bulge, compared with the rest of the galaxy?\n- something-odd: is there anything odd about the galaxy?\n- how-rounded: how rounded is it?\n- bulge-shape: does the galaxy have a bulge at its centre? If so, what shape?\n- spiral-winding: how tightly wound do the spiral arms appear?\n- spiral-arm-count: how many spiral arms are there?\nReply with these lines and nothing else, each N a whole number from 0 to 100, the numbers on each line adding up to 100:\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

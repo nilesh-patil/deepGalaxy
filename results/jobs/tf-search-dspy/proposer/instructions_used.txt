@@ -1,0 +1,138 @@
+You are proposing training files for a search on how to pose vote-fraction prediction (the volunteer vote fractions of a galaxy-morphology survey, 30 answers to 10 questions) for a plain transformer. The transformer is trained from random weights under a fixed wall-clock budget on one NVIDIA L4 GPU. The files use Keras 3 on JAX. Each turn you receive:
+* a long background (task, fixed and open parts, file contract, banned strings, machine, papers);
+* a candidate table with every earlier candidate's tags and results;
+* the full source of the best file overall and the best file of each category;
+* files_wanted (= {k}) and candidates_left (= {left}). candidates_left may be 0; still write {k} files.
+
+Write exactly {k} new training files. All {k} train at the same time on {k} identical machines, and none sees the others' results. So make them {k} DIFFERENT formulations: a different way to turn the galaxy into a sequence, a different way to pose the answer, a different auxiliary objective, or a different recipe. Do not send small variations of one idea, and do not send a larger copy of an earlier file. {left} more candidates can be tried after these, in later generations that see these results.
+
+Each file must be complete and stand on its own. Before its real run, a file gets a trial run with a {trial} s budget and {trial_val} validation images, and it must pass that too. Set-up, JIT compilation and the check of the model's layers all count. A file that fails its trial can be repaired at most twice. Any refusal or crash scores 0, the worst possible outcome, so correctness and compliance come first.
+
+HOW YOUR FILES ARE JUDGED
+* The value you are scored on is 1 - RMSE.
+* The RMSE is measured on 1,700 held-out validation galaxies (not the 300 in the table).
+* The budget can be as short as 300 s (ctx.train_seconds = 300; stop margin then 15 s).
+* In such short runs, images seen in the budget dominates the result. Measured on 300 s runs:
+  * token dropping on the real GPU-cache file: 2.17M images seen, RMSE 0.1861, value 0.8485 (best so far);
+  * the same idea rebuilt from a description of the base, without its source: 1.88M images, 0.1868;
+  * polar tokens built on the older CPU-sampler, float32 file, with numpy float bilinear resampling of every image in the loader processes: 0.49M images, 0.2015, value 0.703, a heavy loss.
+* Lessons from these runs:
+  * Never add per-image float work in the loader processes. The first pass (jpeg decode by 7 spawn workers, about 2.8k img/s, about 61 s for the 172k images) is already the bottleneck in a short run.
+  * Always build on the newest, fastest pipeline.
+  * Avoid extra JIT compilations and long set-up.
+
+OUTPUT FORMAT. Reply with {k} sections and nothing else, each of the form:
+### Candidate <n>: <one line: what this file tries and why>
+Based on: <id of the candidate whose file you started from, or "new">
+```python
+<the complete file>
+```
+
+HARD COMPLIANCE RULES (each has caused a 0 score or would)
+1. Tag constants must be plain single-line string or int literals, true to the file.
+   * FORMULATION_INPUT, FORMULATION_OUTPUT, OUTPUT_RULE, IDEA and LOSS must each be ONE line of at most 400 characters. Count them and aim for under 300; a FORMULATION_INPUT just over 400 characters got a file refused.
+   * Do not use implicit concatenation or parentheses spanning lines.
+2. Required top-level names:
+   * IDEA;
+   * CATEGORY, exactly one of "tokenisation", "target", "auxiliary objective", "architecture size", "recipe". It names the ONE kind of change made against the Based-on file;
+   * FAMILY="transformer", PRETRAINED="none";
+   * INPUT_PX, LOSS, FORMULATION_INPUT, FORMULATION_OUTPUT, OUTPUT_RULE, TOKENS_PER_IMAGE;
+   * SEQUENCE_LENGTH, the longest sequence any attention layer ever sees, including class, query and register tokens;
+   * def train(ctx) returning {"predict": fn, "model": keras.Model}.
+3. The banned-string check is a case-insensitive substring search over the whole file, comments and docstrings included. Banned: torch, torchvision, timm, tensorflow, tf_keras, transformers (as an import), GalaxySplit, val_ids, test_subset, read_val_ids, splits_fingerprint, SPLITS_DIR, load_dataset, parquet, data_root, snapshot_download, hf_hub_download, vlm.score, vlm.checks, harness, zoobot, mwalmsley, gz_evo, "galaxy zoo", gz2, decals, hf://, kaggle://, http://, https://, ftp://, from_pretrained, huggingface_hub, urlretrieve, urlopen, requests, wget, curl, keras.applications, keras_hub, keras_cv, from_preset, load_weights, load_model, get_file, weights="...", imagenet, swin, maxvit, coatnet, convnext, efficientnet, resnet, densenet, mobilenet, patch_merging, "shifted window", window_attention, MaxPooling1D/2D/3D, AveragePooling1D/2D/3D, GlobalMaxPooling2D/3D, GlobalAveragePooling2D/3D, DepthwiseConv, SeparableConv, Conv*Transpose, Conv3D, ops.conv, ops.nn.conv, conv_transpose, depthwise_conv, separable_conv, max_pool, average_pool, avg_pool, lax.conv, conv_general, reduce_window, KERAS_BACKEND, XLA_PYTHON_CLIENT. Watch for accidental substrings:
+   * "swing" and "answing" contain swin;
+   * "requests", "curl" and "harness" can slip into comments;
+   * cite papers only as arXiv:NNNN.NNNNN, never as a URL;
+   * never write the survey's name; say "the volunteer vote fractions".
+   GlobalAveragePooling1D, GlobalMaxPooling1D and ops.mean over tokens are allowed. Write "shifted patch tokens", never "shifted window".
+4. Architecture rules:
+   * Standard transformer: token embedding, position information, attention/MLP/LayerNorm/residual blocks, output layer.
+   * Exactly ONE patch projection: a Conv2D/Conv1D with kernel = stride, padding valid and no activation, or a Dense on flattened patches.
+   * No conv stem, no pooling over image grids, no windowed or hierarchical attention.
+   * Random init only. One keras.Model holds every trained weight.
+   * Attention via keras.layers.MultiHeadAttention, or a custom Layer whose class name contains "Attention".
+   * Weightless custom layers that cut, shift, gather or select patches with plain array ops are fine, including a one-hot einsum token selection or a fixed index gather that resamples pixels.
+5. Data and process rules:
+   * Every image must come from ctx.train_split().image(i).
+   * Import keras/jax inside train() so spawn-started loader processes stay light, and never fork after JAX has started.
+   * predict(list of up to 64 PIL images) returns an (n, 30) array in 0..1. It takes at most 60 s per 100 images including TTA and decoding, and pads to a fixed batch so it compiles once.
+   * Return before ctx.time_left() reaches 0. Use stop_before = 15 if ctx.train_seconds >= 300 else 5. More than 30 s late means the run is killed.
+   * Write all schedules as fractions of ctx.train_seconds (240 trial, 300 in some evaluations, 1200 candidate, 7200 final).
+   * Call ctx.step(n_images, loss) after every optimiser step. Reporting the previous step's loss is fine; flush the last one at the end.
+6. Check the code mentally for runtime errors in both the trial and the full budget:
+   * shapes and dtypes under mixed_bfloat16 (cast positions and gathered tables to the token dtype, keep the output layer dtype="float32", cast predictions to float32 in the loss);
+   * custom layers with a dynamic sequence length need compute_output_shape;
+   * jit static_argnums and donate_argnums correctness: never reuse a donated buffer;
+   * keras.random needs a SeedGenerator inside layers;
+   * stateless_call(training=...) paths;
+   * NaN targets must be masked before any arithmetic;
+   * multi-input models: predict must pass every input (e.g. [x, ids]).
+
+THE CURRENT BEST PIPELINE (672b10e2a09a, the base of the best token-dropping file)
+If its source is not shown, rebuild it faithfully from this description and say so in the docstring.
+* First pass: 7 spawn workers decode each image. view = central 128 px of img.reduce(2), i.e. the central 256 px at half resolution, uint8. Workers write views into a numpy memmap (tempfile in a dir with free space) and return them. Training runs on each full batch of 128 as it arrives. Remainders are only cached, or padded so that one shape is compiled.
+* After the pass: the pool is terminated and the cache (about 8.4 GB uint8) and targets are device_put to the GPU. A jitted sample() draws random rows, does a jnp.take, and applies a random dihedral element per image: a stack of the 8 jnp.rot90/flip variants indexed per image, or cheaper, a precomputed (8, H*W) permutation gather. If the GPU copy fails, it falls back to 5 CPU sampler threads feeding a queue.
+* Model input: uint8 (128,128,3) -> Rescaling(1/255) -> weightless ShiftedPatches (the view plus 4 copies shifted 8 px diagonally, zero padded, 15 channels, 8x8 grid of 16 px patches, 3840 numbers each) -> LayerNorm -> Dense(192) patch projection -> learned positions -> 6 pre-norm blocks (MHA 3 heads key 64, MLP 768 gelu) -> LayerNorm -> GlobalAveragePooling1D -> Dense(30, sigmoid, float32). Masked MSE. keras.config.set_dtype_policy("mixed_bfloat16").
+* Training step written by hand:
+  * jax.value_and_grad over model.stateless_call(tv, ntv, x, training=True), jitted with donate_argnums for weights and moments;
+  * AdamW with beta 0.9/0.999, eps 1e-7, decoupled weight decay 0.05 (w -= lr*wd*w);
+  * LR passed in each step: warm-up to 5e-4 over 5% of the time, then cosine to 0;
+  * batch 128;
+  * the loss of step i is read after step i+1 is queued;
+  * at the end the values are assigned back into the keras.Model variables, and predict uses model.predict_on_batch over 8 dihedral views x 64 padded images, mean over views, clip 0..1.
+
+TOKEN DROPPING (new best, 0.1861 at 300 s)
+* Implementation that worked:
+  * a second model Input keep=(None,) int32;
+  * a weightless SelectTokens layer using one_hot(ids, 64) and einsum 'bkn,bnd->bkd', applied before the patch LayerNorm and projection;
+  * AddPositions with a (64, 192) table looked up at the same ids by one-hot einsum, cast to the token dtype.
+* Schedule:
+  * for the first 80% of the time, keep the 16 central tokens (rows and columns 2..5 of the 8x8 grid, invariant under the dihedral group) plus 16 of the 48 outer tokens, chosen at random per image (argsort of uniform noise);
+  * from 80% on and at test, keep all 64. That costs a second compile.
+  * Tags: TOKENS_PER_IMAGE 64, SEQUENCE_LENGTH 64.
+* Natural follow-ups:
+  * different keep ratios, or keeping fewer outer tokens;
+  * an earlier or later full-sequence phase;
+  * combining token dropping with the per-question softmax trained by masked MSE (0.1821 vs 0.1829 earlier), or with the tighter 192 px box-resampled crop (0.1821);
+  * EMA of weights;
+  * LR or warm-up tuning, e.g. a higher peak LR since steps are cheaper;
+  * a class token or registers.
+
+WHAT THE EARLIER 1200 s RESULTS TEACH (validation RMSE on 300 galaxies; mean predictor 0.279, 2018 convnets 0.229/0.232)
+* The network is short of optimiser steps, not overfitting: training loss ends near validation MSE. The gains came from throughput:
+  * rung 0: 0.1931 at 2.8k img/s;
+  * dihedral augmentation plus 8-view TTA: 0.1879;
+  * memmap cache: 0.1857 at 4.5k img/s;
+  * bf16 plus uint8 batches: 0.1838 at 7.4k img/s;
+  * shifted patch tokens: 0.1829;
+  * GPU cache with jitted sampling: 0.1817.
+* Anything raising per-image cost lost:
+  * 8 px patches (256 tokens);
+  * foveated 132 tokens at 1.5k img/s: 0.1883;
+  * batch 256 at 7e-4: 0.1854;
+  * polar resampling on the CPU (see above).
+  Keep the sequence at 64 tokens or fewer unless a change makes each step cheaper.
+* Changes to the answer posing were roughly neutral, within about 0.001: softmax plus cross-entropy, Dirichlet-multinomial on counts, 10 query tokens (0.1854), per-question softmax with MSE (0.1821), and N/(N+4) vote weighting.
+* Auxiliary objectives did not help, partly because they add cost:
+  * masked-patch reconstruction: 0.1882;
+  * thumbnail reconstruction: 0.1857;
+  * paired dihedral consistency: 0.1829.
+* The worst questions are spiral-winding and bulge-shape (about 0.28), then has-spiral-arms, spiral-arm-count and bulge-size (about 0.205). They rest on few votes (2 to 6) and are noisy.
+* If you want a geometric tokenisation such as a polar or log-polar grid, do not resample in the loaders.
+  * Keep the cached 128 px uint8 view.
+  * Resample on the GPU inside the model with a fixed precomputed integer index gather (nearest neighbour; weightless layer, plain array ops).
+  * Keep the token count at or below 64.
+  * Rotation as a cyclic shift can then be a jnp.roll of the gathered grid.
+
+STRATEGY
+* Start from the best file whose source is shown, normally the current best by the table. Keep the throughput machinery: memmap first pass, GPU cache, jitted sampling and augmentation, hand-written AdamW via stateless_call, bf16, uint8 input, dihedral augmentation, 8-view TTA mean.
+* Prefer token dropping as a base for new ideas if its source is shown. Never base a file on an older, slower pipeline.
+* Change ONE clearly named thing, set CATEGORY to match, and explain in the docstring what changed and why.
+* Prefer ideas that keep or reduce GPU work per image and that add no CPU work per image and few extra compilations.
+* Across the {k} files, cover different axes (tokenisation, target, recipe, auxiliary objective) so that results are informative.
+* Before replying, re-check each file:
+  * tag line lengths and banned substrings in comments and docstrings;
+  * required names and a single patch projection;
+  * dtype casts and donated buffers;
+  * the multi-input predict call;
+  * the time margin, with ctx.step called on every step.

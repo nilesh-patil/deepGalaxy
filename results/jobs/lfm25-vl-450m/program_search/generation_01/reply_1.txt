@@ -1,0 +1,216 @@
+### Candidate 1: Keep the single call with the stored prompt, and add 1–3 pool galaxies with their written vote fractions as in-request examples, chosen by LabeledFewShot random search on held-out pool galaxies. Real examples should anchor the small model's number scale.
+Based on: given_stage_d
+```python
+"""Single call per galaxy (the stored prompt), plus labeled example galaxies placed before the question.
+
+The examples are pool galaxies with their vote fractions written out in the ten-line format. They are chosen by
+dspy.LabeledFewShot over random draws of the pool. A draw is kept only if it beats the current best on a first
+held-out set of pool galaxies and then also on the two held-out sets together. If the processor refuses
+several images, every draw fails and the zero-shot program stays the candidate.
+"""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Stored-prompt single call plus 1-3 labeled pool galaxies as in-request examples, chosen by LabeledFewShot random search on held-out pool galaxies."
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        return api.result(api.clip(api.normalise(api.parse(api.ask(self.predict, image)))))
+
+
+def evaluate(program, devset):
+    ev = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16, display_progress=False)
+    r = ev(program)
+    return float(getattr(r, "score", r))
+
+
+def optimise(program):
+    api.handover(program)
+    best = program
+    pool = api.pool()
+    rng = random.Random(0)
+    rng.shuffle(pool)
+    n = len(pool)
+    ndev = min(32, max(3, n // 3))
+    dev1, dev2, rest = pool[:ndev], pool[ndev:2 * ndev], pool[2 * ndev:]
+    if not rest:
+        return best
+    out = next(iter(api.GalaxyVotes.output_fields))
+    demos = [e.copy(**{out: e.answer}).with_inputs("image") for e in rest]
+
+    t0 = time.time()
+    try:
+        best1 = evaluate(best, dev1)
+        best2 = evaluate(best, dev2)
+    except Exception:
+        return best
+    base_cost = (time.time() - t0) / 2
+
+    i = 0
+    while True:
+        k = 1 + i % 3
+        est = base_cost * (1 + k) * 2.5 + 10
+        if api.time_left() < est + 15:
+            break
+        chosen = rng.sample(demos, min(k, len(demos)))
+        cand = dspy.LabeledFewShot(k=len(chosen)).compile(Program(), trainset=chosen)
+        i += 1
+        try:
+            s1 = evaluate(cand, dev1)
+        except Exception:
+            continue
+        if s1 <= best1:
+            continue
+        if api.time_left() < base_cost * (1 + k) * 1.5 + 10:
+            break
+        try:
+            s2 = evaluate(cand, dev2)
+        except Exception:
+            continue
+        if s1 + s2 > best1 + best2:
+            best, best1, best2 = cand, s1, s2
+            api.handover(best)
+    return best
+```
+
+### Candidate 2: Ask each of the ten questions in its own short call, all ten in parallel, and read the answer-token probabilities as the vote fractions instead of written percentages. The model's uncertainty over the answer words should track volunteer disagreement better than the numbers it writes.
+Based on: new
+```python
+"""One short call per question (all ten asked, in parallel), reading the answer-token probabilities.
+
+Each question gets its own instruction: the Galaxy Zoo wording, the condition under which it is asked (taken from
+api.FOLLOW_UP), and the list of answers. The model is told to reply with one answer word. The probabilities of
+the answer options at the first written token are the fractions; each question's values are divided by their sum.
+Questions nobody was asked are not scored, so asking all ten removes any dependence on parent answers.
+"""
+
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Ten one-word calls (one per question, in parallel), fractions read as answer-token probabilities and normalised per question."
+
+QUESTION_TEXT = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded with no sign of a disk, does it show features or a disk, or is it a star or image artifact rather than a galaxy?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd about the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre, and if so what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    text = QUESTION_TEXT.get(question, question.replace("-", " ") + "?")
+    conds = [f"'{a}' to '{q}'" for (q, a), fs in api.FOLLOW_UP.items() if question in fs]
+    cond = ""
+    if conds:
+        cond = " This question was asked only of galaxies that volunteers had answered " + " or ".join(conds) + "."
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: "
+            f"'{text}' ({question}).{cond} The possible answers are: {', '.join(answers)}. "
+            "Reply with the single answer most volunteers chose, written exactly as listed, and nothing else.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def forward(self, image):
+        lm = dspy.settings.lm
+        questions = list(api.QUESTIONS)
+
+        def one(q):
+            options = list(api.QUESTIONS[q])
+            if lm is not None:
+                with dspy.context(lm=lm):
+                    probs = api.ask_probabilities(self.ask[q], image, options)
+            else:
+                probs = api.ask_probabilities(self.ask[q], image, options)
+            return q, [probs.get(a) for a in options]
+
+        with ThreadPoolExecutor(max_workers=len(questions)) as ex:
+            found = dict(ex.map(one, questions))
+        return api.result(api.clip(api.normalise(api.values(found))))
+```
+
+### Candidate 3: Keep the single call, and have GEPA rewrite the stored prompt using the per-galaxy feedback from the metric. It runs in time-sized rounds and hands over after each round, so the clock never wastes a finished round.
+Based on: given_stage_d
+```python
+"""Single call per galaxy; the instruction text is evolved by GEPA from the stored prompt.
+
+GEPA uses the proposer as its reflection model and api.metric's feedback (the worst questions, unread values).
+It runs in rounds: the first is small, and each later round's metric-call budget comes from the measured speed
+of the previous one and the time left. The best program is handed over after every round. Each question's values
+are divided by their sum. If GEPA fails, the program handed over first (the stored prompt) stays the candidate.
+"""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Stored-prompt single call whose instruction text GEPA rewrites from metric feedback, in time-sized rounds with a handover after each."
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        return api.result(api.clip(api.normalise(api.parse(api.ask(self.predict, image)))))
+
+
+def optimise(program):
+    api.handover(program)
+    best = program
+    try:
+        pool = api.pool()
+        random.Random(0).shuffle(pool)
+        n = len(pool)
+        nval = min(24, max(3, n // 3))
+        val = pool[:nval]
+        train = pool[nval:nval + 80]
+        if not train:
+            return best
+        calls = nval + 24
+        rnd = 0
+        while calls >= nval + 12:
+            t0 = time.time()
+            gepa = dspy.GEPA(metric=api.metric, reflection_lm=api.proposer_lm(), max_metric_calls=calls,
+                             num_threads=16, reflection_minibatch_size=3, track_stats=False, seed=rnd)
+            best = gepa.compile(best, trainset=train, valset=val)
+            api.handover(best)
+            spent = max(time.time() - t0, 1.0)
+            rnd += 1
+            left = api.time_left()
+            if left < spent * 0.5 + 30:
+                break
+            rate = calls / spent
+            calls = int(min(400, rate * (left - 30) * 0.6))
+    except Exception:
+        pass
+    return best
+```

@@ -1,0 +1,427 @@
+{
+  "ask['smooth-or-featured__smooth']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'smooth-or-featured'. Smooth means a featureless, rounded or elliptical glow; featured-or-disk means any visible disk, spiral arms, bar or other structure; artifact means a star, a satellite trail or a bad image, which is rare. The possible answers were: smooth, featured-or-disk, artifact. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'smooth'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured__featured-or-disk']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'smooth-or-featured'. Smooth means a featureless, rounded or elliptical glow; featured-or-disk means any visible disk, spiral arms, bar or other structure; artifact means a star, a satellite trail or a bad image, which is rare. The possible answers were: smooth, featured-or-disk, artifact. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'featured-or-disk'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured__artifact']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'smooth-or-featured'. Smooth means a featureless, rounded or elliptical glow; featured-or-disk means any visible disk, spiral arms, bar or other structure; artifact means a star, a satellite trail or a bad image, which is rare. The possible answers were: smooth, featured-or-disk, artifact. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'artifact'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'disk-edge-on'. Yes if the disk is seen side-on, as a thin streak or needle. The possible answers were: yes, no. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'yes'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'disk-edge-on'. Yes if the disk is seen side-on, as a thin streak or needle. The possible answers were: yes, no. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'no'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'has-spiral-arms'. Yes if any spiral arm pattern is visible, even a faint one. The possible answers were: yes, no. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'yes'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'has-spiral-arms'. Yes if any spiral arm pattern is visible, even a faint one. The possible answers were: yes, no. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'no'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'bar'. Yes if a straight elongated bar crosses the centre of the galaxy. The possible answers were: yes, no. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'yes'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'bar'. Yes if a straight elongated bar crosses the centre of the galaxy. The possible answers were: yes, no. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'no'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size__all']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'bulge-size'. How large and bright the central bulge is compared with the disk.\nThe possible answers were:\n1) dominant\n2) obvious\n3) just-noticeable\n4) no\nMany volunteers looked at this image and they often disagreed. Imagine one of them picked at random. Which answer did that volunteer give? Reply with the number of the answer only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'something-odd'. Yes for rings, lenses, tidal tails, mergers, dust lanes or irregular shapes. The possible answers were: yes, no. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'yes'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'something-odd'. Yes for rings, lenses, tidal tails, mergers, dust lanes or irregular shapes. The possible answers were: yes, no. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'no'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded__round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'how-rounded'. Completely round, in between, or elongated like a cigar. The possible answers were: round, in-between, cigar. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'round'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded__in-between']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'how-rounded'. Completely round, in between, or elongated like a cigar. The possible answers were: round, in-between, cigar. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'in-between'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded__cigar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'how-rounded'. Completely round, in between, or elongated like a cigar. The possible answers were: round, in-between, cigar. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'cigar'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape__round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'bulge-shape'. The shape of the central bulge of a disk seen edge-on. The possible answers were: round, boxy, no-bulge. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'round'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape__boxy']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'bulge-shape'. The shape of the central bulge of a disk seen edge-on. The possible answers were: round, boxy, no-bulge. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'boxy'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape__no-bulge']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'bulge-shape'. The shape of the central bulge of a disk seen edge-on. The possible answers were: round, boxy, no-bulge. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'no-bulge'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding__tight']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'spiral-winding'. How tightly the spiral arms wrap around the centre. The possible answers were: tight, medium, loose. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'tight'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding__medium']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'spiral-winding'. How tightly the spiral arms wrap around the centre. The possible answers were: tight, medium, loose. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'medium'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding__loose']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'spiral-winding'. How tightly the spiral arms wrap around the centre. The possible answers were: tight, medium, loose. Many volunteers looked at this image and they often disagreed, so most answers get some share of the votes. Estimate what share of the volunteers chose the answer 'loose'. Reply with a single digit only: the share in tens of percent, where 0 means under 10 percent, 1 means about 10 percent, 3 means about 30 percent, 5 means about 50 percent, 7 means about 70 percent and 9 means 90 percent or more.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count__all']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the question 'spiral-arm-count'. How many distinct spiral arms are visible.\nThe possible answers were:\n1) 1\n2) 2\n3) 3\n4) 4\n5) more-than-4\n6) cant-tell\nMany volunteers looked at this image and they often disagreed. Imagine one of them picked at random. Which answer did that volunteer give? Reply with the number of the answer only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

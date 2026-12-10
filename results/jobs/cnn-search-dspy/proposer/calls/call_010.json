@@ -1,0 +1,30 @@
+{
+ "call": 10,
+ "key": "b3815a77a055c571a773",
+ "state": "cnn-search generation 10",
+ "instructions_sha256": "31d24969a4bffbd0",
+ "reply_chars": 11354,
+ "value": 0.926168981088782,
+ "r": 0.177839890858917,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 136448,
+ "gpu_seconds": 490.6,
+ "reached_training": true,
+ "file": "calls/call_010.py",
+ "file_sha256": "8ff8443265018c22",
+ "declared": {
+  "idea": "test-time average over 96 views (3 crop scales x rotations by 0/22.5/45/67.5 degrees x 8 dihedral views) instead of the 8 dihedral views, on the best ConvNeXtTiny 160 px layer-decay EMA rung",
+  "category": "data",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 3",
+ "train_seconds": 258.7,
+ "params": 27844734,
+ "val_pool_rmse_2000": 0.17812407150961712,
+ "n_scored": 1700,
+ "feedback": "value 0.9262; r = 0.1778 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 136448 images in its 300 s"
+}

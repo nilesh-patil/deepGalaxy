@@ -1,0 +1,598 @@
+{
+  "full": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You will see one colour image of a galaxy from the Sloan Digital Sky Survey (SDSS). The galaxy is centred in the frame. Galaxy Zoo volunteers answered ten questions about it. For each question, estimate what percentage of volunteers chose each answer.\n\n=== THE OUTPUT FORMAT IS THE MOST IMPORTANT PART ===\nEvery earlier reply scored badly because it could not be read at all. Replies made of bare numbers (\"100\"), digit strings (\"00000000\"), or one number per question, with no answer labels, were scored as if you had given no answer. Your reply must be exactly the ten lines below and nothing else: no heading, no explanation, no blank lines, no code fences. Copy each line exactly, including the question name, the colon, every answer label and the \"=\" sign. Replace each N with a whole number from 0 to 100. The numbers on each line must add up to exactly 100.\n\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N\n\nHere is a correctly formatted reply for a typical small, smooth, slightly elongated galaxy:\n\nsmooth-or-featured: smooth=80 featured-or-disk=17 artifact=3\ndisk-edge-on: yes=3 no=97\nhas-spiral-arms: yes=20 no=80\nbar: yes=8 no=92\nbulge-size: dominant=10 obvious=50 just-noticeable=30 no=10\nsomething-odd: yes=8 no=92\nhow-rounded: round=30 in-between=65 cigar=5\nbulge-shape: round=70 boxy=5 no-bulge=25\nspiral-winding: tight=55 medium=35 loose=10\nspiral-arm-count: 1=5 2=40 3=10 4=5 more-than-4=5 cant-tell=35\n\nBefore you finish, check that there are ten lines, that every label is present and spelled exactly as above, and that each line adds up to 100. If a line comes to 99 or 101, change its largest number to fix it.\n\n=== HOW TO LOOK AT THE IMAGE ===\n1. Look only at the central object. Small dots or blobs near the edges are foreground stars or other galaxies. Ignore them unless they touch or overlap the central galaxy.\n2. Smooth or featured. Most SDSS galaxies in this set are small, fuzzy, yellow-white or orange ovals, brightest in the middle and fading evenly outwards, with no visible structure. For these, volunteers usually choose \"smooth\" (about 75–90%), with featured-or-disk around 8–20% and artifact around 2–5%. Only make \"featured-or-disk\" the majority if you can clearly see spiral arms, a bar, rings, dust lanes, clumpy blue knots, or a thin edge-on disk. A bluish outer halo around a yellow centre is a mild sign of a disk (featured roughly 25–45%), but it is not enough on its own to call the galaxy featured. Keep artifact low (≤5%) unless the image is clearly broken: satellite trails, saturated star spikes, or no galaxy at all.\n3. Edge-on. A galaxy is edge-on only if it looks like a thin needle or streak, often with a dark dust lane through it. A smooth oval, even an elongated one, is not edge-on. In that case use yes=0–5 and no=95–100. Volunteers answered \"no\" at 100% in every example shown.\n4. How rounded (shape of the outline):\n   - round: almost circular (axis ratio above about 0.85). An example that looked like a near-circular fuzzy ball got round=100.\n   - in-between: a clearly oval shape (axis ratio about 0.4–0.85). This is the most common case. A tilted oval example got in-between=94 and round=6.\n   - cigar: very elongated (axis ratio below about 0.4).\n   Give most of the weight to one answer instead of spreading it evenly.\n5. Something odd. For a normal isolated galaxy, use yes=2–10 and no=90–98. Raise \"yes\" only if you see tidal tails, a merger, an overlapping companion, rings, a lens arc, or a strongly disturbed shape.\n6. Bar. Answer yes only if you see a straight elongated bar crossing the centre inside a disk. For smooth galaxies, use yes=0–10.\n7. Spiral arms. Answer yes only if you see arms. For smooth blobs, use yes=5–25.\n\n=== DOWNSTREAM QUESTIONS (bulge, winding, arm count) ===\nThe volunteer percentages come only from the people who reached each question, so these lines are never \"not applicable\". Even for a smooth galaxy, a few volunteers answered them, and the answers can be strongly skewed. In one example, spiral-winding was tight=83, medium=17, loose=0. Never leave these lines out, and never fill them with zeros.\n- spiral-winding: if you can't see the arms, lean towards tight (about 50–70) with medium about 25–40 and loose about 5–15. Faint, compact galaxies usually get \"tight\" from the few volunteers who answer.\n- spiral-arm-count: if you can't see the arms, spread the weight over 2 and cant-tell (each about 30–45), with small amounts for the rest.\n- bulge-size: a bright, concentrated core inside a fainter envelope suggests obvious or dominant. A uniformly faint galaxy suggests just-noticeable.\n- bulge-shape: round is the default (about 60–80). Use boxy only for edge-on disks with a rectangular centre.\n\n=== SCORING STRATEGY ===\nScoring is root-mean-square error against the volunteer fractions. When you are confident about a question (edge-on \"no\" for an oval blob, for example), commit strongly with 95–100 on that answer. When you are uncertain, give your best probability estimate rather than 100/0. Never return all-zero or all-100 lines.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['smooth-or-featured::smooth']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: Is the galaxy simply smooth and rounded, with no sign of a disk, or does it have features or a disk, or is it a star or image artifact? The possible answers were: smooth, featured-or-disk, artifact. Looking at this particular galaxy, would a typical volunteer choose the answer 'smooth' (smooth and rounded, no features)? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['smooth-or-featured::featured-or-disk']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: Is the galaxy simply smooth and rounded, with no sign of a disk, or does it have features or a disk, or is it a star or image artifact? The possible answers were: smooth, featured-or-disk, artifact. Looking at this particular galaxy, would a typical volunteer choose the answer 'featured-or-disk' (shows features or a disk such as arms, a bar, clumps or an edge-on disk)? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['smooth-or-featured::artifact']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: Is the galaxy simply smooth and rounded, with no sign of a disk, or does it have features or a disk, or is it a star or image artifact? The possible answers were: smooth, featured-or-disk, artifact. Looking at this particular galaxy, would a typical volunteer choose the answer 'artifact' (a star or image artifact, not a galaxy)? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['how-rounded::round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: How rounded is the smooth galaxy? The possible answers were: round, in-between, cigar. Looking at this particular galaxy, would a typical volunteer choose the answer 'round'? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['how-rounded::in-between']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: How rounded is the smooth galaxy? The possible answers were: round, in-between, cigar. Looking at this particular galaxy, would a typical volunteer choose the answer 'in-between'? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['how-rounded::cigar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: How rounded is the smooth galaxy? The possible answers were: round, in-between, cigar. Looking at this particular galaxy, would a typical volunteer choose the answer 'cigar'? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['disk-edge-on::yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: Could this be a disk viewed edge-on? The possible answers were: yes, no. Looking at this particular galaxy, would a typical volunteer choose the answer 'yes' (yes, it is a flat disk seen exactly edge-on, a thin streak of light)? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['disk-edge-on::no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: Could this be a disk viewed edge-on? The possible answers were: yes, no. Looking at this particular galaxy, would a typical volunteer choose the answer 'no' (no, it is not seen edge-on)? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['something-odd::yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: something-odd The possible answers were: yes, no. Looking at this particular galaxy, would a typical volunteer choose the answer 'yes'? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['something-odd::no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: something-odd The possible answers were: yes, no. Looking at this particular galaxy, would a typical volunteer choose the answer 'no'? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['bulge-shape::round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: bulge-shape The possible answers were: round, boxy, no-bulge. Looking at this particular galaxy, would a typical volunteer choose the answer 'round'? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['bulge-shape::boxy']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: bulge-shape The possible answers were: round, boxy, no-bulge. Looking at this particular galaxy, would a typical volunteer choose the answer 'boxy'? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['bulge-shape::no-bulge']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: bulge-shape The possible answers were: round, boxy, no-bulge. Looking at this particular galaxy, would a typical volunteer choose the answer 'no-bulge'? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['bar::yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: Is there a sign of a bar feature through the centre of the galaxy? The possible answers were: yes, no. Looking at this particular galaxy, would a typical volunteer choose the answer 'yes' (yes, a straight bar runs through the centre)? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "volunteer['bar::no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. They were asked: Is there a sign of a bar feature through the centre of the galaxy? The possible answers were: yes, no. Looking at this particular galaxy, would a typical volunteer choose the answer 'no' (no, there is no bar)? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['smooth-or-featured::smooth']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: The galaxy is a smooth, featureless fuzzy blob of light, round or oval, with no disk, spiral arms, bar or clumps. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['smooth-or-featured::featured-or-disk']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: The galaxy shows structure: a disk, spiral arms, a bar, clumps, or a thin edge-on disk. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['smooth-or-featured::artifact']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: The image shows a star, a bright trail or an image defect rather than a galaxy. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['how-rounded::round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: Asked 'How rounded is the smooth galaxy?', the right answer for this galaxy is 'round'. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['how-rounded::in-between']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: Asked 'How rounded is the smooth galaxy?', the right answer for this galaxy is 'in between'. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['how-rounded::cigar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: Asked 'How rounded is the smooth galaxy?', the right answer for this galaxy is 'cigar'. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['disk-edge-on::yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: The galaxy is a flat disk seen exactly edge-on, a thin straight streak of light. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['disk-edge-on::no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: The galaxy is not a thin edge-on streak; it is seen face-on or tilted. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['something-odd::yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: Asked 'something-odd', the right answer for this galaxy is 'yes'. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['something-odd::no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: Asked 'something-odd', the right answer for this galaxy is 'no'. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['bulge-shape::round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: Asked 'bulge-shape', the right answer for this galaxy is 'round'. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['bulge-shape::boxy']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: Asked 'bulge-shape', the right answer for this galaxy is 'boxy'. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['bulge-shape::no-bulge']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: Asked 'bulge-shape', the right answer for this galaxy is 'no bulge'. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['bar::yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: A straight bar of light runs across the centre of the galaxy. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "visual['bar::no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. Statement: There is no straight bar of light across the centre of the galaxy. Is this statement true for the galaxy in the image? Reply with yes or no and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

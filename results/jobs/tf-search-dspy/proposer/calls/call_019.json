@@ -1,0 +1,30 @@
+{
+ "call": 19,
+ "key": "5325c0e551763aa46dcb",
+ "state": "tf-search generation 6",
+ "instructions_sha256": "f2961f66917655fd",
+ "reply_chars": 13847,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "refused by the source check: FORMULATION_INPUT must be one line of text (at most 400 characters)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_019.py",
+ "file_sha256": "948debf0909609dd",
+ "declared": {
+  "idea": "the best file with log-polar tokens: a 128x128 (radius x angle) resampling of the central disc of radius 150 px cut into 8 radial bands x 8 sectors, so rotation is a cyclic shift and any rotation is free augmentation",
+  "category": "tokenisation",
+  "family": "transformer",
+  "pretrained": "none",
+  "input_px": "300",
+  "loss": "mean squared error on the vote fractions of asked questions",
+  "formulation_input": "the central disc of radius 150 px of the full image resampled bilinearly to a 128x128 polar view (rows: radius r=150(e^(2u)-1)/(e^2-1), columns: angle), random cyclic angle shift and flip in training, concatenated with 4 copies shifted 8 px diagonally (circular in angle, zero in radius, 15 channels)",
+  "formulation_output": "30 independent sigmoid outputs (one per answer) read from the mean of the 64 output tokens; masked MSE against the vote fractions",
+  "output_rule": "the 30 sigmoid values averaged over 8 views of the polar image (cyclic angle shifts by 0/90/180/270 deg x flip) are the 30 vote fractions; nothing is renormalised within a question",
+  "tokens_per_image": "64",
+  "sequence_length": "64"
+ },
+ "feedback": "value 0.0000; failure: refused by the source check: FORMULATION_INPUT must be one line of text (at most 400 characters)"
+}

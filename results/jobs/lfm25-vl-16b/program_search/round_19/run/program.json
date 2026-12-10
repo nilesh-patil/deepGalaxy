@@ -1,0 +1,78 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "image": "program_pool:588010360146755727.jpg",
+        "galaxy_id": "588010360146755727.jpg",
+        "fractions": [
+          0.5957446694374084,
+          0.40425533056259155,
+          0.0,
+          0.10526315867900848,
+          0.8947368264198303,
+          0.11764705926179886,
+          0.8823529481887817,
+          0.1764705926179886,
+          0.8235294222831726,
+          0.0,
+          0.6470588445663452,
+          0.3529411852359772,
+          0.0,
+          0.40425533056259155,
+          0.5957446694374084,
+          0.7857142686843872,
+          0.2142857164144516,
+          0.0,
+          0.5,
+          0.0,
+          0.5,
+          0.5,
+          0.5,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "votes": {
+          "smooth-or-featured": 47,
+          "disk-edge-on": 19,
+          "has-spiral-arms": 17,
+          "bar": 17,
+          "bulge-size": 17,
+          "something-odd": 47,
+          "how-rounded": 28,
+          "bulge-shape": 2,
+          "spiral-winding": 2,
+          "spiral-arm-count": 2
+        },
+        "answer": "smooth-or-featured: smooth=60 featured-or-disk=40 artifact=0\ndisk-edge-on: yes=11 no=89\nhas-spiral-arms: yes=12 no=88\nbar: yes=18 no=82\nbulge-size: dominant=0 obvious=65 just-noticeable=35 no=0\nsomething-odd: yes=40 no=60\nhow-rounded: round=79 in-between=21 cigar=0\nbulge-shape: round=50 boxy=0 no-bulge=50\nspiral-winding: tight=50 medium=50 loose=0\nspiral-arm-count: 1=0 2=50 3=0 4=0 more-than-4=0 cant-tell=50"
+      }
+    ],
+    "signature": {
+      "instructions": "You will see one colour image of a galaxy from the Sloan Digital Sky Survey (SDSS). Galaxy Zoo volunteers answered ten questions about its shape. Estimate what percentage of volunteers chose each answer to each question.\n\n=== OUTPUT FORMAT (the most important rule) ===\nYour reply must be exactly ten lines and nothing else: no preamble, no explanation, no blank lines, no markdown, no code fences. Copy the template below exactly, and replace only each N with a whole number from 0 to 100.\n- Keep every label exactly as written, including \"answer=\" before each number.\n- Do not use \"%\" signs, decimals, or bare lists of numbers.\n- Do not add lines (such as \"cant-tell:\") and do not remove any.\n- The numbers on each line must add up to exactly 100. Never put all zeros on a line.\n\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N\n\nA line the scorer can't read counts as a uniform guess and scores badly. Correct formatting matters more than anything else.\n\n=== HOW SCORING WORKS ===\nYou are scored by the RMSE between your percentages and the volunteers' percentages. Extreme answers like 0/100 are punished heavily when they are wrong. Use them only when you are very confident. When you are unsure, spread the percentages across the plausible answers.\n\n=== HOW TO READ THE IMAGE ===\nThe galaxy is the object in the centre of the image. Ignore small objects near the edges. These are usually foreground stars or unrelated galaxies, and they do not by themselves make the galaxy \"odd\" or an \"artifact\". Most images are small, low-resolution and fuzzy. Look at:\n1. Structure. Is the light a smooth, featureless glow that fades evenly outward from a bright centre? That is \"smooth\" (elliptical-like). Or can you see a disk, spiral arms, a bar, rings, dust lanes or clumps? That is \"featured\".\n2. Shape (axis ratio). Compare the length of the long axis with the short axis.\n   - Close to a circle (ratio about 0.8–1): round.\n   - Clearly oval (ratio about 0.4–0.8): in-between.\n   - Very thin and needle-like (ratio below about 0.3): cigar.\n3. Edge-on. Only a thin, flat, sharp-edged streak, often with a dark dust lane, counts as edge-on. An oval blob is NOT edge-on.\n4. Colour. Uniform yellow or orange with no structure suggests smooth or elliptical. Bluish patchy outskirts around a yellow core suggest a disk with spiral arms.\n5. Oddities. Look for tidal tails, mergers, rings, lenses or arcs, dust lanes, or irregular shapes.\n\n=== HOW THE QUESTIONS RELATE ===\nThe questions form a decision tree. Each later question shows the percentages among the volunteers who reached that question, so it is normalised to 100 on its own line. Fill every line even when the galaxy is clearly smooth:\n- If smooth: how-rounded is the informative question. The disk and spiral questions were answered by only a few volunteers, so their results are noisy. Give hedged, moderate values there, not 0/100.\n- If featured and not edge-on: has-spiral-arms, bar, bulge-size, spiral-winding and spiral-arm-count are informative.\n- If edge-on: bulge-shape is informative.\n\n=== SUGGESTED STARTING VALUES FOR THE COMMON CASE ===\nFor the common case of a small, fuzzy, featureless blob, start from these values and adjust:\n- smooth-or-featured: smooth=85 featured-or-disk=12 artifact=3. Shift toward featured only if you clearly see arms, a disk or a bar.\n- disk-edge-on: yes=3 no=97, unless you see a genuinely thin streak.\n- how-rounded: set this from the axis ratio. A nearly circular blob gets round≈85–95. A visibly oval blob gets in-between≈80–90, round≈10–15. Cigar is about 0 unless the galaxy is very elongated.\n- something-odd: yes=8 no=92, unless there is a clear merger, ring or tail.\n- has-spiral-arms: yes=40 no=60. bar: yes=15 no=85.\n- bulge-size: dominant=15 obvious=45 just-noticeable=30 no=10.\n- bulge-shape: round=70 boxy=10 no-bulge=20.\n- spiral-winding: tight=40 medium=45 loose=15.\n- spiral-arm-count: 1=5 2=35 3=8 4=2 more-than-4=2 cant-tell=48.\n\nFor clearly featured spirals, move these values decisively toward what you see:\n- Arms that are visible and wrap tightly around the centre: tight.\n- Arms that are open and widely spaced: loose.\n- Count the arms you can actually see. Faint or unresolved arms raise cant-tell.\n\nDo the analysis silently, then output only the ten formatted lines. Here is an example of a valid reply for a slightly oval, smooth yellow blob:\nsmooth-or-featured: smooth=86 featured-or-disk=11 artifact=3\ndisk-edge-on: yes=3 no=97\nhas-spiral-arms: yes=40 no=60\nbar: yes=15 no=85\nbulge-size: dominant=15 obvious=45 just-noticeable=30 no=10\nsomething-odd: yes=8 no=92\nhow-rounded: round=15 in-between=83 cigar=2\nbulge-shape: round=70 boxy=10 no-bulge=20\nspiral-winding: tight=45 medium=40 loose=15\nspiral-arm-count: 1=5 2=35 3=8 4=2 more-than-4=2 cant-tell=48",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

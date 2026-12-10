@@ -1,0 +1,16 @@
+{
+ "winner_round": 17,
+ "winner_candidate": "bf0af60ccf2f",
+ "seconds_per_galaxy": 1.9096666666666666,
+ "readings": 6,
+ "readings_by_rule": 6,
+ "train_seconds": 7200,
+ "recording": {
+  "galaxies": 74603,
+  "pairs": 2238090,
+  "seconds": 1800.0,
+  "stopped_at_time": true,
+  "limit_galaxies": "the whole training split",
+  "limit_seconds": 1800.0
+ }
+}

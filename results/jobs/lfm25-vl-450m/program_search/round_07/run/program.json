@@ -1,0 +1,579 @@
+{
+  "ask[0]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is the galaxy simply smooth and rounded, with no sign of a disk, or does it show features or a disk, or is it a star or image artifact?' The possible answers were: smooth, featured-or-disk, artifact. Looking at this galaxy, what share of the volunteers answered 'smooth'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[1]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is the galaxy simply smooth and rounded, with no sign of a disk, or does it show features or a disk, or is it a star or image artifact?' The possible answers were: smooth, featured-or-disk, artifact. Looking at this galaxy, what share of the volunteers answered 'featured-or-disk'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[2]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is the galaxy simply smooth and rounded, with no sign of a disk, or does it show features or a disk, or is it a star or image artifact?' The possible answers were: smooth, featured-or-disk, artifact. Looking at this galaxy, what share of the volunteers answered 'artifact'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[3]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Could this be a disk viewed edge-on?' The possible answers were: yes, no. Looking at this galaxy, what share of the volunteers answered 'yes'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[4]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Could this be a disk viewed edge-on?' The possible answers were: yes, no. Looking at this galaxy, what share of the volunteers answered 'no'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[5]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there any sign of a spiral arm pattern?' The possible answers were: yes, no. Looking at this galaxy, what share of the volunteers answered 'yes'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[6]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there any sign of a spiral arm pattern?' The possible answers were: yes, no. Looking at this galaxy, what share of the volunteers answered 'no'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[7]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there a sign of a bar feature through the centre of the galaxy?' The possible answers were: yes, no. Looking at this galaxy, what share of the volunteers answered 'yes'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[8]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there a sign of a bar feature through the centre of the galaxy?' The possible answers were: yes, no. Looking at this galaxy, what share of the volunteers answered 'no'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[9]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How prominent is the central bulge compared with the rest of the galaxy?' The possible answers were: dominant, obvious, just-noticeable, no. Looking at this galaxy, what share of the volunteers answered 'dominant'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[10]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How prominent is the central bulge compared with the rest of the galaxy?' The possible answers were: dominant, obvious, just-noticeable, no. Looking at this galaxy, what share of the volunteers answered 'obvious'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[11]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How prominent is the central bulge compared with the rest of the galaxy?' The possible answers were: dominant, obvious, just-noticeable, no. Looking at this galaxy, what share of the volunteers answered 'just-noticeable'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[12]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How prominent is the central bulge compared with the rest of the galaxy?' The possible answers were: dominant, obvious, just-noticeable, no. Looking at this galaxy, what share of the volunteers answered 'no'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[13]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there anything odd about the galaxy?' The possible answers were: yes, no. Looking at this galaxy, what share of the volunteers answered 'yes'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[14]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'Is there anything odd about the galaxy?' The possible answers were: yes, no. Looking at this galaxy, what share of the volunteers answered 'no'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[15]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How rounded is the smooth galaxy?' The possible answers were: round, in-between, cigar. Looking at this galaxy, what share of the volunteers answered 'round'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[16]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How rounded is the smooth galaxy?' The possible answers were: round, in-between, cigar. Looking at this galaxy, what share of the volunteers answered 'in-between'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[17]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How rounded is the smooth galaxy?' The possible answers were: round, in-between, cigar. Looking at this galaxy, what share of the volunteers answered 'cigar'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[18]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'bulge shape?' The possible answers were: round, boxy, no-bulge. Looking at this galaxy, what share of the volunteers answered 'round'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[19]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'bulge shape?' The possible answers were: round, boxy, no-bulge. Looking at this galaxy, what share of the volunteers answered 'boxy'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[20]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'bulge shape?' The possible answers were: round, boxy, no-bulge. Looking at this galaxy, what share of the volunteers answered 'no-bulge'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[21]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How tightly wound do the spiral arms appear?' The possible answers were: tight, medium, loose. Looking at this galaxy, what share of the volunteers answered 'tight'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[22]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How tightly wound do the spiral arms appear?' The possible answers were: tight, medium, loose. Looking at this galaxy, what share of the volunteers answered 'medium'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[23]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How tightly wound do the spiral arms appear?' The possible answers were: tight, medium, loose. Looking at this galaxy, what share of the volunteers answered 'loose'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[24]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How many spiral arms are there?' The possible answers were: 1, 2, 3, 4, more-than-4, cant-tell. Looking at this galaxy, what share of the volunteers answered '1'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[25]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How many spiral arms are there?' The possible answers were: 1, 2, 3, 4, more-than-4, cant-tell. Looking at this galaxy, what share of the volunteers answered '2'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[26]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How many spiral arms are there?' The possible answers were: 1, 2, 3, 4, more-than-4, cant-tell. Looking at this galaxy, what share of the volunteers answered '3'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[27]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How many spiral arms are there?' The possible answers were: 1, 2, 3, 4, more-than-4, cant-tell. Looking at this galaxy, what share of the volunteers answered '4'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[28]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How many spiral arms are there?' The possible answers were: 1, 2, 3, 4, more-than-4, cant-tell. Looking at this galaxy, what share of the volunteers answered 'more-than-4'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask[29]": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: 'How many spiral arms are there?' The possible answers were: 1, 2, 3, 4, more-than-4, cant-tell. Looking at this galaxy, what share of the volunteers answered 'cant-tell'? Reply with a single digit from 0 to 9 giving the share in tens of percent (0 means almost nobody, 5 means about half, 9 means nearly everyone), and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

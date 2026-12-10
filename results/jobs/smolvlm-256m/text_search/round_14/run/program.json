@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: smooth-or-featured\nGalaxy Zoo volunteers were asked 'smooth-or-featured' about this SDSS galaxy (answers: smooth, featured-or-disk, artifact). First line: one letter, the code of how 4 volunteers split in proportion to all the votes (each digit is how many of the 4 chose that answer, in the order listed): A=400 B=310 C=301 D=220 E=211 F=202 G=130 H=121 I=112 J=103 K=040 L=031 M=022 N=013 O=004; or '-' if nobody was asked this question. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer (its share in ninths, 0 = nobody, 9 = everybody), or '-' if the question was not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: disk-edge-on\nGalaxy Zoo volunteers were asked 'disk-edge-on' about this SDSS galaxy (answers: yes, no). First line: one letter, the code of how 9 volunteers split in proportion to all the votes (each digit is how many of the 9 chose that answer, in the order listed): A=90 B=81 C=72 D=63 E=54 F=45 G=36 H=27 I=18 J=09; or '-' if nobody was asked this question. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer (its share in ninths, 0 = nobody, 9 = everybody), or '-' if the question was not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: has-spiral-arms\nGalaxy Zoo volunteers were asked 'has-spiral-arms' about this SDSS galaxy (answers: yes, no). First line: one letter, the code of how 9 volunteers split in proportion to all the votes (each digit is how many of the 9 chose that answer, in the order listed): A=90 B=81 C=72 D=63 E=54 F=45 G=36 H=27 I=18 J=09; or '-' if nobody was asked this question. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer (its share in ninths, 0 = nobody, 9 = everybody), or '-' if the question was not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bar\nGalaxy Zoo volunteers were asked 'bar' about this SDSS galaxy (answers: yes, no). First line: one letter, the code of how 9 volunteers split in proportion to all the votes (each digit is how many of the 9 chose that answer, in the order listed): A=90 B=81 C=72 D=63 E=54 F=45 G=36 H=27 I=18 J=09; or '-' if nobody was asked this question. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer (its share in ninths, 0 = nobody, 9 = everybody), or '-' if the question was not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-size\nGalaxy Zoo volunteers were asked 'bulge-size' about this SDSS galaxy (answers: dominant, obvious, just-noticeable, no). First line: one letter, the code of how 3 volunteers split in proportion to all the votes (each digit is how many of the 3 chose that answer, in the order listed): A=3000 B=2100 C=2010 D=2001 E=1200 F=1110 G=1101 H=1020 I=1011 J=1002 K=0300 L=0210 M=0201 N=0120 O=0111 P=0102 Q=0030 R=0021 S=0012 T=0003; or '-' if nobody was asked this question. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer (its share in ninths, 0 = nobody, 9 = everybody), or '-' if the question was not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: something-odd\nGalaxy Zoo volunteers were asked 'something-odd' about this SDSS galaxy (answers: yes, no). First line: one letter, the code of how 9 volunteers split in proportion to all the votes (each digit is how many of the 9 chose that answer, in the order listed): A=90 B=81 C=72 D=63 E=54 F=45 G=36 H=27 I=18 J=09; or '-' if nobody was asked this question. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer (its share in ninths, 0 = nobody, 9 = everybody), or '-' if the question was not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: how-rounded\nGalaxy Zoo volunteers were asked 'how-rounded' about this SDSS galaxy (answers: round, in-between, cigar). First line: one letter, the code of how 4 volunteers split in proportion to all the votes (each digit is how many of the 4 chose that answer, in the order listed): A=400 B=310 C=301 D=220 E=211 F=202 G=130 H=121 I=112 J=103 K=040 L=031 M=022 N=013 O=004; or '-' if nobody was asked this question. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer (its share in ninths, 0 = nobody, 9 = everybody), or '-' if the question was not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-shape\nGalaxy Zoo volunteers were asked 'bulge-shape' about this SDSS galaxy (answers: round, boxy, no-bulge). First line: one letter, the code of how 4 volunteers split in proportion to all the votes (each digit is how many of the 4 chose that answer, in the order listed): A=400 B=310 C=301 D=220 E=211 F=202 G=130 H=121 I=112 J=103 K=040 L=031 M=022 N=013 O=004; or '-' if nobody was asked this question. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer (its share in ninths, 0 = nobody, 9 = everybody), or '-' if the question was not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-winding\nGalaxy Zoo volunteers were asked 'spiral-winding' about this SDSS galaxy (answers: tight, medium, loose). First line: one letter, the code of how 4 volunteers split in proportion to all the votes (each digit is how many of the 4 chose that answer, in the order listed): A=400 B=310 C=301 D=220 E=211 F=202 G=130 H=121 I=112 J=103 K=040 L=031 M=022 N=013 O=004; or '-' if nobody was asked this question. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer (its share in ninths, 0 = nobody, 9 = everybody), or '-' if the question was not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nGalaxy Zoo volunteers were asked 'spiral-arm-count' about this SDSS galaxy (answers: 1, 2, 3, 4, more-than-4, cant-tell). First line: one letter, the code of how 1 volunteers split in proportion to all the votes (each digit is how many of the 1 chose that answer, in the order listed): A=100000 B=010000 C=001000 D=000100 E=000010 F=000001; or '-' if nobody was asked this question. Then ten lines a-j, one per question in Galaxy Zoo order: the line's letter, a space, one digit per answer (its share in ninths, 0 = nobody, 9 = everybody), or '-' if the question was not asked.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

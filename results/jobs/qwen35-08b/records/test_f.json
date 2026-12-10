@@ -1,0 +1,54 @@
+{
+ "model": "qwen3.5-0.8b",
+ "model_repo": "Qwen/Qwen3.5-0.8B",
+ "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+ "four_bit": false,
+ "run": "runs/qwen35-08b/f/final",
+ "route": "head",
+ "prompt_name": "head",
+ "prompt": "Describe the morphology of this galaxy.",
+ "split": "test_subset",
+ "n": 2000,
+ "batch_size": 64,
+ "load_seconds": 8.1,
+ "peak_gpu_gb_reserved": 4.47,
+ "predict": {
+  "seconds": 50.607,
+  "images_per_second": 39.52,
+  "prompt_tokens": 85
+ },
+ "result": {
+  "rmse": 0.27584186377100767,
+  "rmse_votes10": 0.269283725978969,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.23288945533635869,
+   "disk-edge-on": 0.2761040584696759,
+   "has-spiral-arms": 0.3490944435756916,
+   "bar": 0.25864435147845455,
+   "bulge-size": 0.2516059874400309,
+   "something-odd": 0.1901601021194484,
+   "how-rounded": 0.3364491203480483,
+   "bulge-shape": 0.3041952988324218,
+   "spiral-winding": 0.3230110362653472,
+   "spiral-arm-count": 0.2439308852093147
+  },
+  "n_galaxies": 2000,
+  "n_cells": 48739,
+  "n_cells_votes10": 26620,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "ids_read": {
+  "test_subset": {
+   "images_opened": 2000,
+   "distinct_ids": 2000,
+   "in_validation_pool": 0,
+   "in_official_test_split": 2000,
+   "in_test_subset": 2000,
+   "sha256_of_sorted_ids": "8a08fc0ebc7c8adf"
+  }
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab"
+}

@@ -1,0 +1,30 @@
+{
+ "call": 2,
+ "key": "0ed7b4d8b7c041c9ed7e",
+ "state": "cnn-search generation 2",
+ "instructions_sha256": "31d24969a4bffbd0",
+ "reply_chars": 7134,
+ "value": 0.6862074269838405,
+ "r": 0.2033206768789647,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 130304,
+ "gpu_seconds": 376.6,
+ "reached_training": true,
+ "file": "calls/call_002.py",
+ "file_sha256": "8fabefb8630171d6",
+ "declared": {
+  "idea": "rung 2: ResNet50 from scratch done properly (128 px from the central 304 px, full-circle rotation/flip/scale jitter, AdamW + warmup/cosine over the time budget, batch 128, mixed precision), still masked MSE and no pretraining",
+  "category": "architecture",
+  "family": "resnet-densenet",
+  "pretrained": "none",
+  "input_px": "128",
+  "loss": "mean squared error on the vote fractions of asked questions (unasked cells masked), one sigmoid per answer"
+ },
+ "vm_slot": "trial VM 2",
+ "train_seconds": 285.1,
+ "params": 23649182,
+ "val_pool_rmse_2000": 0.20333900052738152,
+ "n_scored": 1700,
+ "feedback": "value 0.6862; r = 0.2033 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 130304 images in its 300 s"
+}

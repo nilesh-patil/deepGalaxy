@@ -1,0 +1,46 @@
+{
+ "model": "qwen3.5-9b",
+ "model_repo": "Qwen/Qwen3.5-9B",
+ "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+ "four_bit": true,
+ "run": null,
+ "route": "text",
+ "prompt_name": "file",
+ "prompt": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered ten questions about its shape. For each question, estimate what percentage of volunteers chose each answer.\n\nAnswer with exactly ten lines in this format, replacing each N with a whole number from 0 to 100. The numbers on a line must add up to 100.\n\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+ "split": "test_subset",
+ "n": 2000,
+ "batch_size": 32,
+ "load_seconds": 17.2,
+ "peak_gpu_gb_reserved": 12.03,
+ "predict": {
+  "seconds": 1529.713,
+  "images_per_second": 1.307,
+  "new_tokens_per_image": 183.839,
+  "prompt_tokens": 394,
+  "batch_size": 32
+ },
+ "result": {
+  "rmse": 0.38330839562356944,
+  "rmse_votes10": 0.35584888581121843,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.3045294242316463,
+   "disk-edge-on": 0.277696722080408,
+   "has-spiral-arms": 0.42287667277185004,
+   "bar": 0.36871279295017534,
+   "bulge-size": 0.45468873059072734,
+   "something-odd": 0.2293574116239224,
+   "how-rounded": 0.44115595551354353,
+   "bulge-shape": 0.374888367841024,
+   "spiral-winding": 0.5096249654405234,
+   "spiral-arm-count": 0.339431540678453
+  },
+  "n_galaxies": 2000,
+  "n_cells": 48739,
+  "n_cells_votes10": 26620,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab"
+}

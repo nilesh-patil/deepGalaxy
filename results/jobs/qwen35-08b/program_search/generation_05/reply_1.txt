@@ -1,0 +1,728 @@
+### Candidate 1: The best program so far (stored full reply averaged with per-answer yes/no probabilities), now with labelled clear-yes/clear-no image examples on the top predictors, since examples gave the yes/no readout its only real gain (0.3367 → 0.3079)
+Based on: d24f982a4e02
+```python
+"""Two kinds of call per galaxy, combined by a plain mean of calls.
+
+(1) One greedy call with the stored stage-d prompt: all 30 values in the ten-line format, read with the
+standard parser and normalised per question.
+(2) One short yes/no call per answer for the questions at the top of the tree (at most sixteen answers),
+read as the expected value over the yes/no answer tokens and normalised per question.
+
+The optimisation step gives the yes/no predictors of the first questions two labelled image examples each:
+one pool galaxy where volunteers clearly chose that answer (assistant turn "yes") and one where they clearly
+did not ("no"). dspy.LabeledFewShot places each draw. A few draws and the zero-shot combined program are
+scored with api.metric on held-out pool galaxies, and the best is handed over. Where both calls give a value
+the program takes their plain mean, then normalises per question and clips. Unread places stay empty."""
+
+import random
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Plain mean of stored-prompt full reply and per-answer yes/no token probabilities (~16 answers), yes/no predictors given clear-yes/clear-no labelled image examples by LabeledFewShot, kept only if better on pool."
+
+MAX_ANSWER_CALLS = 16
+YES_NO = {"yes": 1, "Yes": 1, "no": 0, "No": 0}
+OPTIONS = list(YES_NO)
+OUT = next(iter(api.GalaxyVotes.output_fields))
+DEMO_QUESTIONS = ("smooth-or-featured", "disk-edge-on", "has-spiral-arms", "how-rounded")
+N_DRAWS = 4
+
+QTEXT = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, with no sign of a disk, or does it have features "
+                          "or a disk, or is it a star or image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge, compared with the rest of the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre? If so, what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+    "merging": "Is the galaxy merging or disturbed?",
+}
+
+AHINT = {
+    "smooth-or-featured::smooth": "smooth and rounded, no features",
+    "smooth-or-featured::featured-or-disk": "shows features or a disk such as arms, a bar, clumps or an edge-on disk",
+    "smooth-or-featured::artifact": "a star or image artifact, not a galaxy",
+    "disk-edge-on::yes": "yes, it is a flat disk seen exactly edge-on, a thin streak of light",
+    "disk-edge-on::no": "no, it is not seen edge-on",
+    "has-spiral-arms::yes": "yes, spiral arms are visible",
+    "has-spiral-arms::no": "no, there are no spiral arms",
+    "bar::yes": "yes, a straight bar runs through the centre",
+    "bar::no": "no, there is no bar",
+}
+
+
+def tree_order():
+    order, todo = [], [api.FIRST_QUESTION]
+    while todo:
+        q = todo.pop(0)
+        if q in order or q not in api.QUESTIONS:
+            continue
+        order.append(q)
+        for a in api.QUESTIONS[q]:
+            todo += list(api.FOLLOW_UP.get((q, a), ()))
+    return order + [q for q in api.QUESTIONS if q not in order]
+
+
+def chosen_questions():
+    out, total = [], 0
+    for q in tree_order():
+        k = len(api.QUESTIONS[q])
+        if total + k > MAX_ANSWER_CALLS:
+            continue
+        out.append(q)
+        total += k
+    return out
+
+
+def key(q, a):
+    return q + "::" + a
+
+
+def instructions(q, a):
+    answers = ", ".join(api.QUESTIONS[q])
+    hint = AHINT.get(key(q, a))
+    label = f"'{a}'" + (f" ({hint})" if hint else "")
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. "
+            f"They were asked: {QTEXT.get(q, q)} The possible answers were: {answers}. "
+            f"Looking at this particular galaxy, would a typical volunteer choose the answer {label}? "
+            "Reply with yes or no and nothing else.")
+
+
+def table_of(reply):
+    t = reply if isinstance(reply, dict) else {}
+    for name in ("probabilities", "probs"):
+        if isinstance(t.get(name), dict):
+            t = t[name]
+    return t
+
+
+def number(v):
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def expected(reply, scale):
+    t = table_of(reply)
+    num, den = 0.0, 0.0
+    for option, value in scale.items():
+        p = number(t.get(option))
+        if p is None or p < 0:
+            continue
+        num += p * value
+        den += p
+    return num / den if den > 0 else None
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt()
+        if prompt is None:
+            prompt = api.SEED_INSTRUCTIONS
+        self.full = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+        self.questions = chosen_questions()
+        self.ask = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q, a)))
+                    for q in self.questions for a in api.QUESTIONS[q]}
+
+    def forward(self, image):
+        whole = api.normalise(api.parse(api.ask(self.full, image)))
+        found = {}
+        for q in self.questions:
+            found[q] = [expected(api.ask_probabilities(self.ask[key(q, a)], image, OPTIONS, max_tokens=2), YES_NO)
+                        for a in api.QUESTIONS[q]]
+        per_answer = api.normalise(api.values(found))
+        return api.result(api.clip(api.normalise(api.mean([whole, per_answer]))))
+
+
+class One(dspy.Module):
+    def __init__(self, predictor):
+        super().__init__()
+        self.predict = predictor
+
+    def forward(self, image):
+        return self.predict(image=image)
+
+
+def clear_examples(pool, q, a):
+    where = api.question_slice(q)
+    idx = list(api.QUESTIONS[q]).index(a)
+    yes, no = [], []
+    for ex in pool:
+        fr = list(ex.fractions)[where]
+        if not fr or any(v is None for v in fr):
+            continue
+        votes = ex.votes if isinstance(ex.votes, dict) else {}
+        count = votes.get(q)
+        if isinstance(count, (int, float)) and count < 10:
+            continue
+        v = fr[idx]
+        if v >= 0.75:
+            yes.append(ex.copy(**{OUT: "yes"}).with_inputs("image"))
+        elif v <= 0.1:
+            no.append(ex.copy(**{OUT: "no"}).with_inputs("image"))
+    return yes, no
+
+
+def with_demos(program, groups, seed):
+    cand = program.deepcopy()
+    rng = random.Random(seed)
+    for k, (yes, no) in groups.items():
+        if k not in cand.ask or not yes or not no:
+            continue
+        demos = [rng.choice(yes), rng.choice(no)]
+        rng.shuffle(demos)
+        compiled = dspy.LabeledFewShot(k=2).compile(One(cand.ask[k]), trainset=demos, sample=False)
+        cand.ask[k].demos = list(compiled.predict.demos)
+    return cand
+
+
+def works(program, ex):
+    try:
+        vals = api.values_of(program(image=ex.image))
+        return any(v is not None for v in vals)
+    except Exception:
+        return False
+
+
+def score_of(result):
+    return float(getattr(result, "score", result))
+
+
+def optimise(program):
+    api.handover(program)
+    try:
+        pool = api.pool()
+        random.Random(0).shuffle(pool)
+        n_hold = min(16, max(4, len(pool) // 3))
+        heldout, source = pool[:n_hold], pool[n_hold:]
+        groups = {}
+        for q in DEMO_QUESTIONS:
+            if q not in program.questions:
+                continue
+            for a in api.QUESTIONS[q]:
+                groups[key(q, a)] = clear_examples(source, q, a)
+        if not any(y and n for y, n in groups.values()):
+            return program
+        evaluate = dspy.Evaluate(devset=heldout, metric=api.metric, num_threads=8, display_progress=False)
+        best, best_score = program, score_of(evaluate(program))
+        for seed in range(N_DRAWS):
+            if api.time_left() < 200:
+                break
+            cand = with_demos(program, groups, seed)
+            if not works(cand, heldout[0]):
+                break
+            s = score_of(evaluate(cand))
+            if s > best_score:
+                best, best_score = cand, s
+                api.handover(best)
+        return best
+    except Exception:
+        return program
+```
+
+### Candidate 2: A three-reader zero-shot ensemble (stored full reply, per-answer yes/no probabilities, and one lettered multiple-choice call per question read as letter-token probabilities), since averaging differently biased readers is what has helped so far
+Based on: d24f982a4e02
+```python
+"""Three kinds of call per galaxy, combined by a plain mean of calls.
+
+(1) One greedy call with the stored stage-d prompt: all 30 values (standard parser, normalised per question).
+(2) One short yes/no call per answer for the questions at the top of the tree (at most twenty answers), read
+as the expected value over the yes/no answer tokens and normalised per question.
+(3) One multiple-choice call per question for the same questions. The answers are labelled with single
+letters (A, B, C ...) so every option is one token, which avoids the first-token bias between multi-token
+answer words. The values are the model's probabilities for the letter tokens, divided by their sum.
+
+Where several calls give a value the program takes their plain mean, then normalises per question and clips.
+A question whose letters could not all be read is left without a value from that call. No optimisation
+step; no constants."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Plain mean of three readers: stored-prompt full reply, per-answer yes/no token probabilities, and lettered multiple-choice letter-token probabilities per question (~20 answers)."
+
+MAX_ANSWER_CALLS = 20
+YES_NO = {"yes": 1, "Yes": 1, "no": 0, "No": 0}
+OPTIONS = list(YES_NO)
+LETTERS = "ABCDEFGHIJ"
+
+QTEXT = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, with no sign of a disk, or does it have features "
+                          "or a disk, or is it a star or image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge, compared with the rest of the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre? If so, what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+    "merging": "Is the galaxy merging or disturbed?",
+}
+
+AHINT = {
+    "smooth-or-featured::smooth": "smooth and rounded, no features",
+    "smooth-or-featured::featured-or-disk": "shows features or a disk such as arms, a bar, clumps or an edge-on disk",
+    "smooth-or-featured::artifact": "a star or image artifact, not a galaxy",
+    "disk-edge-on::yes": "yes, it is a flat disk seen exactly edge-on, a thin streak of light",
+    "disk-edge-on::no": "no, it is not seen edge-on",
+    "has-spiral-arms::yes": "yes, spiral arms are visible",
+    "has-spiral-arms::no": "no, there are no spiral arms",
+    "bar::yes": "yes, a straight bar runs through the centre",
+    "bar::no": "no, there is no bar",
+}
+
+
+def tree_order():
+    order, todo = [], [api.FIRST_QUESTION]
+    while todo:
+        q = todo.pop(0)
+        if q in order or q not in api.QUESTIONS:
+            continue
+        order.append(q)
+        for a in api.QUESTIONS[q]:
+            todo += list(api.FOLLOW_UP.get((q, a), ()))
+    return order + [q for q in api.QUESTIONS if q not in order]
+
+
+def chosen_questions():
+    out, total = [], 0
+    for q in tree_order():
+        k = len(api.QUESTIONS[q])
+        if total + k > MAX_ANSWER_CALLS or k > len(LETTERS):
+            continue
+        out.append(q)
+        total += k
+    return out
+
+
+def key(q, a):
+    return q + "::" + a
+
+
+def label_of(q, a):
+    hint = AHINT.get(key(q, a))
+    return f"'{a}'" + (f" ({hint})" if hint else "")
+
+
+def yes_no_instructions(q, a):
+    answers = ", ".join(api.QUESTIONS[q])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. "
+            f"They were asked: {QTEXT.get(q, q)} The possible answers were: {answers}. "
+            f"Looking at this particular galaxy, would a typical volunteer choose the answer {label_of(q, a)}? "
+            "Reply with yes or no and nothing else.")
+
+
+def choice_instructions(q):
+    answers = api.QUESTIONS[q]
+    listed = " ".join(f"{LETTERS[i]}) {label_of(q, a)}." for i, a in enumerate(answers))
+    letters = ", ".join(LETTERS[i] for i in range(len(answers)))
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. "
+            f"They were asked: {QTEXT.get(q, q)} The answers were: {listed} "
+            "Looking carefully at this particular galaxy, which answer would most volunteers choose? "
+            f"Reply with a single letter ({letters}) and nothing else.")
+
+
+def table_of(reply):
+    t = reply if isinstance(reply, dict) else {}
+    for name in ("probabilities", "probs"):
+        if isinstance(t.get(name), dict):
+            t = t[name]
+    return t
+
+
+def number(v):
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def expected(reply, scale):
+    t = table_of(reply)
+    num, den = 0.0, 0.0
+    for option, value in scale.items():
+        p = number(t.get(option))
+        if p is None or p < 0:
+            continue
+        num += p * value
+        den += p
+    return num / den if den > 0 else None
+
+
+def letter_values(reply, n):
+    t = table_of(reply)
+    vals = [number(t.get(LETTERS[i])) for i in range(n)]
+    if any(v is None or v < 0 for v in vals) or sum(vals) <= 0:
+        return [None] * n
+    total = sum(vals)
+    return [v / total for v in vals]
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt()
+        if prompt is None:
+            prompt = api.SEED_INSTRUCTIONS
+        self.full = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+        self.questions = chosen_questions()
+        self.ask = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(yes_no_instructions(q, a)))
+                    for q in self.questions for a in api.QUESTIONS[q]}
+        self.choose = {q: dspy.Predict(api.GalaxyVotes.with_instructions(choice_instructions(q)))
+                       for q in self.questions}
+
+    def forward(self, image):
+        whole = api.normalise(api.parse(api.ask(self.full, image)))
+        yn, mc = {}, {}
+        for q in self.questions:
+            answers = api.QUESTIONS[q]
+            yn[q] = [expected(api.ask_probabilities(self.ask[key(q, a)], image, OPTIONS, max_tokens=2), YES_NO)
+                     for a in answers]
+            letters = [LETTERS[i] for i in range(len(answers))]
+            mc[q] = letter_values(api.ask_probabilities(self.choose[q], image, letters, max_tokens=2), len(answers))
+        per_answer = api.normalise(api.values(yn))
+        choice = api.normalise(api.values(mc))
+        return api.result(api.clip(api.normalise(api.mean([whole, per_answer, choice]))))
+```
+
+### Candidate 3: The stored full reply plus one shared yes/no predictor per question (the answer arrives as an input field), with GEPA rewriting the question instructions from metric feedback under a budget small enough to finish inside the clock
+Based on: d24f982a4e02
+```python
+"""Two kinds of call per galaxy, combined by a plain mean of calls.
+
+(1) One greedy call with the stored stage-d prompt: all 30 values (standard parser, normalised per question).
+(2) For each question at the top of the tree (at most twenty answers), one shared yes/no predictor. The
+candidate answer arrives as an input field, so each question has a single instruction. There is one call per
+answer, read as the expected value over the yes/no answer tokens and normalised per question.
+
+GEPA, with the proposer as reflection model and api.metric's feedback, rewrites the few instructions on the
+program pool. The budget is kept small: earlier GEPA runs on many calls per galaxy ran out of time before
+handing anything over. The zero-shot program is handed over first. The program takes the plain mean of the
+two readings, then normalises per question and clips. Unread places stay empty."""
+
+import random
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Stored full reply averaged with per-answer yes/no probabilities from one shared predictor per question (answer as input field); GEPA rewrites those few instructions with a budget that finishes in time."
+
+MAX_ANSWER_CALLS = 20
+YES_NO = {"yes": 1, "Yes": 1, "no": 0, "No": 0}
+OPTIONS = list(YES_NO)
+AFIELD = "candidate_answer"
+
+QTEXT = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, with no sign of a disk, or does it have features "
+                          "or a disk, or is it a star or image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge, compared with the rest of the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre? If so, what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+    "merging": "Is the galaxy merging or disturbed?",
+}
+
+AHINT = {
+    "smooth-or-featured::smooth": "smooth and rounded, no features",
+    "smooth-or-featured::featured-or-disk": "shows features or a disk such as arms, a bar, clumps or an edge-on disk",
+    "smooth-or-featured::artifact": "a star or image artifact, not a galaxy",
+    "disk-edge-on::yes": "yes, it is a flat disk seen exactly edge-on, a thin streak of light",
+    "disk-edge-on::no": "no, it is not seen edge-on",
+    "has-spiral-arms::yes": "yes, spiral arms are visible",
+    "has-spiral-arms::no": "no, there are no spiral arms",
+    "bar::yes": "yes, a straight bar runs through the centre",
+    "bar::no": "no, there is no bar",
+}
+
+
+def tree_order():
+    order, todo = [], [api.FIRST_QUESTION]
+    while todo:
+        q = todo.pop(0)
+        if q in order or q not in api.QUESTIONS:
+            continue
+        order.append(q)
+        for a in api.QUESTIONS[q]:
+            todo += list(api.FOLLOW_UP.get((q, a), ()))
+    return order + [q for q in api.QUESTIONS if q not in order]
+
+
+def chosen_questions():
+    out, total = [], 0
+    for q in tree_order():
+        k = len(api.QUESTIONS[q])
+        if total + k > MAX_ANSWER_CALLS:
+            continue
+        out.append(q)
+        total += k
+    return out
+
+
+def key(q, a):
+    return q + "::" + a
+
+
+def answer_text(q, a):
+    hint = AHINT.get(key(q, a))
+    return f"'{a}'" + (f" ({hint})" if hint else "")
+
+
+def question_instructions(q):
+    answers = ", ".join(api.QUESTIONS[q])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. "
+            f"They were asked: {QTEXT.get(q, q)} The possible answers were: {answers}. The candidate_answer line "
+            "names one of these answers. Looking at this particular galaxy, would a typical volunteer choose the "
+            "candidate answer? Reply with yes or no and nothing else.")
+
+
+def judge_signature(q):
+    sig = api.GalaxyVotes.append(AFIELD, dspy.InputField(desc="one possible answer to the question"), type_=str)
+    return sig.with_instructions(question_instructions(q))
+
+
+def table_of(reply):
+    t = reply if isinstance(reply, dict) else {}
+    for name in ("probabilities", "probs"):
+        if isinstance(t.get(name), dict):
+            t = t[name]
+    return t
+
+
+def number(v):
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def expected(reply, scale):
+    t = table_of(reply)
+    num, den = 0.0, 0.0
+    for option, value in scale.items():
+        p = number(t.get(option))
+        if p is None or p < 0:
+            continue
+        num += p * value
+        den += p
+    return num / den if den > 0 else None
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt()
+        if prompt is None:
+            prompt = api.SEED_INSTRUCTIONS
+        self.full = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+        self.questions = chosen_questions()
+        self.judge = {q: dspy.Predict(judge_signature(q)) for q in self.questions}
+
+    def forward(self, image):
+        whole = api.normalise(api.parse(api.ask(self.full, image)))
+        found = {}
+        for q in self.questions:
+            found[q] = [expected(api.ask_probabilities(self.judge[q], image, OPTIONS, max_tokens=2,
+                                                       **{AFIELD: answer_text(q, a)}), YES_NO)
+                        for a in api.QUESTIONS[q]]
+        per_answer = api.normalise(api.values(found))
+        return api.result(api.clip(api.normalise(api.mean([whole, per_answer]))))
+
+
+def optimise(program):
+    api.handover(program)
+    try:
+        pool = api.pool()
+        random.Random(0).shuffle(pool)
+        short = api.time_left() < 600
+        n_hold = min(8, max(3, len(pool) // 4))
+        heldout = pool[:n_hold]
+        trainset = pool[n_hold:n_hold + 60]
+        optimizer = dspy.GEPA(
+            metric=api.metric,
+            reflection_lm=api.proposer_lm(),
+            max_metric_calls=14 if short else 80,
+            reflection_minibatch_size=3,
+            num_threads=8,
+            track_stats=False,
+            seed=0,
+        )
+        best = optimizer.compile(program, trainset=trainset, valset=heldout)
+        api.handover(best)
+        return best
+    except Exception:
+        return program
+```
+
+### Candidate 4: A second yes/no reader that asks whether a plain visual statement about the image is true, rather than asking what volunteers would choose, averaged with the volunteer-phrased reader and the stored full reply; the aim is to tie the readings more to what is in the image
+Based on: d24f982a4e02
+```python
+"""Three kinds of call per galaxy, combined by a plain mean of calls.
+
+(1) One greedy call with the stored stage-d prompt: all 30 values (standard parser, normalised per question).
+(2) One yes/no call per answer for the questions at the top of the tree (at most sixteen answers), asking
+whether a typical volunteer would choose that answer.
+(3) One yes/no call per answer for the same answers, asking whether a plain visual statement about the image
+is true (for example "a straight bar of light runs across the centre"). It never mentions volunteers, so the
+reading depends on what the model sees rather than on what it thinks people say.
+
+Both yes/no readings are the expected value over the yes/no answer tokens, normalised per question. The
+program takes the plain mean of the three readings, then normalises per question and clips. Unread places
+stay empty. No optimisation step; no constants."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Plain mean of stored full reply, volunteer-phrased per-answer yes/no probabilities, and visual-statement true/false yes/no probabilities (~16 answers)."
+
+MAX_ANSWER_CALLS = 16
+YES_NO = {"yes": 1, "Yes": 1, "no": 0, "No": 0}
+OPTIONS = list(YES_NO)
+
+QTEXT = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, with no sign of a disk, or does it have features "
+                          "or a disk, or is it a star or image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge, compared with the rest of the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre? If so, what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+    "merging": "Is the galaxy merging or disturbed?",
+}
+
+AHINT = {
+    "smooth-or-featured::smooth": "smooth and rounded, no features",
+    "smooth-or-featured::featured-or-disk": "shows features or a disk such as arms, a bar, clumps or an edge-on disk",
+    "smooth-or-featured::artifact": "a star or image artifact, not a galaxy",
+    "disk-edge-on::yes": "yes, it is a flat disk seen exactly edge-on, a thin streak of light",
+    "disk-edge-on::no": "no, it is not seen edge-on",
+    "has-spiral-arms::yes": "yes, spiral arms are visible",
+    "has-spiral-arms::no": "no, there are no spiral arms",
+    "bar::yes": "yes, a straight bar runs through the centre",
+    "bar::no": "no, there is no bar",
+}
+
+STATEMENT = {
+    "smooth-or-featured::smooth": "The galaxy is a smooth, featureless fuzzy blob of light, round or oval, with no "
+                                  "disk, spiral arms, bar or clumps.",
+    "smooth-or-featured::featured-or-disk": "The galaxy shows structure: a disk, spiral arms, a bar, clumps, or a "
+                                            "thin edge-on disk.",
+    "smooth-or-featured::artifact": "The image shows a star, a bright trail or an image defect rather than a galaxy.",
+    "disk-edge-on::yes": "The galaxy is a flat disk seen exactly edge-on, a thin straight streak of light.",
+    "disk-edge-on::no": "The galaxy is not a thin edge-on streak; it is seen face-on or tilted.",
+    "has-spiral-arms::yes": "The galaxy shows spiral arms curving out from its centre.",
+    "has-spiral-arms::no": "The galaxy shows no spiral arms at all.",
+    "bar::yes": "A straight bar of light runs across the centre of the galaxy.",
+    "bar::no": "There is no straight bar of light across the centre of the galaxy.",
+    "merging::none": "The galaxy is alone and undisturbed, with no sign of merging.",
+}
+
+
+def tree_order():
+    order, todo = [], [api.FIRST_QUESTION]
+    while todo:
+        q = todo.pop(0)
+        if q in order or q not in api.QUESTIONS:
+            continue
+        order.append(q)
+        for a in api.QUESTIONS[q]:
+            todo += list(api.FOLLOW_UP.get((q, a), ()))
+    return order + [q for q in api.QUESTIONS if q not in order]
+
+
+def chosen_questions():
+    out, total = [], 0
+    for q in tree_order():
+        k = len(api.QUESTIONS[q])
+        if total + k > MAX_ANSWER_CALLS:
+            continue
+        out.append(q)
+        total += k
+    return out
+
+
+def key(q, a):
+    return q + "::" + a
+
+
+def volunteer_instructions(q, a):
+    answers = ", ".join(api.QUESTIONS[q])
+    hint = AHINT.get(key(q, a))
+    label = f"'{a}'" + (f" ({hint})" if hint else "")
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. "
+            f"They were asked: {QTEXT.get(q, q)} The possible answers were: {answers}. "
+            f"Looking at this particular galaxy, would a typical volunteer choose the answer {label}? "
+            "Reply with yes or no and nothing else.")
+
+
+def statement_of(q, a):
+    s = STATEMENT.get(key(q, a))
+    if s:
+        return s
+    words = a.replace("-", " ")
+    return f"Asked '{QTEXT.get(q, q)}', the right answer for this galaxy is '{words}'."
+
+
+def visual_instructions(q, a):
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Look carefully at the image. "
+            f"Statement: {statement_of(q, a)} Is this statement true for the galaxy in the image? "
+            "Reply with yes or no and nothing else.")
+
+
+def table_of(reply):
+    t = reply if isinstance(reply, dict) else {}
+    for name in ("probabilities", "probs"):
+        if isinstance(t.get(name), dict):
+            t = t[name]
+    return t
+
+
+def number(v):
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def expected(reply, scale):
+    t = table_of(reply)
+    num, den = 0.0, 0.0
+    for option, value in scale.items():
+        p = number(t.get(option))
+        if p is None or p < 0:
+            continue
+        num += p * value
+        den += p
+    return num / den if den > 0 else None
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt()
+        if prompt is None:
+            prompt = api.SEED_INSTRUCTIONS
+        self.full = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+        self.questions = chosen_questions()
+        self.volunteer = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(volunteer_instructions(q, a)))
+                          for q in self.questions for a in api.QUESTIONS[q]}
+        self.visual = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(visual_instructions(q, a)))
+                       for q in self.questions for a in api.QUESTIONS[q]}
+
+    def forward(self, image):
+        whole = api.normalise(api.parse(api.ask(self.full, image)))
+        vol, vis = {}, {}
+        for q in self.questions:
+            answers = api.QUESTIONS[q]
+            vol[q] = [expected(api.ask_probabilities(self.volunteer[key(q, a)], image, OPTIONS, max_tokens=2), YES_NO)
+                      for a in answers]
+            vis[q] = [expected(api.ask_probabilities(self.visual[key(q, a)], image, OPTIONS, max_tokens=2), YES_NO)
+                      for a in answers]
+        both = [whole, api.normalise(api.values(vol)), api.normalise(api.values(vis))]
+        return api.result(api.clip(api.normalise(api.mean(both))))
+```

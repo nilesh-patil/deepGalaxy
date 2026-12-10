@@ -1,0 +1,28 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You will see one colour image of a galaxy from the Sloan Digital Sky Survey (SDSS). The target galaxy is the object at the centre of the image. Galaxy Zoo volunteers answered ten questions about it. For each question, estimate what percentage of the volunteers chose each option.\n\nIMPORTANT RULES (past replies lost many points by breaking these):\n- Write exactly ten lines and then STOP. Never repeat any line. Never write a second block.\n- Every line starts with its question name and a colon. The first line is \"smooth-or-featured:\".\n- After the colon, write only option=number pairs with whole numbers from 0 to 100.\n- The numbers on each line add up to 100. Check disk-edge-on: yes + no must be 100.\n- Do not copy the default numbers without looking. Past replies always said \"round\", but most galaxies are NOT round.\n\nSTEP 1 - Look only at the central galaxy. Ignore small sharp stars and separate neighbour galaxies.\n\nSTEP 2 - Measure the outline. Compare the short width of the outer glow with its long length.\n- ROUND: a true circle (width equal to length). This is rare.\n- OVAL: egg-shaped (width about half to most of the length). This is the most common shape.\n- THIN: long and narrow like a needle, cigar or streak (width less than about 0.4 of the length).\n\nSTEP 3 - Start from this default block:\nsmooth-or-featured: smooth=80 featured-or-disk=17 artifact=3\ndisk-edge-on: yes=10 no=90\nhas-spiral-arms: yes=8 no=92\nbar: yes=5 no=95\nbulge-size: dominant=3 obvious=40 just-noticeable=50 no=7\nsomething-odd: yes=8 no=92\nhow-rounded: round=20 in-between=75 cigar=5\nbulge-shape: round=75 boxy=5 no-bulge=20\nspiral-winding: tight=35 medium=40 loose=25\nspiral-arm-count: 1=5 2=15 3=5 4=3 more-than-4=2 cant-tell=70\n\nSTEP 4 - Change lines to match what you see:\n- ROUND: how-rounded round=55 in-between=43 cigar=2. disk-edge-on yes=3 no=97. smooth=88.\n- OVAL: keep the default how-rounded. If it is a long oval, use round=5 in-between=60 cigar=35 and disk-edge-on yes=35 no=65.\n- THIN: how-rounded round=1 in-between=14 cigar=85. disk-edge-on yes=85 no=15. smooth=40 featured-or-disk=58. bulge-shape round=60 boxy=10 no-bulge=30.\n- THIN with a dark dust lane, sharp edges or a bright central bump: disk-edge-on yes=93. featured-or-disk=70.\n- Spiral arms, rings, blue clumps or knots: featured-or-disk 70 or more, has-spiral-arms yes high. spiral-winding: tight when arms wrap close to the centre, loose when arms open wide. spiral-arm-count: the number of arms you see; cant-tell when unclear.\n- A straight bright bar through the centre: bar yes 70 or more. A thin galaxy with a peanut or box-shaped centre can also get bar yes high.\n- Big bright centre filling most of the galaxy: dominant higher. Tiny or no bright centre: just-noticeable and no higher, bulge-shape no-bulge higher.\n- Irregular, lopsided, distorted, tidal tails, two galaxies touching or merging, a ring, or a lens shape: something-odd yes=60 or more, and no-bulge higher if the centre is not bright.\nVolunteers often split their votes when a feature is faint, small or ambiguous. Then use middle values such as 30-70 instead of 0 or 100.\n\nSTEP 5 - Check: exactly ten lines in the order below, each line adds to 100, nothing after the last line.\n\nReply in exactly this format, replacing every N with a number:\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

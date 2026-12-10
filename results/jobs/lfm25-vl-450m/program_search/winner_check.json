@@ -1,0 +1,23 @@
+{
+ "job": "lfm25-vl-450m",
+ "candidate": "1e298391e9e0",
+ "round": 5,
+ "file_sha256": "1e298391e9e0619f531a136686f3ada01143a9f811c2dc97f7c2b2a74c02a27e",
+ "program_sha256": "bc9f76cb567e9353a180fc77bf2a009afab989287d86c9c7819746b97b0353b1",
+ "passed": true,
+ "read_against": "results/protocol_dspy_autoresearch.md, 'What a candidate may do' and 'What a candidate may not do'",
+ "what_it_does": "Per galaxy: ten calls, one per question, each asking for that question's percentages in one line (standard per-question parser, the question divided by its sum, clipped). Each question's request carries one or two labelled galaxies of the program pool with that question's vote fractions written out as the example answer. A question whose reply cannot be parsed stays without a value.",
+ "rules": {
+  "weights": "no training, adapter or gradient step; the served base model",
+  "numeric_parameters": "none fitted or carried into an answer. The file's numbers are sizes and time margins of its optimisation step. Inside that step a missing value is counted as 1/k when two choices of examples are compared, the way the scorer counts it; this number never enters a returned answer (an unparsed question is returned without a value).",
+  "arithmetic": "percentages to fractions, division of a question's values by their sum, clipping; nothing else",
+  "data": "examples and the galaxies used to compare choices come only from the program pool handed over by the harness; the record's ids_read shows 2,000 program-pool ids and the 300 validation ids of the harness's scoring, none of the test split or the test subset. The 15 example galaxies stored in program.json: 15 are ids of vlm/splits/program_pool_ids.txt.",
+  "what_was_learned": "the choice of examples only (15 in all: one or two per question); the instructions are as written in the file"
+ },
+ "notes": [
+  "The examples are chosen by the file's own random search (a draw is kept if it lowers the question's squared error on two held-out sets of pool galaxies), not by a DSPy optimiser class. The protocol lists examples 'chosen by a DSPy optimiser' among what a candidate may do and names fitted numbers, weights and other data as what it may not; this search learns nothing but the choice of examples and uses only the program pool, so it is read as allowed. A judgment, stated here so that it can be overruled.",
+  "On the 300 it scores 0.291695, WORSE than the best constant answer (0.287870), with 229 values unparsed, 71 % of galaxies given an identical answer and a mean correlation of an answer with the votes of 0.006. The harness's mark 'collapsed' is false only because the score is not within its margin of the constant's. It is the winner by the rule (lowest RMSE on the 300 among the scored candidates; the given stage-d program has 0.313788).",
+  "Ten calls per galaxy, each with one or two example images: 3.550 s per galaxy on the 300 (1,065.1 s for 300). Expected for its scoring at that speed: validation pool and test subset 1.97 GPU-hours each, full test 18.54."
+ ],
+ "read_by": "read by hand before any scoring beyond the 300"
+}

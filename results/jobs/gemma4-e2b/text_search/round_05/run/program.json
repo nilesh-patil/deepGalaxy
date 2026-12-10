@@ -1,0 +1,28 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy Zoo image of an SDSS galaxy. For each question give the percentage of volunteers choosing each answer.\nq1 smooth, featured or disk, or star/artifact: smooth, featured-or-disk, artifact\nq2 disk seen edge-on: yes, no\nq3 spiral arms: yes, no\nq4 bar through the centre: yes, no\nq5 size of the central bulge: dominant, obvious, just-noticeable, no\nq6 anything odd: yes, no\nq7 how rounded: round, in-between, cigar\nq8 shape of the bulge: round, boxy, no-bulge\nq9 how tightly wound the arms are: tight, medium, loose\nq10 number of spiral arms: 1, 2, 3, 4, more-than-4, cant-tell\nReply with ten lines 'qN' then whole-number percentages in the answer order, summing to 100, e.g. q1 62 35 3",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,579 @@
+{
+  "ask['smooth-or-featured|smooth']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: smooth-or-featured\nAnswer: smooth\nGalaxy Zoo volunteers were asked 'smooth-or-featured' about this SDSS galaxy (answers: smooth, featured-or-disk, artifact). Reply with one digit from 0 to 9: the share of volunteers who answered 'smooth', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured|featured-or-disk']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: smooth-or-featured\nAnswer: featured-or-disk\nGalaxy Zoo volunteers were asked 'smooth-or-featured' about this SDSS galaxy (answers: smooth, featured-or-disk, artifact). Reply with one digit from 0 to 9: the share of volunteers who answered 'featured-or-disk', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured|artifact']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: smooth-or-featured\nAnswer: artifact\nGalaxy Zoo volunteers were asked 'smooth-or-featured' about this SDSS galaxy (answers: smooth, featured-or-disk, artifact). Reply with one digit from 0 to 9: the share of volunteers who answered 'artifact', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on|yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: disk-edge-on\nAnswer: yes\nGalaxy Zoo volunteers were asked 'disk-edge-on' about this SDSS galaxy (answers: yes, no). Reply with one digit from 0 to 9: the share of volunteers who answered 'yes', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: disk-edge-on\nAnswer: no\nGalaxy Zoo volunteers were asked 'disk-edge-on' about this SDSS galaxy (answers: yes, no). Reply with one digit from 0 to 9: the share of volunteers who answered 'no', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms|yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: has-spiral-arms\nAnswer: yes\nGalaxy Zoo volunteers were asked 'has-spiral-arms' about this SDSS galaxy (answers: yes, no). Reply with one digit from 0 to 9: the share of volunteers who answered 'yes', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: has-spiral-arms\nAnswer: no\nGalaxy Zoo volunteers were asked 'has-spiral-arms' about this SDSS galaxy (answers: yes, no). Reply with one digit from 0 to 9: the share of volunteers who answered 'no', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar|yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bar\nAnswer: yes\nGalaxy Zoo volunteers were asked 'bar' about this SDSS galaxy (answers: yes, no). Reply with one digit from 0 to 9: the share of volunteers who answered 'yes', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bar\nAnswer: no\nGalaxy Zoo volunteers were asked 'bar' about this SDSS galaxy (answers: yes, no). Reply with one digit from 0 to 9: the share of volunteers who answered 'no', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size|dominant']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-size\nAnswer: dominant\nGalaxy Zoo volunteers were asked 'bulge-size' about this SDSS galaxy (answers: dominant, obvious, just-noticeable, no). Reply with one digit from 0 to 9: the share of volunteers who answered 'dominant', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size|obvious']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-size\nAnswer: obvious\nGalaxy Zoo volunteers were asked 'bulge-size' about this SDSS galaxy (answers: dominant, obvious, just-noticeable, no). Reply with one digit from 0 to 9: the share of volunteers who answered 'obvious', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size|just-noticeable']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-size\nAnswer: just-noticeable\nGalaxy Zoo volunteers were asked 'bulge-size' about this SDSS galaxy (answers: dominant, obvious, just-noticeable, no). Reply with one digit from 0 to 9: the share of volunteers who answered 'just-noticeable', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-size\nAnswer: no\nGalaxy Zoo volunteers were asked 'bulge-size' about this SDSS galaxy (answers: dominant, obvious, just-noticeable, no). Reply with one digit from 0 to 9: the share of volunteers who answered 'no', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd|yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: something-odd\nAnswer: yes\nGalaxy Zoo volunteers were asked 'something-odd' about this SDSS galaxy (answers: yes, no). Reply with one digit from 0 to 9: the share of volunteers who answered 'yes', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd|no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: something-odd\nAnswer: no\nGalaxy Zoo volunteers were asked 'something-odd' about this SDSS galaxy (answers: yes, no). Reply with one digit from 0 to 9: the share of volunteers who answered 'no', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded|round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: how-rounded\nAnswer: round\nGalaxy Zoo volunteers were asked 'how-rounded' about this SDSS galaxy (answers: round, in-between, cigar). Reply with one digit from 0 to 9: the share of volunteers who answered 'round', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded|in-between']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: how-rounded\nAnswer: in-between\nGalaxy Zoo volunteers were asked 'how-rounded' about this SDSS galaxy (answers: round, in-between, cigar). Reply with one digit from 0 to 9: the share of volunteers who answered 'in-between', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded|cigar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: how-rounded\nAnswer: cigar\nGalaxy Zoo volunteers were asked 'how-rounded' about this SDSS galaxy (answers: round, in-between, cigar). Reply with one digit from 0 to 9: the share of volunteers who answered 'cigar', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape|round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-shape\nAnswer: round\nGalaxy Zoo volunteers were asked 'bulge-shape' about this SDSS galaxy (answers: round, boxy, no-bulge). Reply with one digit from 0 to 9: the share of volunteers who answered 'round', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape|boxy']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-shape\nAnswer: boxy\nGalaxy Zoo volunteers were asked 'bulge-shape' about this SDSS galaxy (answers: round, boxy, no-bulge). Reply with one digit from 0 to 9: the share of volunteers who answered 'boxy', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape|no-bulge']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: bulge-shape\nAnswer: no-bulge\nGalaxy Zoo volunteers were asked 'bulge-shape' about this SDSS galaxy (answers: round, boxy, no-bulge). Reply with one digit from 0 to 9: the share of volunteers who answered 'no-bulge', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding|tight']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-winding\nAnswer: tight\nGalaxy Zoo volunteers were asked 'spiral-winding' about this SDSS galaxy (answers: tight, medium, loose). Reply with one digit from 0 to 9: the share of volunteers who answered 'tight', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding|medium']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-winding\nAnswer: medium\nGalaxy Zoo volunteers were asked 'spiral-winding' about this SDSS galaxy (answers: tight, medium, loose). Reply with one digit from 0 to 9: the share of volunteers who answered 'medium', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding|loose']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-winding\nAnswer: loose\nGalaxy Zoo volunteers were asked 'spiral-winding' about this SDSS galaxy (answers: tight, medium, loose). Reply with one digit from 0 to 9: the share of volunteers who answered 'loose', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|1']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nAnswer: 1\nGalaxy Zoo volunteers were asked 'spiral-arm-count' about this SDSS galaxy (answers: 1, 2, 3, 4, more-than-4, cant-tell). Reply with one digit from 0 to 9: the share of volunteers who answered '1', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|2']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nAnswer: 2\nGalaxy Zoo volunteers were asked 'spiral-arm-count' about this SDSS galaxy (answers: 1, 2, 3, 4, more-than-4, cant-tell). Reply with one digit from 0 to 9: the share of volunteers who answered '2', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|3']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nAnswer: 3\nGalaxy Zoo volunteers were asked 'spiral-arm-count' about this SDSS galaxy (answers: 1, 2, 3, 4, more-than-4, cant-tell). Reply with one digit from 0 to 9: the share of volunteers who answered '3', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nAnswer: 4\nGalaxy Zoo volunteers were asked 'spiral-arm-count' about this SDSS galaxy (answers: 1, 2, 3, 4, more-than-4, cant-tell). Reply with one digit from 0 to 9: the share of volunteers who answered '4', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|more-than-4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nAnswer: more-than-4\nGalaxy Zoo volunteers were asked 'spiral-arm-count' about this SDSS galaxy (answers: 1, 2, 3, 4, more-than-4, cant-tell). Reply with one digit from 0 to 9: the share of volunteers who answered 'more-than-4', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|cant-tell']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Question: spiral-arm-count\nAnswer: cant-tell\nGalaxy Zoo volunteers were asked 'spiral-arm-count' about this SDSS galaxy (answers: 1, 2, 3, 4, more-than-4, cant-tell). Reply with one digit from 0 to 9: the share of volunteers who answered 'cant-tell', in ninths (digit d means 100*d/9 percent: 0 = nobody, 9 = everybody).",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

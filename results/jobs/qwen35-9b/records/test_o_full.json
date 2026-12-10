@@ -1,0 +1,60 @@
+{
+ "model": "qwen3.5-9b",
+ "model_repo": "Qwen/Qwen3.5-9B",
+ "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+ "four_bit": true,
+ "run": null,
+ "route": "text",
+ "prompt_name": "file",
+ "prompt": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered ten questions about its shape. For each question, estimate what percentage of volunteers chose each answer.\n\nAnswer with exactly ten lines in this format, replacing each N with a whole number from 0 to 100. The numbers on a line must add up to 100.\n\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+ "split": "test",
+ "n": 18797,
+ "batch_size": 32,
+ "load_seconds": 173.0,
+ "peak_gpu_gb_reserved": 12.52,
+ "predict": {
+  "seconds": 14391.527,
+  "images_per_second": 1.306,
+  "new_tokens_per_image": 183.973,
+  "prompt_tokens": 394,
+  "batch_size": 32
+ },
+ "result": {
+  "rmse": 0.3828661270045323,
+  "rmse_votes10": 0.35609208974781015,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.310693487502584,
+   "disk-edge-on": 0.2826049577211534,
+   "has-spiral-arms": 0.4243730449858774,
+   "bar": 0.36194255275368065,
+   "bulge-size": 0.4540326776422392,
+   "something-odd": 0.23208523147002805,
+   "how-rounded": 0.4375114296519957,
+   "bulge-shape": 0.37503330538647695,
+   "spiral-winding": 0.5070815092538997,
+   "spiral-arm-count": 0.3385994983725442
+  },
+  "n_galaxies": 18797,
+  "n_cells": 457013,
+  "n_cells_votes10": 250675,
+  "n_missing": 12,
+  "n_galaxies_with_missing": 2,
+  "scorer_version": 1
+ },
+ "ids_read": {
+  "test": {
+   "images_opened": 18797,
+   "distinct_ids": 18797,
+   "in_validation_pool": 0,
+   "in_official_test_split": 18797,
+   "in_test_subset": 2000,
+   "sha256_of_sorted_ids": "f5316a281a6b7282"
+  }
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_lock_sha256": "pre-pixi",
+  "packages": "cloud/requirements.txt (+ cloud/requirements-cnn.txt for cnn/), as listed in the job's pip_freeze.txt"
+ }
+}

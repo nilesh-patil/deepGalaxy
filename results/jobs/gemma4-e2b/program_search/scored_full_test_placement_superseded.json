@@ -1,0 +1,8 @@
+{
+ "pass_hours_on_one_vm": 20.85,
+ "vms": 4,
+ "rule": "1 VM up to 3 h of pass, 2 VMs below 9 h, else 4; consecutive id ranges, one per VM",
+ "first_vm_forced_stop_hours_left": 19.41,
+ "needed_hours_per_part_x1_1": 6.01,
+ "full_test": "on the running VM and 3 fresh clone(s), split by id ranges"
+}

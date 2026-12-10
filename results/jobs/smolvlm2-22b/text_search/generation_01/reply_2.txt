@@ -1,0 +1,305 @@
+### Candidate 1: One call per galaxy whose reply holds only the lines of questions volunteers were asked. Sampled replies are averaged, so after cross-entropy training the reading tracks the mean vote level rather than the mode. Images use one 384 px tile, so more galaxies fit in 20 minutes.
+Based on: given
+```python
+"""One call per galaxy, a ten-line style reply. The target writes only the lines of questions the galaxy's
+volunteers were asked, so the model also learns the question tree, and an unasked question simply has no line.
+
+Cross-entropy training on rounded percentages learns a distribution over each number's digits. Greedy decoding
+reads that distribution's mode, but RMSE rewards its mean. So the program draws five sampled replies at
+temperature 1.0 and takes their plain mean, place by place, over the replies that wrote that place.
+
+Each reply is read by the standard parser, its questions divided by their sums, and the values clipped. The
+image is one 384 px tile (no splitting), which keeps a training pair short and lets 20 minutes of training see
+many more galaxies."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Single call whose reply lists only the questions volunteers were asked; trained on rounded "
+        "percentages; mean of 5 sampled replies at T=1 reads the learned mean instead of the mode; 384 px tile.")
+
+SAMPLES = 5
+
+CONFIG = {'processor_kwargs': {'size': {'longest_edge': 384}}, 'lora_rank': 16, 'lr': 0.0002, 'batch_size': 8,
+          'augment': 'flip_rot90'}
+
+INSTRUCTION = ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered "
+               "questions about its shape; a later question was asked only of the volunteers whose earlier answer "
+               "led to it. For each question the volunteers were asked, write the percentage of them who chose "
+               "each answer: one line per question, in the order below, each N a whole number from 0 to 100, the "
+               "numbers on a line adding up to 100. Leave out the line of a question nobody would have been "
+               "asked. Write nothing else. The lines:\n")
+
+
+def format_block():
+    return "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(INSTRUCTION + format_block()))
+
+    def forward(self, image):
+        try:
+            replies = api.ask_samples(self.predict, image, n=SAMPLES, temperature=1.0)
+        except Exception:
+            replies = []
+        per = [api.clip(api.normalise(api.clip(api.parse(str(r or ""))))) for r in replies]
+        if not per:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.mean(per)))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question (clipped, divided by their sum); None when nobody was asked it."""
+    values = list(fractions[api.question_slice(question)])
+    if not values or any(v is None for v in values):
+        return None
+    values = [min(1.0, max(0.0, float(v))) for v in values]
+    total = sum(values)
+    if total <= 0:
+        return None
+    return [v / total for v in values]
+
+
+def target_reply(request_text, fractions):
+    """Every request of this program asks for the question lines. The target writes, in the order of the
+    questions, one line "<question>: <answer>=N ..." for each question the galaxy's volunteers were asked. N is
+    the volunteers' share as a whole percentage, rounded. A question nobody was asked (its fractions are None)
+    gets no line at all: the target leaves it out. request_text is not needed, since there is only one kind of
+    request."""
+    lines = []
+    for q in api.QUESTIONS:
+        s = shares(q, fractions)
+        if s is None:
+            continue
+        lines.append(q + ": " + " ".join(a + "=" + str(int(round(100 * v)))
+                                         for a, v in zip(api.QUESTIONS[q], s)))
+    return "\n".join(lines)
+```
+
+### Candidate 2: One short call per answer (30 per galaxy). The model writes one digit on a 0 to 9 scale, and the program reads the expected value over the ten digit-token probabilities. Cross-entropy on the binned share then makes that expectation track the mean vote fraction directly.
+Based on: new
+```python
+"""Thirty short calls per galaxy, one per answer. Each request names one question and one of its answers. The
+model replies with a single digit: on a scale from 0 (none of the volunteers asked) to 9 (all of them), how many
+chose that answer. Or it writes "-" when nobody would have been asked the question.
+
+The program reads the probabilities of the ten digit tokens for the first written token. It takes their expected
+value on the stated scale: digit d stands for d/9 of the volunteers, and the probabilities are taken over the
+digits only. A question's values are then divided by their sum and clipped.
+
+Cross-entropy training on the binned share teaches a distribution over the bins. Its expectation estimates the
+conditional mean vote fraction, which is what RMSE rewards; greedy text would give the mode. The "-" target for
+unasked questions keeps those galaxies from pulling the digits toward any level. Reading over digits only makes
+the value the level given that the question was asked.
+
+Pairs are short (one 384 px tile, a short instruction, one target token). So a batch of 16 fits, and the 20
+minutes of training see many galaxies. Scoring is prefill-bound (one new token per call)."""
+
+import math
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("One call per answer (30/galaxy): a single digit 0-9 (share of volunteers on a 0..9 scale, '-' if not "
+        "asked); value = expected digit over the digit-token probabilities; short pairs, batch 16, 384 px tile.")
+
+CONFIG = {'processor_kwargs': {'size': {'longest_edge': 384}}, 'lr': 0.0003, 'batch_size': 16, 'warmup_steps': 30,
+          'augment': 'flip_rot90'}
+
+DIGITS = [str(d) for d in range(10)]
+
+
+def marker(question, answer):
+    return "[question=" + question + " answer=" + answer + "]"
+
+
+def instruction(question, answer):
+    answers = ", ".join(api.QUESTIONS[question])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers who reached the "
+            "question '" + question + "' chose one of: " + answers + ". On a scale from 0 (none of them) to 9 (all "
+            "of them), how many chose '" + answer + "'? Reply with a single digit from 0 to 9, or - if nobody "
+            "would have been asked this question.\n" + marker(question, answer))
+
+
+def key(question, answer):
+    return question + "/" + answer
+
+
+def expected_level(reply):
+    """Expected value of the stated 0..9 scale (digit d = d/9 of the volunteers) over the digit-token
+    probabilities, taken over the digits only; None where no digit has probability."""
+    probs = reply
+    if isinstance(reply, dict):
+        for name in ("probabilities", "probs"):
+            if isinstance(reply.get(name), dict):
+                probs = reply[name]
+    if not isinstance(probs, dict):
+        return api.NO_VALUE
+    clean = {}
+    for k, v in probs.items():
+        try:
+            p = float(v)
+        except (TypeError, ValueError):
+            continue
+        if math.isnan(p) or p <= 0:
+            continue
+        name = str(k).strip()
+        clean[name] = clean.get(name, 0.0) + p
+    total, level = 0.0, 0.0
+    for d in DIGITS:
+        p = clean.get(d, 0.0)
+        total += p
+        level += p * int(d)
+    if total <= 0:
+        return api.NO_VALUE
+    return level / total / 9.0
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(instruction(q, a)))
+                    for q, a in api.ANSWERS}
+
+    def forward(self, image):
+        vals = []
+        for q, a in api.ANSWERS:
+            try:
+                reply = api.ask_probabilities(self.ask[key(q, a)], image, options=DIGITS, max_tokens=1)
+            except Exception:
+                reply = None
+            vals.append(expected_level(reply))
+        return api.result(api.clip(api.normalise(api.clip(vals))))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question (clipped, divided by their sum); None when nobody was asked it."""
+    values = list(fractions[api.question_slice(question)])
+    if not values or any(v is None for v in values):
+        return None
+    values = [min(1.0, max(0.0, float(v))) for v in values]
+    total = sum(values)
+    if total <= 0:
+        return None
+    return [v / total for v in values]
+
+
+def target_reply(request_text, fractions):
+    """Each request names one (question, answer) by its marker "[question=<q> answer=<a>]" in request_text. The
+    target is the single digit round(9 x share), where share is the volunteers' share of that answer: 0 = none
+    of those asked, 9 = all of them. When nobody was asked the question (its fractions are None), or the request
+    names no answer, the target is "-"."""
+    text = str(request_text or "")
+    for q, a in api.ANSWERS:
+        if marker(q, a) in text:
+            s = shares(q, fractions)
+            if s is None:
+                return "-"
+            return str(int(round(9 * s[api.QUESTIONS[q].index(a)])))
+    return "-"
+```
+
+### Candidate 3: One call per question, walking the tree with the model's own answers. Each reply is the mean of 3 sampled one-line replies, and the vision tower is also trained. The config is rank 32, lower lr, and free rotations, to test whether per-question focus plus an adapted encoder separates galaxies better.
+Based on: tree_fewshot
+```python
+"""One call per question, asked only where the tree reaches it.
+
+The first question is always asked. A follow-up is asked when the mean reply to its parent gave the leading
+answer a share above 0. Each call's reply is one line in the question's standard format, giving whole
+percentages among the volunteers who were asked. Three sampled replies at temperature 1.0 are read with the
+standard per-question parser. Each is divided by its sum and clipped, and the three are averaged place by
+place (the mean, not the mode, of what the model learned).
+
+A question that is never reached, or whose replies are all unreadable, stays without a value. Training also
+adapts the vision tower. The config uses LoRA rank 32, a lower learning rate, and free-angle rotations, since a
+galaxy's votes do not depend on its orientation. A request names its question by a marker, so target_reply knows
+which line to write."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Tree walk, one call per question, mean of 3 sampled one-line percentage replies; vision tower trained, "
+        "LoRA rank 32, lr 1e-4, free rotations; 384 px tile.")
+
+SAMPLES = 3
+
+CONFIG = {'processor_kwargs': {'size': {'longest_edge': 384}}, 'lora_rank': 32, 'lr': 0.0001, 'train_vision': True,
+          'augment': 'flip_rot', 'batch_size': 8}
+
+
+def marker(question):
+    return "[question=" + question + "]"
+
+
+def instruction(question):
+    answers = ", ".join(api.QUESTIONS[question])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked the "
+            "question '" + question + "' (answers: " + answers + "). Estimate the percentage of the volunteers "
+            "asked who chose each answer. Reply with exactly one line in this format, each N a whole number from 0 "
+            "to 100, the numbers adding up to 100:\n" + api.FORMAT_LINES[question] + "\n" + marker(question))
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instruction(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        try:
+            replies = api.ask_samples(self.ask[question], image, n=SAMPLES, temperature=1.0)
+        except Exception:
+            replies = []
+        per = [api.clip(api.normalise(api.clip(api.values({question: api.parse_question(str(r or ""), question)}))))
+               for r in replies]
+        if not per:
+            return [api.NO_VALUE] * len(api.QUESTIONS[question])
+        return list(api.mean(per)[api.question_slice(question)])
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = self.read(q, image)
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is not None and v > 0:
+                    todo += [f for f in api.FOLLOW_UP.get((q, a), ()) if f not in asked]
+        return api.result(api.clip(api.values(found)))
+
+
+def shares(question, fractions):
+    """The volunteers' shares of one question (clipped, divided by their sum); None when nobody was asked it."""
+    values = list(fractions[api.question_slice(question)])
+    if not values or any(v is None for v in values):
+        return None
+    values = [min(1.0, max(0.0, float(v))) for v in values]
+    total = sum(values)
+    if total <= 0:
+        return None
+    return [v / total for v in values]
+
+
+def target_reply(request_text, fractions):
+    """Each request names one question by its marker "[question=<q>]" in request_text. The target is one line
+    "<q>: <answer>=N ...", where N is the volunteers' share of each answer as a whole percentage, rounded. When
+    nobody was asked that question (its fractions are None), or no question is named, the target is
+    "<q>: none" (just "none" if no question is named). The parser reads that as no value, so the walk does not
+    go further."""
+    text = str(request_text or "")
+    for q in api.QUESTIONS:
+        if marker(q) in text:
+            s = shares(q, fractions)
+            if s is None:
+                return q + ": none"
+            return q + ": " + " ".join(a + "=" + str(int(round(100 * v))) for a, v in zip(api.QUESTIONS[q], s))
+    return "none"
+```

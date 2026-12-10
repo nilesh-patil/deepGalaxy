@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question smooth-or-featured] This request is about the question 'smooth-or-featured', whose answers are: 1 = smooth, 2 = featured-or-disk, 3 = artifact. Which answer did the largest share of the volunteers who were asked this question choose? Reply with the single digit of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question disk-edge-on] This request is about the question 'disk-edge-on', whose answers are 'yes' and 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'yes' (the others answered 'no')? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question has-spiral-arms] This request is about the question 'has-spiral-arms', whose answers are 'yes' and 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'yes' (the others answered 'no')? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question bar] This request is about the question 'bar', whose answers are 'yes' and 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'yes' (the others answered 'no')? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question bulge-size] This request is about the question 'bulge-size', whose answers are: 1 = dominant, 2 = obvious, 3 = just-noticeable, 4 = no. Which answer did the largest share of the volunteers who were asked this question choose? Reply with the single digit of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question something-odd] This request is about the question 'something-odd', whose answers are 'yes' and 'no'. Think of nine of the volunteers who were asked this question. How many of the nine answered 'yes' (the others answered 'no')? Reply with a single digit from 0 to 9 and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question how-rounded] This request is about the question 'how-rounded', whose answers are: 1 = round, 2 = in-between, 3 = cigar. Which answer did the largest share of the volunteers who were asked this question choose? Reply with the single digit of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question bulge-shape] This request is about the question 'bulge-shape', whose answers are: 1 = round, 2 = boxy, 3 = no-bulge. Which answer did the largest share of the volunteers who were asked this question choose? Reply with the single digit of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question spiral-winding] This request is about the question 'spiral-winding', whose answers are: 1 = tight, 2 = medium, 3 = loose. Which answer did the largest share of the volunteers who were asked this question choose? Reply with the single digit of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered questions about its shape. [question spiral-arm-count] This request is about the question 'spiral-arm-count', whose answers are: 1 = 1, 2 = 2, 3 = 3, 4 = 4, 5 = more-than-4, 6 = cant-tell. Which answer did the largest share of the volunteers who were asked this question choose? Reply with the single digit of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

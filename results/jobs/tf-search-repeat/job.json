@@ -1,0 +1,166 @@
+{
+ "job": "tf-search-repeat",
+ "model": "formulation search for a plain transformer",
+ "state": "done",
+ "failed_stages": {},
+ "state_note": null,
+ "numbers": {
+  "first_vm_zone": "asia-southeast1-a",
+  "first_vm_sweeps": 1,
+  "f20_val_rmse": 0.18089711599534217,
+  "f20_round": 18,
+  "f20_idea": "locality-initialised relative position bias: the learned (band, band, cyclic sector offset) attention bias starts as -alpha_h * squared cell distance (alpha 1.0 / 0.25 / 0 for the 3 heads: local, medium, global) instead of zero, a ConViT-style soft locality prior for a network trained from scratch o",
+  "f20_family": "transformer",
+  "f20_category": "tokenisation",
+  "f20_checks": {
+   "rmse": 0.18089711599534217,
+   "rmse_constant": 0.2785357010107665,
+   "mean_answer_correlation": 0.6455595399769156,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_rounds_run": 20,
+  "f_failed": 0,
+  "f_generation_sizes": [
+   1,
+   4,
+   4,
+   4,
+   4,
+   3
+  ],
+  "worker_zones": {
+   "w4": [
+    "asia-southeast1-a"
+   ],
+   "w3": [
+    "asia-southeast1-a"
+   ],
+   "w2": [
+    "asia-southeast1-a"
+   ]
+  },
+  "f_final_vm": "first",
+  "f_bestval_trained": true,
+  "f_bestval_scored": "kept and last weights, test subset and test split",
+  "f_bestval_kept_val_rmse": 0.18406961782840253,
+  "f_bestval_kept_val_checks": {
+   "rmse": 0.18406961782840253,
+   "rmse_constant": 0.278709672535127,
+   "mean_answer_correlation": 0.6442270075768033,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_bestval_kept_valpool_rmse": 0.18012219181360345,
+  "f_bestval_kept_valpool_checks": {
+   "rmse": 0.18012219181360345,
+   "rmse_constant": 0.27691106223008466,
+   "mean_answer_correlation": 0.6550689771206913,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_kept_test_rmse": 0.17918199492987932,
+  "f_bestval_kept_test_checks": {
+   "rmse": 0.17918199492987932,
+   "rmse_constant": 0.2761468601646883,
+   "mean_answer_correlation": 0.6490202267555947,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_kept_full_test_rmse": 0.18079839659286256,
+  "f_bestval_kept_full_test_checks": {
+   "rmse": 0.18079839659286256,
+   "rmse_constant": 0.2773754311639681,
+   "mean_answer_correlation": 0.6495575843721662,
+   "answers_never_changing": 0,
+   "share_identical": 0.0003723998510400596,
+   "n": 18797
+  },
+  "f_bestval_kept_reading": 6,
+  "f_bestval_kept_minute": 30.0,
+  "f_bestval_kept_images_seen": 2915840,
+  "f_bestval_last_val_rmse": 0.21763518420799466,
+  "f_bestval_last_val_checks": {
+   "rmse": 0.21763518420799466,
+   "rmse_constant": 0.27905831201768416,
+   "mean_answer_correlation": 0.566303791169782,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_bestval_last_valpool_rmse": 0.21433348619403683,
+  "f_bestval_last_valpool_checks": {
+   "rmse": 0.21433348619403683,
+   "rmse_constant": 0.2777458174560726,
+   "mean_answer_correlation": 0.5773489689854318,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_last_test_rmse": 0.21040592042101278,
+  "f_bestval_last_test_checks": {
+   "rmse": 0.21040592042101278,
+   "rmse_constant": 0.27706174258793975,
+   "mean_answer_correlation": 0.5755946111590443,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_last_full_test_rmse": 0.21212767416377032,
+  "f_bestval_last_full_test_checks": {
+   "rmse": 0.21212767416377032,
+   "rmse_constant": 0.2781274143358224,
+   "mean_answer_correlation": 0.5793062820864036,
+   "answers_never_changing": 0,
+   "share_identical": 0.0003723998510400596,
+   "n": 18797
+  },
+  "f_bestval_last_reading": 24,
+  "f_bestval_last_minute": 119.75,
+  "f_bestval_last_images_seen": 11850368,
+  "f_bestval_images_seen": 11850368,
+  "f_bestval_train_seconds": 7185.2,
+  "f_bestval_steps": 92581,
+  "f_bestval_params": 2892186,
+  "f_bestval_readings": 24,
+  "f_bestval_seconds_copying_inside_clock": 0.97,
+  "f_bestval_seconds_scoring_val_subset_after_clock": 30.6,
+  "f_bestval_seconds_scoring_rest_of_pool_after_clock": 110.5,
+  "f_bestval_images_per_second": 1649.3,
+  "f_bestval_images_per_second_after_first_step": 1659.4,
+  "f_bestval_images_seen_per_set": {
+   "gz2": 11850368
+  },
+  "f_bestval_passes_over_gz2_train": 69.5538,
+  "f_bestval_seed": 0,
+  "f_bestval_input_code": "the winning file's own input code",
+  "f_bestval_training_data": "Galaxy Zoo 2 training split (170,377 images)",
+  "f_bestval_note": "the best-validation run of this search's winner, as for the earlier searches (decided after their test scores were seen); the kept weights are chosen inside the run on validation data only (the pool of 2,000)"
+ },
+ "checks": {},
+ "data": {
+  "dataset": "mwalmsley/gz2",
+  "revision": "7d1040db6ae5da099c710e3a6114349d846481d4"
+ },
+ "seeds": {
+  "validation_pool": 20180402,
+  "test_subset": 20180403
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "search_runs": 20,
+ "best_round": 18,
+ "kind": "formulation search for a plain transformer",
+ "framework": "Keras 3 on JAX",
+ "later_stages": {
+  "f_bestval": "bestval"
+ },
+ "later_run_folders": {
+  "f_bestval": "runs/tf-search-repeat/f_bestval"
+ },
+ "environment": "pixi (lock hash in each record)"
+}

@@ -1,0 +1,880 @@
+### Candidate 1: Plain mean of up to three ten-line calls, each anchored on its own labeled pool galaxy (or zero-shot), chosen by greedy forward selection on cached held-out replies under a measured scoring-time budget; this fixes the earlier ensemble that ran out of scoring time
+Based on: 6ea481cf1a67
+```python
+"""Ensemble of single-example ten-line calls, with a measured scoring-time budget.
+
+Up to three predictors share the stored prompt. The first member is always asked: zero-shot, or holding one labeled
+pool galaxy. Each further member is asked only when it holds one labeled pool galaxy. Each reply is parsed, divided
+by its question sums and clipped. The program's values are the plain mean of the members' replies, again divided by
+question sums and clipped.
+
+The small model largely copies its example's numbers, so one call is pinned to one galaxy's votes. The plain mean of
+calls anchored on different galaxies gives a hedged estimate and keeps whatever the replies take from the image.
+
+In the optimisation step, each candidate (zero-shot, then single labeled galaxies) is run once on held-out pool
+galaxies. Its replies and per-call latencies are cached. Members are picked by greedy forward selection on the
+cached replies. A set is allowed only if its projected scoring time stays inside a budget. That projection uses the
+latencies, scaled by a sequential timing of the zero-shot call. Before the step ends, the chosen program is timed
+sequentially on a few galaxies. Members are dropped while that projection is over the limit. The earlier five-member
+ensemble failed for lack of such a guard.
+"""
+
+import random
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Plain mean of up to three ten-line calls, each anchored on its own labeled pool galaxy (or zero-shot), chosen by greedy forward selection on cached held-out replies under a measured scoring-time budget."
+
+OUT = next(iter(api.GalaxyVotes.output_fields))
+MAX_MEMBERS = 3
+BUDGET = 550.0
+HARD_LIMIT = 800.0
+ZERO = "zero"
+
+
+def signature():
+    return api.GalaxyVotes.with_instructions(api.stored_prompt() or api.SEED_INSTRUCTIONS)
+
+
+def read(predictor, image):
+    try:
+        return api.clip(api.normalise(api.parse(api.ask(predictor, image))))
+    except Exception:
+        return [api.NO_VALUE] * api.N_VALUES
+
+
+def combine(replies):
+    return api.clip(api.normalise(api.mean(replies)))
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        sig = signature()
+        self.members = [dspy.Predict(sig) for _ in range(MAX_MEMBERS)]
+
+    def used(self):
+        return self.members[:1] + [m for m in self.members[1:] if m.demos]
+
+    def forward(self, image):
+        members = self.used()
+        if len(members) == 1:
+            return api.result(combine([read(members[0], image)]))
+        lm = api.lm()
+
+        def run(m):
+            with dspy.context(lm=lm):
+                return read(m, image)
+
+        with ThreadPoolExecutor(max_workers=len(members)) as ex:
+            replies = list(ex.map(run, members))
+        return api.result(combine(replies))
+
+
+def parallel(fn, items):
+    lm = api.lm()
+
+    def run(x):
+        with dspy.context(lm=lm):
+            return fn(x)
+
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        return list(ex.map(run, items))
+
+
+def timed_read(predictor, image):
+    t0 = time.time()
+    vals = read(predictor, image)
+    return vals, time.time() - t0
+
+
+def complete(e):
+    return all(v is not None for v in e.fractions)
+
+
+def fit_as_answer(example, screen):
+    """Mean frozen-scorer RMSE of this pool galaxy's own fractions as the answer for other pool galaxies; used only
+    to order candidate examples."""
+    return sum(api.galaxy_rmse(s, list(example.fractions)) for s in screen) / max(len(screen), 1)
+
+
+def seq_projection(program, galaxies):
+    """Seconds to score 300 galaxies one after another, projected from a sequential run on a few pool galaxies."""
+    t0 = time.time()
+    for e in galaxies:
+        program(image=e.image)
+    return 300.0 * (time.time() - t0) / max(len(galaxies), 1)
+
+
+def ensemble_error(columns, dev):
+    errs = [api.galaxy_rmse(e, combine([c[j] for c in columns])) for j, e in enumerate(dev)]
+    return sum(errs) / len(errs)
+
+
+def projected(lat, keys, ratio):
+    n = len(lat[keys[0]])
+    per = sum(max(lat[k][j] for k in keys) for j in range(n)) / n
+    return 300.0 * ratio * per * (1.0 + 0.2 * (len(keys) - 1))
+
+
+def select(cache, lat, dev, ratio):
+    chosen, best = [], None
+    while len(chosen) < MAX_MEMBERS:
+        top = None
+        for c in cache:
+            if c in chosen:
+                continue
+            trial = chosen + [c]
+            if c == ZERO and chosen:
+                continue
+            if len(trial) > 1 and projected(lat, trial, ratio) > BUDGET:
+                continue
+            s = ensemble_error([cache[x] for x in trial], dev)
+            if top is None or s < top[0]:
+                top = (s, c)
+        if top is None:
+            break
+        if best is not None and top[0] >= best - 1e-3:
+            break
+        chosen.append(top[1])
+        best = top[0]
+    return chosen, best
+
+
+def build(keys, demos):
+    prog = Program()
+    rest = [k for k in keys if k != ZERO]
+    slots = prog.members[1:] if ZERO in keys else prog.members
+    for m, k in zip(slots, rest):
+        m.demos = [demos[k]]
+    return prog
+
+
+def update(state, cache, lat, demos, dev, ratio):
+    if not cache:
+        return
+    chosen, score = select(cache, lat, dev, ratio)
+    if chosen and (state["score"] is None or score < state["score"] - 1e-4):
+        state["score"] = score
+        state["keys"] = chosen
+        state["best"] = build(chosen, demos)
+        api.handover(state["best"])
+
+
+def finalise(state, demos, check):
+    keys = list(state.get("keys") or [])
+    while len(keys) > 1 and api.time_left() > 45:
+        try:
+            proj = seq_projection(build(keys, demos), check)
+        except Exception:
+            break
+        if proj <= HARD_LIMIT:
+            break
+        keys = keys[:-1]
+        state["keys"] = keys
+        state["best"] = build(keys, demos)
+        api.handover(state["best"])
+
+
+def search(state):
+    pool = api.pool()
+    rng = random.Random(41)
+    rng.shuffle(pool)
+    n = len(pool)
+    ndev = min(64, max(4, n // 3))
+    dev, rest = pool[:ndev], pool[ndev:]
+    if not rest:
+        return
+    check = rest[:8]
+    full = [e for e in rest if complete(e)] or rest
+    screen = rest[-150:]
+    ranked = sorted(full[:300], key=lambda e: fit_as_answer(e, screen))
+    top, others = ranked[:30], ranked[30:]
+    rng.shuffle(others)
+    order = []
+    while top or others:
+        order += top[:2]
+        top = top[2:]
+        order += others[:1]
+        others = others[1:]
+
+    ratio = 1.0
+    try:
+        p0 = seq_projection(Program(), check[:4])
+    except Exception:
+        p0 = None
+
+    cache, lat, demos = {}, {}, {}
+    entries = [(ZERO, None)] + list(enumerate(order))
+    est = None
+    count = 0
+    for key, e in entries:
+        need = (est if est is not None else 30.0) + 120.0
+        if api.time_left() < need:
+            break
+        pred = dspy.Predict(signature())
+        demo = None
+        if e is not None:
+            demo = e.copy(**{OUT: e.answer}).with_inputs("image")
+            pred.demos = [demo]
+        t0 = time.time()
+        try:
+            res = parallel(lambda g: timed_read(pred, g.image), dev)
+        except Exception:
+            continue
+        spent = time.time() - t0
+        est = spent if est is None else max(0.8 * est, spent)
+        col = [v for v, _ in res]
+        ls = [t for _, t in res]
+        if key == ZERO and p0 is not None:
+            c0 = sum(ls) / max(len(ls), 1)
+            ratio = min(1.0, max(0.05, (p0 / 300.0) / max(c0, 1e-6)))
+        missing = sum(1 for vals in col for v in vals if v is None)
+        if key != ZERO and missing > 0.3 * len(col) * api.N_VALUES:
+            continue
+        cache[key] = col
+        lat[key] = ls
+        if demo is not None:
+            demos[key] = demo
+        count += 1
+        if count <= 3 or count % 4 == 0:
+            update(state, cache, lat, demos, dev, ratio)
+    update(state, cache, lat, demos, dev, ratio)
+    finalise(state, demos, check)
+
+
+def optimise(program):
+    api.handover(program)
+    state = {"best": program, "score": None, "keys": None}
+    try:
+        search(state)
+    except Exception:
+        pass
+    return state["best"]
+```
+
+### Candidate 2: Ten one-line percentage calls (the only direction that was not collapsed); each question is answered by one or two zero-shot or single-example calls, averaged, chosen per question from cached held-out replies on both halves of its held-out set, with the example budget set by a sequential timing so scoring stays well under the limit
+Based on: 1e298391e9e0
+```python
+"""One call per question (all ten asked in parallel; questions nobody was asked are not scored). Each question's
+values are the plain mean of one or two calls. Each call is zero-shot or holds one labeled pool galaxy with only that
+question's vote fractions written out as one line. Each reply is divided by its question sum and clipped; so is the
+mean.
+
+In the optimisation step, each question has its own held-out pool galaxies where it was asked. For each question,
+the zero-shot call and single-example calls are run once on them, in rounds over the questions, and their replies
+and latencies are cached. Candidate examples are pool galaxies whose own fractions for that question best fit
+others, interleaved with random ones. For each question the configurations are scored on the cache: one example,
+zero-shot plus one example, or two examples. A configuration counts only if it beats zero-shot on both halves of
+that question's held-out set.
+
+The configurations are then allocated greedily by gain per added image, with each gain weighted by how often the
+question is asked. The allowance of added images and calls comes from a sequential timing of the zero-shot program,
+so that scoring stays far from the limit (the earlier per-question program took 1065 s). A last sequential timing
+drops the least useful configurations while the projection is still too long.
+"""
+
+import random
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Ten one-line percentage calls; each question answered by the plain mean of one or two zero-shot/single-example calls chosen from cached held-out replies, under a measured scoring-time budget."
+
+OUT = next(iter(api.GalaxyVotes.output_fields))
+ZERO = "zero"
+TARGET = 700.0
+HARD_LIMIT = 800.0
+
+QUESTION_TEXT = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, with no sign of a disk, or does it show features or a disk, or is it a star or image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd about the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre, and if so what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def instructions(question):
+    answers = ", ".join(api.QUESTIONS[question])
+    text = QUESTION_TEXT.get(question, question.replace("-", " ") + "?")
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: "
+            f"'{text}' The answers were: {answers}. Look closely at this particular galaxy and estimate what "
+            "percentage of volunteers chose each answer. Answer with exactly one line in this format, each N a "
+            "whole number from 0 to 100, the numbers adding up to 100:\n" + api.FORMAT_LINES[question])
+
+
+def signature(question):
+    return api.GalaxyVotes.with_instructions(instructions(question))
+
+
+def answer_line(question, fractions):
+    sl = api.question_slice(question)
+    parts = [f"{a}={round(100 * v)}" for a, v in zip(api.QUESTIONS[question], fractions[sl])]
+    return f"{question}: " + " ".join(parts)
+
+
+def read(predictor, question, image):
+    try:
+        vals = api.parse_question(api.ask(predictor, image), question)
+    except Exception:
+        vals = [api.NO_VALUE] * len(api.QUESTIONS[question])
+    return api.clip(api.normalise(api.values({question: vals})))
+
+
+def combine(lists):
+    return api.clip(api.normalise(api.mean(lists)))
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.first = {q: dspy.Predict(signature(q)) for q in api.QUESTIONS}
+        self.second = {q: dspy.Predict(signature(q)) for q in api.QUESTIONS}
+
+    def forward(self, image):
+        jobs = [(q, self.first[q]) for q in api.QUESTIONS]
+        jobs += [(q, self.second[q]) for q in api.QUESTIONS if self.second[q].demos]
+        lm = api.lm()
+
+        def run(job):
+            q, p = job
+            with dspy.context(lm=lm):
+                return read(p, q, image)
+
+        with ThreadPoolExecutor(max_workers=len(jobs)) as ex:
+            lists = list(ex.map(run, jobs))
+        return api.result(combine(lists))
+
+
+def parallel(fn, items):
+    lm = api.lm()
+
+    def run(x):
+        with dspy.context(lm=lm):
+            return fn(x)
+
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        return list(ex.map(run, items))
+
+
+def timed_read(predictor, question, image):
+    t0 = time.time()
+    vals = read(predictor, question, image)
+    return vals, time.time() - t0
+
+
+def q_sq(vals, gold, k):
+    return sum((((1.0 / k) if v is None else v) - g) ** 2 for v, g in zip(vals, gold))
+
+
+def mismatch(e, screen, sl, k):
+    return sum(q_sq(e.fractions[sl], s.fractions[sl], k) for s in screen) / max(len(screen), 1)
+
+
+def seq_projection(program, galaxies):
+    t0 = time.time()
+    for e in galaxies:
+        program(image=e.image)
+    return 300.0 * (time.time() - t0) / max(len(galaxies), 1)
+
+
+def make_plan(pool, rng):
+    plan = {}
+    for q in api.QUESTIONS:
+        sl = api.question_slice(q)
+        k = len(api.QUESTIONS[q])
+        asked = [e for e in pool if e.fractions[sl][0] is not None]
+        m = min(32, len(asked) // 3)
+        if m < 2:
+            continue
+        dev, rest = asked[:m], asked[m:]
+        if len(rest) >= 60:
+            cands, screen = rest[:-80][:300], rest[-80:]
+        else:
+            cands, screen = rest, rest
+        ranked = sorted(cands, key=lambda e: mismatch(e, screen, sl, k))
+        top, others = ranked[:16], ranked[16:]
+        rng.shuffle(others)
+        order = []
+        while top or others:
+            order += top[:2]
+            top = top[2:]
+            order += others[:1]
+            others = others[1:]
+        plan[q] = {"dev": dev, "order": order, "pos": 0, "cache": {}, "demos": {},
+                   "share": len(asked) / max(len(pool), 1)}
+    return plan
+
+
+def run_candidate(P, q, key, demo):
+    pred = dspy.Predict(signature(q))
+    if demo is not None:
+        pred.demos = [demo]
+    res = parallel(lambda g: timed_read(pred, q, g.image), P["dev"])
+    P["cache"][key] = [v for v, _ in res]
+    if demo is not None:
+        P["demos"][key] = demo
+
+
+def options(P, q):
+    cache = P["cache"]
+    if ZERO not in cache:
+        return []
+    sl = api.question_slice(q)
+    k = len(api.QUESTIONS[q])
+    dev = P["dev"]
+    n = len(dev)
+
+    def err(keys, idx):
+        idx = list(idx)
+        tot = 0.0
+        for j in idx:
+            vals = combine([cache[c][j] for c in keys])[sl]
+            tot += q_sq(vals, dev[j].fractions[sl], k)
+        return tot / max(len(idx), 1)
+
+    halves = [range(0, n // 2), range(n // 2, n)] if n >= 4 else [range(n)]
+    base = [err([ZERO], ix) for ix in halves]
+    base_all = err([ZERO], range(n))
+    demo_keys = [c for c in cache if c != ZERO]
+    singles = sorted(demo_keys, key=lambda c: err([c], range(n)))[:6]
+    configs = [([c], 1, 0) for c in demo_keys]
+    configs += [([ZERO, c], 2, 1) for c in singles]
+    configs += [([a, b], 3, 1) for i, a in enumerate(singles) for b in singles[i + 1:]]
+    out = []
+    for keys, cost, calls in configs:
+        parts = [err(keys, ix) for ix in halves]
+        if all(p < b - 1e-4 for p, b in zip(parts, base)):
+            gain = (base_all - err(keys, range(n))) * P["share"]
+            if gain > 0:
+                out.append((gain, cost, calls, keys))
+    return out
+
+
+def allocate(plan, img_budget, call_budget):
+    items = []
+    for q, P in plan.items():
+        for gain, cost, calls, keys in options(P, q):
+            items.append((gain / cost, gain, cost, calls, q, keys))
+    items.sort(key=lambda t: -t[0])
+    choice, gains, imgs, ncalls = {}, {}, 0, 0
+    for _, gain, cost, calls, q, keys in items:
+        if q in choice:
+            continue
+        if imgs + cost > img_budget or ncalls + calls > call_budget:
+            continue
+        choice[q] = keys
+        gains[q] = gain
+        imgs += cost
+        ncalls += calls
+    return choice, gains
+
+
+def build(plan, choice):
+    prog = Program()
+    for q, keys in choice.items():
+        P = plan[q]
+        if keys[0] != ZERO:
+            prog.first[q].demos = [P["demos"][keys[0]]]
+        if len(keys) > 1:
+            prog.second[q].demos = [P["demos"][keys[1]]]
+    return prog
+
+
+def search(state):
+    pool = api.pool()
+    rng = random.Random(43)
+    rng.shuffle(pool)
+    plan = make_plan(pool, rng)
+    if not plan:
+        return
+    check = pool[-6:]
+    try:
+        p0 = seq_projection(Program(), check[:4])
+    except Exception:
+        p0 = TARGET
+    per_img = max(p0 / 10.0, 1e-6)
+    img_budget = int(max(0.0, TARGET - p0) / per_img)
+    img_budget = max(0, min(10, img_budget))
+    call_budget = 3 if p0 < 450 else (1 if p0 < 600 else 0)
+    if img_budget == 0:
+        return
+
+    def update():
+        choice, gains = allocate(plan, img_budget, call_budget)
+        if choice != state["choice"]:
+            state["choice"], state["gains"] = choice, gains
+            state["best"] = build(plan, choice)
+            api.handover(state["best"])
+
+    per_cand = None
+    rnd = 0
+    stop = False
+    while not stop:
+        progressed = False
+        for q, P in plan.items():
+            reserve = 150.0 + (per_cand if per_cand is not None else 20.0)
+            if api.time_left() < reserve:
+                stop = True
+                break
+            if rnd == 0:
+                key, demo = ZERO, None
+            else:
+                if P["pos"] >= len(P["order"]):
+                    continue
+                e = P["order"][P["pos"]]
+                P["pos"] += 1
+                key = P["pos"]
+                demo = e.copy(**{OUT: answer_line(q, e.fractions)}).with_inputs("image")
+            t0 = time.time()
+            try:
+                run_candidate(P, q, key, demo)
+            except Exception:
+                continue
+            spent = time.time() - t0
+            per_cand = spent if per_cand is None else max(0.8 * per_cand, spent)
+            progressed = True
+        rnd += 1
+        if rnd > 1:
+            update()
+        if not progressed and rnd > 1:
+            break
+    update()
+
+    while state["choice"] and api.time_left() > 45:
+        try:
+            proj = seq_projection(state["best"], check)
+        except Exception:
+            break
+        if proj <= HARD_LIMIT:
+            break
+        weakest = min(state["choice"], key=lambda q: state["gains"].get(q, 0.0))
+        choice = dict(state["choice"])
+        del choice[weakest]
+        state["choice"] = choice
+        state["best"] = build(plan, choice)
+        api.handover(state["best"])
+
+
+def optimise(program):
+    api.handover(program)
+    state = {"best": program, "choice": {}, "gains": {}}
+    try:
+        search(state)
+    except Exception:
+        pass
+    return state["best"]
+```
+
+### Candidate 3: Lettered multiple-choice calls, one per question and rotation of the option order, read as the letter-token probabilities and plainly averaged over rotations, to cancel the small model's position bias that made earlier probability readings one-hot and constant; the wording per question is chosen among three by held-out error
+Based on: 9529266dccbc
+```python
+"""Lettered multiple-choice per question, with the option order rotated across calls.
+
+Each question is asked several times in parallel. Each time its answers are listed as lettered options (A, B, C,
+...) in a different cyclic order: every rotation for questions with up to four answers, two for the six-answer
+question. That makes 26 short calls per galaxy, one image each. Each call is read as the model's probabilities for
+the option letters at the first written token. Each letter's probability goes to the answer listed under it, and
+each call's values are divided by their sum. A question's values are the plain mean over its calls, divided by their
+sum and clipped.
+
+Earlier probability readings were near one-hot and the same for every galaxy. A small model leans towards an option
+position or a word; rotating the order and averaging the calls cancels the position lean, and what remains can move
+with the image. In the optimisation step, each question's wording is chosen among three hand-written variants. Each
+is run on held-out pool galaxies where that question was asked, and the one with the lowest squared error is kept.
+There are no examples, so every call carries one image and a two-token reply.
+"""
+
+import random
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Lettered multiple-choice calls per question with the option order rotated across calls, letter-token probabilities plainly averaged over rotations to cancel position bias; wording per question chosen among three by held-out error."
+
+LETTERS = "ABCDEF"
+N_VARIANTS = 3
+
+QUESTION_TEXT = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, with no sign of a disk, or does it show features or a disk, or is it a star or image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd about the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre, and if so what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def shifts(question):
+    k = len(api.QUESTIONS[question])
+    if k <= 4:
+        return list(range(k))
+    return [0, k // 2]
+
+
+def rotated(question, shift):
+    answers = api.QUESTIONS[question]
+    k = len(answers)
+    return [answers[(i + shift) % k] for i in range(k)]
+
+
+def key_of(question, shift):
+    return f"{question}-r{shift}"
+
+
+def instruction(question, shift, variant):
+    text = QUESTION_TEXT.get(question, question.replace("-", " ") + "?")
+    order = rotated(question, shift)
+    opts = " ".join(f"{LETTERS[i]}) {a.replace('-', ' ')}" for i, a in enumerate(order))
+    letters = ", ".join(LETTERS[:len(order)])
+    lead = "This is an image of a galaxy from the Sloan Digital Sky Survey. "
+    if variant == 1:
+        return (lead + f"Look closely at the galaxy in the centre of the image. {text} Options: {opts}. Which "
+                f"option best describes this galaxy? Reply with one letter ({letters}) and nothing else.")
+    if variant == 2:
+        return (lead + f"You are a Galaxy Zoo volunteer classifying this image. Question: {text} Options: {opts}. "
+                f"Give your answer as one letter ({letters}) and nothing else.")
+    return (lead + f"Galaxy Zoo volunteers were asked: '{text}' The options were: {opts}. Which option did most "
+            f"volunteers choose for this galaxy? Reply with the letter of the option ({letters}) and nothing else.")
+
+
+def read_call(predictor, question, shift, image):
+    order = rotated(question, shift)
+    letters = [LETTERS[i] for i in range(len(order))]
+    try:
+        probs = api.ask_probabilities(predictor, image, letters, max_tokens=2) or {}
+    except Exception:
+        probs = {}
+    by_answer = {a: probs.get(LETTERS[i]) for i, a in enumerate(order)}
+    vals = [by_answer[a] for a in api.QUESTIONS[question]]
+    return api.normalise(api.values({question: vals}))
+
+
+def combine(lists):
+    return api.clip(api.normalise(api.mean(lists)))
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {key_of(q, s): dspy.Predict(api.GalaxyVotes.with_instructions(instruction(q, s, 0)))
+                    for q in api.QUESTIONS for s in shifts(q)}
+
+    def forward(self, image):
+        jobs = [(q, s) for q in api.QUESTIONS for s in shifts(q)]
+        lm = api.lm()
+
+        def run(job):
+            q, s = job
+            with dspy.context(lm=lm):
+                return read_call(self.ask[key_of(q, s)], q, s, image)
+
+        with ThreadPoolExecutor(max_workers=len(jobs)) as ex:
+            lists = list(ex.map(run, jobs))
+        return api.result(combine(lists))
+
+
+def parallel(fn, items):
+    lm = api.lm()
+
+    def run(x):
+        with dspy.context(lm=lm):
+            return fn(x)
+
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        return list(ex.map(run, items))
+
+
+def q_error(question, variant, devset):
+    """Mean squared error of one question's averaged values on pool galaxies (a missing value counted as the scorer
+    counts it); used only to compare wordings."""
+    sl = api.question_slice(question)
+    k = len(api.QUESTIONS[question])
+    preds = {s: dspy.Predict(api.GalaxyVotes.with_instructions(instruction(question, s, variant)))
+             for s in shifts(question)}
+
+    def run(e):
+        lists = [read_call(preds[s], question, s, e.image) for s in shifts(question)]
+        vals = combine(lists)[sl]
+        gold = e.fractions[sl]
+        return sum((((1.0 / k) if v is None else v) - g) ** 2 for v, g in zip(vals, gold)) / k
+
+    errs = parallel(run, devset)
+    return sum(errs) / len(errs)
+
+
+def set_variant(program, question, variant):
+    for s in shifts(question):
+        p = program.ask[key_of(question, s)]
+        p.signature = p.signature.with_instructions(instruction(question, s, variant))
+
+
+def search(best):
+    pool = api.pool()
+    rng = random.Random(47)
+    rng.shuffle(pool)
+    ranked = sorted(api.QUESTIONS, key=lambda q: -sum(1 for e in pool if e.fractions[api.question_slice(q)][0] is not None))
+    cost = None
+    for q in ranked:
+        sl = api.question_slice(q)
+        asked = [e for e in pool if e.fractions[sl][0] is not None]
+        dev = asked[:40]
+        if len(dev) < 4:
+            continue
+        scores = {}
+        for v in range(N_VARIANTS):
+            if cost is not None and api.time_left() < cost * 1.5 + 20:
+                break
+            t0 = time.time()
+            try:
+                scores[v] = q_error(q, v, dev)
+            except Exception:
+                continue
+            spent = time.time() - t0
+            cost = spent if cost is None else max(cost * 0.8, spent)
+        if 0 in scores and len(scores) > 1:
+            v = min(scores, key=lambda x: scores[x])
+            if v != 0:
+                set_variant(best, q, v)
+                api.handover(best.deepcopy())
+        if cost is not None and api.time_left() < cost * N_VARIANTS + 20:
+            break
+
+
+def optimise(program):
+    api.handover(program)
+    best = program.deepcopy()
+    try:
+        search(best)
+    except Exception:
+        pass
+    api.handover(best)
+    return best
+```
+
+### Candidate 4: GEPA rewrites the ten per-question instructions of a zero-shot one-line-percentage program from metric feedback (instruction optimisation on the per-question structure instead of the single call), with the parent trace passed into the worker threads so that GEPA sees every predictor's calls
+Based on: 1f3ff7b4ddac
+```python
+"""One zero-shot percentage call per question (all ten, in parallel). Each question has its own instruction, and
+GEPA rewrites those instructions.
+
+Each reply is read with the per-question parser, divided by its question sum and clipped. GEPA uses the proposer as
+its reflection model and api.metric's feedback (the worst questions, unread values). It reflects on each question's
+predictor in turn, so a question whose replies are far off can get its own wording without disturbing the others.
+GEPA only sees calls that are recorded in the trace. Each worker thread is therefore given the caller's trace, so
+the calls made in parallel are recorded as well. GEPA runs in rounds sized from the measured speed and the time
+left, and the best program is handed over after every round. Without examples each call carries one image and a
+one-line reply, so scoring stays far from the limit.
+"""
+
+import random
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "GEPA rewrites the ten per-question instructions of a zero-shot one-line-percentage program from metric feedback, in time-sized rounds with a handover after each."
+
+QUESTION_TEXT = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded, with no sign of a disk, or does it show features or a disk, or is it a star or image artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "something-odd": "Is there anything odd about the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre, and if so what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def instructions(question):
+    answers = ", ".join(api.QUESTIONS[question])
+    text = QUESTION_TEXT.get(question, question.replace("-", " ") + "?")
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: "
+            f"'{text}' The answers were: {answers}. Volunteers often disagree, so estimate the share of volunteers "
+            "who chose each answer for this particular galaxy, not only the most likely answer. Answer with exactly "
+            "one line in this format, each N a whole number from 0 to 100, the numbers adding up to 100:\n"
+            + api.FORMAT_LINES[question])
+
+
+def read(predictor, question, image):
+    try:
+        return api.parse_question(api.ask(predictor, image), question)
+    except Exception:
+        return [api.NO_VALUE] * len(api.QUESTIONS[question])
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def forward(self, image):
+        lm = api.lm()
+        trace = dspy.settings.trace
+        questions = list(api.QUESTIONS)
+
+        def run(q):
+            with dspy.context(lm=lm, trace=trace):
+                return q, read(self.ask[q], q, image)
+
+        with ThreadPoolExecutor(max_workers=len(questions)) as ex:
+            found = dict(ex.map(run, questions))
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def optimise(program):
+    api.handover(program)
+    best = program
+    try:
+        pool = api.pool()
+        random.Random(53).shuffle(pool)
+        n = len(pool)
+        nval = min(16, max(3, n // 3))
+        held = pool[:nval]
+        fit = pool[nval:nval + 120]
+        if not fit:
+            return best
+        calls = nval + 24
+        rnd = 0
+        while calls >= nval + 10:
+            t0 = time.time()
+            gepa = dspy.GEPA(metric=api.metric, reflection_lm=api.proposer_lm(), max_metric_calls=calls,
+                             num_threads=16, reflection_minibatch_size=3, track_stats=False, seed=rnd)
+            best = gepa.compile(best, trainset=fit, valset=held)
+            api.handover(best)
+            spent = max(time.time() - t0, 1.0)
+            rnd += 1
+            left = api.time_left()
+            if left < spent * 0.5 + 40:
+                break
+            rate = calls / spent
+            calls = int(min(400, rate * (left - 40) * 0.6))
+    except Exception:
+        pass
+    return best
+```

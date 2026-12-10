@@ -1,0 +1,637 @@
+### Candidate 1: GEPA rewrites the stored single-call instruction, with feedback that shows the volunteers' answer next to what was read from the model's reply, plus a more forgiving line parser and per-question normalising.
+Based on: ef72ead65cc2
+```python
+"""One call per galaxy in the ten-line format, starting from the stored prompt of the earlier stage (the best
+structure so far). Two changes from the GEPA candidate before it.
+
+1. The reply is read with the standard parser first. Any question it left unread is then read line by line
+   with api.parse_question, after small spelling repairs: markdown and list markers removed, spaces in
+   question and answer names turned back into hyphens, "smooth: 80%" turned into "smooth=80".
+2. dspy.GEPA's reflection model is given richer feedback for each pool galaxy: api.metric's own feedback, plus
+   the volunteers' answer as percentages and the values read from the model's reply. It can then see how far
+   the replies are from real vote fractions and rewrite the instruction to match.
+
+Each question's values are divided by their sum and clipped. GEPA runs in time-boxed rounds from the best
+program so far, and the best program is handed over after every round."""
+
+import random
+import re
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Single call from the stored prompt; GEPA rewrites the instruction with feedback showing the volunteers' "
+        "percentages next to the values read; lenient line parser; per-question normalised.")
+
+
+def clean_line(line):
+    s = line.lower().replace("_", "-").replace("%", " ").replace("can't", "cant").replace("’", "'")
+    s = re.sub(r"[*#`>|]", " ", s).strip()
+    s = re.sub(r"^[\s\-•\d\.\)]+(?=[a-z])", "", s)
+    for q in api.QUESTIONS:
+        spaced = q.replace("-", " ")
+        if s.startswith(spaced):
+            s = q + s[len(spaced):]
+            break
+    for q in api.QUESTIONS:
+        if s.startswith(q):
+            rest = s[len(q):].strip(" :=-\t")
+            for a in api.QUESTIONS[q]:
+                if "-" in a:
+                    rest = rest.replace(a.replace("-", " "), a)
+            rest = re.sub(r"\s*[:=]\s*", "=", rest)
+            rest = rest.replace(",", " ").replace(";", " ")
+            return q, rest
+    return None, None
+
+
+def read(text):
+    vals = [api.NO_VALUE] * api.N_VALUES
+    if not isinstance(text, str) or not text.strip():
+        return vals
+    try:
+        got = api.parse(text)
+        if got and len(got) == api.N_VALUES:
+            vals = list(got)
+    except Exception:
+        pass
+    for line in text.splitlines():
+        q, rest = clean_line(line)
+        if q is None or not rest:
+            continue
+        sl = api.question_slice(q)
+        cur = vals[sl]
+        if all(v is not None for v in cur):
+            continue
+        try:
+            new = api.parse_question(rest, q)
+        except Exception:
+            continue
+        vals[sl] = [c if c is not None else n for c, n in zip(cur, new)]
+    return vals
+
+
+def pct_lines(vals):
+    lines = []
+    for q in api.QUESTIONS:
+        v = list(vals)[api.question_slice(q)]
+        parts = [f"{a}={'?' if x is None else int(round(100 * x))}" for a, x in zip(api.QUESTIONS[q], v)]
+        lines.append(f"{q}: " + " ".join(parts))
+    return "\n".join(lines)
+
+
+def feedback_metric(gold, pred, trace=None, pred_name=None, pred_trace=None):
+    m = api.metric(gold, pred, trace, pred_name, pred_trace)
+    s = float(getattr(m, "score", m))
+    fb = str(getattr(m, "feedback", "") or "")
+    try:
+        got = pct_lines(api.values_of(pred))
+    except Exception:
+        got = "(nothing could be read)"
+    fb += ("\nWhat the volunteers actually answered (percentages; questions nobody was asked left out):\n"
+           + str(gold.get("answer") or "") + "\nWhat was read from the model's reply (? = unreadable):\n" + got)
+    return dspy.Prediction(score=s, feedback=fb)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        try:
+            text = api.ask(self.predict, image)
+        except Exception:
+            text = ""
+        return api.result(api.clip(api.normalise(read(text))))
+
+
+def score(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16, display_progress=False)
+    result = evaluator(program)
+    return float(getattr(result, "score", result))
+
+
+def optimise(program):
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(1).shuffle(pool)
+    n_val = min(30, max(4, len(pool) // 4))
+    valset, trainset = pool[:n_val], pool[n_val:n_val + 240]
+
+    t0 = time.time()
+    try:
+        best_score = score(program, valset)
+    except Exception:
+        best_score = float("-inf")
+    per_call = max((time.time() - t0) / max(len(valset), 1), 0.05)
+    best = program
+    api.handover(best)
+
+    r = 0
+    while api.time_left() > 90 and trainset:
+        r += 1
+        budget_s = min(api.time_left() - 60, 450.0)
+        calls = int(budget_s / (per_call * 2.5))
+        if calls < 2 * len(valset) + 10:
+            break
+        t_round = time.time()
+        try:
+            gepa = dspy.GEPA(metric=feedback_metric, max_metric_calls=calls, reflection_lm=api.proposer_lm(),
+                             reflection_minibatch_size=3, num_threads=16, track_stats=False, seed=r)
+            candidate = gepa.compile(best.deepcopy(), trainset=trainset, valset=valset)
+        except Exception:
+            break
+        if api.time_left() < per_call * len(valset) + 15:
+            break
+        try:
+            s = score(candidate, valset)
+        except Exception:
+            s = float("-inf")
+        if s > best_score:
+            best, best_score = candidate, s
+            api.handover(best)
+        per_call = max(per_call, (time.time() - t_round) / max(calls, 1))
+    api.handover(best)
+    return best
+```
+
+### Candidate 2: Stored single-call prompt plus one labelled pool galaxy as example. Candidates are short-listed as galaxies whose own vote fractions are typical of the pool, so a small model that copies its example lands near the right scale. dspy.LabeledFewShot plus model-scored search makes the final pick.
+Based on: 733fdebcd707
+```python
+"""The stored single-call prompt, with one labelled pool galaxy placed before the question as an example: its
+image and its vote fractions written as whole percentages in the ten-line format.
+
+A 256M model leans hard on any example it is shown, so which example it sees matters most. Candidates are
+short-listed from the pool by how typical their labels are: the mean of api.galaxy_rmse over other pool
+galaxies, with the candidate's own fractions in place of a prediction. No model call is needed for this. The
+short-listed galaxies are then tried one by one, most typical first: dspy.LabeledFewShot(k=1) places each as
+the example, and the program is scored with api.metric on a held-out pool slice. The best program is handed
+over after every improvement, and one with no example competes as well.
+
+Replies are read with the standard parser, and lines it misses are read with a lenient line parser. Each
+question is divided by its sum, then clipped. A change that would make scoring the 300 too slow is not kept."""
+
+import math
+import random
+import re
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Stored single-call prompt plus one labelled pool galaxy as example, short-listed by how typical its labels "
+        "are and picked by LabeledFewShot rounds scored with the model on a pool slice; lenient parser, normalised.")
+
+OUT = list(api.GalaxyVotes.output_fields.keys())[0]
+MAX_PROJECTED_S = 1000.0
+
+
+def clean_line(line):
+    s = line.lower().replace("_", "-").replace("%", " ").replace("can't", "cant").replace("’", "'")
+    s = re.sub(r"[*#`>|]", " ", s).strip()
+    s = re.sub(r"^[\s\-•\d\.\)]+(?=[a-z])", "", s)
+    for q in api.QUESTIONS:
+        spaced = q.replace("-", " ")
+        if s.startswith(spaced):
+            s = q + s[len(spaced):]
+            break
+    for q in api.QUESTIONS:
+        if s.startswith(q):
+            rest = s[len(q):].strip(" :=-\t")
+            for a in api.QUESTIONS[q]:
+                if "-" in a:
+                    rest = rest.replace(a.replace("-", " "), a)
+            rest = re.sub(r"\s*[:=]\s*", "=", rest)
+            rest = rest.replace(",", " ").replace(";", " ")
+            return q, rest
+    return None, None
+
+
+def read(text):
+    vals = [api.NO_VALUE] * api.N_VALUES
+    if not isinstance(text, str) or not text.strip():
+        return vals
+    try:
+        got = api.parse(text)
+        if got and len(got) == api.N_VALUES:
+            vals = list(got)
+    except Exception:
+        pass
+    for line in text.splitlines():
+        q, rest = clean_line(line)
+        if q is None or not rest:
+            continue
+        sl = api.question_slice(q)
+        cur = vals[sl]
+        if all(v is not None for v in cur):
+            continue
+        try:
+            new = api.parse_question(rest, q)
+        except Exception:
+            continue
+        vals[sl] = [c if c is not None else n for c, n in zip(cur, new)]
+    return vals
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        try:
+            text = api.ask(self.predict, image)
+        except Exception:
+            text = ""
+        return api.result(api.clip(api.normalise(read(text))))
+
+
+def score(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16, display_progress=False)
+    result = evaluator(program)
+    return float(getattr(result, "score", result))
+
+
+def shortlist(cands, refs, n_keep):
+    ranked = []
+    for c in cands:
+        vals = list(c.fractions)
+        errs = [api.galaxy_rmse(r, vals) for r in refs if r.galaxy_id != c.galaxy_id]
+        if errs:
+            ranked.append((sum(errs) / len(errs), c))
+    ranked.sort(key=lambda t: t[0])
+    return [c for _, c in ranked[:n_keep]]
+
+
+def optimise(program):
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    n_dev = min(48, max(4, len(pool) // 3))
+    devset, rest = pool[:n_dev], pool[n_dev:]
+
+    best = program
+    t0 = time.time()
+    try:
+        best_score = score(program, devset)
+    except Exception:
+        best_score = float("-inf")
+    round_time = max(time.time() - t0, 1.0)
+    api.handover(best)
+
+    labelled = [ex for ex in rest if ex.get("answer")]
+    rng = random.Random(5)
+    cands = rng.sample(labelled, min(400, len(labelled)))
+    refs = rng.sample(rest, min(200, len(rest)))
+    short = shortlist(cands, refs, 30)
+    demos = [ex.copy(**{OUT: ex.answer}).with_inputs("image") for ex in short]
+
+    waves_dev = max(math.ceil(len(devset) / 16), 1)
+    waves_full = math.ceil(300 / 16)
+    for d in demos:
+        if api.time_left() < 1.5 * round_time + 20:
+            break
+        t1 = time.time()
+        try:
+            cand = dspy.LabeledFewShot(k=1).compile(program.deepcopy(), trainset=[d])
+            s = score(cand, devset)
+        except Exception:
+            continue
+        took = max(time.time() - t1, 1.0)
+        round_time = max(round_time, took)
+        projected = took * waves_full / waves_dev
+        if s > best_score and projected < MAX_PROJECTED_S:
+            best, best_score = cand, s
+            api.handover(best)
+    api.handover(best)
+    return best
+```
+
+### Candidate 3: Two differently worded greedy calls per galaxy, read with a lenient parser and averaged place by place. Averaging cuts the noise of single guesses, and either reply can fill lines the other left unread. The optimisation step only picks the second call's wording on a pool slice.
+Based on: new
+```python
+"""Two greedy calls per galaxy on the same image: one with the stored prompt of the earlier stage, one with a
+second instruction. Each reply is read with the standard parser, and lines it misses are read with a lenient
+line parser. The values are the plain mean, place by place, of the two replies over those that gave a value,
+then each question is divided by its sum and clipped. Averaging two differently worded guesses softens the
+single extreme guesses a small model makes, and a line either reply could read gets a value.
+
+The optimisation step chooses the second call's instruction from three hand-written wordings: the seed
+instructions, an explicit ten-line form and a short fill-in form. Each pairing is scored with api.metric on a
+pool slice, and the best is handed over. Only the instruction text changes."""
+
+import random
+import re
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Two greedy calls per galaxy (stored prompt + a second wording chosen on a pool slice), lenient parser, "
+        "plain mean of the two replies place by place, per-question normalised.")
+
+FORMAT = "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+EXPLICIT = ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered "
+            "ten questions about its shape. For each question, estimate what percentage of volunteers chose "
+            "each answer. Reply with exactly the ten lines below and nothing else, in this order, replacing "
+            "every N with a whole number from 0 to 100; the numbers on each line add up to 100.\n" + FORMAT)
+FILL_IN = ("Galaxy Zoo volunteers classified this galaxy image. Copy the lines below exactly, only replacing each N "
+           "with the percentage of volunteers you think chose that answer (whole numbers; each line adds up to "
+           "100). Write nothing else.\n" + FORMAT)
+
+
+def clean_line(line):
+    s = line.lower().replace("_", "-").replace("%", " ").replace("can't", "cant").replace("’", "'")
+    s = re.sub(r"[*#`>|]", " ", s).strip()
+    s = re.sub(r"^[\s\-•\d\.\)]+(?=[a-z])", "", s)
+    for q in api.QUESTIONS:
+        spaced = q.replace("-", " ")
+        if s.startswith(spaced):
+            s = q + s[len(spaced):]
+            break
+    for q in api.QUESTIONS:
+        if s.startswith(q):
+            rest = s[len(q):].strip(" :=-\t")
+            for a in api.QUESTIONS[q]:
+                if "-" in a:
+                    rest = rest.replace(a.replace("-", " "), a)
+            rest = re.sub(r"\s*[:=]\s*", "=", rest)
+            rest = rest.replace(",", " ").replace(";", " ")
+            return q, rest
+    return None, None
+
+
+def read(text):
+    vals = [api.NO_VALUE] * api.N_VALUES
+    if not isinstance(text, str) or not text.strip():
+        return vals
+    try:
+        got = api.parse(text)
+        if got and len(got) == api.N_VALUES:
+            vals = list(got)
+    except Exception:
+        pass
+    for line in text.splitlines():
+        q, rest = clean_line(line)
+        if q is None or not rest:
+            continue
+        sl = api.question_slice(q)
+        cur = vals[sl]
+        if all(v is not None for v in cur):
+            continue
+        try:
+            new = api.parse_question(rest, q)
+        except Exception:
+            continue
+        vals[sl] = [c if c is not None else n for c, n in zip(cur, new)]
+    return vals
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.first = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+        self.second = dspy.Predict(api.GalaxyVotes.with_instructions(EXPLICIT))
+
+    def forward(self, image):
+        replies = []
+        for predictor in (self.first, self.second):
+            try:
+                replies.append(read(api.ask(predictor, image)))
+            except Exception:
+                continue
+        vals = api.mean(replies) if replies else [api.NO_VALUE] * api.N_VALUES
+        return api.result(api.clip(api.normalise(vals)))
+
+
+def score(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16, display_progress=False)
+    result = evaluator(program)
+    return float(getattr(result, "score", result))
+
+
+def optimise(program):
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(2).shuffle(pool)
+    devset = pool[:min(48, max(4, len(pool) // 2))]
+
+    best = program
+    t0 = time.time()
+    try:
+        best_score = score(program, devset)
+    except Exception:
+        best_score = float("-inf")
+    round_time = max(time.time() - t0, 1.0)
+    api.handover(best)
+
+    for text in (api.SEED_INSTRUCTIONS, FILL_IN):
+        if not text or api.time_left() < 1.5 * round_time + 20:
+            break
+        cand = program.deepcopy()
+        cand.second = dspy.Predict(api.GalaxyVotes.with_instructions(text))
+        t1 = time.time()
+        try:
+            s = score(cand, devset)
+        except Exception:
+            continue
+        round_time = max(round_time, time.time() - t1)
+        if s > best_score:
+            best, best_score = cand, s
+            api.handover(best)
+    api.handover(best)
+    return best
+```
+
+### Candidate 4: Split the ten questions into two shorter five-line calls, an upper-tree call and a lower-tree call, each with its own instruction. GEPA rewrites both instructions, round-robin, with per-call feedback that shows the volunteers' percentages for that call's questions.
+Based on: ef72eaf65cc2
+```python
+"""Two calls per galaxy, each asking for five of the ten questions in their one-line format. The "upper" call
+asks smooth-or-featured, disk-edge-on, has-spiral-arms, bar and bulge-size; the "lower" call asks
+something-odd, how-rounded, bulge-shape, spiral-winding and spiral-arm-count. A five-line reply is easier for a
+256M model to finish in the right form than a ten-line one.
+
+Each reply is read with the standard parser, and lines it misses are read with a lenient line parser. Only the
+call's own questions are kept from each reply, then each question is divided by its sum and clipped.
+
+dspy.GEPA rewrites the two instructions in turn, with the proposer as reflection model. Its feedback for each
+pool galaxy is api.metric's feedback, plus the volunteers' percentages and the values read for the questions of
+the call being rewritten. GEPA runs in time-boxed rounds, and the best program is handed over after every
+round."""
+
+import random
+import re
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Two five-line calls (upper / lower questions of the tree); GEPA rewrites both instructions with feedback "
+        "showing volunteers' percentages for that call's questions; lenient parser, normalised.")
+
+UPPER = [q for q in api.QUESTIONS if q in ("smooth-or-featured", "disk-edge-on", "has-spiral-arms", "bar", "bulge-size")]
+LOWER = [q for q in api.QUESTIONS if q not in UPPER]
+
+
+def instructions(questions):
+    lines = "\n".join(api.FORMAT_LINES[q] for q in questions)
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered "
+            "questions about its shape. For each question below, estimate what percentage of volunteers chose "
+            f"each answer. Reply with exactly these {len(questions)} lines and nothing else, in this order, "
+            "replacing every N with a whole number from 0 to 100; the numbers on each line add up to 100.\n" + lines)
+
+
+def clean_line(line):
+    s = line.lower().replace("_", "-").replace("%", " ").replace("can't", "cant").replace("’", "'")
+    s = re.sub(r"[*#`>|]", " ", s).strip()
+    s = re.sub(r"^[\s\-•\d\.\)]+(?=[a-z])", "", s)
+    for q in api.QUESTIONS:
+        spaced = q.replace("-", " ")
+        if s.startswith(spaced):
+            s = q + s[len(spaced):]
+            break
+    for q in api.QUESTIONS:
+        if s.startswith(q):
+            rest = s[len(q):].strip(" :=-\t")
+            for a in api.QUESTIONS[q]:
+                if "-" in a:
+                    rest = rest.replace(a.replace("-", " "), a)
+            rest = re.sub(r"\s*[:=]\s*", "=", rest)
+            rest = rest.replace(",", " ").replace(";", " ")
+            return q, rest
+    return None, None
+
+
+def read(text):
+    vals = [api.NO_VALUE] * api.N_VALUES
+    if not isinstance(text, str) or not text.strip():
+        return vals
+    try:
+        got = api.parse(text)
+        if got and len(got) == api.N_VALUES:
+            vals = list(got)
+    except Exception:
+        pass
+    for line in text.splitlines():
+        q, rest = clean_line(line)
+        if q is None or not rest:
+            continue
+        sl = api.question_slice(q)
+        cur = vals[sl]
+        if all(v is not None for v in cur):
+            continue
+        try:
+            new = api.parse_question(rest, q)
+        except Exception:
+            continue
+        vals[sl] = [c if c is not None else n for c, n in zip(cur, new)]
+    return vals
+
+
+def group_of(pred_name):
+    name = str(pred_name or "")
+    if "lower" in name:
+        return LOWER
+    if "upper" in name:
+        return UPPER
+    return list(api.QUESTIONS)
+
+
+def pct_lines(vals, questions):
+    lines = []
+    for q in questions:
+        v = list(vals)[api.question_slice(q)]
+        parts = [f"{a}={'?' if x is None else int(round(100 * x))}" for a, x in zip(api.QUESTIONS[q], v)]
+        lines.append(f"{q}: " + " ".join(parts))
+    return "\n".join(lines)
+
+
+def feedback_metric(gold, pred, trace=None, pred_name=None, pred_trace=None):
+    m = api.metric(gold, pred, trace, pred_name, pred_trace)
+    s = float(getattr(m, "score", m))
+    fb = str(getattr(m, "feedback", "") or "")
+    qs = group_of(pred_name)
+    gold_lines = [l for l in str(gold.get("answer") or "").splitlines() if l.split(":")[0].strip() in qs]
+    try:
+        got = pct_lines(api.values_of(pred), qs)
+    except Exception:
+        got = "(nothing could be read)"
+    fb += ("\nWhat the volunteers actually answered for these questions (percentages; questions nobody was asked "
+           "left out):\n" + "\n".join(gold_lines) + "\nWhat was read from the model's reply (? = unreadable):\n" + got)
+    return dspy.Prediction(score=s, feedback=fb)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.upper = dspy.Predict(api.GalaxyVotes.with_instructions(instructions(UPPER)))
+        self.lower = dspy.Predict(api.GalaxyVotes.with_instructions(instructions(LOWER)))
+
+    def forward(self, image):
+        vals = [api.NO_VALUE] * api.N_VALUES
+        for predictor, questions in ((self.upper, UPPER), (self.lower, LOWER)):
+            try:
+                text = api.ask(predictor, image)
+            except Exception:
+                text = ""
+            got = read(text)
+            for q in questions:
+                sl = api.question_slice(q)
+                vals[sl] = got[sl]
+        return api.result(api.clip(api.normalise(vals)))
+
+
+def score(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16, display_progress=False)
+    result = evaluator(program)
+    return float(getattr(result, "score", result))
+
+
+def optimise(program):
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(4).shuffle(pool)
+    n_val = min(30, max(4, len(pool) // 4))
+    valset, trainset = pool[:n_val], pool[n_val:n_val + 240]
+
+    t0 = time.time()
+    try:
+        best_score = score(program, valset)
+    except Exception:
+        best_score = float("-inf")
+    per_call = max((time.time() - t0) / max(len(valset), 1), 0.05)
+    best = program
+    api.handover(best)
+
+    r = 0
+    while api.time_left() > 90 and trainset:
+        r += 1
+        budget_s = min(api.time_left() - 60, 450.0)
+        calls = int(budget_s / (per_call * 2.5))
+        if calls < 2 * len(valset) + 10:
+            break
+        t_round = time.time()
+        try:
+            gepa = dspy.GEPA(metric=feedback_metric, max_metric_calls=calls, reflection_lm=api.proposer_lm(),
+                             reflection_minibatch_size=3, num_threads=16, track_stats=False, seed=r)
+            candidate = gepa.compile(best.deepcopy(), trainset=trainset, valset=valset)
+        except Exception:
+            break
+        if api.time_left() < per_call * len(valset) + 15:
+            break
+        try:
+            s = score(candidate, valset)
+        except Exception:
+            s = float("-inf")
+        if s > best_score:
+            best, best_score = candidate, s
+            api.handover(best)
+        per_call = max(per_call, (time.time() - t_round) / max(calls, 1))
+    api.handover(best)
+    return best
+```

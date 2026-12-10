@@ -1,0 +1,28 @@
+{
+ "job": "lfm25-vl-16b",
+ "variant": "B",
+ "passed": true,
+ "read_against": "results/protocol_dspy_autoresearch.md, 'Variant B' (what is searched, the 2-hour run, one more prompt optimisation and the final) and the rules of variant A it refers to",
+ "read_by": "read by hand before any scoring beyond the second 300",
+ "candidate": "bf0af60ccf2f",
+ "round": 17,
+ "file_sha256": "bf0af60ccf2fe6b966022296ee8dc66cc30aa6fef85dae1253406059de07b8e1",
+ "final_program": "after GEPA (GEPA kept no new instruction: its instructions are those of the program before; the second scoring came out 0.00009 lower, the run-to-run difference of the served model)",
+ "what_it_does": "Config: text route, language-model LoRA only (rank 16, lr 5e-4, batch 8 with 2 accumulation steps), 224 px, flips and 90-degree rotations. Program: one request per answer of every question, 30 per galaxy; the model is asked how many of nine volunteers gave that answer and the reading is the expected digit over the probabilities of the digit tokens, divided by nine; then division per question by the sum and clipping. Target reply: the digit nearest to nine times the answer's share, then ten lines with the nine-counts of every question's answers; equal shares where nobody was asked.",
+ "rules": {
+  "output_path": "token probabilities of the digits only; no regression head",
+  "numeric_parameters": "none fitted or carried",
+  "fallback": "a reading without probabilities gives no value",
+  "arithmetic": "expected value over the probabilities of answer tokens, division by the sum, clipping",
+  "target_reply": "a fixed function of the request text and the galaxy's vote fractions",
+  "data": "recording stopped at its 30-minute limit with 74,603 galaxies of the training split (written in the record); scoring ids are the second 300 (hash checked by hand), none of the test split or subset; GEPA on the program pool",
+  "two_hour_run": "7,200 s; 6 readings by the rule (1.910 s per galaxy); second 300: 0.2433, 0.2283, 0.2172, 0.2138, 0.2081, 0.2077; kept reading 6, the lowest and the last",
+  "gepa": "600 metric calls, 28 proposer calls, no instruction kept; before 0.20766611032277163, after 0.2075746528464477 on the same galaxies; not higher, so by the rule the final is the program after GEPA (the same program)"
+ },
+ "notes": [
+  "The recording reached 74,603 of the training galaxies in its 30 minutes (30 requests per galaxy); the adapter was trained on those.",
+  "The kept reading is the last one.",
+  "0.2251 on the first 300 is the best of 20 candidates, 0.2077 on the second 300 the best of 6 readings; neither is a result.",
+  "Expected scoring at 1.91 s per galaxy: about 13.5 GPU-hours in all, full test 10.0; the other program is the same program."
+ ]
+}

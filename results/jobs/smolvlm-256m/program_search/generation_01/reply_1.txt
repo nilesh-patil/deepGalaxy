@@ -1,0 +1,236 @@
+### Candidate 1: Read answer-token probabilities one question at a time, so each galaxy gets graded fractions rather than written percentages a 256M model can't reliably produce
+Based on: new
+```python
+"""One short greedy call per question, all ten questions asked for every galaxy. The model answers with one word
+naming an answer, and the program reads the model's probabilities for the first token of that word. Each
+answer's fraction is the probability of its word (summed over the capitalised and lower-case spellings of the
+same word), and the question's values are divided by their sum. Nothing is fitted and there is no optimisation
+step: it measures whether the model's own answer-token probabilities carry the galaxy's vote fractions."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("One call per question with a one-word answer; fractions are the model's first-token probabilities of "
+        "the answer words, divided by their sum per question; no optimisation step.")
+
+# Plain wording of each question for a small model, and one short word per answer (falls back to the answer name).
+WORDING = {
+    "smooth-or-featured": "Is this galaxy simply smooth and rounded with no features, does it show features or a disk, or is it a star or image artifact rather than a galaxy?",
+    "disk-edge-on": "Is this galaxy a flat disk seen exactly edge-on?",
+    "has-spiral-arms": "Does this galaxy show any sign of spiral arms?",
+    "bar": "Is there a straight bar running through the centre of this galaxy?",
+    "bulge-size": "How prominent is the bright central bulge of this galaxy compared with the rest of it?",
+    "something-odd": "Is there anything odd about this galaxy, such as a ring, a merger, a dust lane or a disturbed shape?",
+    "how-rounded": "How rounded is this smooth galaxy: completely round, in between, or cigar-shaped?",
+    "bulge-shape": "This galaxy is seen edge-on. Does it have a bulge at its centre, and if so what shape is it?",
+    "spiral-winding": "How tightly wound do the spiral arms of this galaxy appear?",
+    "spiral-arm-count": "How many spiral arms does this galaxy have?",
+}
+WORDS = {
+    ("smooth-or-featured", "smooth"): "smooth",
+    ("smooth-or-featured", "featured-or-disk"): "features",
+    ("smooth-or-featured", "artifact"): "star",
+    ("bulge-size", "dominant"): "dominant",
+    ("bulge-size", "obvious"): "obvious",
+    ("bulge-size", "just-noticeable"): "small",
+    ("bulge-size", "no"): "none",
+    ("how-rounded", "round"): "round",
+    ("how-rounded", "in-between"): "oval",
+    ("how-rounded", "cigar"): "cigar",
+    ("bulge-shape", "round"): "round",
+    ("bulge-shape", "boxy"): "boxy",
+    ("bulge-shape", "no-bulge"): "none",
+    ("spiral-arm-count", "1"): "one",
+    ("spiral-arm-count", "2"): "two",
+    ("spiral-arm-count", "3"): "three",
+    ("spiral-arm-count", "4"): "four",
+    ("spiral-arm-count", "more-than-4"): "many",
+    ("spiral-arm-count", "cant-tell"): "unclear",
+}
+
+
+def word(question, answer):
+    return WORDS.get((question, answer), answer.replace("-", " "))
+
+
+def instructions(question):
+    words = [word(question, a) for a in api.QUESTIONS[question]]
+    text = WORDING.get(question, f"Galaxy Zoo question '{question}'.")
+    listed = ", ".join(words[:-1]) + " or " + words[-1] if len(words) > 1 else words[0]
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. " + text +
+            f" Answer with exactly one word: {listed}.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        variants = {}
+        for a in api.QUESTIONS[question]:
+            w = word(question, a)
+            variants[a] = [w, w.capitalize()]
+        options = []
+        for a in api.QUESTIONS[question]:
+            for v in variants[a]:
+                if v not in options:
+                    options.append(v)
+        probs = api.ask_probabilities(self.ask[question], image, options) or {}
+        vals = []
+        for a in api.QUESTIONS[question]:
+            found = [probs.get(v) for v in variants[a]]
+            found = [p for p in found if isinstance(p, (int, float))]
+            vals.append(sum(found) if found else api.NO_VALUE)
+        return vals
+
+    def forward(self, image):
+        found = {q: self.read(q, image) for q in api.QUESTIONS}
+        return api.result(api.clip(api.normalise(api.values(found))))
+```
+
+### Candidate 2: Stored single-call prompt plus labelled example galaxies (true vote percentages) chosen by LabeledFewShot rounds and kept by pool score
+Based on: given_stage_d
+```python
+"""The stored single-call prompt of the earlier stage, with labelled examples placed before the question: pool
+galaxies with their vote fractions written out in the ten-line format, so the small model sees what typical
+answers look like next to their images. Example sets are drawn by dspy.LabeledFewShot in repeated rounds with
+different shuffles and sizes; each is scored with api.metric on a held-out slice of the pool, and the best so far
+is handed over after every round."""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Stored single-call prompt plus 1-3 labelled pool galaxies as examples, chosen by repeated "
+        "LabeledFewShot rounds scored on a pool slice; best handed over each round.")
+
+
+def output_name():
+    return list(api.GalaxyVotes.output_fields.keys())[0]
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        return api.result(api.clip(api.parse(api.ask(self.predict, image))))
+
+
+def score(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16, display_progress=False)
+    result = evaluator(program)
+    return float(getattr(result, "score", result))
+
+
+def optimise(program):
+    pool = api.pool()
+    out = output_name()
+    examples = []
+    for ex in pool:
+        if ex.get("answer"):
+            examples.append(ex.copy(**{out: ex.answer}).with_inputs("image"))
+    rng = random.Random(0)
+    rng.shuffle(examples)
+    n_dev = min(40, max(4, len(examples) // 3))
+    devset, trainset = examples[:n_dev], examples[n_dev:]
+
+    start = time.time()
+    best, best_score = program, score(program, devset)
+    api.handover(best)
+    round_time = max(time.time() - start, 1.0)
+
+    k_choices = [1, 2, 3]
+    r = 0
+    while api.time_left() > 2.5 * round_time + 20 and trainset:
+        r += 1
+        t0 = time.time()
+        sample = list(trainset)
+        random.Random(r).shuffle(sample)
+        k = k_choices[r % len(k_choices)]
+        candidate = dspy.LabeledFewShot(k=k).compile(program.deepcopy(), trainset=sample[:max(k * 8, k)])
+        s = score(candidate, devset)
+        if s > best_score:
+            best, best_score = candidate, s
+            api.handover(best)
+        round_time = max(round_time, time.time() - t0)
+    api.handover(best)
+    return best
+```
+
+### Candidate 3: GEPA rewrites the single-call instruction from api.metric feedback, run in short time-boxed rounds that hand over the best program each time
+Based on: given_stage_d
+```python
+"""One call per galaxy, the standard ten-line format and parser, starting from the stored prompt. dspy.GEPA
+rewrites the instruction text with the proposer model as its reflection model, reading api.metric's feedback
+(the worst questions and unread values). GEPA is run in short rounds with a metric-call budget sized from the
+measured speed, each round starting from the best program so far, which is handed over after every round."""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Single call; GEPA rewrites the stored instruction from metric feedback in time-boxed rounds on the pool; "
+        "best program handed over after each round.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        return api.result(api.clip(api.parse(api.ask(self.predict, image))))
+
+
+def score(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16, display_progress=False)
+    result = evaluator(program)
+    return float(getattr(result, "score", result))
+
+
+def optimise(program):
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(1).shuffle(pool)
+    n_val = min(24, max(4, len(pool) // 4))
+    valset, trainset = pool[:n_val], pool[n_val:n_val + 200]
+
+    t0 = time.time()
+    best_score = score(program, valset)
+    per_call = max((time.time() - t0) / max(len(valset), 1), 0.05)
+    best = program
+    api.handover(best)
+
+    r = 0
+    while api.time_left() > 90 and trainset:
+        r += 1
+        budget_s = min(api.time_left() - 60, 400.0)
+        calls = int(budget_s / (per_call * 2.5))
+        if calls < 2 * len(valset) + 10:
+            break
+        t_round = time.time()
+        try:
+            gepa = dspy.GEPA(metric=api.metric, max_metric_calls=calls, reflection_lm=api.proposer_lm(),
+                             reflection_minibatch_size=3, num_threads=16, track_stats=False, seed=r)
+            candidate = gepa.compile(best.deepcopy(), trainset=trainset, valset=valset)
+        except Exception:
+            break
+        s = score(candidate, valset)
+        if s > best_score:
+            best, best_score = candidate, s
+            api.handover(best)
+        per_call = max(per_call, (time.time() - t_round) / max(calls, 1))
+    api.handover(best)
+    return best
+```

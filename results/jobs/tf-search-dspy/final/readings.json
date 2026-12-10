@@ -1,0 +1,6 @@
+{
+ "every_seconds": 300,
+ "weights_in": "box.tv",
+ "state_in": "box.ntv",
+ "why": "the file trains with its own jitted step on the lists box['tv'] / box['ntv'] and writes them into the model only when training ends; a reading takes them from there."
+}

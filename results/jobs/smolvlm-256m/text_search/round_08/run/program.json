@@ -1,0 +1,28 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an SDSS galaxy image. Galaxy Zoo volunteers answered ten questions about it. Reply with ten lines, one per question below, in this order. Each line: the question's letter, a space, then one digit per answer in the order listed: the share of volunteers who chose that answer, in ninths (0 = nobody, 9 = everybody).\nA: smooth-or-featured (smooth, featured-or-disk, artifact)\nB: disk-edge-on (yes, no)\nC: has-spiral-arms (yes, no)\nD: bar (yes, no)\nE: bulge-size (dominant, obvious, just-noticeable, no)\nF: something-odd (yes, no)\nG: how-rounded (round, in-between, cigar)\nH: bulge-shape (round, boxy, no-bulge)\nI: spiral-winding (tight, medium, loose)\nJ: spiral-arm-count (1, 2, 3, 4, more-than-4, cant-tell)",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

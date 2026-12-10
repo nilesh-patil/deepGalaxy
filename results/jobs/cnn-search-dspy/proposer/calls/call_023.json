@@ -1,0 +1,30 @@
+{
+ "call": 23,
+ "key": "1f9476adad6af52fbc08",
+ "state": "cnn-search generation 2",
+ "instructions_sha256": "04242e5c8ef3bf0e",
+ "reply_chars": 8939,
+ "value": 0.5877783430661175,
+ "r": 0.2137725612852475,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 742208,
+ "gpu_seconds": 351.0,
+ "reached_training": true,
+ "file": "calls/call_023.py",
+ "file_sha256": "7d8a3d729ae20979",
+ "declared": {
+  "idea": "rung 0 with a fast PIL loader (draft decode, one affine warp for crop+rotation+resize, no CLAHE) instead of the CPU-bound 2018 skimage pipeline; network and recipe unchanged",
+  "category": "engineering",
+  "family": "plain-cnn",
+  "pretrained": "none",
+  "input_px": "75",
+  "loss": "mean squared error on the vote fractions of asked questions, plus the 2018 L1/L2 penalties on weights"
+ },
+ "vm_slot": "trial VM 3",
+ "train_seconds": 288.3,
+ "params": 5187178,
+ "val_pool_rmse_2000": 0.21342165289032677,
+ "n_scored": 1700,
+ "feedback": "value 0.5878; r = 0.2138 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 742208 images in its 300 s"
+}

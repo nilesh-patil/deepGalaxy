@@ -1,0 +1,31 @@
+{
+ "call": 78,
+ "key": "1a4dcc73b6d4500ccd54",
+ "state": "tf-search generation 1",
+ "instructions_sha256": "fc93afa392d7d0e6",
+ "reply_chars": 8400,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "not run: budget (60 runs reached training)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_078.py",
+ "file_sha256": "e56ad3266ea80d5d",
+ "declared": {
+  "idea": "rung 0 plus random dihedral augmentation (8 rotations/mirrorings of the square) in training and the mean over all 8 views at prediction",
+  "category": "recipe",
+  "family": "transformer",
+  "pretrained": "none",
+  "input_px": "128",
+  "loss": "mean squared error on the vote fractions of asked questions",
+  "formulation_input": "central 256 px of the image at half resolution (128 px, RGB, pixel/255), randomly rotated by a multiple of 90 degrees and/or mirrored in training, cut into an 8x8 grid of 16 px patches; each flattened patch is one token, learned positions",
+  "formulation_output": "30 independent sigmoid outputs (one per answer) read from the mean of the 64 output tokens; masked MSE against the vote fractions",
+  "output_rule": "the mean of the 30 sigmoid values over the 8 rotated/mirrored views of the image; nothing is renormalised within a question",
+  "tokens_per_image": "64",
+  "sequence_length": "64"
+ },
+ "not_run_budget": true,
+ "feedback": "value 0.0000; failure: not run: budget (60 runs reached training)"
+}

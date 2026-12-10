@@ -1,0 +1,29 @@
+{
+ "call": 35,
+ "key": "7b7d252fd5170db403b9",
+ "state": "cnn-search generation 8",
+ "instructions_sha256": "04242e5c8ef3bf0e",
+ "reply_chars": 9297,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "\nget and score it)\n\rFetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]\rFetching 6 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 6/6 [00:00<00:00, 980.28it/s]\n\rFetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]\rFetching 6 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 6/6 [00:00<00:00, 777.08it/s]\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"~/galaxy/cnn/harness.py\", line 687, in <module>\n    main()\n  File \"~/galaxy/cnn/harness.py\", line 554, in main\n    result = module.train(ctx)\n             ^^^^^^^^^^^^^^^^^\n  File \"~/galaxy/runs/cs-trial-cnn/calls/call_035/candidate.py\", line 193, in train\n    model = build_model(ctx.answer_means)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/galaxy/runs/cs-trial-cnn/calls/call_035/candidate.py\", line 163, in build_model\n    backbone = build_backbone()\n               ^^^^^^^^^^^^^^^^\n  File \"~/galaxy/runs/cs-trial-cnn/calls/call_035/candidate.py\", line 140, in build_backbone\n    dp = cnx.ConvNeXt(name=\"convnext_tiny_dp\", **common)\n         ^^^^^^^^^^^^\nAttributeError: module 'keras.applications.convnext' has no attribute 'ConvNeXt'\n~/galaxy/.pixi/envs/jax/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '",
+ "images_seen": null,
+ "gpu_seconds": 1500.2,
+ "reached_training": true,
+ "file": "calls/call_035.py",
+ "file_sha256": "5ab3f6a94948ac21",
+ "declared": {
+  "idea": "stochastic depth (drop path rate 0.1, linear over blocks, as in the ConvNeXt paper) added to the ImageNet ConvNeXtTiny of the best 160 px tight-crop rung; everything else unchanged",
+  "category": "architecture",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 2",
+ "train_seconds": null,
+ "params": null,
+ "val_pool_rmse_2000": null,
+ "feedback": "value 0.0000; failure: File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"~/galaxy/cnn/harness.py\", line 687, in <module>\n    main()\n  File \"~/galaxy/cnn/harness.py\", line 554, in main\n    result = module.train(ctx)\n             ^^^^^^^^^^^^^^^^^\n  File \"~/galaxy/runs/cs-trial-cnn/calls/call_035/candidate.py\", line 193, in train\n    model = build_model(ctx.answer_means)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/galaxy/runs/cs-trial-cnn/calls/call_035/candidate.py\", line 163, in build_model\n    backbone = build_backbone()\n               ^^^^^^^^^^^^^^^^\n  File \"~/galaxy/runs/cs-trial-cnn/calls/call_035/candidate.py\", line 140, in build_backbone\n    dp = cnx.ConvNeXt(name=\"convnext_tiny_dp\", **common)\n         ^^^^^^^^^^^^\nAttributeError: module 'keras.applications.convnext' has no attribute 'ConvNeXt'\n~/galaxy/.pixi/envs/jax/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '"
+}

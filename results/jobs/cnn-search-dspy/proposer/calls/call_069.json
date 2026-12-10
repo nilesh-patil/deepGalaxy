@@ -1,0 +1,26 @@
+{
+ "call": 69,
+ "key": "e12419f789e116a71462",
+ "state": "cnn-search generation 9",
+ "instructions_sha256": "f872ce44896c661d",
+ "reply_chars": 11764,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "not run: budget (GPU-hours: 7.74 used, 5 runs going, another would not fit in 10)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_069.py",
+ "file_sha256": "e6a1fcf85d31d81c",
+ "declared": {
+  "idea": "Dirichlet-multinomial likelihood of the vote counts (alpha = 1 + 99 sigmoid, per question, unasked questions drop out) instead of masked MSE, on the best ConvNeXtTiny 160 px recipe with layer decay, EMA and 96-view TTA",
+  "category": "loss",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "Dirichlet-multinomial negative log-likelihood of the vote counts, summed over questions (alpha = 1 + 99 sigmoid)"
+ },
+ "not_run_budget": true,
+ "feedback": "value 0.0000; failure: not run: budget (GPU-hours: 7.74 used, 5 runs going, another would not fit in 10)"
+}

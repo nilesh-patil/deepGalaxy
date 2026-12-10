@@ -1,0 +1,15 @@
+{
+ "call": 18,
+ "key": "fd3017f6fc570be7d5c3",
+ "state": "cnn-search generation 2",
+ "instructions_sha256": "31d24969a4bffbd0",
+ "reply_chars": 11920,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "the reply holds no complete file",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "feedback": "value 0.0000; failure: the reply holds no complete file"
+}

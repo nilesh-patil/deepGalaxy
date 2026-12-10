@@ -1,0 +1,30 @@
+{
+ "call": 29,
+ "key": "3597e0d766fbe364538f",
+ "state": "cnn-search generation 2",
+ "instructions_sha256": "04242e5c8ef3bf0e",
+ "reply_chars": 7822,
+ "value": 0.554637449164419,
+ "r": 0.21729169179418303,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 71040,
+ "gpu_seconds": 360.3,
+ "reached_training": true,
+ "file": "calls/call_029.py",
+ "file_sha256": "2e9fbc55e3780c21",
+ "declared": {
+  "idea": "rung 2: a ResNet-18-style residual network from scratch (BN momentum 0.9, zero-init residual gamma, GAP, no dropout) in place of the 2018 plain convnet; 2018 pipeline, MSE and Adam 1e-3 kept",
+  "category": "architecture",
+  "family": "resnet-densenet",
+  "pretrained": "none",
+  "input_px": "75",
+  "loss": "mean squared error on the vote fractions of asked questions"
+ },
+ "vm_slot": "trial VM 1",
+ "train_seconds": 276.3,
+ "params": 6297662,
+ "val_pool_rmse_2000": 0.21787018519828072,
+ "n_scored": 1700,
+ "feedback": "value 0.5546; r = 0.2173 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 71040 images in its 300 s"
+}

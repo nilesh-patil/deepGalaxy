@@ -1,0 +1,22 @@
+{
+ "first_seed": 0,
+ "literals": [
+  {
+   "text": "keras.utils.set_random_seed(0)",
+   "count": 1,
+   "becomes": "keras.utils.set_random_seed({seed})"
+  },
+  {
+   "text": "np.random.default_rng(0)",
+   "count": 1,
+   "becomes": "np.random.default_rng({seed})"
+  },
+  {
+   "text": "jax.random.PRNGKey(1)",
+   "count": 1,
+   "becomes": "jax.random.PRNGKey({seed_plus_1})"
+  }
+ ],
+ "governs": "initial weights (set_random_seed); the order of the first pass over the images (default_rng); which images and which rotations and mirrors every later batch draws on the GPU (PRNGKey)",
+ "not_seeded": "the order in which the threads of the first pass deliver their batches"
+}

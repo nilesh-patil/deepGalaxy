@@ -1,0 +1,77 @@
+{
+ "model": "lfm2.5-vl-1.6b",
+ "complete": true,
+ "rounds_run": 20,
+ "generation_sizes": [
+  4,
+  4,
+  4,
+  4,
+  4
+ ],
+ "winner_round": 19,
+ "winner_candidate": "b9a023fa0440",
+ "winner_val_rmse": 0.2968041282667093,
+ "winner_is_given": false,
+ "given_val_rmse": 0.30373303690399867,
+ "best_after_each_candidate": [
+  0.30373303690399867,
+  0.30373303690399867,
+  0.30373303690399867,
+  0.29997848923561826,
+  0.29997848923561826,
+  0.29997848923561826,
+  0.29997848923561826,
+  0.29997848923561826,
+  0.29997848923561826,
+  0.29997848923561826,
+  0.29997848923561826,
+  0.29997848923561826,
+  0.29997848923561826,
+  0.29997848923561826,
+  0.29997848923561826,
+  0.29997848923561826,
+  0.29997848923561826,
+  0.29966077046471945,
+  0.2968041282667093,
+  0.2968041282667093
+ ],
+ "failed_by_reason": {
+  "too slow to score": 6
+ },
+ "repairs": 3,
+ "limits": {
+  "trial_seconds": 240,
+  "trial_n": 20,
+  "optimise_seconds": 1200,
+  "score_seconds": 1200,
+  "val_n": 300
+ },
+ "synthetic": false,
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "proposer": "reflection-a",
+ "environment": "locked pixi environments (vlm, search) on the VMs",
+ "winner_seconds_per_image": 0.545,
+ "given_seconds_per_image": 0.352,
+ "workers": [
+  [
+   "first",
+   "asia-east1-a"
+  ],
+  [
+   "w2",
+   "asia-east1-a"
+  ],
+  [
+   "w3",
+   "asia-east1-a"
+  ],
+  [
+   "w4",
+   "asia-east1-a"
+  ]
+ ]
+}

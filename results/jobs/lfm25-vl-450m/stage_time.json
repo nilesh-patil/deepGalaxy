@@ -1,0 +1,62 @@
+{
+ "what": "elapsed seconds of the prompt stages of this job, from the raw logs and run records of the job; see search/stage_time.py for what each number spans",
+ "prompt_optimisation": {
+  "span": "seconds from the first to the last time-stamped line of the optimiser's log: the optimisation loop with its metric calls on the served model and the proposer's replies; the 300-galaxy validation scoring before and after it and the start of the model server are not inside",
+  "d": [
+   {
+    "log": "d/log.txt in the job's folder",
+    "finished": true,
+    "seconds_first_to_last_log_line": 938,
+    "metric_calls_reached": 570,
+    "metric_calls_budget": 600,
+    "iterations": 16,
+    "proposer_replies": 16,
+    "proposer_reply_seconds": 602.9
+   }
+  ],
+  "b": [
+   {
+    "log": "b/log.txt in the job's folder",
+    "finished": true,
+    "seconds_first_to_last_log_line": 1870,
+    "metric_calls_reached": 598,
+    "metric_calls_budget": 600,
+    "iterations": 32,
+    "proposer_replies": 32,
+    "proposer_reply_seconds": 1059.7
+   }
+  ],
+  "b_premature": [
+   {
+    "log": "b_premature/log.txt in the job's folder",
+    "finished": false,
+    "seconds_first_to_last_log_line": 962,
+    "metric_calls_reached": 4,
+    "metric_calls_budget": 4,
+    "iterations": 1,
+    "proposer_replies": 11,
+    "proposer_reply_seconds": 0.0
+   }
+  ]
+ },
+ "text_route_reading": {
+  "run": 1,
+  "record": "runs/lfm25-vl-450m/vm/lfm25-vl-450m/f/round_01/record.json",
+  "n": 300,
+  "seconds": 42.421,
+  "images_per_second": 7.072,
+  "batch_size": 64,
+  "new_tokens_per_image": 171.0,
+  "prompt_tokens": 425,
+  "train_seconds": 1200.3,
+  "load_seconds": 5.0
+ },
+ "adapter_of_stage_b": {
+  "run": 1,
+  "file": "runs/lfm25-vl-450m/vm/lfm25-vl-450m/f/round_01/adapter/adapter_model.safetensors",
+  "on_this_machine": true,
+  "bytes": 21388960,
+  "tensors": 164,
+  "complete": true
+ }
+}

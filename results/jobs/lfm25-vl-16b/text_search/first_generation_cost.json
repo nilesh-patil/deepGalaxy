@@ -1,0 +1,14 @@
+{
+ "job": "lfm25-vl-16b",
+ "candidates": 4,
+ "pool_vm_hours": 4.083,
+ "gpu_hours_per_candidate": 1.021,
+ "seconds": {
+  "generation": 4399,
+  "proposer": 161
+ },
+ "workers": 4,
+ "candidates_done": 1,
+ "candidates_failed": 3,
+ "basis": "VM uptime of the pool from its first VM's creation to the end of generation 1 (set-up, model loads, proposer turn and idle time included), divided by the generation's candidates"
+}

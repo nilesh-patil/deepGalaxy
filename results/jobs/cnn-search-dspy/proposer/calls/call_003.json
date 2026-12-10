@@ -1,0 +1,30 @@
+{
+ "call": 3,
+ "key": "aef8a9409035fbd8f725",
+ "state": "cnn-search generation 3",
+ "instructions_sha256": "31d24969a4bffbd0",
+ "reply_chars": 7299,
+ "value": 0.8990176610487854,
+ "r": 0.1807230067758877,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 185024,
+ "gpu_seconds": 377.9,
+ "reached_training": true,
+ "file": "calls/call_003.py",
+ "file_sha256": "3a1cc9e43e8f84d7",
+ "declared": {
+  "idea": "rung 2: ImageNet-pretrained EfficientNetV2B0 at 224 px (central 300 px view, PIL affine rotate/flip/scale in uint8), AdamW + cosine-in-time, masked MSE kept from rung 0",
+  "category": "architecture",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: keras.applications EfficientNetV2B0 weights='imagenet'",
+  "input_px": "224",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 3",
+ "train_seconds": 285.1,
+ "params": 5957742,
+ "val_pool_rmse_2000": 0.18103943223303345,
+ "n_scored": 1700,
+ "feedback": "value 0.8990; r = 0.1807 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 185024 images in its 300 s"
+}

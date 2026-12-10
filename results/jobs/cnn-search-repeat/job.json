@@ -1,0 +1,166 @@
+{
+ "job": "cnn-search-repeat",
+ "model": "open model search",
+ "state": "done",
+ "failed_stages": {},
+ "state_note": null,
+ "numbers": {
+  "first_vm_zone": "asia-southeast1-a",
+  "first_vm_sweeps": 1,
+  "f20_val_rmse": 0.17347661221520422,
+  "f20_round": 19,
+  "f20_idea": "model-scale step: the zoomed 128 px Dirichlet-multinomial recipe with ConvNeXt-Large instead of ConvNeXt-Base",
+  "f20_family": "modern-convnet",
+  "f20_category": "architecture",
+  "f20_checks": {
+   "rmse": 0.17347661221520422,
+   "rmse_constant": 0.2786148591460506,
+   "mean_answer_correlation": 0.6812920477564022,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_rounds_run": 20,
+  "f_failed": 0,
+  "f_generation_sizes": [
+   1,
+   4,
+   4,
+   4,
+   4,
+   3
+  ],
+  "worker_zones": {
+   "w4": [
+    "asia-southeast1-a"
+   ],
+   "w3": [
+    "asia-southeast1-a"
+   ],
+   "w2": [
+    "asia-southeast1-a"
+   ]
+  },
+  "f_final_vm": "w2",
+  "f_bestval_trained": true,
+  "f_bestval_scored": "kept and last weights, test subset and test split",
+  "f_bestval_kept_val_rmse": 0.17353105147801803,
+  "f_bestval_kept_val_checks": {
+   "rmse": 0.17353105147801803,
+   "rmse_constant": 0.278672610221085,
+   "mean_answer_correlation": 0.6795709913644405,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_bestval_kept_valpool_rmse": 0.17164472006697123,
+  "f_bestval_kept_valpool_checks": {
+   "rmse": 0.17164472006697123,
+   "rmse_constant": 0.2773219233185343,
+   "mean_answer_correlation": 0.692719082164047,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_kept_test_rmse": 0.17021994686116468,
+  "f_bestval_kept_test_checks": {
+   "rmse": 0.17021994686116468,
+   "rmse_constant": 0.27658085289866025,
+   "mean_answer_correlation": 0.6859588670893708,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_kept_full_test_rmse": 0.17209982178277305,
+  "f_bestval_kept_full_test_checks": {
+   "rmse": 0.17209982178277305,
+   "rmse_constant": 0.2776951450017253,
+   "mean_answer_correlation": 0.6857048121466511,
+   "answers_never_changing": 0,
+   "share_identical": 0.0003723998510400596,
+   "n": 18797
+  },
+  "f_bestval_kept_reading": 13,
+  "f_bestval_kept_minute": 65.0,
+  "f_bestval_kept_images_seen": 1298304,
+  "f_bestval_last_val_rmse": 0.17764744297466428,
+  "f_bestval_last_val_checks": {
+   "rmse": 0.17764744297466428,
+   "rmse_constant": 0.27870934604113334,
+   "mean_answer_correlation": 0.6692415390669274,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_bestval_last_valpool_rmse": 0.17380877855150964,
+  "f_bestval_last_valpool_checks": {
+   "rmse": 0.17380877855150964,
+   "rmse_constant": 0.2772081588228727,
+   "mean_answer_correlation": 0.6887672964333666,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_last_test_rmse": 0.17250965539352905,
+  "f_bestval_last_test_checks": {
+   "rmse": 0.17250965539352905,
+   "rmse_constant": 0.27646979257002735,
+   "mean_answer_correlation": 0.6776290235152942,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_bestval_last_full_test_rmse": 0.17410736762881443,
+  "f_bestval_last_full_test_checks": {
+   "rmse": 0.17410736762881443,
+   "rmse_constant": 0.27756691622198854,
+   "mean_answer_correlation": 0.67806160677479,
+   "answers_never_changing": 0,
+   "share_identical": 0.0003723998510400596,
+   "n": 18797
+  },
+  "f_bestval_last_reading": 24,
+  "f_bestval_last_minute": 119.37,
+  "f_bestval_last_images_seen": 2422848,
+  "f_bestval_images_seen": 2422848,
+  "f_bestval_train_seconds": 7162.4,
+  "f_bestval_steps": 37857,
+  "f_bestval_params": 196276446,
+  "f_bestval_readings": 24,
+  "f_bestval_seconds_copying_inside_clock": 17.69,
+  "f_bestval_seconds_scoring_val_subset_after_clock": 75.4,
+  "f_bestval_seconds_scoring_rest_of_pool_after_clock": 410.7,
+  "f_bestval_images_per_second": 338.3,
+  "f_bestval_images_per_second_after_first_step": 344.3,
+  "f_bestval_images_seen_per_set": {
+   "gz2": 2422848
+  },
+  "f_bestval_passes_over_gz2_train": 14.2205,
+  "f_bestval_seed": 0,
+  "f_bestval_input_code": "the winning file's own input code",
+  "f_bestval_training_data": "Galaxy Zoo 2 training split (170,377 images)",
+  "f_bestval_note": "the best-validation run of this search's winner, as for the earlier searches (decided after their test scores were seen); the kept weights are chosen inside the run on validation data only (the pool of 2,000)"
+ },
+ "checks": {},
+ "data": {
+  "dataset": "mwalmsley/gz2",
+  "revision": "7d1040db6ae5da099c710e3a6114349d846481d4"
+ },
+ "seeds": {
+  "validation_pool": 20180402,
+  "test_subset": 20180403
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "search_runs": 20,
+ "best_round": 19,
+ "kind": "open model search",
+ "framework": "Keras 3 on JAX",
+ "later_stages": {
+  "f_bestval": "bestval"
+ },
+ "later_run_folders": {
+  "f_bestval": "runs/cnn-search-repeat/f_bestval"
+ },
+ "environment": "pixi (lock hash in each record)"
+}

@@ -1,0 +1,31 @@
+{
+ "call": 80,
+ "key": "dfc34617c9e4cd5b9cd9",
+ "state": "tf-search generation 6",
+ "instructions_sha256": "60db75d663ad36d9",
+ "reply_chars": 13584,
+ "value": 0.0,
+ "r": null,
+ "c": null,
+ "failure": "not run: budget (60 runs reached training)",
+ "images_seen": null,
+ "gpu_seconds": null,
+ "reached_training": false,
+ "file": "calls/call_080.py",
+ "file_sha256": "7352d91857988a5b",
+ "declared": {
+  "idea": "the best file with a polar grid: the central view resampled to 64 radii x 256 angles around the galaxy centre, shifted patches on it (angle shifts wrap), random cyclic angle roll + mirror as rotation augmentation",
+  "category": "tokenisation",
+  "family": "transformer",
+  "pretrained": "none",
+  "input_px": "128",
+  "loss": "mean squared error on the vote fractions of asked questions",
+  "formulation_input": "central 256 px at half resolution resampled bilinearly to a polar image (64 radii x 256 angles, RGB); random angle roll and mirror in training; plus 4 half-patch shifts (angle wraps), cut into 4 rings x 16 sectors of 16x16 patches; LayerNorm + one Dense, learned positions",
+  "formulation_output": "30 independent sigmoid outputs (one per answer) read from the mean of the 64 output tokens; masked MSE against the vote fractions",
+  "output_rule": "the 30 sigmoid values averaged over 8 views (angle rolls by 0, 90, 180, 270 deg x mirror) are the 30 vote fractions; nothing is renormalised within a question",
+  "tokens_per_image": "64",
+  "sequence_length": "64"
+ },
+ "not_run_budget": true,
+ "feedback": "value 0.0000; failure: not run: budget (60 runs reached training)"
+}

@@ -1,0 +1,30 @@
+{
+ "call": 6,
+ "key": "41f7012e16981a03cd1e",
+ "state": "cnn-search generation 6",
+ "instructions_sha256": "31d24969a4bffbd0",
+ "reply_chars": 9144,
+ "value": 0.8355433975217059,
+ "r": 0.18746314534827882,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 89216,
+ "gpu_seconds": 326.3,
+ "reached_training": true,
+ "file": "calls/call_006.py",
+ "file_sha256": "5d7ba9b30f6768ff",
+ "declared": {
+  "idea": "ImageNet-pretrained DeiT-Small distilled vision transformer instead of ConvNeXtTiny (224 px forced by its position embeddings), same loader, masked MSE and TTA",
+  "category": "architecture",
+  "family": "transformer",
+  "pretrained": "imagenet: deit_small_distilled_patch16_224_imagenet (keras_hub DeiTBackbone)",
+  "input_px": "224",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 2",
+ "train_seconds": 248.9,
+ "params": 21691038,
+ "val_pool_rmse_2000": 0.18801014452902212,
+ "n_scored": 1700,
+ "feedback": "value 0.8355; r = 0.1875 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 89216 images in its 300 s"
+}

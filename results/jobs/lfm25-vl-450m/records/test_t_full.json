@@ -1,0 +1,103 @@
+{
+ "state": "done",
+ "split": "test",
+ "result": {
+  "rmse": 0.2067168452604206,
+  "rmse_votes10": 0.15411528873749347,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.10779157879788998,
+   "disk-edge-on": 0.1436114013977028,
+   "has-spiral-arms": 0.2381373114221212,
+   "bar": 0.2290964486986831,
+   "bulge-size": 0.20933734031199883,
+   "something-odd": 0.1292670421959845,
+   "how-rounded": 0.16740332741569205,
+   "bulge-shape": 0.27739555705436253,
+   "spiral-winding": 0.31153422895526395,
+   "spiral-arm-count": 0.23050704669592031
+  },
+  "n_galaxies": 18797,
+  "n_cells": 457013,
+  "n_cells_votes10": 250675,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "checks": {
+  "rmse": 0.2067168452604206,
+  "rmse_constant": 0.2774325280850282,
+  "mean_answer_correlation": 0.5358505023686523,
+  "answers_never_changing": 0,
+  "share_identical": 5.319997872000851e-05,
+  "n": 18797
+ },
+ "unparsed": 0,
+ "constant_rmse": 0.2774325280850282,
+ "collapsed": false,
+ "ids_exactly_once": true,
+ "n_ids": 18797,
+ "split_parts": {
+  "split": "test",
+  "galaxies": 18797,
+  "vms": 3,
+  "asked_for": 4,
+  "parts": [
+   {
+    "part": 1,
+    "ids": [
+     0,
+     4699
+    ],
+    "state": "done",
+    "worker": null,
+    "error": null,
+    "score_seconds": 11277.6,
+    "wall_seconds": null,
+    "reused": true
+   },
+   {
+    "part": 2,
+    "ids": [
+     4699,
+     9398
+    ],
+    "state": "done",
+    "worker": "reused-from-tb-lfm25-vl-450m",
+    "error": null,
+    "score_seconds": 10643.9,
+    "wall_seconds": 10745,
+    "reused": false
+   },
+   {
+    "part": 3,
+    "ids": [
+     9398,
+     14098
+    ],
+    "state": "done",
+    "worker": "reused-from-tb-lfm25-vl-450m",
+    "error": null,
+    "score_seconds": 11007.7,
+    "wall_seconds": 11238,
+    "reused": false
+   },
+   {
+    "part": 4,
+    "ids": [
+     14098,
+     18797
+    ],
+    "state": "done",
+    "worker": "reused-from-tb-lfm25-vl-450m",
+    "error": null,
+    "score_seconds": 11013.7,
+    "wall_seconds": 11251,
+    "reused": false
+   }
+  ]
+ },
+ "seconds": {
+  "score": 11277.6,
+  "score_summed_over_parts": 43942.9
+ }
+}

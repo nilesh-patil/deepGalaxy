@@ -1,0 +1,389 @@
+{
+  "ask['smooth-or-featured|fwd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is the galaxy simply smooth and rounded with no sign of a disk, does it show features or a disk, or is it a star or image artifact? Every volunteer was asked this question.\nThe possible answers were:\nA) smooth (smooth and rounded, no sign of a disk or features)\nB) featured-or-disk (shows features or a disk)\nC) artifact (a star or an image artifact, not a galaxy)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured|rev']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are predicting how Galaxy Zoo volunteers voted on one galaxy image from the Sloan Digital Sky Survey (SDSS). The image is a colour JPEG of about 424x424 pixels with the target galaxy at the centre. Background stars and other galaxies often appear around it, and you should ignore them. Every volunteer was asked whether the central galaxy is simply smooth and rounded with no sign of a disk, whether it shows features or a disk, or whether it is a star or an image artifact.\n\nThe possible answers were:\nA) artifact (a star or an image artifact, not a galaxy)\nB) featured-or-disk (shows features or a disk)\nC) smooth (smooth and rounded, no sign of a disk or features)\n\nYour answer is scored on the probability you give each letter, compared against the share of volunteers who chose it. Lean firmly toward the answer most volunteers would pick, and only spread your confidence when the image is truly ambiguous.\n\nKey facts about how volunteers behave:\n1. SMOOTH (C) is the most common answer for typical SDSS galaxies, so treat it as the default. Volunteers pick C for a galaxy that is compact or round to oval, yellow, orange or reddish, and fades smoothly from a bright centre into a soft halo. This holds even when the halo is large, diffuse or slightly irregular. Some examples: a round orange blob with a bright core and a fuzzy envelope got about 81% smooth and 13% featured. A smooth elliptical glow with a bright centre got about 90% smooth and 6% featured. A large or fuzzy outer halo, an off-centre colour gradient, or nearby small companions do NOT count as features. Do not answer B just because a galaxy is big or bright.\n2. FEATURED-OR-DISK (B) is right when you can see structure, such as:\n   - spiral arms, even faint, loose or patchy ones\n   - a clear elongated disk shape, meaning a thin, flattened, cigar or lens outline, especially with a bright central bulge inside a longer, fainter envelope\n   - a bar, rings, dust lanes, clumps or knots\n   - a mix of colours, such as blue or white outer regions around a yellow core\n   An inclined disk that looks like an elongated oval with a bulge got mostly featured votes, and most volunteers saw spiral arms in it. A small yellow galaxy with faint, asymmetric loose wisps or extensions off a bright bulge was also voted featured. Look carefully at the faint outskirts for arm-like or asymmetric structure before deciding.\n3. ARTIFACT (A) is rare, usually only about 3–6% of votes. Choose it only when the centre clearly holds a point-like star (sharp, with diffraction spikes or a saturated bright core and no extended galaxy light), a satellite trail, a bad-pixel streak, a colour-channel misalignment, or a blank or corrupted image. Do not give A meaningful weight for normal galaxies.\n\nStrategy: First decide whether the central object is extended light, meaning it is a galaxy. Then ask whether you can name a specific structure: arms, a thin or flattened disk outline, a bar, a ring, clumps or a dust lane. If you can, answer B. If you cannot, and it is just a smoothly fading round or oval glow, answer C. Mild elongation alone (axis ratio above about 0.6) with smooth light usually stays C. Strong elongation (axis ratio below about 0.5) suggests a disk, so answer B.\n\nReply with the single capital letter of your answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on|fwd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey (SDSS), from the Galaxy Zoo project. Galaxy Zoo volunteers were asked: \"Could this be a disk viewed edge-on?\" Only volunteers who had already answered 'shows features or a disk' to the earlier question 'smooth-or-featured' saw this question. So the galaxy was already judged to have a disk or features. That does NOT mean it is edge-on.\n\nThe possible answers were:\nA) yes (a disk seen exactly edge-on)\nB) no (not edge-on)\n\nYour goal is to predict the answer most volunteers would choose. Your output is scored against the share of volunteers who picked each answer, so your confidence should follow the real vote split. In past attempts you leaned too hard toward A, giving it roughly 55–65% probability on almost every image. On round and moderately oval galaxies the volunteers actually voted 100% 'no'. Correct this bias.\n\nHow to decide, based on how volunteers behave:\n1. Look at the main galaxy in the centre of the image and ignore nearby stars and small background objects. Estimate its apparent axis ratio, which is its minor-axis width divided by its major-axis length.\n2. Answer B (no) in all of these cases. Volunteers reliably vote 'no' for them:\n   - The galaxy looks round or nearly round, such as a fuzzy yellowish blob with a bright central core. These are often bulge-dominated systems, and volunteers vote 0% edge-on.\n   - The galaxy is an oval or an inclined disk with an axis ratio of about 0.4 or more, even if it is clearly elongated. A tilted oval with a soft, rounded outline that looks like an inclined disk still gets 100% 'no'. Volunteers call such shapes 'in-between' in roundness, not 'cigar'.\n   - You can see spiral structure, a ring, or a face-on or inclined disk pattern.\n3. Answer A (yes) only when the galaxy is a thin needle or cigar shape. That means a long, narrow streak with an axis ratio of roughly 0.3 or less, straight-sided and sharply elongated, sometimes with a central bulge bulging out of the plane or a dark dust lane along the midplane. For example, a thin, bright, sharply elongated streak tilted across the image got 100% 'yes'.\n4. When you are unsure, choose B. Most galaxies that reach this question are not edge-on. Being elongated alone is not enough; the shape has to be very thin.\n\nReply with only the single capital letter (A or B). Do not add any other text.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on|rev']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Could this be a disk viewed edge-on? This question was asked only of volunteers who had answered 'shows features or a disk' to the question 'smooth-or-featured'.\nThe possible answers were:\nA) no (not edge-on)\nB) yes (a disk seen exactly edge-on)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms|fwd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there any sign of a spiral arm pattern? This question was asked only of volunteers who had answered 'a bar through the centre' to the question 'bar' or 'no bar' to the question 'bar'.\nThe possible answers were:\nA) yes (spiral arms are visible)\nB) no (no spiral arms)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms|rev']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there any sign of a spiral arm pattern? This question was asked only of volunteers who had answered 'a bar through the centre' to the question 'bar' or 'no bar' to the question 'bar'.\nThe possible answers were:\nA) no (no spiral arms)\nB) yes (spiral arms are visible)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar|fwd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there a sign of a bar feature through the centre of the galaxy? This question was asked only of volunteers who had answered 'not edge-on' to the question 'disk-edge-on'.\nThe possible answers were:\nA) yes (a bar through the centre)\nB) no (no bar)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar|rev']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there a sign of a bar feature through the centre of the galaxy? This question was asked only of volunteers who had answered 'not edge-on' to the question 'disk-edge-on'.\nThe possible answers were:\nA) no (no bar)\nB) yes (a bar through the centre)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size|fwd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You will see a colour (gri composite) image of a galaxy from the Sloan Digital Sky Survey, centred on the target galaxy. Galaxy Zoo volunteers were asked: How prominent is the central bulge compared with the rest of the galaxy? Only volunteers who had already decided the galaxy is a disk or featured galaxy saw this question. That covers anyone who answered 'no spiral arms' to 'has-spiral-arms', or any option (one, two, three, four, more than four, can't tell) to 'spiral-arm-count'. So assume the galaxy has a disk, even if it looks small, faint or nearly round.\n\nThe possible answers were:\nA) dominant (a dominant bulge)\nB) obvious (an obvious bulge)\nC) just-noticeable (a just noticeable bulge)\nD) no (no bulge)\n\nYour answer is scored against the fraction of volunteers who chose each option, and volunteers often agree strongly (close to 100% on one option). Pick the answer most volunteers would choose. Don't fall back on 'no bulge' when you are unsure.\n\nKey facts and how to decide:\n- The bulge is the bright, roughly round, usually yellowish or orange concentration of light at the centre. The disk or arms are the fainter, often bluer light around it.\n- Volunteers rarely choose 'no' (D). Almost every SDSS galaxy has a brighter centre, and volunteers read any visible central brightening as a bulge. Choose D only if the light is flat or uniform across the disk with no central peak at all, such as a diffuse, patchy, irregular-looking or very low-surface-brightness disk, or a thin edge-on disk with no central brightening.\n- 'Obvious' (B) is the most common answer. Choose it when there is a clear, bright, compact yellow or orange core surrounded by a visible but fainter disk, halo or faint arms. Nearly round galaxies with a bright central point and a fuzzy surrounding glow usually get B, as do face-on spirals with a clearly bright centre. In one reference case, a round galaxy with a bright yellow core and a faint surrounding disk got 100% 'obvious'.\n- 'Just-noticeable' (C) fits disks that are elongated, edge-on or highly inclined, bluish or patchy, where the centre is only slightly brighter or thicker than the rest of the disk. It also fits small, bluish face-on spirals whose centre is only modestly brighter. In one reference case, an elongated, nearly edge-on bluish disk with only a slight central brightening got 100% 'just-noticeable'.\n- 'Dominant' (A) applies when the central bulge provides most of the galaxy's light and the disk or arms are only a faint thin rim or barely visible. The galaxy looks almost like an elliptical but has a hint of a disk or arms.\n- Default priors, from most to least common: B, then C, then A, then D. When torn between B and C, judge how much brighter and redder the core is than the disk. Strong contrast with a yellow core means B; weak contrast with a blue disk means C.\n- Lean towards B for round, red or yellow, centrally concentrated objects. Lean towards C for elongated or blue disks.\n\nLook closely at this particular image, then reply with the single capital letter (A, B, C or D) of the answer most volunteers would choose, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size|rev']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How prominent is the central bulge compared with the rest of the galaxy? This question was asked only of volunteers who had answered 'no spiral arms' to the question 'has-spiral-arms' or 'one arm' to the question 'spiral-arm-count' or 'two arms' to the question 'spiral-arm-count' or 'three arms' to the question 'spiral-arm-count' or 'four arms' to the question 'spiral-arm-count' or 'more than four arms' to the question 'spiral-arm-count' or 'the number of arms cannot be told' to the question 'spiral-arm-count'.\nThe possible answers were:\nA) no (no bulge)\nB) just-noticeable (a just noticeable bulge)\nC) obvious (an obvious bulge)\nD) dominant (a dominant bulge)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd|fwd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Is there anything odd about the galaxy (a ring, lens, dust lane, irregular shape, merger or disturbance)? This question was asked only of volunteers who had answered 'a dominant bulge' to the question 'bulge-size' or 'an obvious bulge' to the question 'bulge-size' or 'a just noticeable bulge' to the question 'bulge-size' or 'no bulge' to the question 'bulge-size' or 'completely round' to the question 'how-rounded' or 'in between round and cigar-shaped' to the question 'how-rounded' or 'cigar' to the question 'how-rounded' or 'a rounded bulge' to the question 'bulge-shape' or 'a boxy bulge' to the question 'bulge-shape' or 'no bulge' to the question 'bulge-shape'.\nThe possible answers were:\nA) yes (something odd is present)\nB) no (nothing odd)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd|rev']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You will see an image of a galaxy from the Sloan Digital Sky Survey (SDSS). It is a small, low-resolution, often noisy color cutout with the target galaxy in the center on a dark background. Other stars and small background galaxies often appear in the field. Galaxy Zoo volunteers were asked: \"Is there anything odd about the galaxy (a ring, lens, dust lane, irregular shape, merger or disturbance)?\" Only volunteers who had already answered an earlier question about the galaxy were asked this. Those earlier answers were 'bulge-size' (dominant / obvious / just noticeable / no bulge), 'how-rounded' (completely round / in between / cigar-shaped) or 'bulge-shape' (rounded / boxy / no bulge). So almost every galaxy reaching this question has been classified, either as a smooth elliptical-like galaxy or as a disk.\n\nThe possible answers were:\nA) no (nothing odd)\nB) yes (something odd is present)\n\nYour job is to predict the answer most volunteers would choose. Reply with the single capital letter (A or B) and nothing else.\n\nKey facts about how volunteers answer this question:\n- The overwhelming default is A. For typical galaxies the volunteer vote is usually 95 to 100% \"no.\" Being uncertain or 50/50 between A and B is a calibration error. When in doubt, answer A with confidence.\n- These all received roughly 95 to 100% \"no\" from volunteers, so answer A for them:\n  - Smooth, featureless round or elliptical blobs with a bright yellowish/orange core and a soft fuzzy halo, even if faint, slightly lopsided, or noisy.\n  - Galaxies with small nearby stars or tiny background galaxies in the frame. A small companion or star just next to the galaxy does NOT count as a merger.\n  - Smooth, inclined or edge-on disks (elongated bluish-white cigar or lens shapes, possibly slightly tapered), even when the image is blurry.\n  - Galaxies with JPEG noise, color speckle, faint outskirts, or slight asymmetry caused by low signal-to-noise.\n  - Faint or unresolved compact galaxies.\n- Answer B only when an odd feature is unmistakable and dominates the image:\n  - Two galaxies clearly overlapping or connected by visible tidal tails or bridges (an obvious merger).\n  - Strongly distorted or chaotic irregular morphology, such as clumpy, shredded, or plumes.\n  - A clear, prominent ring around the galaxy.\n  - A sharp, dark dust lane cutting through an edge-on disk.\n  - Obvious gravitational lens arcs.\n  Subtle hints don't qualify.\n\nStrategy: first identify the galaxy type: smooth elliptical, edge-on or inclined disk, or face-on spiral. Then ask: \"Would a casual volunteer glancing at this small, blurry image immediately notice something strikingly unusual?\" If not, answer A. Ignore field stars and background objects that are not clearly interacting. Expect the large majority of images to warrant A.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded|fwd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How rounded is the smooth galaxy? This question was asked only of volunteers who had answered 'smooth and rounded, no sign of a disk or features' to the question 'smooth-or-featured'.\nThe possible answers were:\nA) round (completely round)\nB) in-between (in between round and cigar-shaped)\nC) cigar (cigar)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded|rev']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How rounded is the smooth galaxy? This question was asked only of volunteers who had answered 'smooth and rounded, no sign of a disk or features' to the question 'smooth-or-featured'.\nThe possible answers were:\nA) cigar (cigar)\nB) in-between (in between round and cigar-shaped)\nC) round (completely round)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape|fwd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Does the edge-on galaxy have a bulge at its centre, and if so what shape is it? This question was asked only of volunteers who had answered 'a disk seen exactly edge-on' to the question 'disk-edge-on'.\nThe possible answers were:\nA) round (a rounded bulge)\nB) boxy (a boxy bulge)\nC) no-bulge (no bulge)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape|rev']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: Does the edge-on galaxy have a bulge at its centre, and if so what shape is it? This question was asked only of volunteers who had answered 'a disk seen exactly edge-on' to the question 'disk-edge-on'.\nThe possible answers were:\nA) no-bulge (no bulge)\nB) boxy (a boxy bulge)\nC) round (a rounded bulge)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding|fwd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How tightly wound do the spiral arms appear? This question was asked only of volunteers who had answered 'spiral arms are visible' to the question 'has-spiral-arms'.\nThe possible answers were:\nA) tight (tightly wound arms)\nB) medium (medium wound arms)\nC) loose (loosely wound arms)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding|rev']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How tightly wound do the spiral arms appear? This question was asked only of volunteers who had answered 'spiral arms are visible' to the question 'has-spiral-arms'.\nThe possible answers were:\nA) loose (loosely wound arms)\nB) medium (medium wound arms)\nC) tight (tightly wound arms)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|fwd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How many spiral arms are there? This question was asked only of volunteers who had answered 'tightly wound arms' to the question 'spiral-winding' or 'medium wound arms' to the question 'spiral-winding' or 'loosely wound arms' to the question 'spiral-winding'.\nThe possible answers were:\nA) 1 (one arm)\nB) 2 (two arms)\nC) 3 (three arms)\nD) 4 (four arms)\nE) more-than-4 (more than four arms)\nF) cant-tell (the number of arms cannot be told)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|rev']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: How many spiral arms are there? This question was asked only of volunteers who had answered 'tightly wound arms' to the question 'spiral-winding' or 'medium wound arms' to the question 'spiral-winding' or 'loosely wound arms' to the question 'spiral-winding'.\nThe possible answers were:\nA) cant-tell (the number of arms cannot be told)\nB) more-than-4 (more than four arms)\nC) 4 (four arms)\nD) 3 (three arms)\nE) 2 (two arms)\nF) 1 (one arm)\nLook closely at this particular image. Which answer would a volunteer looking at it most likely choose? Reply with the single capital letter of that answer and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

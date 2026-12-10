@@ -1,0 +1,30 @@
+{
+ "call": 62,
+ "key": "4f5410df1908cecfb439",
+ "state": "cnn-search generation 7",
+ "instructions_sha256": "f872ce44896c661d",
+ "reply_chars": 11492,
+ "value": 0.9215530116203134,
+ "r": 0.1783300465871537,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 116352,
+ "gpu_seconds": 669.1,
+ "reached_training": true,
+ "file": "calls/call_062.py",
+ "file_sha256": "546709dcf318d34c",
+ "declared": {
+  "idea": "best ConvNeXtTiny recipe (tight full-res crop, layer-wise LR decay, EMA) with test-time rotations every 11.25 degrees (8 angles x 3 scales x 8 dihedral = 192 views) instead of every 22.5 degrees (96 views)",
+  "category": "engineering",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 3",
+ "train_seconds": 240.3,
+ "params": 27844734,
+ "val_pool_rmse_2000": 0.1786322031508571,
+ "n_scored": 1700,
+ "feedback": "value 0.9216; r = 0.1783 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 116352 images in its 300 s"
+}

@@ -1,0 +1,101 @@
+{
+ "config": {
+  "model": "qwen3.5-0.8b",
+  "route": "text",
+  "prompt": "seed",
+  "answer_format": "named",
+  "image_size": 256,
+  "processor_kwargs": {},
+  "lora_rank": 16,
+  "lora_layers": "all",
+  "train_vision": false,
+  "lr": 0.0002,
+  "head_lr": 0.001,
+  "head_width": 512,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "grad_checkpoint": false,
+  "augment": "flip_rot90",
+  "warmup_steps": 20,
+  "weight_decay": 0.0,
+  "max_new_tokens": 256,
+  "seed": 0
+ },
+ "model_repo": "Qwen/Qwen3.5-0.8B",
+ "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+ "four_bit": false,
+ "pairs": 1712246,
+ "galaxies": 170377,
+ "steps": 13906,
+ "requests_seen": 222496,
+ "train_seconds": 7200.8,
+ "load_seconds": 5.7,
+ "first_loss": 1.9924,
+ "last_loss": 0.36649,
+ "peak_gpu_gb_reserved": 10.64,
+ "readings": [
+  {
+   "reading": 1,
+   "seconds": 900.3,
+   "steps": 1436,
+   "images_seen": 22976
+  },
+  {
+   "reading": 2,
+   "seconds": 1800.4,
+   "steps": 3215,
+   "images_seen": 51440
+  },
+  {
+   "reading": 3,
+   "seconds": 2700.4,
+   "steps": 4997,
+   "images_seen": 79952
+  },
+  {
+   "reading": 4,
+   "seconds": 3600.0,
+   "steps": 6779,
+   "images_seen": 108464
+  },
+  {
+   "reading": 5,
+   "seconds": 4500.1,
+   "steps": 8558,
+   "images_seen": 136928
+  },
+  {
+   "reading": 6,
+   "seconds": 5400.4,
+   "steps": 10340,
+   "images_seen": 165440
+  },
+  {
+   "reading": 7,
+   "seconds": 6300.3,
+   "steps": 12124,
+   "images_seen": 193984
+  },
+  {
+   "reading": 8,
+   "seconds": 7200.8,
+   "steps": 13906,
+   "images_seen": 222496
+  }
+ ],
+ "ids_read": {
+  "train": {
+   "images_opened": 222896,
+   "distinct_ids": 119119,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "7309c365ea7a7e8a"
+  }
+ },
+ "environment": {
+  "pixi_lock_sha256": "pre-pixi",
+  "packages": "cloud/requirements.txt (+ cloud/requirements-cnn.txt for cnn/), as listed in the job's pip_freeze.txt"
+ },
+ "splits": "81f1a89d728db5ab"
+}

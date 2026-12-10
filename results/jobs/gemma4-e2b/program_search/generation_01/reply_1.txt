@@ -1,0 +1,180 @@
+### Candidate 1: One short call per question walking the tree, reading the vote fractions from the model's probabilities over lettered answer tokens, so the small model's uncertainty becomes the prediction instead of its overconfident written percentages
+Based on: new
+```python
+"""One call per question, asked only where the tree reaches it. Each request lists the answers as lettered
+options and asks for a single letter; the model's probabilities for the option letters (first written token)
+are read as the share of volunteers choosing each answer, divided by their sum. No optimisation step."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Tree walk, one call per question, vote fractions read as the model's probabilities over lettered answer tokens (normalised), no written numbers."
+
+LETTERS = "ABCDEFGH"
+
+DESCRIBE = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded with no sign of a disk, does it have features "
+                          "or a disk, or is the image a star or artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge, compared with the rest of the galaxy?",
+    "how-rounded": "How rounded is it?",
+    "bulge-shape": "Does the galaxy have a bulge at its centre? If so, what shape?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+    "something-odd": "Is there anything odd about the galaxy?",
+}
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    options = "\n".join(f"{LETTERS[i]}) {a}" for i, a in enumerate(answers))
+    text = DESCRIBE.get(question, f"Galaxy Zoo question '{question}'.")
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey, shown to Galaxy Zoo volunteers. "
+            f"They were asked: {text}\nOptions:\n{options}\n"
+            "Which option would a typical volunteer choose? Answer with the single letter only.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        answers = api.QUESTIONS[question]
+        options = [LETTERS[i] for i in range(len(answers))]
+        probs = api.ask_probabilities(self.ask[question], image, options, max_tokens=2)
+        return [probs.get(o) for o in options]
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = self.read(q, image)
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is None or round(v * 100) > 0:   # follow every answer not ruled out at whole-percent level
+                    todo += [f for f in api.FOLLOW_UP[(q, a)] if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+```
+
+### Candidate 2: The stored stage-d prompt as one request per galaxy, but four sampled replies averaged place by place, to soften the small model's extreme greedy percentages toward its own spread of beliefs
+Based on: given_stage_d
+```python
+"""The stored optimised prompt of the earlier stage, one request per galaxy, four sampled replies (harness
+seeds) parsed with the standard parser and averaged place by place, then each question divided by its sum.
+No optimisation step."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Stored stage-d prompt, four sampled replies at temperature 0.9 averaged place by place, each question normalised."
+
+N_SAMPLES = 4
+TEMPERATURE = 0.9
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt()
+        if prompt is None:
+            prompt = api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        replies = api.ask_samples(self.predict, image, N_SAMPLES, temperature=TEMPERATURE)
+        parsed = [api.parse(r) for r in replies if r]
+        if not parsed:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.normalise(api.mean(parsed))))
+```
+
+### Candidate 3: The stored stage-d prompt with two real pool galaxies and their written vote fractions as examples, chosen by random search over LabeledFewShot draws scored with api.metric, to anchor the model to calibrated, non-extreme fractions
+Based on: given_stage_d
+```python
+"""The stored optimised prompt, one request per galaxy, with labeled examples (pool galaxies with their vote
+fractions written out in the ten-line format) placed before the question. The examples are chosen by random
+search over dspy.LabeledFewShot draws, each scored with api.metric on held-out pool galaxies; every improvement
+is handed over. If several images per request are refused, the scoring fails for those draws and the zero-shot
+program stays the candidate."""
+
+import random
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Stored stage-d prompt plus two labeled pool examples (vote fractions written out), chosen by random search over LabeledFewShot draws on api.metric."
+
+N_DEMOS = 2
+N_DEV = 40
+SAFETY = 1.6
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt()
+        if prompt is None:
+            prompt = api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        return api.result(api.parse(api.ask(self.predict, image)))
+
+
+def score_metric(gold, pred, trace=None):
+    return float(api.metric(gold, pred))
+
+
+def evaluate(program, devset):
+    evaluator = dspy.Evaluate(devset=devset, metric=score_metric, num_threads=16,
+                              display_progress=False, max_errors=len(devset) + 1)
+    result = evaluator(program)
+    value = getattr(result, "score", result)
+    if isinstance(value, (tuple, list)):
+        value = value[0]
+    return float(value)
+
+
+def optimise(program):
+    import time
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    rng = random.Random(0)
+    rng.shuffle(pool)
+    n_dev = min(N_DEV, max(4, len(pool) // 2))
+    devset, trainset = pool[:n_dev], pool[n_dev:]
+    # Prefer example galaxies whose answer reaches past the first question, so the examples show more lines.
+    rich = [ex for ex in trainset if ex.answer and ex.answer.count("\n") >= 3] or trainset
+
+    start = time.time()
+    try:
+        best_score = evaluate(program, devset)
+    except Exception:
+        return program
+    one_eval = time.time() - start
+    best = program
+    api.handover(best)
+
+    seed = 0
+    while api.time_left() > SAFETY * 2.5 * one_eval + 20:
+        seed += 1
+        draw = list(rich)
+        random.Random(seed).shuffle(draw)
+        try:
+            candidate = dspy.LabeledFewShot(k=N_DEMOS).compile(program.deepcopy(), trainset=draw[:N_DEMOS * 4])
+            score = evaluate(candidate, devset)
+        except Exception:
+            continue
+        if score > best_score:
+            best, best_score = candidate, score
+            api.handover(best)
+    return best
+```

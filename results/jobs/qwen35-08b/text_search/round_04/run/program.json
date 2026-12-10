@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as shown to Galaxy Zoo volunteers. The gz_question line names one question they were asked and the gz_answer line one of its answers. Estimate what percentage of volunteers chose that answer for this galaxy and reply with a single letter on this scale: A=0%, B=10%, C=20%, D=30%, E=40%, F=50%, G=60%, H=70%, I=80%, J=90%, K=100%. Reply with the letter only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Gz Question:",
+          "description": "the question asked"
+        },
+        {
+          "prefix": "Gz Answer:",
+          "description": "one of its answers"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

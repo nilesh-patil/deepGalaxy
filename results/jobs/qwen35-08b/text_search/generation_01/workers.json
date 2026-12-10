@@ -1,0 +1,1 @@
+{"workers": ["first", "w3", "w2", "w4"], "placement": "one after another on 1 machine", "joined_late": ["w3", "w2", "w4"]}

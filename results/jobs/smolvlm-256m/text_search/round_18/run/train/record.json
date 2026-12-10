@@ -1,0 +1,56 @@
+{
+ "config": {
+  "model": "smolvlm-256m",
+  "route": "text",
+  "prompt": "seed",
+  "answer_format": "named",
+  "image_size": null,
+  "processor_kwargs": {
+   "size": {
+    "longest_edge": 512
+   }
+  },
+  "lora_rank": 128,
+  "lora_layers": "all",
+  "train_vision": false,
+  "lr": 0.001,
+  "head_lr": 0.001,
+  "head_width": 512,
+  "batch_size": 48,
+  "grad_accum": 1,
+  "grad_checkpoint": false,
+  "augment": "flip_rot90",
+  "warmup_steps": 60,
+  "weight_decay": 0.0,
+  "max_new_tokens": 256,
+  "seed": 0
+ },
+ "model_repo": "HuggingFaceTB/SmolVLM-256M-Instruct",
+ "model_revision": "d039ab0d4b9311b617e8ffec1d06c8464364aeb3",
+ "four_bit": false,
+ "pairs": 125160,
+ "galaxies": 6258,
+ "steps": 853,
+ "requests_seen": 40944,
+ "train_seconds": 1201.3,
+ "load_seconds": 5.5,
+ "first_loss": 2.08191,
+ "last_loss": 0.37854,
+ "peak_gpu_gb_reserved": 15.43,
+ "readings": [],
+ "ids_read": {
+  "train": {
+   "images_opened": 42144,
+   "distinct_ids": 6256,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "cf2315aef6610684"
+  }
+ },
+ "environment": {
+  "pixi_lock_sha256": "pre-pixi",
+  "packages": "cloud/requirements.txt (+ cloud/requirements-cnn.txt for cnn/), as listed in the job's pip_freeze.txt"
+ },
+ "splits": "81f1a89d728db5ab"
+}

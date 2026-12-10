@@ -1,0 +1,30 @@
+{
+ "call": 42,
+ "key": "2541c87742a65de04237",
+ "state": "cnn-search generation 9",
+ "instructions_sha256": "04242e5c8ef3bf0e",
+ "reply_chars": 11809,
+ "value": 0.8854750160523978,
+ "r": 0.18216105896964668,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 133696,
+ "gpu_seconds": 328.1,
+ "reached_training": true,
+ "file": "calls/call_042.py",
+ "file_sha256": "db3b78a319864b75",
+ "declared": {
+  "idea": "stochastic depth (drop path rising linearly to 0.1 over the blocks, as in the ConvNeXt recipe) in the ImageNet ConvNeXtTiny, on the best EMA 160 px tight-crop rung",
+  "category": "engineering",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: ConvNeXtTiny (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "mean squared error on the vote fractions of asked questions (sigmoid outputs)"
+ },
+ "vm_slot": "trial VM 1",
+ "train_seconds": 259.7,
+ "params": 27844734,
+ "val_pool_rmse_2000": 0.1823681533508989,
+ "n_scored": 1700,
+ "feedback": "value 0.8855; r = 0.1822 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 133696 images in its 300 s"
+}

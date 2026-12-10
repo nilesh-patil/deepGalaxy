@@ -1,0 +1,1378 @@
+Find the pair (fine-tuning config of the text route, DSPy program) that gets the most out of one small
+vision-language model trained for 20 minutes on one L4 GPU to answer the way the program asks, at predicting
+Galaxy Zoo 2 vote fractions from galaxy images: write candidate files whose predictions reach the lowest RMSE on
+300 validation galaxies. Lower is better.
+
+THE TASK
+SDSS galaxy images (424x424 RGB). Volunteers answered up to ten questions per galaxy, 30 answers in all; the
+target is the fraction of volunteers choosing each answer (per question the fractions sum to 1). A question is
+asked only when an earlier answer leads to it (a decision tree: api.FOLLOW_UP), so for many galaxies some
+questions have no votes and are not scored. The score is the RMSE over every (galaxy, answer) cell that has a
+target, on 300 validation galaxies: a place without a value counts as 1/k (k answers of its question); values
+are clipped to [0, 1]; nothing is renormalised. Predicting the mean vote fraction of each answer scores about
+0.279 there. Next to every score two checks are shown: how many of the 9,000 values had no value, and the
+constant-answer score (the same predictions with each answer replaced by its mean over the 300). A program
+whose RMSE is within 0.002 of its constant-answer score says nothing about the individual galaxy.
+
+THE MODEL
+qwen3.5-9b, served by the harness behind a chat-completions endpoint: greedy decoding unless a call asks for
+sampled replies (with seeds the harness sets and records), at most 512 new tokens per call. Requests with
+several images (examples placed before the question) are taken where the model's processor takes them; where
+it does not, such a request is refused (a short trial shows it). The single call of the earlier DSPy prompt
+stage (the given first candidate, below) is the starting point.
+
+THE BUDGET
+A file first gets a short trial: its optimisation step for at most 240 s on 20 program-pool galaxies,
+then its program on those galaxies. Then its optimisation step gets 0 s of wall clock from its start
+(the model is loaded already); at the limit it is stopped and the last program it handed over is the candidate
+(the program as written if it handed over none). Then the program is scored on the 300 in at most 1200 s:
+the endpoint batches up to 16 requests in flight, so a program of one call per galaxy takes a few minutes on the
+larger models and one of ten calls per galaxy ten times that. Longer is a failed candidate with no score. A
+crash in the optimisation step or while scoring is a failed candidate too.
+
+THE RULES (a file that breaks them is refused or disqualified)
+A candidate may change how the model is asked and how its replies are read: one call per question instead of
+30 numbers at once; walking the question tree; examples (a pool galaxy with its vote fractions written out)
+placed in the request, chosen by a DSPy optimiser; instructions written or rewritten by a DSPy optimiser (GEPA,
+MIPROv2, bootstrapped few-shot); reading the probabilities of answer tokens instead of written percentages;
+several sampled replies averaged; a different parser. Its optimisation step may use only the program pool
+(api.pool(): 2,000 training galaxies with images and labels); it has no other access to the data.
+Arithmetic on the model's outputs is limited to: turning percentages into fractions; the expected value over
+the probabilities of answer tokens; the plain mean of repeated replies or calls; dividing a question's values
+by their sum; clipping to [0, 1]; combining a parent question with its follow-ups only where that is needed to
+state what was asked (no reweighting).
+A candidate may not change weights (no training, no adapter, no gradient step); may not fit or carry numbers of
+its own (no fitted readout, no calibration, no table of typical values, no constant blended into an answer, no
+fallback number for an unparsed answer: a place without a value stays without one); may not read anything but
+what it is handed. The only things learned are instruction text and the choice of examples.
+The source check refuses, without running it, a file that imports anything but dspy, search.program_api and
+the standard-library modules __future__, collections, concurrent, copy, dataclasses, enum, functools, itertools, json, math, operator, random, re, string, textwrap, threading, time, typing; calls a fitting function; holds a literal list, tuple or dict of more
+than five numbers; opens files or the dataset; makes a language model of its own; names the validation or test
+splits or their files (or uses a string that is a split's name); or uses private parts (names with a leading
+underscore, other than its own self._x) of what it is handed. The winner's file is also read against the
+arithmetic rule by hand before it is scored on anything else; a winner that breaks a rule is disqualified.
+
+THE INTERFACE (search/program_api.py; `from search import program_api as api`)
+What a candidate of the search over programs is handed (rules: ``results/protocol_dspy_autoresearch.md``).
+
+A candidate file may import ``dspy``, this module (``from search import program_api as api``) and a short list
+of standard-library modules (``search/program_check.py``); nothing else. Everything it learns about the data
+comes from here.
+
+A candidate file holds
+
+* ``IDEA = "<one line>"``;
+* ``class Program(dspy.Module)`` whose ``__init__`` takes no argument besides ``self`` and whose
+  ``forward(self, image)`` takes one galaxy image (a ``dspy.Image``) and returns ``api.result(values)``
+  (a ``dspy.Prediction`` whose field ``fractions`` holds them): the 30 values in the order of ``api.ANSWERS``, each a number or ``api.NO_VALUE`` (``None``) where the
+  model's reply gave none. A place without a value is never filled by the program: the scorer puts 1/k there;
+* optionally ``def optimise(program)``: the optimisation step. It may run a DSPy optimiser (``dspy.GEPA``,
+  ``dspy.MIPROv2``, ``dspy.BootstrapFewShot`` ...) on ``api.pool()`` with ``api.metric``, using
+  ``api.proposer_lm()`` as the reflection or prompt model, and hands its current best program to the harness
+  with ``api.handover(program)`` whenever it likes; what it returns is handed over too. It has
+  ``api.time_left()`` seconds; at zero it is stopped and the last program handed over is the candidate.
+
+The model is reached through ``api.lm()`` (the harness's own endpoint, greedy unless a call asks for samples,
+at most 512 new tokens per call). The helpers ``api.ask``, ``api.ask_probabilities`` and ``api.ask_samples``
+send one predictor's request as one user turn: the image(s), then the instruction text (and any further
+input fields as ``name: value`` lines); examples a predictor holds go before it as user and assistant turns.
+A predictor called directly gets the same request inside ``with dspy.context(adapter=api.ImageAdapter())``.
+
+What is learned is instruction text and the choice of examples, nothing else: arithmetic on the replies is
+limited to turning percentages into fractions, the expected value over answer-token probabilities, plain
+means of repeated replies, dividing a question's values by their sum, clipping to [0, 1], and combining a
+parent question with its follow-ups only where needed to state what was asked. The helpers below do exactly
+these and leave a place without a value empty.
+
+Names (the whole interface; any other api.<name> is refused):
+  api.ANSWERS = (('smooth-or-featured', 'smooth'), ('smooth-or-featured', 'featured-or-disk'), ('smooth-or-featured', 'artifact'), ('disk-edge-on', 'yes'), ('disk-edge-on', 'no ...
+  api.FIRST_QUESTION = 'smooth-or-featured'
+  api.FOLLOW_UP = {('smooth-or-featured', 'smooth'): ('how-rounded',), ('smooth-or-featured', 'featured-or-disk'): ('disk-edge-on',), ('smooth-or-featured', 'artifact'): (), ('di ...
+  api.FORMAT_LINES = {'smooth-or-featured': 'smooth-or-featured: smooth=N featured-or-disk=N artifact=N', 'disk-edge-on': 'disk-edge-on: yes=N no=N', 'has-spiral-arms': 'has-spiral- ...
+  api.GalaxyVotes: The single call of the earlier prompt stages: an image in, the reply text out.
+  api.ImageAdapter: One user turn per request: the image input(s), then the instruction text, then any other input field as a ``name: value`` line. Each example a predictor holds comes first as a user turn of the same form and an assistant turn holding its answer. The whole reply is the value of the first output field.
+  api.MAX_NEW_TOKENS = 512
+  api.MAX_TOP_LOGPROBS = 20
+  api.NO_VALUE = None
+  api.N_VALUES = 30
+  api.QUESTIONS = {'smooth-or-featured': ('smooth', 'featured-or-disk', 'artifact'), 'disk-edge-on': ('yes', 'no'), 'has-spiral-arms': ('yes', 'no'), 'bar': ('yes', 'no'), 'bulge ...
+  api.SEED_INSTRUCTIONS = 'This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered ten questions about its shape. For each question, estimate what  ...
+  api.ask(predictor, image, **inputs) -> 'str': One greedy call of ``predictor`` on ``image`` (plus any other input fields); the reply text.
+  api.ask_probabilities(predictor, image, options, max_tokens: 'int' = 8, **inputs) -> 'dict': One greedy call that also returns the model's probabilities for the first written token of the reply.
+  api.ask_samples(predictor, image, n: 'int', temperature: 'float' = 0.7, **inputs) -> 'list[str]': ``n`` sampled replies of one request, with the seeds the harness sets (0, 1, ..., n - 1, recorded).
+  api.clip(vals: 'list') -> 'list': Values clipped to [0, 1]; places without a value stay without one.
+  api.galaxy_rmse(example, vals) -> 'float': The frozen scorer's RMSE for one galaxy (questions nobody was asked left out; a place without a value counts as 1/k, values clipped to [0, 1]).
+  api.handover(program) -> 'None': Give the harness the current best program. The last one handed over before the clock runs out is the candidate. Only its DSPy state is kept (instructions and examples); example galaxies are kept by id.
+  api.lm(): The model under test behind the harness's endpoint (a ``dspy`` language model). The harness has already made it the default (``dspy.configure(lm=...)``).
+  api.mean(replies: 'list') -> 'list': The plain mean, place by place, of several lists of values (repeated replies or calls), over the lists that have a value there; ``None`` where none has.
+  api.metric(gold, pred, trace=None, pred_name=None, pred_trace=None): ``1 - RMSE`` of one galaxy, with feedback naming the three worst questions and the unread values; a ``dspy.Prediction(score=..., feedback=...)`` (usable as a number: GEPA, MIPROv2, BootstrapFewShot).
+  api.normalise(vals: 'list') -> 'list': Each question's values divided by their sum, for questions whose values are all there and sum above 0.
+  api.parse(text: 'str') -> 'list': The standard parser of every earlier stage: a reply in the ten-line format -> 30 values, ``None`` where a line could not be read.
+  api.parse_question(text: 'str', question: 'str') -> 'list': The values of one question from a reply about that question alone ("smooth=80 featured-or-disk=15 artifact=5", with or without the question name in front); ``None`` for each value it could not read.
+  api.pool() -> 'list': The program pool: 2,000 galaxies of the training split (fewer in the short trial), each a ``dspy.Example`` with ``image`` (``dspy.Image``, the only input), ``galaxy_id``, ``fractions`` (30 vote fractions in the order of ``ANSWERS``, ``None`` for a question nobody was asked), ``votes`` (the number of volunteers per question, a dict), and ``answer`` (the fractions written as whole percentages in the ten-line format, questions nobody was asked left out). A fresh list of copies on every call.
+  api.proposer_lm(): The proposer as a ``dspy`` language model, for an optimiser's reflection or prompt model. Every call is counted and kept by the harness.
+  api.question_slice(question: 'str') -> 'slice': Where a question's answers sit among the 30 values.
+  api.result(vals) -> 'dspy.Prediction': What ``Program.forward`` returns: the 30 values, each a number or ``None``.
+  api.stored_prompt() -> 'str | None': The optimised prompt of the earlier DSPy prompt stage of this model (``results/jobs/<job>/prompts/d.txt``), as the harness hands it to every candidate of the model; ``None`` where there is none.
+  api.time_left() -> 'float': Seconds left of the optimisation step (infinite outside it).
+  api.values(per_question: 'dict') -> 'list': 30 values from ``{question: [k values]}``; questions not given stay without a value.
+  api.values_of(prediction) -> 'list': The 30 values a program returned (``api.result``: the field ``fractions``), for a metric.
+
+THE GIVEN FIRST CANDIDATE (runs/qwen35-9b/text_search/given.py)
+```python
+"""The stored single call with hand-written calibration notes appended; the best variant on the pool is kept.
+
+The stored prompt's single call is the best program so far (0.2920), but its constant-answer score (0.2960)
+is well above the score of the plain mean vote fractions (0.279). Most of its error is therefore bias:
+splits that are too one-sided, and wrong base rates. Answer-only rewrites lost the model's reasoning and
+scored worse. Here the stored prompt is kept whole, and short notes in words (no numbers) are appended:
+* how split real votes are;
+* which answers volunteers rarely choose;
+* how follow-up questions count only the volunteers who reached them.
+
+The optimisation step hands over the stored program. It scores it and each appended variant with
+dspy.Evaluate and api.metric on the same pool galaxies. It hands over a variant only if it scores better and
+its measured latency stays close to the stored call's, which is known to fit the scoring clock. Replies are
+read by the standard parser, then each question is divided by its sum and clipped.
+"""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Stored prompt + appended qualitative calibration notes (spread of votes, rare answers, follow-up meaning), variant chosen on pool by api.metric with latency guard."
+
+SPREAD = (
+    "\n\nCalibration note. Your numbers are compared with the real share of volunteers who chose each answer. "
+    "Galaxy Zoo volunteers are many ordinary people looking at small, often blurry images, and they rarely all "
+    "agree: even for a clear-cut galaxy a minority usually picks another answer, and for a faint or small galaxy "
+    "the votes are spread widely. Give one answer all the votes only when the image leaves no doubt at all; when "
+    "you are unsure between answers, give them similar shares."
+)
+
+PRIORS = (
+    "\n\nWhat volunteers usually answer. 'artifact' is rare; it gets many votes only for a star, a satellite "
+    "trail or a broken image. Most galaxies are not seen edge-on. Most disk galaxies show no clear bar, so 'no' "
+    "usually gets the larger share for the bar question. Small, faint or distant galaxies look smooth to most "
+    "volunteers even when they are disks. Mergers and strong disturbances are rare, so the answer saying there "
+    "is none usually leads. A follow-up question counts only the volunteers who reached it: they had already "
+    "seen the feature that led there, so their split leans toward it (volunteers asked about spiral arms had "
+    "mostly seen a disk)."
+)
+
+
+def base_prompt():
+    return api.stored_prompt() or api.SEED_INSTRUCTIONS
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(base_prompt()))
+
+    def forward(self, image):
+        try:
+            text = api.ask(self.predict, image)
+        except Exception:
+            text = ""
+        return api.result(api.clip(api.normalise(api.parse(text or ""))))
+
+
+def with_text(text):
+    prog = Program()
+    prog.predict.signature = prog.predict.signature.with_instructions(text)
+    return prog
+
+
+def score_of(res):
+    s = getattr(res, "score", res)
+    try:
+        return float(s)
+    except Exception:
+        return float("-inf")
+
+
+def timed(evaluate, prog):
+    start = time.time()
+    s = score_of(evaluate(prog))
+    return s, time.time() - start
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    devset = pool[:min(48, len(pool))]
+    if not devset:
+        return program
+    evaluate = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16,
+                             display_progress=False, max_errors=10 * len(devset))
+    try:
+        base, base_took = timed(evaluate, program)
+    except Exception:
+        return program
+    base_took = max(1.0, base_took)
+    best, best_score = program, base
+    stem = base_prompt()
+    for extra in (SPREAD + PRIORS, PRIORS, SPREAD):
+        if api.time_left() < 1.4 * base_took + 30:
+            break
+        try:
+            cand = with_text(stem + extra)
+            s, took = timed(evaluate, cand)
+        except Exception:
+            continue
+        if took > 1.1 * base_took + 15:
+            continue
+        if s > best_score:
+            best, best_score = cand, s
+            api.handover(best)
+    return best
+
+
+# --- added for variant B (by hand, before the search; nothing above this line changed) ---------------------------
+import random as _b_random
+import re as _b_re
+
+# The config of the text-route round the model's stage b adapter came from (the default text-route config (the model has no stage b); fields of variant B only).
+CONFIG = {}
+
+
+def _b_shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    values = fractions[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def _b_line(question, fractions):
+    return question + ": " + " ".join(a + "=" + str(int(round(100 * v)))
+                                      for a, v in zip(api.QUESTIONS[question], _b_shares(question, fractions)))
+
+
+def _b_ten_lines(fractions):
+    return "\n".join(_b_line(q, fractions) for q in api.QUESTIONS)
+
+
+def target_reply(request_text, fractions):
+    """Every request of this program asks for the ten-line reply, so the target is always the ten lines
+    "<question>: <answer>=N ..." in the order of the questions, N the volunteers' percentage rounded to a whole
+    number. A question nobody was asked for this galaxy (its fractions are None) gets equal shares (100 split
+    evenly, rounded)."""
+    return _b_ten_lines(fractions)
+```
+
+AN EXAMPLE FILE (search/programs/tree_fewshot.py), to show the interface (one call per question walking the tree, bootstrapped
+few-shot examples per question)
+```python
+"""An example candidate (shown to the proposer as an illustration of the interface): one call per question,
+walking the question tree, with examples chosen by bootstrapped few-shot on the program pool."""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "One call per question, asked only where the tree reaches it; two bootstrapped examples per question from the pool."
+
+
+def instructions(question):
+    answers = ", ".join(api.QUESTIONS[question])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: "
+            f"'{question}' with the answers {answers}. Estimate what percentage of volunteers chose each answer. "
+            "Answer with exactly one line in this format, each N a whole number from 0 to 100, the numbers adding "
+            "up to 100:\n" + api.FORMAT_LINES[question])
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = api.parse_question(api.ask(self.ask[q], image), q)
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is None or v > 0:   # follow every answer the reply did not rule out
+                    todo += [f for f in api.FOLLOW_UP[(q, a)] if f not in asked]
+        return api.result(api.values(found))
+
+
+def optimise(program):
+    trainset = api.pool()[:40]
+    best = dspy.BootstrapFewShot(metric=api.metric, metric_threshold=0.7, max_bootstrapped_demos=2,
+                                 max_labeled_demos=0, max_rounds=1).compile(program, trainset=trainset)
+    api.handover(best)
+    return best
+```
+
+VARIANT B: WHAT IS DIFFERENT FROM THE PROGRAM SEARCH DESCRIBED ABOVE
+The model is trained before the program is scored. A candidate file is a program as described above (same
+interface, same rules, same source check) that also holds:
+
+1. CONFIG = {...}: a literal dict, the fine-tuning config of the text route (a LoRA adapter trained with
+   cross-entropy on the reply text). Fields (any left out take the default shown): image_size (default None); processor_kwargs (default {}); lora_rank (default 16, (1, 256)); lora_layers (default 'all', ('attn', 'all')); train_vision (default False); lr (default 0.0002, (1e-06, 0.01)); batch_size (default 8, (1, 64)); grad_accum (default 1, (1, 16)); grad_checkpoint (default False); augment (default 'flip_rot90', ('none', 'flip', 'flip_rot90', 'flip_rot')); warmup_steps (default 20, (0, 500)); weight_decay (default 0.0, (0.0, 0.3)); seed (default 0); image_size: null or 64..1024; processor_kwargs: a mapping for the image processor.
+   There is no regression head: every value comes from the model's generated text or the probabilities of its
+   answer tokens.
+2. def target_reply(request_text, fractions): the reply the program expects to one of its requests about a
+   galaxy whose 30 vote fractions are known (`fractions`, in the order of api.ANSWERS). For a question nobody
+   was asked for that galaxy the rule is handed no fraction (None for each of its answers) and decides what it
+   writes then; its docstring must say what it writes, that case included. `request_text` is the text of the request's last user turn (instructions and input fields,
+   as the model sees them). It must be a fixed function of these two and of nothing else: the question tree of
+   api (its constants and api.question_slice) and plain Python only; no model, pool, clock, randomness or state
+   kept between calls; it is called twice on the same arguments and must give the same text. For a request
+   that reads answer-token probabilities, the target is the answer token the model should write.
+
+How a candidate is trained: the program is run over training galaxies (the validation pool excluded) with a
+stand-in for the model that answers every request with target_reply(...) for that galaxy; every request and its
+target reply is one training pair. The adapter is trained on those pairs for 1200 s of training clock (model
+loading not counted) with the candidate's CONFIG. The galaxy's own image is augmented as CONFIG says.
+Then the program as written is scored with the trained adapter on the 300 in at most 1200 s.
+There is NO optimisation step during this search: a file must not define optimise(); its instructions and
+examples are as written in the file (examples may be chosen from api.pool() in __init__ by a fixed rule, e.g.
+the first k, but nothing is fitted). After the search the winner is trained for 2 hours and one GEPA run
+rewrites its instructions; neither is part of the candidate.
+The trial runs the program on 20 program-pool galaxies against the untrained model, then records its
+training pairs; a file that fails either can be repaired at most twice.
+Training memory: one L4 has 24 GB; batch_size x (requests' length) must fit; grad_checkpoint trades speed for
+memory. A request with several images (examples before the question) is longer to train and to answer.
+
+Every candidate so far, with its file:
+
+Candidate dc1dcc7e4c7f (round 1, generation 1): Stored prompt + appended qualitative calibration notes (spread of votes, rare answers, follow-up meaning), variant chosen on pool by api.metric with latency guard.
+-> FAILED (out of GPU memory in training): tOfMemoryError: CUDA out of memory. Tried to allocate 184.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 175.12 MiB is free. Including non-PyTorch memory, this process has 21.86 GiB memory in use. Of the allocated memory 20.51 GiB is allocated by PyTorch, and 245.68 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf) 
+```python
+"""The stored single call with hand-written calibration notes appended; the best variant on the pool is kept.
+
+The stored prompt's single call is the best program so far (0.2920), but its constant-answer score (0.2960)
+is well above the score of the plain mean vote fractions (0.279). Most of its error is therefore bias:
+splits that are too one-sided, and wrong base rates. Answer-only rewrites lost the model's reasoning and
+scored worse. Here the stored prompt is kept whole, and short notes in words (no numbers) are appended:
+* how split real votes are;
+* which answers volunteers rarely choose;
+* how follow-up questions count only the volunteers who reached them.
+
+The optimisation step hands over the stored program. It scores it and each appended variant with
+dspy.Evaluate and api.metric on the same pool galaxies. It hands over a variant only if it scores better and
+its measured latency stays close to the stored call's, which is known to fit the scoring clock. Replies are
+read by the standard parser, then each question is divided by its sum and clipped.
+"""
+
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Stored prompt + appended qualitative calibration notes (spread of votes, rare answers, follow-up meaning), variant chosen on pool by api.metric with latency guard."
+
+SPREAD = (
+    "\n\nCalibration note. Your numbers are compared with the real share of volunteers who chose each answer. "
+    "Galaxy Zoo volunteers are many ordinary people looking at small, often blurry images, and they rarely all "
+    "agree: even for a clear-cut galaxy a minority usually picks another answer, and for a faint or small galaxy "
+    "the votes are spread widely. Give one answer all the votes only when the image leaves no doubt at all; when "
+    "you are unsure between answers, give them similar shares."
+)
+
+PRIORS = (
+    "\n\nWhat volunteers usually answer. 'artifact' is rare; it gets many votes only for a star, a satellite "
+    "trail or a broken image. Most galaxies are not seen edge-on. Most disk galaxies show no clear bar, so 'no' "
+    "usually gets the larger share for the bar question. Small, faint or distant galaxies look smooth to most "
+    "volunteers even when they are disks. Mergers and strong disturbances are rare, so the answer saying there "
+    "is none usually leads. A follow-up question counts only the volunteers who reached it: they had already "
+    "seen the feature that led there, so their split leans toward it (volunteers asked about spiral arms had "
+    "mostly seen a disk)."
+)
+
+
+def base_prompt():
+    return api.stored_prompt() or api.SEED_INSTRUCTIONS
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(base_prompt()))
+
+    def forward(self, image):
+        try:
+            text = api.ask(self.predict, image)
+        except Exception:
+            text = ""
+        return api.result(api.clip(api.normalise(api.parse(text or ""))))
+
+
+def with_text(text):
+    prog = Program()
+    prog.predict.signature = prog.predict.signature.with_instructions(text)
+    return prog
+
+
+def score_of(res):
+    s = getattr(res, "score", res)
+    try:
+        return float(s)
+    except Exception:
+        return float("-inf")
+
+
+def timed(evaluate, prog):
+    start = time.time()
+    s = score_of(evaluate(prog))
+    return s, time.time() - start
+
+
+def optimise(program):
+    api.handover(program)
+    pool = [ex.with_inputs("image") for ex in api.pool()]
+    random.Random(0).shuffle(pool)
+    devset = pool[:min(48, len(pool))]
+    if not devset:
+        return program
+    evaluate = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16,
+                             display_progress=False, max_errors=10 * len(devset))
+    try:
+        base, base_took = timed(evaluate, program)
+    except Exception:
+        return program
+    base_took = max(1.0, base_took)
+    best, best_score = program, base
+    stem = base_prompt()
+    for extra in (SPREAD + PRIORS, PRIORS, SPREAD):
+        if api.time_left() < 1.4 * base_took + 30:
+            break
+        try:
+            cand = with_text(stem + extra)
+            s, took = timed(evaluate, cand)
+        except Exception:
+            continue
+        if took > 1.1 * base_took + 15:
+            continue
+        if s > best_score:
+            best, best_score = cand, s
+            api.handover(best)
+    return best
+
+
+# --- added for variant B (by hand, before the search; nothing above this line changed) ---------------------------
+import random as _b_random
+import re as _b_re
+
+# The config of the text-route round the model's stage b adapter came from (the default text-route config (the model has no stage b); fields of variant B only).
+CONFIG = {}
+
+
+def _b_shares(question, fractions):
+    """The volunteers' shares of one question; equal shares when nobody was asked it (fractions None)."""
+    values = fractions[api.question_slice(question)]
+    k = len(api.QUESTIONS[question])
+    if any(v is None for v in values):
+        return [1.0 / k] * k
+    values = [min(1.0, max(0.0, v)) for v in values]
+    total = sum(values)
+    return [v / total for v in values] if total > 0 else [1.0 / k] * k
+
+
+def _b_line(question, fractions):
+    return question + ": " + " ".join(a + "=" + str(int(round(100 * v)))
+                                      for a, v in zip(api.QUESTIONS[question], _b_shares(question, fractions)))
+
+
+def _b_ten_lines(fractions):
+    return "\n".join(_b_line(q, fractions) for q in api.QUESTIONS)
+
+
+def target_reply(request_text, fractions):
+    """Every request of this program asks for the ten-line reply, so the target is always the ten lines
+    "<question>: <answer>=N ..." in the order of the questions, N the volunteers' percentage rounded to a whole
+    number. A question nobody was asked for this galaxy (its fractions are None) gets equal shares (100 split
+    evenly, rounded)."""
+    return _b_ten_lines(fractions)
+```
+
+Candidate 40540d284d7e (round 2, generation 1): Single greedy call, compact ten-line numeric reply, short instruction, 224px images: maximise training pairs per second.
+-> FAILED (out of GPU memory in training): utOfMemoryError: CUDA out of memory. Tried to allocate 112.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 15.12 MiB is free. Including non-PyTorch memory, this process has 22.01 GiB memory in use. Of the allocated memory 20.75 GiB is allocated by PyTorch, and 158.41 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf) 
+```python
+"""One greedy call per galaxy, made cheap to train on and to answer.
+
+The training clock is the scarce resource: each training pair costs one forward and backward pass over the
+image tokens, the instruction tokens and the reply tokens. This file cuts all three.
+* The image is 224 px, about a quarter of the image tokens of 424 px.
+* The instruction is short and has no reasoning.
+* The reply is compact. It has ten lines "<question>: N N ...", the answers' whole percentages in the order of
+  api.QUESTIONS, and no answer names.
+So the adapter sees several times more galaxies in 1200 s than with the stored prompt's long request and
+reply.
+
+Replies are read by a small parser of that format. A line that is not in the compact form is read with
+api.parse_question. Each question is then divided by its sum and clipped. A question whose line is missing
+stays without a value.
+"""
+
+import re
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Single greedy call, compact ten-line numeric reply, short instruction, 224px images: maximise training pairs per second."
+
+CONFIG = {
+    "image_size": 224,
+    "lora_layers": "all",
+    "lr": 3e-4,
+    "augment": "flip_rot90",
+}
+
+
+def answer_order_lines():
+    return "\n".join(q + ": " + " ".join(api.QUESTIONS[q]) for q in api.QUESTIONS)
+
+
+INSTRUCTIONS = (
+    "This is an SDSS galaxy image. Galaxy Zoo volunteers answered ten questions about it. For each question, "
+    "estimate the percentage of volunteers who chose each answer. Reply with exactly ten lines, one per question "
+    "in the order below. Each line is the question name, a colon, then the percentages of its answers in the "
+    "order listed, as whole numbers separated by spaces and adding up to 100. Write nothing else.\n"
+    + answer_order_lines()
+)
+
+LINE = re.compile(r"^[\s*#>-]*([A-Za-z][A-Za-z-]*[A-Za-z])\s*\**\s*:\s*(.*)$")
+NUMBER = re.compile(r"\d+(?:\.\d+)?")
+
+
+def read_reply(text):
+    """The 30 values from a compact reply. Percentages become fractions; a question without a readable line
+    stays without a value."""
+    found = {}
+    for line in (text or "").splitlines():
+        m = LINE.match(line)
+        if not m:
+            continue
+        q = m.group(1).strip().lower()
+        if q not in api.QUESTIONS or q in found:
+            continue
+        rest = m.group(2)
+        k = len(api.QUESTIONS[q])
+        if "=" in rest:
+            vals = api.parse_question(rest, q)
+            if any(v is not None for v in vals):
+                found[q] = list(vals)
+            continue
+        nums = NUMBER.findall(rest)
+        if len(nums) == k:
+            found[q] = [float(x) / 100.0 for x in nums]
+    return api.values(found)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(INSTRUCTIONS))
+
+    def forward(self, image):
+        try:
+            text = api.ask(self.predict, image)
+        except Exception:
+            text = ""
+        return api.result(api.clip(api.normalise(read_reply(text or ""))))
+
+
+def shares_of(question, fractions):
+    k = len(api.QUESTIONS[question])
+    vals = list(fractions[api.question_slice(question)])
+    if any(v is None for v in vals):
+        return [1.0 / k] * k
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    if total <= 0:
+        return [1.0 / k] * k
+    return [v / total for v in vals]
+
+
+def target_reply(request_text, fractions):
+    """The program has one kind of request, so the target is always the same ten lines in the order of
+    api.QUESTIONS. Each line is "<question>: N N ...", where N is each answer's share of the question's
+    volunteers as a whole percentage (rounded), in the order of api.QUESTIONS[question]. For a question nobody
+    was asked for this galaxy (its fractions are None) the line gives every answer an equal share: 100/k
+    rounded, k being the number of its answers. request_text is not used."""
+    return "\n".join(q + ": " + " ".join(str(int(round(100 * s))) for s in shares_of(q, fractions))
+                     for q in api.QUESTIONS)
+```
+
+Candidate 0c27f351b513 (round 3, generation 1): Compact ten-line reply; read the plain mean of 3 temperature-1 samples (expected value of the trained distribution) instead of greedy mode.
+-> FAILED (out of GPU memory in training): tOfMemoryError: CUDA out of memory. Tried to allocate 164.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 109.12 MiB is free. Including non-PyTorch memory, this process has 21.92 GiB memory in use. Of the allocated memory 20.43 GiB is allocated by PyTorch, and 385.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf) 
+```python
+"""Cross-entropy training on noisy percentages makes the adapter's reply distribution an estimate of the
+volunteers' shares. Greedy decoding then writes only its most likely digits, and that mode is one-sided and
+biased toward round values. This file averages instead. It draws several replies at temperature 1 (the
+harness sets and records the seeds) and takes their plain mean, which approximates the expected value that
+RMSE rewards.
+
+The reply is compact: ten lines "<question>: N N ...". It is about half the tokens of the answer-named format,
+which keeps several samples per galaxy inside the scoring clock. Each sample is parsed and each question
+divided by its sum. Then the samples are averaged place by place over the samples that have a value there, and
+the result is clipped. The image is 256 px and the adapter has rank 32.
+
+Repair after the short trial ran out of time: the untrained model, sampled at temperature 1, tends to write
+long explanations up to the token limit on every sample. The instruction now asks firmly for the ten lines
+only, with no reasoning or preamble, and the number of samples is three instead of four. The idea (plain mean
+of temperature-1 samples of the compact reply) is unchanged.
+"""
+
+import re
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Compact ten-line reply; read the plain mean of 3 temperature-1 samples (expected value of the trained distribution) instead of greedy mode."
+
+CONFIG = {
+    "image_size": 256,
+    "lora_rank": 32,
+    "lora_layers": "all",
+    "lr": 2e-4,
+    "augment": "flip_rot90",
+}
+
+SAMPLES = 3
+TEMPERATURE = 1.0
+
+
+def answer_order_lines():
+    return "\n".join(q + ": " + " ".join(api.QUESTIONS[q]) for q in api.QUESTIONS)
+
+
+INSTRUCTIONS = (
+    "This is an SDSS galaxy image. Galaxy Zoo volunteers answered ten questions about it. For each question, "
+    "estimate the percentage of volunteers who chose each answer. Reply with exactly ten lines, one per question "
+    "in the order below. Each line is the question name, a colon, then the percentages of its answers in the "
+    "order listed, as whole numbers separated by spaces and adding up to 100. Do not explain, do not think "
+    "aloud, and write no preamble: begin your reply directly with the first line and stop after the tenth. "
+    "Write nothing else.\n"
+    + answer_order_lines()
+)
+
+LINE = re.compile(r"^[\s*#>-]*([A-Za-z][A-Za-z-]*[A-Za-z])\s*\**\s*:\s*(.*)$")
+NUMBER = re.compile(r"\d+(?:\.\d+)?")
+
+
+def read_reply(text):
+    """The 30 values from a compact reply. Percentages become fractions; a question without a readable line
+    stays without a value."""
+    found = {}
+    for line in (text or "").splitlines():
+        m = LINE.match(line)
+        if not m:
+            continue
+        q = m.group(1).strip().lower()
+        if q not in api.QUESTIONS or q in found:
+            continue
+        rest = m.group(2)
+        k = len(api.QUESTIONS[q])
+        if "=" in rest:
+            vals = api.parse_question(rest, q)
+            if any(v is not None for v in vals):
+                found[q] = list(vals)
+            continue
+        nums = NUMBER.findall(rest)
+        if len(nums) == k:
+            found[q] = [float(x) / 100.0 for x in nums]
+    return api.values(found)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(INSTRUCTIONS))
+
+    def forward(self, image):
+        try:
+            replies = api.ask_samples(self.predict, image, n=SAMPLES, temperature=TEMPERATURE)
+        except Exception:
+            replies = []
+        lists = [api.normalise(read_reply(t or "")) for t in (replies or [])]
+        if not lists:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.mean(lists)))
+
+
+def shares_of(question, fractions):
+    k = len(api.QUESTIONS[question])
+    vals = list(fractions[api.question_slice(question)])
+    if any(v is None for v in vals):
+        return [1.0 / k] * k
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    if total <= 0:
+        return [1.0 / k] * k
+    return [v / total for v in vals]
+
+
+def target_reply(request_text, fractions):
+    """The program has one kind of request (sampled several times), so the target is always the same ten
+    lines in the order of api.QUESTIONS. Each line is "<question>: N N ...", where N is each answer's share of
+    the question's volunteers as a whole percentage (rounded), in the order of api.QUESTIONS[question]. For a
+    question nobody was asked for this galaxy (its fractions are None) the line gives every answer an equal
+    share: 100/k rounded, k being the number of its answers. request_text is not used."""
+    return "\n".join(q + ": " + " ".join(str(int(round(100 * s))) for s in shares_of(q, fractions))
+                     for q in api.QUESTIONS)
+```
+
+Candidate 0694018b3379 (round 4, generation 1): Vision tower trained too (LoRA), 384px, grad checkpointing; short instruction, standard answer-named ten-line reply, one greedy call.
+-> trained 1202.8 s on 20000 pairs (191 steps, last loss 0.1563); validation RMSE 0.2946; values without a parsed answer 0 of 9000; constant-answer RMSE 0.2925; model calls while scoring 300, scoring took 928.1 s; optimisation step 0.0 s, variant B: no optimisation step during the search; the program as written
+```python
+"""This file tests whether adapting the vision encoder at higher resolution beats more steps on a frozen one.
+Bars, spiral-arm count, winding and bulge shape are small features, and a frozen encoder at low resolution
+may simply not pass them to the language model. It trains LoRA on the vision tower as well as the language
+model, at 384 px, with gradient checkpointing and batch 4 so it fits on one L4. Fewer galaxies are seen in
+the 1200 s, but each is seen at full detail.
+
+The request is a short instruction followed by api.FORMAT_LINES, with no long stored prompt and no reasoning.
+The reply is the standard ten-line format "<question>: <answer>=N ...", read by api.parse. Each question is
+then divided by its sum and clipped. Decoding is greedy, one call per galaxy.
+"""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Vision tower trained too (LoRA), 384px, grad checkpointing; short instruction, standard answer-named ten-line reply, one greedy call."
+
+CONFIG = {
+    "image_size": 384,
+    "train_vision": True,
+    "lr": 1e-4,
+    "batch_size": 4,
+    "grad_checkpoint": True,
+}
+
+INSTRUCTIONS = (
+    "This is an SDSS galaxy image. Galaxy Zoo volunteers answered ten questions about its shape. For each "
+    "question, estimate the percentage of volunteers who chose each answer. Reply with exactly these ten lines "
+    "and nothing else, each N a whole number from 0 to 100, the numbers of each line adding up to 100:\n"
+    + "\n".join(api.FORMAT_LINES[q] for q in api.QUESTIONS)
+)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(INSTRUCTIONS))
+
+    def forward(self, image):
+        try:
+            text = api.ask(self.predict, image)
+        except Exception:
+            text = ""
+        return api.result(api.clip(api.normalise(api.parse(text or ""))))
+
+
+def shares_of(question, fractions):
+    k = len(api.QUESTIONS[question])
+    vals = list(fractions[api.question_slice(question)])
+    if any(v is None for v in vals):
+        return [1.0 / k] * k
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    if total <= 0:
+        return [1.0 / k] * k
+    return [v / total for v in vals]
+
+
+def target_reply(request_text, fractions):
+    """The program has one kind of request, so the target is always the ten lines of the standard format in
+    the order of api.QUESTIONS: "<question>: <answer>=N <answer>=N ...". N is each answer's share of the
+    question's volunteers as a whole percentage (rounded). For a question nobody was asked for this galaxy (its
+    fractions are None) the line gives every answer an equal share: 100/k rounded, k being the number of its
+    answers. request_text is not used."""
+    return "\n".join(
+        q + ": " + " ".join(a + "=" + str(int(round(100 * s)))
+                            for a, s in zip(api.QUESTIONS[q], shares_of(q, fractions)))
+        for q in api.QUESTIONS)
+```
+
+Candidate c5e05cec80f7 (round 5, generation 2): Per-question call asking which option ONE volunteer chose; trained on a hashed volunteer draw from the vote shares; read option-letter probabilities (1-token prefill calls) as the fractions.
+-> trained 1203.2 s on 82369 pairs (319 steps, last loss 0.22387); validation RMSE 0.2524; values without a parsed answer 0 of 9000; constant-answer RMSE 0.2874; model calls while scoring 3000, scoring took 260.8 s; optimisation step 0.0 s, variant B: no optimisation step during the search; the program as written
+```python
+"""One call per question, walking the question tree. Each call asks which option ONE volunteer chose, and the
+reply is read from the probabilities of the option letters, not from written percentages.
+
+Why. A greedy text reply gives the mode of what the adapter learned, but RMSE rewards the mean. A vote fraction
+is the probability that a volunteer picks an answer. So the probability the model gives each option letter is
+itself the estimate, and it is read in one forward pass with no long decode.
+
+Training targets. target_reply answers each per-question request with the letter of one volunteer's answer. It
+takes the answer that sits at a fixed position u of the question's cumulative vote shares. u is in [0, 1) and is
+computed from the galaxy's own 30 fractions and the question by a fixed arithmetic hash, so there is no random
+module and the text is the same on every call. Over many galaxies the letter is answer a about as often as a's
+share. Cross-entropy on these letters is therefore a proper scoring rule for the vote fractions, and the trained
+letter probabilities estimate the shares. During training the stand-in answers with that letter, so the program
+walks one volunteer's path down the tree and asks follow-ups the way volunteers reached them.
+
+Scoring. Each reached question is one call with max_tokens=1. Every option with a letter probability above zero
+opens its follow-ups. A question's values are the option probabilities (the expected value of each answer's
+indicator over the answer tokens), divided by their sum and clipped. An option without a probability stays
+without a value.
+
+Config. 256 px is 64 image tokens. With short requests and batch 10 with gradient checkpointing, a step is about
+1,600 tokens, below the 1,900 of the one config known to fit (the three earlier OOMs had about 3,000 tokens and
+no checkpointing).
+"""
+
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Per-question call asking which option ONE volunteer chose; trained on a hashed volunteer draw from the vote shares; read option-letter probabilities (1-token prefill calls) as the fractions."
+
+CONFIG = {
+    "image_size": 256,
+    "lora_rank": 16,
+    "lora_layers": "all",
+    "lr": 2e-4,
+    "batch_size": 10,
+    "grad_accum": 1,
+    "grad_checkpoint": True,
+    "augment": "flip_rot90",
+    "warmup_steps": 20,
+}
+
+LETTERS = string.ascii_uppercase
+QUESTION_IDS = tuple(api.QUESTIONS)
+QID = re.compile(r"Question id: ([a-z0-9-]+)")
+
+
+def parents(question):
+    return [(q, a) for (q, a), follow in api.FOLLOW_UP.items() if question in follow]
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    options = "\n".join(LETTERS[i] + ": " + a for i, a in enumerate(answers))
+    reached = parents(question)
+    context = ""
+    if 0 < len(reached) <= 2:
+        context = (" It is asked only of volunteers who had answered "
+                   + " or ".join("'" + a + "' to '" + q + "'" for q, a in reached) + ".")
+    return ("SDSS galaxy image. Question id: " + question + ".\n"
+            "One Galaxy Zoo volunteer was asked '" + question.replace("-", " ") + "'." + context
+            + " Options:\n" + options
+            + "\nWhich option did this volunteer choose? Reply with its letter only.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        options = [LETTERS[i] for i in range(len(api.QUESTIONS[question]))]
+        try:
+            probs = api.ask_probabilities(self.ask[question], image, options, max_tokens=1)
+        except Exception:
+            probs = None
+        if not isinstance(probs, dict):
+            return [api.NO_VALUE] * len(options)
+        vals = []
+        for o in options:
+            p = probs.get(o)
+            try:
+                vals.append(api.NO_VALUE if p is None else float(p))
+            except Exception:
+                vals.append(api.NO_VALUE)
+        return vals
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = self.read(q, image)
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is None or v > 0:
+                    todo += [f for f in api.FOLLOW_UP.get((q, a), ()) if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def question_of(request_text):
+    m = QID.search(request_text or "")
+    if m and m.group(1) in api.QUESTIONS:
+        return m.group(1)
+    return None
+
+
+def shares_of(question, fractions):
+    vals = list(fractions[api.question_slice(question)])
+    if any(v is None for v in vals):
+        return None
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    if total <= 0:
+        return None
+    return [v / total for v in vals]
+
+
+def position(question, fractions):
+    """A fixed position in [0, 1) from the galaxy's fractions and the question (a deterministic hash)."""
+    x = 0.0
+    for j, v in enumerate(fractions):
+        if v is not None:
+            x += float(v) * (j + 1.6180339887)
+    x += (QUESTION_IDS.index(question) + 1) * 0.7548776662
+    return (x * 7919.0) % 1.0
+
+
+def target_reply(request_text, fractions):
+    """Every request asks about one question, named in the request text ("Question id: <question>"). The target
+    is one capital letter: the letter (A, B, C ... in the order of api.QUESTIONS[question]) of the answer whose
+    interval of the cumulative vote shares (each share clipped to [0, 1] and divided by the question's sum,
+    answers with zero share skipped) holds the position u. u = frac(7919 * (sum over the galaxy's known
+    fractions f_j of f_j * (j + 1.618...) + (question index + 1) * 0.7548...)), a fixed arithmetic function of
+    the arguments with no randomness, so the same arguments always give the same letter. When the question
+    cannot be read from the request, or nobody was asked it for this galaxy (its fractions are None) or its
+    shares sum to 0, the target is "A"."""
+    question = question_of(request_text)
+    if question is None:
+        return LETTERS[0]
+    shares = shares_of(question, fractions)
+    if shares is None:
+        return LETTERS[0]
+    u = position(question, fractions)
+    cum, pick = 0.0, None
+    for i, s in enumerate(shares):
+        if s <= 0:
+            continue
+        cum += s
+        pick = i
+        if u < cum:
+            break
+    return LETTERS[pick if pick is not None else 0]
+```
+
+Candidate 1b3acbc93f41 (round 6, generation 2): Single call, ultra-compact reply (one tenths letter per answer, ~40 tokens), plain mean of 3 temperature-1 samples; memory-safe config (256px, batch 5, grad checkpointing).
+-> trained 1201.7 s on 60000 pairs (255 steps, last loss 0.49658); FAILED (too slow to score): scoring the 300 took longer than 1200.0 s
+```python
+"""One call per galaxy, trained on the full vote split, read as the mean of the trained reply distribution.
+
+The earlier sampled-mean file ran out of GPU memory: batch 8, no checkpointing, and about 3,000 tokens per step.
+This one keeps its idea and changes three things.
+* The reply is very short. It has ten lines and one letter per answer, separated by spaces. The letter states
+  the answer's share in tenths (A=0%, B=10%, ..., K=100%), and there are no question names. That is about 40
+  tokens instead of about 120, so three samples fit the scoring clock and training sees more galaxies.
+* 256 px images (64 tokens), batch 5, gradient checkpointing: about 1,600 tokens per step.
+* Cross-entropy on the rounded shares makes the adapter's letter distribution an estimate of the shares. The
+  plain mean of three temperature-1 samples approximates its expected value, which RMSE rewards, where greedy
+  would give its mode.
+
+Each sample is parsed (a line is read only when it has exactly the question's number of letters, and letters
+become fractions). Each question is divided by its sum, the samples are averaged place by place over the samples
+that have a value there, and the result is clipped. A question no sample read stays without a value.
+"""
+
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Single call, ultra-compact reply (one tenths letter per answer, ~40 tokens), plain mean of 3 temperature-1 samples; memory-safe config (256px, batch 5, grad checkpointing)."
+
+CONFIG = {
+    "image_size": 256,
+    "lora_rank": 16,
+    "lora_layers": "all",
+    "lr": 2e-4,
+    "batch_size": 5,
+    "grad_accum": 1,
+    "grad_checkpoint": True,
+    "augment": "flip_rot90",
+    "warmup_steps": 20,
+}
+
+SAMPLES = 3
+TEMPERATURE = 1.0
+LETTERS = string.ascii_uppercase
+SCALE = ", ".join(LETTERS[i] + "=" + str(10 * i) + "%" for i in range(11))
+LETTER = re.compile(r"(?<![A-Za-z])([A-K])(?![A-Za-z])")
+
+
+def question_lines():
+    return "\n".join(q + ": " + ", ".join(api.QUESTIONS[q]) for q in api.QUESTIONS)
+
+
+INSTRUCTIONS = (
+    "This is an SDSS galaxy image. Galaxy Zoo volunteers answered ten questions about it. For each question, "
+    "estimate the share of that question's volunteers who chose each answer, in tenths, written as one letter: "
+    + SCALE + ". Reply with exactly ten lines, one per question in the order below. Each line holds one letter "
+    "per answer, in the order listed, separated by single spaces. Write no question names, no explanation and "
+    "no preamble: begin directly with the first line and stop after the tenth.\n"
+    + question_lines()
+)
+
+
+def read_reply(text):
+    """The 30 values from one reply. Line i belongs to question i. It is read only when it holds exactly k
+    letters; letter n means n tenths. Other questions stay without a value."""
+    lines = [line for line in (text or "").splitlines() if line.strip()]
+    found = {}
+    for q, line in zip(api.QUESTIONS, lines):
+        letters = LETTER.findall(line)
+        if len(letters) == len(api.QUESTIONS[q]):
+            found[q] = [LETTERS.index(c) * 10 / 100.0 for c in letters]
+    return api.values(found)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(INSTRUCTIONS))
+
+    def forward(self, image):
+        try:
+            replies = api.ask_samples(self.predict, image, n=SAMPLES, temperature=TEMPERATURE)
+        except Exception:
+            replies = []
+        lists = [api.normalise(read_reply(t or "")) for t in (replies or [])]
+        if not lists:
+            return api.result([api.NO_VALUE] * api.N_VALUES)
+        return api.result(api.clip(api.mean(lists)))
+
+
+def shares_of(question, fractions):
+    k = len(api.QUESTIONS[question])
+    vals = list(fractions[api.question_slice(question)])
+    if any(v is None for v in vals):
+        return [1.0 / k] * k
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    if total <= 0:
+        return [1.0 / k] * k
+    return [v / total for v in vals]
+
+
+def target_reply(request_text, fractions):
+    """The program has one kind of request (sampled several times). The target is ten lines in the order of
+    api.QUESTIONS, each holding one capital letter per answer in the order of api.QUESTIONS[question],
+    separated by single spaces. The letter is the answer's share of the question's volunteers (clipped and
+    divided by the question's sum) rounded to the nearest tenth: A=0%, B=10%, ..., K=100%. For a question nobody
+    was asked for this galaxy (its fractions are None, or they sum to 0) every answer gets an equal share 1/k,
+    rounded the same way. request_text is not used."""
+    return "\n".join(" ".join(LETTERS[int(10 * s + 0.5)] for s in shares_of(q, fractions))
+                     for q in api.QUESTIONS)
+```
+
+Candidate 0245e1e587f6 (round 7, generation 2): Greedy single call, ultra-compact tenths-letter reply, throughput config (192px frozen vision, rank 32, lr 4e-4, batch 5 + checkpointing).
+-> trained 1203.1 s on 20000 pairs (275 steps, last loss 0.55076); validation RMSE 0.2973; values without a parsed answer 0 of 9000; constant-answer RMSE 0.2918; model calls while scoring 300, scoring took 235.3 s; optimisation step 0.0 s, variant B: no optimisation step during the search; the program as written
+```python
+"""The cheapest text route: one greedy call per galaxy, with as many galaxies seen as the clock allows.
+
+The only text-route file that trained (vision LoRA, 384 px, batch 4) took 191 steps over about 760 galaxies, and
+it scored worse than its constant-answer score. That looks like undertraining, not a wrong format. This file goes
+the other way on the config.
+* 192 px (36 image tokens) on a frozen vision tower.
+* An ultra-short reply: one letter per answer in tenths (A=0% ... K=100%), ten lines, no names, about 40 tokens.
+* Rank 32, lr 4e-4, warmup 10, so the adapter moves fast in its few hundred steps.
+* Batch 5 with gradient checkpointing: about 1,500 tokens per step, below the size known to fit.
+
+Decoding is greedy and there is one call per galaxy, so scoring is quick. A line is read only when it has exactly
+the question's number of letters, and letters become fractions. Each question is then divided by its sum and
+clipped. A question whose line is not read stays without a value.
+"""
+
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "Greedy single call, ultra-compact tenths-letter reply, throughput config (192px frozen vision, rank 32, lr 4e-4, batch 5 + checkpointing)."
+
+CONFIG = {
+    "image_size": 192,
+    "lora_rank": 32,
+    "lora_layers": "all",
+    "lr": 4e-4,
+    "batch_size": 5,
+    "grad_accum": 1,
+    "grad_checkpoint": True,
+    "augment": "flip_rot90",
+    "warmup_steps": 10,
+}
+
+LETTERS = string.ascii_uppercase
+SCALE = ", ".join(LETTERS[i] + "=" + str(10 * i) + "%" for i in range(11))
+LETTER = re.compile(r"(?<![A-Za-z])([A-K])(?![A-Za-z])")
+
+
+def question_lines():
+    return "\n".join(q + ": " + ", ".join(api.QUESTIONS[q]) for q in api.QUESTIONS)
+
+
+INSTRUCTIONS = (
+    "SDSS galaxy image. Galaxy Zoo volunteers answered ten questions about it. For each question give the share "
+    "of its volunteers who chose each answer, in tenths, as one letter: " + SCALE + ". Reply with exactly ten "
+    "lines, one per question in the order below, each holding one letter per answer in the order listed, "
+    "separated by single spaces. Write nothing else.\n"
+    + question_lines()
+)
+
+
+def read_reply(text):
+    """The 30 values from the reply. Line i belongs to question i. It is read only when it holds exactly k
+    letters; letter n means n tenths. Other questions stay without a value."""
+    lines = [line for line in (text or "").splitlines() if line.strip()]
+    found = {}
+    for q, line in zip(api.QUESTIONS, lines):
+        letters = LETTER.findall(line)
+        if len(letters) == len(api.QUESTIONS[q]):
+            found[q] = [LETTERS.index(c) * 10 / 100.0 for c in letters]
+    return api.values(found)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(INSTRUCTIONS))
+
+    def forward(self, image):
+        try:
+            text = api.ask(self.predict, image)
+        except Exception:
+            text = ""
+        return api.result(api.clip(api.normalise(read_reply(text or ""))))
+
+
+def shares_of(question, fractions):
+    k = len(api.QUESTIONS[question])
+    vals = list(fractions[api.question_slice(question)])
+    if any(v is None for v in vals):
+        return [1.0 / k] * k
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    if total <= 0:
+        return [1.0 / k] * k
+    return [v / total for v in vals]
+
+
+def target_reply(request_text, fractions):
+    """The program has one kind of request. The target is ten lines in the order of api.QUESTIONS, each holding
+    one capital letter per answer in the order of api.QUESTIONS[question], separated by single spaces. The letter
+    is the answer's share of the question's volunteers (clipped and divided by the question's sum) rounded to the
+    nearest tenth: A=0%, B=10%, ..., K=100%. For a question nobody was asked for this galaxy (its fractions are
+    None, or they sum to 0) every answer gets an equal share 1/k, rounded the same way. request_text is not
+    used."""
+    return "\n".join(" ".join(LETTERS[int(10 * s + 0.5)] for s in shares_of(q, fractions))
+                     for q in api.QUESTIONS)
+```
+
+Candidate b6ad0610e718 (round 8, generation 2): One-volunteer letter-probability readout per question at 416px with vision-tower LoRA and plain-words question glosses.
+-> trained 1200.7 s on 82369 pairs (327 steps, last loss 0.18429); validation RMSE 0.2418; values without a parsed answer 0 of 9000; constant-answer RMSE 0.2885; model calls while scoring 3000, scoring took 527.5 s; optimisation step 0.0 s, variant B: no optimisation step during the search; the program as written
+```python
+"""One call per question asking which option ONE volunteer chose, read from the option-letter probabilities. This
+file uses near-native resolution and also trains LoRA on the vision tower.
+
+Bars, arm count, winding and bulge shape are small features. Here the image is 416 px (169 tokens, almost the
+full 424 px) and LoRA also adapts the vision encoder, so those details can reach the answer. Scoring calls are
+prefills of one token, so the larger image costs little at scoring. Each request also carries a one-line
+plain-words gloss of the question, which helps the model before and during training.
+
+Training targets. target_reply writes the letter of one volunteer's answer: the answer at a fixed position u of
+the question's cumulative vote shares, u computed by a fixed arithmetic hash of the galaxy's fractions and the
+question (no randomness). Cross-entropy on these letters is a proper scoring rule for the shares. The stand-in
+answers with the letter, so during training the program walks one volunteer's path through the tree.
+
+Scoring. Each reached question is one call with max_tokens=1. Every option with a probability above zero opens its
+follow-ups. A question's values are its option probabilities divided by their sum and clipped. An option without
+a probability stays without a value.
+
+Config: batch 5 with gradient checkpointing, about 1,500 tokens per step, below the 1,900 of the vision-LoRA
+config known to fit; lr 1e-4.
+"""
+
+import re
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = "One-volunteer letter-probability readout per question at 416px with vision-tower LoRA and plain-words question glosses."
+
+CONFIG = {
+    "image_size": 416,
+    "train_vision": True,
+    "lora_rank": 16,
+    "lora_layers": "all",
+    "lr": 1e-4,
+    "batch_size": 5,
+    "grad_accum": 1,
+    "grad_checkpoint": True,
+    "augment": "flip_rot90",
+    "warmup_steps": 20,
+}
+
+LETTERS = string.ascii_uppercase
+QUESTION_IDS = tuple(api.QUESTIONS)
+QID = re.compile(r"Question id: ([a-z0-9-]+)")
+
+GLOSS = {
+    "smooth-or-featured": "Is the galaxy simply smooth, does it show a disk or features, or is it a star or artifact?",
+    "disk-edge-on": "Is the disk seen exactly edge-on?",
+    "has-spiral-arms": "Are there spiral arms?",
+    "bar": "Is there a bar through the centre?",
+    "bulge-size": "How prominent is the central bulge?",
+    "something-odd": "Is there anything odd, such as a merger, ring, dust lane or disturbance?",
+    "how-rounded": "How round is the smooth galaxy?",
+    "bulge-shape": "What shape is the bulge of the edge-on disk?",
+    "spiral-winding": "How tightly wound are the spiral arms?",
+    "spiral-arm-count": "How many spiral arms are there?",
+}
+
+
+def parents(question):
+    return [(q, a) for (q, a), follow in api.FOLLOW_UP.items() if question in follow]
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    options = "\n".join(LETTERS[i] + ": " + a for i, a in enumerate(answers))
+    reached = parents(question)
+    context = ""
+    if 0 < len(reached) <= 2:
+        context = (" It is asked only of volunteers who had answered "
+                   + " or ".join("'" + a + "' to '" + q + "'" for q, a in reached) + ".")
+    gloss = GLOSS.get(question, "")
+    return ("SDSS galaxy image. Question id: " + question + ".\n"
+            "One Galaxy Zoo volunteer was asked '" + question.replace("-", " ") + "'"
+            + (" (" + gloss + ")" if gloss else "") + "." + context
+            + " Options:\n" + options
+            + "\nWhich option did this volunteer choose? Reply with its letter only.")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.ask = {q: dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))) for q in api.QUESTIONS}
+
+    def read(self, question, image):
+        options = [LETTERS[i] for i in range(len(api.QUESTIONS[question]))]
+        try:
+            probs = api.ask_probabilities(self.ask[question], image, options, max_tokens=1)
+        except Exception:
+            probs = None
+        if not isinstance(probs, dict):
+            return [api.NO_VALUE] * len(options)
+        vals = []
+        for o in options:
+            p = probs.get(o)
+            try:
+                vals.append(api.NO_VALUE if p is None else float(p))
+            except Exception:
+                vals.append(api.NO_VALUE)
+        return vals
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = self.read(q, image)
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is None or v > 0:
+                    todo += [f for f in api.FOLLOW_UP.get((q, a), ()) if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def question_of(request_text):
+    m = QID.search(request_text or "")
+    if m and m.group(1) in api.QUESTIONS:
+        return m.group(1)
+    return None
+
+
+def shares_of(question, fractions):
+    vals = list(fractions[api.question_slice(question)])
+    if any(v is None for v in vals):
+        return None
+    vals = [min(1.0, max(0.0, float(v))) for v in vals]
+    total = sum(vals)
+    if total <= 0:
+        return None
+    return [v / total for v in vals]
+
+
+def position(question, fractions):
+    """A fixed position in [0, 1) from the galaxy's fractions and the question (a deterministic hash)."""
+    x = 0.0
+    for j, v in enumerate(fractions):
+        if v is not None:
+            x += float(v) * (j + 1.6180339887)
+    x += (QUESTION_IDS.index(question) + 1) * 0.7548776662
+    return (x * 7919.0) % 1.0
+
+
+def target_reply(request_text, fractions):
+    """Every request asks about one question, named in the request text ("Question id: <question>"). The target
+    is one capital letter: the letter (A, B, C ... in the order of api.QUESTIONS[question]) of the answer whose
+    interval of the cumulative vote shares (each share clipped to [0, 1] and divided by the question's sum,
+    answers with zero share skipped) holds the position u. u = frac(7919 * (sum over the galaxy's known
+    fractions f_j of f_j * (j + 1.618...) + (question index + 1) * 0.7548...)), a fixed arithmetic function of
+    the arguments with no randomness, so the same arguments always give the same letter. When the question
+    cannot be read from the request, or nobody was asked it for this galaxy (its fractions are None) or its
+    shares sum to 0, the target is "A"."""
+    question = question_of(request_text)
+    if question is None:
+        return LETTERS[0]
+    shares = shares_of(question, fractions)
+    if shares is None:
+        return LETTERS[0]
+    u = position(question, fractions)
+    cum, pick = 0.0, None
+    for i, s in enumerate(shares):
+        if s <= 0:
+            continue
+        cum += s
+        pick = i
+        if u < cum:
+            break
+    return LETTERS[pick if pick is not None else 0]
+```
+
+This is generation 3 of 5. Write exactly 4 new candidate files (program + CONFIG +
+target_reply). They train and run at the same time and none of them sees the others' results, so spend them on
+4 different directions (how the model is asked and trained to answer, how many calls, which config), not on
+small variations of one idea. 8 more candidates can be tried after these.
+
+Reply with 4 sections and nothing else, each of the form
+
+### Candidate <n>: <one line: what this file tries and why>
+Based on: <the id of the candidate above whose file you started from, or "new">
+```python
+<the complete file>
+```

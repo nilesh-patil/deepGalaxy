@@ -1,0 +1,22 @@
+model: smolvlm2-2.2b
+route: head
+prompt: head
+answer_format: named
+image_size: 256
+processor_kwargs:
+  size:
+    longest_edge: 256
+lora_rank: 128
+lora_layers: attn
+train_vision: true
+lr: 0.0002
+head_lr: 0.001
+head_width: 512
+batch_size: 16
+grad_accum: 1
+grad_checkpoint: false
+augment: flip_rot
+warmup_steps: 20
+weight_decay: 0.0
+max_new_tokens: 256
+seed: 0

@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a colour image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers looking at this image were asked a question about it; they often disagree.\nQuestion: smooth-or-featured. Is the galaxy simply smooth and rounded with no sign of a disk or features, does it show features or a disk, or is the image a star or artifact?\nA) smooth\nB) featured-or-disk\nC) artifact\nThink of eight volunteers picked at random. Reply with only the capital letters of their eight answers, separated by spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a colour image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers looking at this image were asked a question about it; they often disagree.\nQuestion: disk-edge-on. Could this be a disk viewed edge-on (a thin line or flat ellipse seen from the side)?\nIt was asked only of volunteers who had answered 'featured-or-disk' to 'smooth-or-featured'.\nA) yes\nB) no\nThink of eight volunteers picked at random. Reply with only the capital letters of their eight answers, separated by spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a colour image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers looking at this image were asked a question about it; they often disagree.\nQuestion: has-spiral-arms. Is there any sign of a spiral arm pattern?\nIt was asked only of volunteers who had answered 'yes' to 'bar' or 'no' to 'bar'.\nA) yes\nB) no\nThink of eight volunteers picked at random. Reply with only the capital letters of their eight answers, separated by spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a colour image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers looking at this image were asked a question about it; they often disagree.\nQuestion: bar. Is there a sign of a bar (a straight elongated feature) through the centre of the galaxy?\nIt was asked only of volunteers who had answered 'no' to 'disk-edge-on'.\nA) yes\nB) no\nThink of eight volunteers picked at random. Reply with only the capital letters of their eight answers, separated by spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a colour image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers looking at this image were asked a question about it; they often disagree.\nQuestion: bulge-size. How prominent is the central bulge compared with the rest of the galaxy?\nIt was asked only of volunteers who had answered 'no' to 'has-spiral-arms' or '1' to 'spiral-arm-count' or '2' to 'spiral-arm-count' or '3' to 'spiral-arm-count' or '4' to 'spiral-arm-count' or 'more-than-4' to 'spiral-arm-count' or 'cant-tell' to 'spiral-arm-count'.\nA) dominant\nB) obvious\nC) just-noticeable\nD) no\nThink of eight volunteers picked at random. Reply with only the capital letters of their eight answers, separated by spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a colour image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers looking at this image were asked a question about it; they often disagree.\nQuestion: something-odd. Is there anything odd (a ring, lens, disturbance, dust lane, irregular shape, merger, overlapping object)?\nIt was asked only of volunteers who had answered 'dominant' to 'bulge-size' or 'obvious' to 'bulge-size' or 'just-noticeable' to 'bulge-size' or 'no' to 'bulge-size' or 'round' to 'how-rounded' or 'in-between' to 'how-rounded' or 'cigar' to 'how-rounded' or 'round' to 'bulge-shape' or 'boxy' to 'bulge-shape' or 'no-bulge' to 'bulge-shape'.\nA) yes\nB) no\nThink of eight volunteers picked at random. Reply with only the capital letters of their eight answers, separated by spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a colour image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers looking at this image were asked a question about it; they often disagree.\nQuestion: how-rounded. How rounded is the galaxy: completely round, in between, or cigar-shaped?\nIt was asked only of volunteers who had answered 'smooth' to 'smooth-or-featured'.\nA) round\nB) in-between\nC) cigar\nThink of eight volunteers picked at random. Reply with only the capital letters of their eight answers, separated by spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a colour image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers looking at this image were asked a question about it; they often disagree.\nQuestion: bulge-shape. Seen edge-on, does the galaxy have a bulge at its centre, and if so what shape?\nIt was asked only of volunteers who had answered 'yes' to 'disk-edge-on'.\nA) round\nB) boxy\nC) no-bulge\nThink of eight volunteers picked at random. Reply with only the capital letters of their eight answers, separated by spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a colour image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers looking at this image were asked a question about it; they often disagree.\nQuestion: spiral-winding. How tightly wound do the spiral arms appear?\nIt was asked only of volunteers who had answered 'yes' to 'has-spiral-arms'.\nA) tight\nB) medium\nC) loose\nThink of eight volunteers picked at random. Reply with only the capital letters of their eight answers, separated by spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is a colour image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers looking at this image were asked a question about it; they often disagree.\nQuestion: spiral-arm-count. How many spiral arms are there?\nIt was asked only of volunteers who had answered 'tight' to 'spiral-winding' or 'medium' to 'spiral-winding' or 'loose' to 'spiral-winding'.\nA) 1\nB) 2\nC) 3\nD) 4\nE) more-than-4\nF) cant-tell\nThink of eight volunteers picked at random. Reply with only the capital letters of their eight answers, separated by spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

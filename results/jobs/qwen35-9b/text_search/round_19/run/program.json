@@ -1,0 +1,389 @@
+{
+  "ask['smooth-or-featured|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: smooth-or-featured. Letter order: forward.\nTen Galaxy Zoo volunteers were asked 'smooth or featured' (Is the galaxy simply smooth, does it show a disk or features, or is it a star or artifact?). Options:\nA: smooth\nB: featured-or-disk\nC: artifact\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['smooth-or-featured|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: smooth-or-featured. Letter order: reversed.\nTen Galaxy Zoo volunteers were asked 'smooth or featured' (Is the galaxy simply smooth, does it show a disk or features, or is it a star or artifact?). Options:\nA: artifact\nB: featured-or-disk\nC: smooth\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: disk-edge-on. Letter order: forward.\nTen Galaxy Zoo volunteers were asked 'disk edge on' (Is the disk seen exactly edge-on?). Options:\nA: yes\nB: no\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: disk-edge-on. Letter order: reversed.\nTen Galaxy Zoo volunteers were asked 'disk edge on' (Is the disk seen exactly edge-on?). Options:\nA: no\nB: yes\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: has-spiral-arms. Letter order: forward.\nTen Galaxy Zoo volunteers were asked 'has spiral arms' (Are there spiral arms?). Options:\nA: yes\nB: no\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: has-spiral-arms. Letter order: reversed.\nTen Galaxy Zoo volunteers were asked 'has spiral arms' (Are there spiral arms?). Options:\nA: no\nB: yes\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: bar. Letter order: forward.\nTen Galaxy Zoo volunteers were asked 'bar' (Is there a bar through the centre?). Options:\nA: yes\nB: no\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: bar. Letter order: reversed.\nTen Galaxy Zoo volunteers were asked 'bar' (Is there a bar through the centre?). Options:\nA: no\nB: yes\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: bulge-size. Letter order: forward.\nTen Galaxy Zoo volunteers were asked 'bulge size' (How prominent is the central bulge?). Options:\nA: dominant\nB: obvious\nC: just-noticeable\nD: no\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: bulge-size. Letter order: reversed.\nTen Galaxy Zoo volunteers were asked 'bulge size' (How prominent is the central bulge?). Options:\nA: no\nB: just-noticeable\nC: obvious\nD: dominant\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: something-odd. Letter order: forward.\nTen Galaxy Zoo volunteers were asked 'something odd' (Is there anything odd, such as a merger, ring, dust lane or disturbance?). Options:\nA: yes\nB: no\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: something-odd. Letter order: reversed.\nTen Galaxy Zoo volunteers were asked 'something odd' (Is there anything odd, such as a merger, ring, dust lane or disturbance?). Options:\nA: no\nB: yes\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: how-rounded. Letter order: forward.\nTen Galaxy Zoo volunteers were asked 'how rounded' (How round is the smooth galaxy?). Options:\nA: round\nB: in-between\nC: cigar\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: how-rounded. Letter order: reversed.\nTen Galaxy Zoo volunteers were asked 'how rounded' (How round is the smooth galaxy?). Options:\nA: cigar\nB: in-between\nC: round\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: bulge-shape. Letter order: forward.\nTen Galaxy Zoo volunteers were asked 'bulge shape' (What shape is the bulge of the edge-on disk?). Options:\nA: round\nB: boxy\nC: no-bulge\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: bulge-shape. Letter order: reversed.\nTen Galaxy Zoo volunteers were asked 'bulge shape' (What shape is the bulge of the edge-on disk?). Options:\nA: no-bulge\nB: boxy\nC: round\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: spiral-winding. Letter order: forward.\nTen Galaxy Zoo volunteers were asked 'spiral winding' (How tightly wound are the spiral arms?). Options:\nA: tight\nB: medium\nC: loose\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: spiral-winding. Letter order: reversed.\nTen Galaxy Zoo volunteers were asked 'spiral winding' (How tightly wound are the spiral arms?). Options:\nA: loose\nB: medium\nC: tight\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|forward']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: spiral-arm-count. Letter order: forward.\nTen Galaxy Zoo volunteers were asked 'spiral arm count' (How many spiral arms are there?). Options:\nA: 1\nB: 2\nC: 3\nD: 4\nE: more-than-4\nF: cant-tell\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count|reversed']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Question id: spiral-arm-count. Letter order: reversed.\nTen Galaxy Zoo volunteers were asked 'spiral arm count' (How many spiral arms are there?). Options:\nA: cant-tell\nB: more-than-4\nC: 4\nD: 3\nE: 2\nF: 1\nWrite the letters the ten volunteers chose, in the order they answered, separated by single spaces, and nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

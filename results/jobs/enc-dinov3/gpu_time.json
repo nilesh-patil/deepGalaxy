@@ -1,0 +1,33 @@
+{
+ "vm_hours": {
+  "what": "hours the VMs created under this job's name were running, from each start to each stop, all stages of the job together (set-up, prompt optimisation, search runs, the two-hour run, scoring, waiting); VMs were handed from job to job, so this is not the time of this job alone",
+  "vms": [
+   {
+    "vm": "w2",
+    "starts": 1,
+    "hours": 2.065
+   }
+  ],
+  "total_hours": 2.065,
+  "also_ran_on_vms_of": [
+   "enc-siglip2",
+   "qwen35-4b"
+  ],
+  "its_vms_also_ran": []
+ },
+ "later_runs": {
+  "f_bestval": {
+   "vm": "later-run VM 15",
+   "what": "wall clock of the run's training step and of its scoring step in the queue of the VM it ran on, from the start of each step to its end (model build, compilation, the readings and the copies included)",
+   "training_step": "bestval",
+   "training_seconds": 7622,
+   "training_rc": 0,
+   "training_starts": 1,
+   "not_included": "set-up of the VM, cache builds, speed checks and trial runs: 2583 seconds on that VM, shared by the 4 runs trained there",
+   "scoring_step": "tta_dinov3",
+   "scoring_seconds": 1550,
+   "scoring_rc": 0,
+   "scoring_starts": 1
+  }
+ }
+}

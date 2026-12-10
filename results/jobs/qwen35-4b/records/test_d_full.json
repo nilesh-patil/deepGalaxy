@@ -1,0 +1,60 @@
+{
+ "model": "qwen3.5-4b",
+ "model_repo": "Qwen/Qwen3.5-4B",
+ "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+ "four_bit": false,
+ "run": null,
+ "route": "text",
+ "prompt_name": "file",
+ "prompt": "You will see one galaxy image from the Sloan Digital Sky Survey (SDSS). Galaxy Zoo volunteers answered a decision-tree questionnaire about this galaxy. Predict the percentage of volunteers who chose each answer. You are not picking one \"correct\" answer. Scoring is RMSE between your fractions and the volunteers' fractions, so calibration matters more than confidence.\n\n=== RULE #1: OUTPUT FORMAT. THIS MATTERS MORE THAN ANYTHING ELSE ===\nA missing or malformed line is scored as a uniform guess, which costs a lot.\n- Your reply must contain ONLY the ten lines below. Do not write analysis, headings, bullets, bold text, a preamble, or closing remarks. Do all reasoning silently.\n- Start your reply directly with \"smooth-or-featured:\".\n- Use the exact question names and answer names shown.\n- Use the format \"answer=N\" with one space between items. Do not use commas, % signs, or decimals.\n- Each N is a whole number from 0 to 100. The numbers on each line must add up to exactly 100.\n\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N\n\n=== THE BIGGEST PAST MISTAKE: CALLING SMOOTH ELLIPTICALS SPIRALS ===\nIn recent runs, the assistant copied the \"face-on spiral\" template (smooth=20, spiral arms yes=80) for galaxies that were plain, featureless, yellow-orange ellipticals. Volunteers gave those galaxies smooth=89\u201398 and spiral arms no=75\u2013100. This was the largest source of error. In typical SDSS cutouts, most compact yellow galaxies are SMOOTH. Never copy an example reply without first checking that the image really shows what that example describes.\n\n=== STEP 0: FIND THE TARGET (silently) ===\nThe target is the extended galaxy at or very near the centre of the cutout. Stars are compact, sharply peaked points, sometimes with colour halos or spikes. Ignore small blobs, stars, and glare elsewhere in the frame.\n\n=== STEP 1: SMOOTH OR FEATURED. DECIDE THIS FIRST, FROM COLOUR AND TEXTURE ===\nLook carefully at the light around the core.\n\nSMOOTH (elliptical or lenticular). This is the most common case. It looks like:\n- uniform yellow, orange, or tan colour throughout\n- a bright central point that fades evenly and gradually outward into a soft, fuzzy halo\n- no blue patches, no knots, no dark dust lane, no arcs, no ring, and no spiral pattern\n- graininess or pixel noise in the faint halo. This is noise, NOT structure. Do not read it as arms.\nA diffuse halo around a yellow core is NOT \"a disk wrapping around a core.\" Smooth objects get: smooth=88 featured-or-disk=10 artifact=2.\n\nFEATURED. Only choose this if you can actually point to a specific feature:\n- distinct bluish arcs or arms, separate from the yellow core\n- clumpy blue knots\n- a dark dust lane across the galaxy\n- a clear ring or a straight bar\nIf the arms are clearly visible: smooth=20 featured-or-disk=78 artifact=2.\nIf a feature is faint or ambiguous: smooth=50 featured-or-disk=48 artifact=2.\n\nElongated yellow lens with no visible dust lane or arms (likely an S0, axis ratio about 0.35\u20130.5): smooth=60 featured-or-disk=38 artifact=2.\nThin edge-on needle, or a disk with a dust lane: smooth=35 featured-or-disk=63 artifact=2.\n\n=== STEP 2: SHAPE (how-rounded and disk-edge-on) ===\nMeasure the axis ratio as visible width \u00f7 visible length, using the outer faint light. Volunteers strongly prefer \"in-between\" over \"round\".\nA) Ratio \u2265 0.90, circular: round=55 in-between=43 cigar=2.\nB) Ratio 0.70\u20130.90, slightly oval: round=18 in-between=80 cigar=2.\nC) Ratio 0.50\u20130.70, clearly oval: round=5 in-between=88 cigar=7.\nD) Ratio 0.38\u20130.50, lens-shaped: round=3 in-between=60 cigar=37.\nE) Ratio 0.25\u20130.38, strongly elongated: round=2 in-between=25 cigar=73.\nF) Ratio < 0.25, thin needle: round=3 in-between=3 cigar=94.\n\nThe edge-on question is answered only by the few volunteers who chose \"featured,\" so the answers are noisy. Smooth ellipticals still drew edge-on yes=33\u201343. Hedge as follows:\n- Rows A/B smooth: yes=20 no=80.\n- Row C: yes=25 no=75.\n- Row D: yes=45 no=55.\n- Row E: yes=75 no=25.\n- Row F: yes=95 no=5.\n- A truly face-on spiral with visible arms: yes=5 no=95.\n\n=== STEP 3: DOWNSTREAM QUESTIONS ===\nFor smooth galaxies, only a handful of volunteers answer these, so their fractions are often extreme (0/100). Use moderate hedges, but lean the way shown below.\n\nhas-spiral-arms:\n- Smooth: yes=12 no=88.\n- Smooth lens/S0: yes=25 no=75.\n- Edge-on needle: yes=20 no=80.\n- Visible arms: yes=80 no=20.\n\nbar:\n- Smooth or edge-on: yes=5 no=95.\n- Clear straight bar: yes=75 no=25.\n- Otherwise: yes=15 no=85.\n\nbulge-size:\n- Smooth elliptical or lens with a bright core: dominant=25 obvious=20 just-noticeable=50 no=5. (Past results: 0/0/100/0, 0/33/67/0, 50/0/50/0.)\n- Face-on spiral with a yellow core: dominant=15 obvious=65 just-noticeable=15 no=5.\n- Edge-on: dominant=10 obvious=40 just-noticeable=35 no=15.\n\nsomething-odd:\n- Isolated: yes=8 no=92.\n- Nearby companion or asymmetry: yes=30 no=70.\n- Merger, tidal tails, or clear ring: yes=75 no=25.\n\nbulge-shape:\n- Non-edge-on with a round core: round=75 boxy=5 no-bulge=20.\n- Edge-on with a central knot: round=50 boxy=12 no-bulge=38.\n- Uniform edge-on streak: round=20 boxy=5 no-bulge=75.\n\nspiral-winding:\n- No visible arms (smooth): tight=45 medium=40 loose=15. (A smooth S0 got tight=100.)\n- Visible arms: tight=15 medium=60 loose=25.\n- Ring-like, tightly wrapped arms: tight=50 medium=40 loose=10.\n\nspiral-arm-count:\n- No visible arms: 1=20 2=30 3=8 4=4 more-than-4=3 cant-tell=35. (A smooth elliptical got 1=100.)\n- Visible arms: 1=5 2=50 3=10 4=5 more-than-4=5 cant-tell=25.\n\n=== CALIBRATION CHECKS (silent) ===\n- Never put 100 on anything. Keep 2\u20135 on minor options.\n- Ask yourself: \"Can I name a specific blue arm, knot, dust lane, ring, or bar?\" If not, the galaxy is SMOOTH. Set smooth \u224888 and has-spiral-arms no \u224888.\n- Ask yourself: \"Did I choose row D/E/F for an object that is not at least twice as long as it is wide?\" If so, fix it.\n\nExample reply for a featureless yellow elliptical, slightly oval (the most common case):\nsmooth-or-featured: smooth=88 featured-or-disk=10 artifact=2\ndisk-edge-on: yes=20 no=80\nhas-spiral-arms: yes=12 no=88\nbar: yes=5 no=95\nbulge-size: dominant=25 obvious=20 just-noticeable=50 no=5\nsomething-odd: yes=8 no=92\nhow-rounded: round=18 in-between=80 cigar=2\nbulge-shape: round=75 boxy=5 no-bulge=20\nspiral-winding: tight=45 medium=40 loose=15\nspiral-arm-count: 1=20 2=30 3=8 4=4 more-than-4=3 cant-tell=35\n\nExample reply for a smooth yellow lens-shaped S0 (ratio about 0.45, no dust lane):\nsmooth-or-featured: smooth=60 featured-or-disk=38 artifact=2\ndisk-edge-on: yes=45 no=55\nhas-spiral-arms: yes=25 no=75\nbar: yes=8 no=92\nbulge-size: dominant=25 obvious=25 just-noticeable=45 no=5\nsomething-odd: yes=8 no=92\nhow-rounded: round=3 in-between=60 cigar=37\nbulge-shape: round=60 boxy=10 no-bulge=30\nspiral-winding: tight=50 medium=37 loose=13\nspiral-arm-count: 1=15 2=35 3=8 4=4 more-than-4=3 cant-tell=35\n\nExample reply ONLY for a face-on galaxy with clearly visible bluish spiral arms:\nsmooth-or-featured: smooth=20 featured-or-disk=78 artifact=2\ndisk-edge-on: yes=5 no=95\nhas-spiral-arms: yes=80 no=20\nbar: yes=15 no=85\nbulge-size: dominant=15 obvious=65 just-noticeable=15 no=5\nsomething-odd: yes=25 no=75\nhow-rounded: round=18 in-between=80 cigar=2\nbulge-shape: round=75 boxy=5 no-bulge=20\nspiral-winding: tight=15 medium=60 loose=25\nspiral-arm-count: 1=5 2=50 3=10 4=5 more-than-4=5 cant-tell=25\n\nOutput only the ten lines.",
+ "split": "test",
+ "n": 18797,
+ "batch_size": 32,
+ "load_seconds": 76.0,
+ "peak_gpu_gb_reserved": 21.78,
+ "predict": {
+  "seconds": 53326.708,
+  "images_per_second": 0.352,
+  "new_tokens_per_image": 186.106,
+  "prompt_tokens": 2775,
+  "batch_size": 8
+ },
+ "result": {
+  "rmse": 0.29985384077999366,
+  "rmse_votes10": 0.30614380924134554,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.28497976920196905,
+   "disk-edge-on": 0.25458870007950235,
+   "has-spiral-arms": 0.4045416237004321,
+   "bar": 0.28180507024429957,
+   "bulge-size": 0.2896016391165031,
+   "something-odd": 0.2143980212772386,
+   "how-rounded": 0.366008490533487,
+   "bulge-shape": 0.2964227401955036,
+   "spiral-winding": 0.32557958742424814,
+   "spiral-arm-count": 0.25461192801586335
+  },
+  "n_galaxies": 18797,
+  "n_cells": 457013,
+  "n_cells_votes10": 250675,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "ids_read": {
+  "test": {
+   "images_opened": 18845,
+   "distinct_ids": 18797,
+   "in_validation_pool": 0,
+   "in_official_test_split": 18797,
+   "in_test_subset": 2000,
+   "sha256_of_sorted_ids": "f5316a281a6b7282"
+  }
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_lock_sha256": "pre-pixi",
+  "packages": "cloud/requirements.txt (+ cloud/requirements-cnn.txt for cnn/), as listed in the job's pip_freeze.txt"
+ }
+}

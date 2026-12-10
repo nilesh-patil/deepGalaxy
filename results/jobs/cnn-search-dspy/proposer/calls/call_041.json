@@ -1,0 +1,30 @@
+{
+ "call": 41,
+ "key": "efd9de9844e7bcd5bcfb",
+ "state": "cnn-search generation 3",
+ "instructions_sha256": "04242e5c8ef3bf0e",
+ "reply_chars": 6883,
+ "value": 0.7670802660719893,
+ "r": 0.1947330365991486,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 51328,
+ "gpu_seconds": 330.6,
+ "reached_training": true,
+ "file": "calls/call_041.py",
+ "file_sha256": "d1beadd9ae5448f0",
+ "declared": {
+  "idea": "rung 0 recipe (75 px 2018 pipeline, masked MSE) with the plain convnet swapped for ImageNet-pretrained ConvNeXtTiny, fine-tuned with AdamW 2e-4, warm-up + cosine",
+  "category": "architecture",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: keras.applications ConvNeXtTiny imagenet weights",
+  "input_px": "75",
+  "loss": "mean squared error on the vote fractions of asked questions"
+ },
+ "vm_slot": "trial VM 1",
+ "train_seconds": 246.9,
+ "params": 27843198,
+ "val_pool_rmse_2000": 0.19479187401149795,
+ "n_scored": 1700,
+ "feedback": "value 0.7671; r = 0.1947 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 51328 images in its 300 s"
+}

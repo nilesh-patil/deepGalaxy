@@ -1,0 +1,6 @@
+{
+ "every_seconds": 300,
+ "weights_in": "ema",
+ "state_in": null,
+ "why": "the file trains with train_on_batch, so the model's variables are the weights at every step; from half of the budget on it keeps an average of the weights in the local list `ema` and puts it into the model when training ends. A reading takes the average once it exists, the model's variables before."
+}

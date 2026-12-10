@@ -1,0 +1,199 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it; a follow-up was asked only of volunteers whose earlier answer led to it. For each question give the letter of the split of the votes (percent per answer, answers in the order listed) closest to the real one, from the table for its number of answers, or - if no volunteer was asked it.\n2 answers: A=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\n3 answers: A=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\n4 answers: A=100/0/0/0 B=50/50/0/0 C=50/0/50/0 D=50/0/0/50 E=0/100/0/0 F=0/50/50/0 G=0/50/0/50 H=0/0/100/0 I=0/0/50/50 J=0/0/0/100\n6 answers: A=100/0/0/0/0/0 B=0/100/0/0/0/0 C=0/0/100/0/0/0 D=0/0/0/100/0/0 E=0/0/0/0/100/0 F=0/0/0/0/0/100\nQuestions, in this order:\nQ1 smooth-or-featured: smooth / featured-or-disk / artifact\nQ2 disk-edge-on: yes / no\nQ3 has-spiral-arms: yes / no\nQ4 bar: yes / no\nQ5 bulge-size: dominant / obvious / just-noticeable / no\nQ6 something-odd: yes / no\nQ7 how-rounded: round / in-between / cigar\nQ8 bulge-shape: round / boxy / no-bulge\nQ9 spiral-winding: tight / medium / loose\nQ10 spiral-arm-count: 1 / 2 / 3 / 4 / more-than-4 / cant-tell\nReply with exactly ten answers, one per question in this order, separated by single spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it; a follow-up was asked only of volunteers whose earlier answer led to it. For each question give the letter of the split of the votes (percent per answer, answers in the order listed) closest to the real one, from the table for its number of answers, or - if no volunteer was asked it.\n2 answers: A=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\n3 answers: A=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\n4 answers: A=100/0/0/0 B=50/50/0/0 C=50/0/50/0 D=50/0/0/50 E=0/100/0/0 F=0/50/50/0 G=0/50/0/50 H=0/0/100/0 I=0/0/50/50 J=0/0/0/100\n6 answers: A=100/0/0/0/0/0 B=0/100/0/0/0/0 C=0/0/100/0/0/0 D=0/0/0/100/0/0 E=0/0/0/0/100/0 F=0/0/0/0/0/100\nQuestions, in this order:\nQ1 disk-edge-on: yes / no\nQ2 has-spiral-arms: yes / no\nQ3 bar: yes / no\nQ4 bulge-size: dominant / obvious / just-noticeable / no\nQ5 something-odd: yes / no\nQ6 how-rounded: round / in-between / cigar\nQ7 bulge-shape: round / boxy / no-bulge\nQ8 spiral-winding: tight / medium / loose\nQ9 spiral-arm-count: 1 / 2 / 3 / 4 / more-than-4 / cant-tell\nQ10 smooth-or-featured: smooth / featured-or-disk / artifact\nReply with exactly ten answers, one per question in this order, separated by single spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it; a follow-up was asked only of volunteers whose earlier answer led to it. For each question give the letter of the split of the votes (percent per answer, answers in the order listed) closest to the real one, from the table for its number of answers, or - if no volunteer was asked it.\n2 answers: A=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\n3 answers: A=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\n4 answers: A=100/0/0/0 B=50/50/0/0 C=50/0/50/0 D=50/0/0/50 E=0/100/0/0 F=0/50/50/0 G=0/50/0/50 H=0/0/100/0 I=0/0/50/50 J=0/0/0/100\n6 answers: A=100/0/0/0/0/0 B=0/100/0/0/0/0 C=0/0/100/0/0/0 D=0/0/0/100/0/0 E=0/0/0/0/100/0 F=0/0/0/0/0/100\nQuestions, in this order:\nQ1 has-spiral-arms: yes / no\nQ2 bar: yes / no\nQ3 bulge-size: dominant / obvious / just-noticeable / no\nQ4 something-odd: yes / no\nQ5 how-rounded: round / in-between / cigar\nQ6 bulge-shape: round / boxy / no-bulge\nQ7 spiral-winding: tight / medium / loose\nQ8 spiral-arm-count: 1 / 2 / 3 / 4 / more-than-4 / cant-tell\nQ9 smooth-or-featured: smooth / featured-or-disk / artifact\nQ10 disk-edge-on: yes / no\nReply with exactly ten answers, one per question in this order, separated by single spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it; a follow-up was asked only of volunteers whose earlier answer led to it. For each question give the letter of the split of the votes (percent per answer, answers in the order listed) closest to the real one, from the table for its number of answers, or - if no volunteer was asked it.\n2 answers: A=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\n3 answers: A=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\n4 answers: A=100/0/0/0 B=50/50/0/0 C=50/0/50/0 D=50/0/0/50 E=0/100/0/0 F=0/50/50/0 G=0/50/0/50 H=0/0/100/0 I=0/0/50/50 J=0/0/0/100\n6 answers: A=100/0/0/0/0/0 B=0/100/0/0/0/0 C=0/0/100/0/0/0 D=0/0/0/100/0/0 E=0/0/0/0/100/0 F=0/0/0/0/0/100\nQuestions, in this order:\nQ1 bar: yes / no\nQ2 bulge-size: dominant / obvious / just-noticeable / no\nQ3 something-odd: yes / no\nQ4 how-rounded: round / in-between / cigar\nQ5 bulge-shape: round / boxy / no-bulge\nQ6 spiral-winding: tight / medium / loose\nQ7 spiral-arm-count: 1 / 2 / 3 / 4 / more-than-4 / cant-tell\nQ8 smooth-or-featured: smooth / featured-or-disk / artifact\nQ9 disk-edge-on: yes / no\nQ10 has-spiral-arms: yes / no\nReply with exactly ten answers, one per question in this order, separated by single spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it; a follow-up was asked only of volunteers whose earlier answer led to it. For each question give the letter of the split of the votes (percent per answer, answers in the order listed) closest to the real one, from the table for its number of answers, or - if no volunteer was asked it.\n2 answers: A=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\n3 answers: A=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\n4 answers: A=100/0/0/0 B=50/50/0/0 C=50/0/50/0 D=50/0/0/50 E=0/100/0/0 F=0/50/50/0 G=0/50/0/50 H=0/0/100/0 I=0/0/50/50 J=0/0/0/100\n6 answers: A=100/0/0/0/0/0 B=0/100/0/0/0/0 C=0/0/100/0/0/0 D=0/0/0/100/0/0 E=0/0/0/0/100/0 F=0/0/0/0/0/100\nQuestions, in this order:\nQ1 bulge-size: dominant / obvious / just-noticeable / no\nQ2 something-odd: yes / no\nQ3 how-rounded: round / in-between / cigar\nQ4 bulge-shape: round / boxy / no-bulge\nQ5 spiral-winding: tight / medium / loose\nQ6 spiral-arm-count: 1 / 2 / 3 / 4 / more-than-4 / cant-tell\nQ7 smooth-or-featured: smooth / featured-or-disk / artifact\nQ8 disk-edge-on: yes / no\nQ9 has-spiral-arms: yes / no\nQ10 bar: yes / no\nReply with exactly ten answers, one per question in this order, separated by single spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it; a follow-up was asked only of volunteers whose earlier answer led to it. For each question give the letter of the split of the votes (percent per answer, answers in the order listed) closest to the real one, from the table for its number of answers, or - if no volunteer was asked it.\n2 answers: A=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\n3 answers: A=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\n4 answers: A=100/0/0/0 B=50/50/0/0 C=50/0/50/0 D=50/0/0/50 E=0/100/0/0 F=0/50/50/0 G=0/50/0/50 H=0/0/100/0 I=0/0/50/50 J=0/0/0/100\n6 answers: A=100/0/0/0/0/0 B=0/100/0/0/0/0 C=0/0/100/0/0/0 D=0/0/0/100/0/0 E=0/0/0/0/100/0 F=0/0/0/0/0/100\nQuestions, in this order:\nQ1 something-odd: yes / no\nQ2 how-rounded: round / in-between / cigar\nQ3 bulge-shape: round / boxy / no-bulge\nQ4 spiral-winding: tight / medium / loose\nQ5 spiral-arm-count: 1 / 2 / 3 / 4 / more-than-4 / cant-tell\nQ6 smooth-or-featured: smooth / featured-or-disk / artifact\nQ7 disk-edge-on: yes / no\nQ8 has-spiral-arms: yes / no\nQ9 bar: yes / no\nQ10 bulge-size: dominant / obvious / just-noticeable / no\nReply with exactly ten answers, one per question in this order, separated by single spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it; a follow-up was asked only of volunteers whose earlier answer led to it. For each question give the letter of the split of the votes (percent per answer, answers in the order listed) closest to the real one, from the table for its number of answers, or - if no volunteer was asked it.\n2 answers: A=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\n3 answers: A=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\n4 answers: A=100/0/0/0 B=50/50/0/0 C=50/0/50/0 D=50/0/0/50 E=0/100/0/0 F=0/50/50/0 G=0/50/0/50 H=0/0/100/0 I=0/0/50/50 J=0/0/0/100\n6 answers: A=100/0/0/0/0/0 B=0/100/0/0/0/0 C=0/0/100/0/0/0 D=0/0/0/100/0/0 E=0/0/0/0/100/0 F=0/0/0/0/0/100\nQuestions, in this order:\nQ1 how-rounded: round / in-between / cigar\nQ2 bulge-shape: round / boxy / no-bulge\nQ3 spiral-winding: tight / medium / loose\nQ4 spiral-arm-count: 1 / 2 / 3 / 4 / more-than-4 / cant-tell\nQ5 smooth-or-featured: smooth / featured-or-disk / artifact\nQ6 disk-edge-on: yes / no\nQ7 has-spiral-arms: yes / no\nQ8 bar: yes / no\nQ9 bulge-size: dominant / obvious / just-noticeable / no\nQ10 something-odd: yes / no\nReply with exactly ten answers, one per question in this order, separated by single spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it; a follow-up was asked only of volunteers whose earlier answer led to it. For each question give the letter of the split of the votes (percent per answer, answers in the order listed) closest to the real one, from the table for its number of answers, or - if no volunteer was asked it.\n2 answers: A=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\n3 answers: A=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\n4 answers: A=100/0/0/0 B=50/50/0/0 C=50/0/50/0 D=50/0/0/50 E=0/100/0/0 F=0/50/50/0 G=0/50/0/50 H=0/0/100/0 I=0/0/50/50 J=0/0/0/100\n6 answers: A=100/0/0/0/0/0 B=0/100/0/0/0/0 C=0/0/100/0/0/0 D=0/0/0/100/0/0 E=0/0/0/0/100/0 F=0/0/0/0/0/100\nQuestions, in this order:\nQ1 bulge-shape: round / boxy / no-bulge\nQ2 spiral-winding: tight / medium / loose\nQ3 spiral-arm-count: 1 / 2 / 3 / 4 / more-than-4 / cant-tell\nQ4 smooth-or-featured: smooth / featured-or-disk / artifact\nQ5 disk-edge-on: yes / no\nQ6 has-spiral-arms: yes / no\nQ7 bar: yes / no\nQ8 bulge-size: dominant / obvious / just-noticeable / no\nQ9 something-odd: yes / no\nQ10 how-rounded: round / in-between / cigar\nReply with exactly ten answers, one per question in this order, separated by single spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it; a follow-up was asked only of volunteers whose earlier answer led to it. For each question give the letter of the split of the votes (percent per answer, answers in the order listed) closest to the real one, from the table for its number of answers, or - if no volunteer was asked it.\n2 answers: A=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\n3 answers: A=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\n4 answers: A=100/0/0/0 B=50/50/0/0 C=50/0/50/0 D=50/0/0/50 E=0/100/0/0 F=0/50/50/0 G=0/50/0/50 H=0/0/100/0 I=0/0/50/50 J=0/0/0/100\n6 answers: A=100/0/0/0/0/0 B=0/100/0/0/0/0 C=0/0/100/0/0/0 D=0/0/0/100/0/0 E=0/0/0/0/100/0 F=0/0/0/0/0/100\nQuestions, in this order:\nQ1 spiral-winding: tight / medium / loose\nQ2 spiral-arm-count: 1 / 2 / 3 / 4 / more-than-4 / cant-tell\nQ3 smooth-or-featured: smooth / featured-or-disk / artifact\nQ4 disk-edge-on: yes / no\nQ5 has-spiral-arms: yes / no\nQ6 bar: yes / no\nQ7 bulge-size: dominant / obvious / just-noticeable / no\nQ8 something-odd: yes / no\nQ9 how-rounded: round / in-between / cigar\nQ10 bulge-shape: round / boxy / no-bulge\nReply with exactly ten answers, one per question in this order, separated by single spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "SDSS galaxy image. Galaxy Zoo volunteers answered up to ten questions about it; a follow-up was asked only of volunteers whose earlier answer led to it. For each question give the letter of the split of the votes (percent per answer, answers in the order listed) closest to the real one, from the table for its number of answers, or - if no volunteer was asked it.\n2 answers: A=100/0 B=90/10 C=80/20 D=70/30 E=60/40 F=50/50 G=40/60 H=30/70 I=20/80 J=10/90 K=0/100\n3 answers: A=100/0/0 B=75/25/0 C=75/0/25 D=50/50/0 E=50/25/25 F=50/0/50 G=25/75/0 H=25/50/25 I=25/25/50 J=25/0/75 K=0/100/0 L=0/75/25 M=0/50/50 N=0/25/75 O=0/0/100\n4 answers: A=100/0/0/0 B=50/50/0/0 C=50/0/50/0 D=50/0/0/50 E=0/100/0/0 F=0/50/50/0 G=0/50/0/50 H=0/0/100/0 I=0/0/50/50 J=0/0/0/100\n6 answers: A=100/0/0/0/0/0 B=0/100/0/0/0/0 C=0/0/100/0/0/0 D=0/0/0/100/0/0 E=0/0/0/0/100/0 F=0/0/0/0/0/100\nQuestions, in this order:\nQ1 spiral-arm-count: 1 / 2 / 3 / 4 / more-than-4 / cant-tell\nQ2 smooth-or-featured: smooth / featured-or-disk / artifact\nQ3 disk-edge-on: yes / no\nQ4 has-spiral-arms: yes / no\nQ5 bar: yes / no\nQ6 bulge-size: dominant / obvious / just-noticeable / no\nQ7 something-odd: yes / no\nQ8 how-rounded: round / in-between / cigar\nQ9 bulge-shape: round / boxy / no-bulge\nQ10 spiral-winding: tight / medium / loose\nReply with exactly ten answers, one per question in this order, separated by single spaces, nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

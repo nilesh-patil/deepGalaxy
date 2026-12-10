@@ -1,0 +1,85 @@
+{
+  "smooth": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as Galaxy Zoo volunteers saw it: small and a little blurry, centred in the frame. Look at the object in the centre. Is it simply a smooth galaxy: a featureless, fuzzy round or oval glow that fades out evenly from a bright centre, with no disk, spiral arms, bar, clumps, ring or dust lane?\nAnswer with one word: Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "featured": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as Galaxy Zoo volunteers saw it: small and a little blurry, centred in the frame. Look at the object in the centre. Does this galaxy show any features or a disk: spiral arms, a bar, a flat disk (perhaps seen edge-on as a thin streak), clumps, a ring or a dark dust lane?\nAnswer with one word: Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "artifact": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as Galaxy Zoo volunteers saw it: small and a little blurry, centred in the frame. Look at the object in the centre. Is it not a galaxy at all: a bright star with spikes, a satellite or meteor trail, or a broken, striped or wrongly coloured image?\nAnswer with one word: Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "edge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey, as Galaxy Zoo volunteers saw it: small and a little blurry, centred in the frame. Look at the galaxy in the centre. Is it a flat disk seen exactly edge-on: a thin streak, needle or narrow lens shape seen from the side?\nAnswer with one word: Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

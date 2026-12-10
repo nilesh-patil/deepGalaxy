@@ -1,0 +1,86 @@
+{
+ "job": "qwen35-4b",
+ "served_name": "qwen3.5-4b@base",
+ "candidate": "37cb24effbb3",
+ "idea": "Grid-split letters with expected-value readout (best so far) at 224 px, batch 8, rank 32, lr 1e-3: test whether throughput and step size break the collapse to the constant.",
+ "has_optimise": false,
+ "optimisers": [],
+ "stored_prompt_sha256": "a4b4761a93eeb012",
+ "limits": {
+  "trial_n": 20,
+  "trial_seconds": 240.0,
+  "optimise_seconds": 0.0,
+  "score_seconds": 1200.0,
+  "val_n": 300
+ },
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "scorer": "fec35226a697c964",
+ "synthetic": false,
+ "splits": "81f1a89d728db5ab",
+ "program_pool_sha256": "bf699c946fa4162f9851b3b194e925a669401bb3bbd796536c7c4927c8b6830e",
+ "record": {
+  "galaxies": 20000,
+  "pairs": 200000,
+  "seconds": 196.5,
+  "stopped_at_time": false,
+  "limit_galaxies": 20000,
+  "limit_seconds": 300.0
+ },
+ "state": "recorded",
+ "failure": null,
+ "error": null,
+ "seconds": {
+  "record": 216.4
+ },
+ "model_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 0,
+  "record": 0
+ },
+ "proposer_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 0,
+  "record": 0
+ },
+ "sampled_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 0,
+  "record": 0
+ },
+ "sample_seeds": {
+  "trial": [],
+  "optimise": [],
+  "score": [],
+  "record": []
+ },
+ "refused_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 0,
+  "record": 0
+ },
+ "ids_read": {
+  "train": {
+   "images_opened": 20000,
+   "distinct_ids": 20000,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "40610087b89817e4"
+  },
+  "program_pool": {
+   "images_opened": 2000,
+   "distinct_ids": 2000,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "d191b70a119a9cb2"
+  }
+ }
+}

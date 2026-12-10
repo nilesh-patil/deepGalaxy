@@ -1,0 +1,239 @@
+{
+  "ask['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers, members of the public looking at this same small image, were asked a question about it. Volunteers often disagree, especially for faint, small or ambiguous galaxies.\nQuestion 'smooth-or-featured': Is the galaxy simply smooth and rounded with no sign of a disk or features, does it show features or a disk, or is the image a star or artifact?",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choices:",
+          "description": "the answers to choose from"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey (SDSS), shown as a small colour cutout with the target galaxy in the centre. Galaxy Zoo volunteers (members of the public looking at this same small image) were asked a question about it. Volunteers often disagree, especially on faint, small or ambiguous galaxies.\n\nQuestion 'disk-edge-on': Could this be a disk viewed edge-on (a thin line or flat ellipse seen from the side)?\nThis question was only asked of volunteers who had already answered 'featured-or-disk' to 'smooth-or-featured'. Answer as one of those volunteers would. You will be asked to imagine one volunteer picked at random and to reply with only the answer word ('yes' or 'no'). Your output probabilities are read as the predicted fraction of volunteers giving each answer, so they need to be calibrated. Do not hedge toward 50/50 when the visual evidence is clear.\n\nHow volunteers actually answer (taken from real vote fractions):\n- The default answer is 'no'. Most galaxies that reach this question are face-on or moderately inclined, and volunteers answer 'no' almost unanimously (about 95-100% 'no').\n- Round, nearly round or only mildly oval galaxies (minor-to-major axis ratio above about 0.5) get roughly 0% 'yes'. This holds even when the galaxy is a diffuse, patchy, irregular-looking blue blob, or a compact yellow/red galaxy with a bright centre and a soft round halo. Real examples:\n  - A fuzzy, slightly oval blue galaxy with clumpy texture got 0% 'yes' and 100% 'no'. The model predicted about 41% 'yes', which was wrong.\n  - A small, round, yellowish galaxy with a central bright core got 0% 'yes' and 100% 'no'. The model predicted about 32% 'yes', which was wrong.\n  In cases like these, put more than 95% of the probability on 'no'.\n- Answer 'yes' only when the galaxy is clearly very elongated: a needle, a thin streak, or a flat lens/cigar shape with an axis ratio of about 0.35 or less. Look for these features:\n  - fairly sharp, parallel long edges\n  - possibly a central bulge bump sticking out on both sides\n  - possibly a dark dust lane running along the long axis\n  - light that is uniform along the length of the galaxy\n  A strongly elongated cigar or streak shape (even a yellowish, smooth-looking one) makes 'yes' likely among the volunteers who reach this question. Lean toward 'yes' at about 70-90% for very thin streaks, and about 50-70% for elongated ovals with axis ratio around 0.3-0.45.\n- Things that should not push you toward 'yes':\n  - an oval caused by fuzziness or low resolution\n  - asymmetric or irregular blobs\n  - a bar inside a round disk\n  - two overlapping or nearby objects that make the system look elongated (judge only the central galaxy's own shape)\n  - nearby stars\n  - the slight stretching typical of small, faint galaxies\n- Intermediate cases (axis ratio about 0.45-0.55 with no sharp edges) should still lean toward 'no', at about 75-90% 'no'.\n\nStrategy: estimate the central galaxy's axis ratio (short axis divided by long axis) by eye and check whether its edges look thin and sharp. Then map that to a confident probability using the rules above. Errors have mostly come from putting 30-40% on 'yes' for round or mildly oval galaxies. Be decisive toward 'no' unless the galaxy is clearly flat and thin.\n\nReply with only the answer word, exactly as written: yes or no.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choices:",
+          "description": "the answers to choose from"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers, members of the public looking at this same small image, were asked a question about it. Volunteers often disagree, especially for faint, small or ambiguous galaxies.\nQuestion 'has-spiral-arms': Is there any sign of a spiral arm pattern?\nThis question was only asked of volunteers who had answered 'yes' to 'bar' or 'no' to 'bar'; answer as one of those volunteers would.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choices:",
+          "description": "the answers to choose from"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers, members of the public looking at this same small image, were asked a question about it. Volunteers often disagree, especially for faint, small or ambiguous galaxies.\nQuestion 'bar': Is there a sign of a bar (a straight elongated feature) through the centre of the galaxy?\nThis question was only asked of volunteers who had answered 'no' to 'disk-edge-on'; answer as one of those volunteers would.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choices:",
+          "description": "the answers to choose from"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers, members of the public looking at this same small image, were asked a question about it. Volunteers often disagree, especially for faint, small or ambiguous galaxies.\nQuestion 'bulge-size': How prominent is the central bulge compared with the rest of the galaxy?\nThis question was only asked of volunteers who had answered 'no' to 'has-spiral-arms' or '1' to 'spiral-arm-count' or '2' to 'spiral-arm-count' or '3' to 'spiral-arm-count' or '4' to 'spiral-arm-count' or 'more-than-4' to 'spiral-arm-count' or 'cant-tell' to 'spiral-arm-count'; answer as one of those volunteers would.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choices:",
+          "description": "the answers to choose from"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers, members of the public looking at this same small image, were asked a question about it. Volunteers often disagree, especially for faint, small or ambiguous galaxies.\nQuestion 'something-odd': Is there anything odd (a ring, lens, disturbance, dust lane, irregular shape, merger, overlapping object)?\nThis question was only asked of volunteers who had answered 'dominant' to 'bulge-size' or 'obvious' to 'bulge-size' or 'just-noticeable' to 'bulge-size' or 'no' to 'bulge-size' or 'round' to 'how-rounded' or 'in-between' to 'how-rounded' or 'cigar' to 'how-rounded' or 'round' to 'bulge-shape' or 'boxy' to 'bulge-shape' or 'no-bulge' to 'bulge-shape'; answer as one of those volunteers would.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choices:",
+          "description": "the answers to choose from"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers, members of the public looking at this same small image, were asked a question about it. Volunteers often disagree, especially for faint, small or ambiguous galaxies.\nQuestion 'how-rounded': How rounded is the galaxy: completely round, in between, or cigar-shaped?\nThis question was only asked of volunteers who had answered 'smooth' to 'smooth-or-featured'; answer as one of those volunteers would.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choices:",
+          "description": "the answers to choose from"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers, members of the public looking at this same small image, were asked a question about it. Volunteers often disagree, especially for faint, small or ambiguous galaxies.\nQuestion 'bulge-shape': Seen edge-on, does the galaxy have a bulge at its centre, and if so what shape?\nThis question was only asked of volunteers who had answered 'yes' to 'disk-edge-on'; answer as one of those volunteers would.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choices:",
+          "description": "the answers to choose from"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers, members of the public looking at this same small image, were asked a question about it. Volunteers often disagree, especially for faint, small or ambiguous galaxies.\nQuestion 'spiral-winding': How tightly wound do the spiral arms appear?\nThis question was only asked of volunteers who had answered 'yes' to 'has-spiral-arms'; answer as one of those volunteers would.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choices:",
+          "description": "the answers to choose from"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "ask['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers, members of the public looking at this same small image, were asked a question about it. Volunteers often disagree, especially for faint, small or ambiguous galaxies.\nQuestion 'spiral-arm-count': How many spiral arms are there?\nThis question was only asked of volunteers who had answered 'tight' to 'spiral-winding' or 'medium' to 'spiral-winding' or 'loose' to 'spiral-winding'; answer as one of those volunteers would.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choices:",
+          "description": "the answers to choose from"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+[
+ {
+  "state": "tf-search generation 1",
+  "job": "tf-search",
+  "arm": "transformer",
+  "generation": 1,
+  "rows_before": 0,
+  "given": [
+   "transformer/rungs/patch_sigmoid.py"
+  ],
+  "candidates_left": 19
+ },
+ {
+  "state": "tf-search generation 2",
+  "job": "tf-search",
+  "arm": "transformer",
+  "generation": 2,
+  "rows_before": 1,
+  "given": [
+   "transformer/rungs/patch_softmax.py"
+  ],
+  "candidates_left": 17
+ },
+ {
+  "state": "tf-search generation 3",
+  "job": "tf-search",
+  "arm": "transformer",
+  "generation": 3,
+  "rows_before": 3,
+  "given": [],
+  "candidates_left": 14
+ },
+ {
+  "state": "tf-search generation 4",
+  "job": "tf-search",
+  "arm": "transformer",
+  "generation": 4,
+  "rows_before": 6,
+  "given": [],
+  "candidates_left": 10
+ },
+ {
+  "state": "tf-search generation 5",
+  "job": "tf-search",
+  "arm": "transformer",
+  "generation": 5,
+  "rows_before": 10,
+  "given": [],
+  "candidates_left": 6
+ },
+ {
+  "state": "tf-search generation 6",
+  "job": "tf-search",
+  "arm": "transformer",
+  "generation": 6,
+  "rows_before": 14,
+  "given": [],
+  "candidates_left": 2
+ },
+ {
+  "state": "tf-search generation 7",
+  "job": "tf-search",
+  "arm": "transformer",
+  "generation": 7,
+  "rows_before": 18,
+  "given": [],
+  "candidates_left": 0
+ }
+]

@@ -1,0 +1,97 @@
+{
+ "model": "siglip2-base",
+ "kind": "image encoder, no language model",
+ "run": "runs/enc-siglip2/linear_probe",
+ "route": "head",
+ "prompt": null,
+ "config": {
+  "model": "siglip2-base",
+  "route": "head",
+  "image_size": 256,
+  "pool": "own",
+  "encoder": "frozen",
+  "lora_rank": 16,
+  "lora_layers": "all",
+  "lr": 0.0002,
+  "head_lr": 0.001,
+  "head_width": 512,
+  "batch_size": 64,
+  "grad_accum": 1,
+  "augment": "flip_rot90",
+  "warmup_steps": 20,
+  "weight_decay": 0.0,
+  "seed": 0
+ },
+ "pretrained": "siglip2_base_patch16_256 (KerasHub preset: SigLIP 2 base, patch 16, WebLI image-text pairs)",
+ "preset": "siglip2_base_patch16_256",
+ "handle": "kaggle://keras/siglip/keras/siglip2_base_patch16_256/1",
+ "input_px": 256,
+ "encoder_training": "frozen",
+ "framework": "Keras 3 on the JAX backend, weights from a KerasHub preset",
+ "backend": "jax",
+ "precision": "float32",
+ "versions": {
+  "keras": "3.16.0",
+  "jax": "0.12.1",
+  "keras_hub": "0.34.0"
+ },
+ "split": "test_subset",
+ "n": 2000,
+ "batch_size": 64,
+ "load_seconds": 9.0,
+ "predict": {
+  "seconds": 36.377,
+  "images_per_second": 54.98,
+  "image_tokens": 256
+ },
+ "result": {
+  "rmse": 0.20574299709639773,
+  "rmse_votes10": 0.15494332212671136,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.1047876552233418,
+   "disk-edge-on": 0.14722838882563782,
+   "has-spiral-arms": 0.2348329915177418,
+   "bar": 0.216760425119904,
+   "bulge-size": 0.20817292981919586,
+   "something-odd": 0.12981822006203123,
+   "how-rounded": 0.18044734267137452,
+   "bulge-shape": 0.2754003949880999,
+   "spiral-winding": 0.30696485853192396,
+   "spiral-arm-count": 0.2299061181026341
+  },
+  "n_galaxies": 2000,
+  "n_cells": 48739,
+  "n_cells_votes10": 26620,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "checks": {
+  "rmse": 0.20574299709639773,
+  "rmse_constant": 0.2761427362009514,
+  "mean_answer_correlation": 0.5447198636626654,
+  "answers_never_changing": 0,
+  "share_identical": 0.0005,
+  "n": 2000
+ },
+ "ids_read": {
+  "test_subset": {
+   "images_opened": 2000,
+   "distinct_ids": 2000,
+   "in_validation_pool": 0,
+   "in_official_test_split": 2000,
+   "in_test_subset": 2000,
+   "sha256_of_sorted_ids": "8a08fc0ebc7c8adf"
+  }
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "jax",
+  "pixi_lock_sha256": "129f2261f8ef0e5cadf1237b97ec9270f002bd614661325a674d43ac885ba52c"
+ },
+ "peak_gpu_gb_in_use": 2.56,
+ "peak_gpu_gb_reserved": 4.5,
+ "gpu_gb_process_end_of_training": 4.71,
+ "stage_label": "linear-probe"
+}

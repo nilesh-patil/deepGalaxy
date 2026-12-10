@@ -1,0 +1,216 @@
+{
+ "job": "lfm25-vl-450m",
+ "served_name": "lfm2.5-vl-450m@base",
+ "candidate": "1e298391e9e0",
+ "idea": "Ten percentage calls per galaxy (one per question, in parallel), each question with its own labeled pool examples chosen by per-question random search on held-out pool galaxies.",
+ "has_optimise": true,
+ "optimisers": [],
+ "stored_prompt_sha256": "a92ef5a36ecd3cfd",
+ "limits": {
+  "trial_n": 20,
+  "trial_seconds": 240,
+  "optimise_seconds": 1200,
+  "score_seconds": 1200,
+  "val_n": 300
+ },
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "scorer": "fec35226a697c964",
+ "synthetic": false,
+ "splits": "81f1a89d728db5ab",
+ "program_pool_sha256": "bf699c946fa4162f9851b3b194e925a669401bb3bbd796536c7c4927c8b6830e",
+ "mode": "score a saved program",
+ "split": "test",
+ "saved_from": "~/galaxy/runs/ps-lfm25-vl-450m/program_search/scored_test/part_1/winner",
+ "state": "done",
+ "result": {
+  "rmse": 0.2894338436248474,
+  "rmse_votes10": 0.2808805127555939,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.24003669580006723,
+   "disk-edge-on": 0.28641303707692944,
+   "has-spiral-arms": 0.3565764177570184,
+   "bar": 0.2557067412374814,
+   "bulge-size": 0.2674403137379362,
+   "something-odd": 0.23203759618333192,
+   "how-rounded": 0.339773387892685,
+   "bulge-shape": 0.34173457600347035,
+   "spiral-winding": 0.33982776562863604,
+   "spiral-arm-count": 0.260757151607618
+  },
+  "n_galaxies": 18797,
+  "n_cells": 457013,
+  "n_cells_votes10": 250675,
+  "n_missing": 13199,
+  "n_galaxies_with_missing": 4127,
+  "scorer_version": 1
+ },
+ "checks": {
+  "rmse": 0.2894338436248474,
+  "rmse_constant": 0.28563232793501714,
+  "mean_answer_correlation": 0.004999757900041716,
+  "answers_never_changing": 8,
+  "share_identical": 0.705591317763473,
+  "n": 18797
+ },
+ "unparsed": 13199,
+ "constant_rmse": 0.28563232793501714,
+ "collapsed": false,
+ "ids_exactly_once": true,
+ "n_ids": 18797,
+ "seconds": {
+  "score": 17188.0,
+  "score_summed_over_parts": 67928.0
+ },
+ "model_calls": {
+  "score": 187970
+ },
+ "sample_seeds": {
+  "score": []
+ },
+ "ids_read": {
+  "parts": [
+   {
+    "test": {
+     "images_opened": 4699,
+     "distinct_ids": 4699,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4699,
+     "in_test_subset": 538,
+     "sha256_of_sorted_ids": "59a98e5fc05712a6"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   },
+   {
+    "test": {
+     "images_opened": 4699,
+     "distinct_ids": 4699,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4699,
+     "in_test_subset": 521,
+     "sha256_of_sorted_ids": "e81105831cf3f4d6"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   },
+   {
+    "test": {
+     "images_opened": 4700,
+     "distinct_ids": 4700,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4700,
+     "in_test_subset": 471,
+     "sha256_of_sorted_ids": "890bd532e78785c1"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   },
+   {
+    "test": {
+     "images_opened": 4699,
+     "distinct_ids": 4699,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4699,
+     "in_test_subset": 470,
+     "sha256_of_sorted_ids": "9acd684fd1a8a883"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   }
+  ]
+ },
+ "split_parts": {
+  "split": "test",
+  "galaxies": 18797,
+  "vms": 4,
+  "asked_for": 4,
+  "parts": [
+   {
+    "part": 1,
+    "worker": "reused-from-ps-lfm25-vl-450m",
+    "zone": "asia-southeast1-a",
+    "ids": [
+     0,
+     4699
+    ],
+    "state": "done",
+    "score_seconds": 16945.1,
+    "wall_seconds": 17137,
+    "reused": false
+   },
+   {
+    "part": 2,
+    "worker": "reused-from-ps-lfm25-vl-450m",
+    "zone": null,
+    "ids": [
+     4699,
+     9398
+    ],
+    "state": "done",
+    "score_seconds": 16741.8,
+    "wall_seconds": 16993,
+    "reused": false
+   },
+   {
+    "part": 3,
+    "worker": "reused-from-ps-lfm25-vl-450m",
+    "zone": null,
+    "ids": [
+     9398,
+     14098
+    ],
+    "state": "done",
+    "score_seconds": 17188.0,
+    "wall_seconds": 17457,
+    "reused": false
+   },
+   {
+    "part": 4,
+    "worker": "reused-from-ps-lfm25-vl-450m",
+    "zone": null,
+    "ids": [
+     14098,
+     18797
+    ],
+    "state": "done",
+    "score_seconds": 17053.1,
+    "wall_seconds": 17326,
+    "reused": false
+   }
+  ],
+  "wall_seconds": 19083
+ },
+ "worker": [
+  "reused-from-ps-lfm25-vl-450m",
+  "reused-from-ps-lfm25-vl-450m",
+  "reused-from-ps-lfm25-vl-450m",
+  "reused-from-ps-lfm25-vl-450m"
+ ]
+}

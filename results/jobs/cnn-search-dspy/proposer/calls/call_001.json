@@ -1,0 +1,30 @@
+{
+ "call": 1,
+ "key": "59b3e1a0b12e77877b4a",
+ "state": "cnn-search generation 4",
+ "instructions_sha256": "31d24969a4bffbd0",
+ "reply_chars": 9666,
+ "value": 0.8299871819864232,
+ "r": 0.18805314294045097,
+ "c": 0.27618695196858206,
+ "failure": null,
+ "images_seen": 85184,
+ "gpu_seconds": 348.0,
+ "reached_training": true,
+ "file": "calls/call_001.py",
+ "file_sha256": "cfbc7674715ed093",
+ "declared": {
+  "idea": "the EfficientNetV2B0 160 px rung with its masked MSE replaced by a Dirichlet-multinomial likelihood of the vote counts (alpha in 1..100, prediction alpha/A)",
+  "category": "loss",
+  "family": "modern-convnet",
+  "pretrained": "imagenet: EfficientNetV2B0 (keras.applications weights='imagenet')",
+  "input_px": "160",
+  "loss": "Dirichlet-multinomial negative log-likelihood of the vote counts, summed over questions (unasked questions add nothing)"
+ },
+ "vm_slot": "trial VM 1",
+ "train_seconds": 266.8,
+ "params": 5957742,
+ "val_pool_rmse_2000": 0.18843846272405454,
+ "n_scored": 1700,
+ "feedback": "value 0.8300; r = 0.1881 (RMSE on the 1,700 validation galaxies outside the 300); the run saw 85184 images in its 300 s"
+}

@@ -1,0 +1,116 @@
+{
+ "model": "qwen3.5-0.8b",
+ "complete": true,
+ "rounds_run": 20,
+ "generation_sizes": [
+  4,
+  4,
+  4,
+  4,
+  4
+ ],
+ "winner_round": 18,
+ "winner_candidate": "5ea7aee6f300",
+ "winner_val_rmse": 0.2162827229499579,
+ "winner_is_given": false,
+ "given_val_rmse": null,
+ "best_after_each_candidate": [
+  null,
+  0.2355538521821354,
+  0.2355538521821354,
+  0.2355538521821354,
+  0.2355538521821354,
+  0.2355538521821354,
+  0.2355538521821354,
+  0.2355538521821354,
+  0.2355538521821354,
+  0.2278852199024968,
+  0.2278852199024968,
+  0.22344110405830944,
+  0.2219844020192225,
+  0.2219844020192225,
+  0.21697665865590757,
+  0.21697665865590757,
+  0.21694755472100355,
+  0.2162827229499579,
+  0.2162827229499579,
+  0.2162827229499579
+ ],
+ "failed_by_reason": {
+  "out of GPU memory in training": 1,
+  "too slow to score": 1,
+  "endpoint": 2
+ },
+ "repairs": 0,
+ "limits": {
+  "trial_seconds": 240,
+  "trial_n": 20,
+  "optimise_seconds": 0,
+  "score_seconds": 1200,
+  "val_n": 300,
+  "train_seconds": 1200,
+  "record_n": 20000,
+  "record_seconds": 300
+ },
+ "synthetic": false,
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "proposer": "reflection-a",
+ "environment": "candidate code: locked pixi search environment; training and the endpoint: the environment of the model's stage b (runs/<job>/environment.txt)",
+ "winner_seconds_per_image": 0.663,
+ "given_seconds_per_image": null,
+ "workers": [
+  [
+   "first",
+   "asia-southeast1-a"
+  ],
+  [
+   "w2",
+   "asia-east1-a"
+  ],
+  [
+   "w2",
+   "asia-southeast1-a"
+  ],
+  [
+   "w3",
+   "asia-east1-a"
+  ],
+  [
+   "w3",
+   "asia-southeast1-a"
+  ],
+  [
+   "w4",
+   "asia-east1-a"
+  ],
+  [
+   "w4",
+   "asia-southeast1-a"
+  ]
+ ],
+ "variant": "B",
+ "given": {
+  "program": "the winning program of variant A, as saved",
+  "from": "runs/qwen35-08b/text_search/given_a",
+  "state": "runs/qwen35-08b/text_search/given_a/program.json",
+  "config": {
+   "image_size": 448,
+   "processor_kwargs": {},
+   "lora_rank": 16,
+   "lora_layers": "all",
+   "train_vision": false,
+   "lr": 0.0002,
+   "batch_size": 8,
+   "grad_accum": 1,
+   "grad_checkpoint": false,
+   "augment": "flip_rot90",
+   "warmup_steps": 20,
+   "weight_decay": 0.0,
+   "seed": 0
+  },
+  "config_from": "the config of round 1 of the config search (stage b's round)"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "program": "the winning program of variant A, as saved",
+ "from": "runs/lfm25-vl-450m/text_search/given_a",
+ "state": "runs/lfm25-vl-450m/text_search/given_a/program.json",
+ "config": {
+  "image_size": null,
+  "processor_kwargs": {},
+  "lora_rank": 16,
+  "lora_layers": "all",
+  "train_vision": false,
+  "lr": 0.0002,
+  "batch_size": 8,
+  "grad_accum": 1,
+  "grad_checkpoint": false,
+  "augment": "flip_rot90",
+  "warmup_steps": 20,
+  "weight_decay": 0.0,
+  "seed": 0
+ },
+ "config_from": "the config of round 1 of the config search (stage b's round)"
+}

@@ -1,0 +1,218 @@
+{
+ "job": "gemma4-e2b",
+ "served_name": "gemma-4-e2b@base",
+ "candidate": "21c1cf2a40c9",
+ "idea": "Two framings (direct, glancing crowd) averaged, compact numbered reply format fixed in an input field with a numbered-line parser for speed; GEPA rewrites only the framings.",
+ "has_optimise": true,
+ "optimisers": [
+  "GEPA"
+ ],
+ "stored_prompt_sha256": "541f1598f8118786",
+ "limits": {
+  "trial_n": 20,
+  "trial_seconds": 240,
+  "optimise_seconds": 1200,
+  "score_seconds": 1200,
+  "val_n": 300
+ },
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "scorer": "fec35226a697c964",
+ "synthetic": false,
+ "splits": "81f1a89d728db5ab",
+ "program_pool_sha256": "bf699c946fa4162f9851b3b194e925a669401bb3bbd796536c7c4927c8b6830e",
+ "mode": "score a saved program",
+ "split": "test",
+ "saved_from": "~/galaxy/runs/ps2-gemma4-e2b/program_search/scored_test/part_1/winner",
+ "state": "done",
+ "result": {
+  "rmse": 0.2888348546701343,
+  "rmse_votes10": 0.28823608021273495,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.23950290289207216,
+   "disk-edge-on": 0.29319985090227346,
+   "has-spiral-arms": 0.361834335873643,
+   "bar": 0.25902901898898556,
+   "bulge-size": 0.24951237223775335,
+   "something-odd": 0.21156603456573533,
+   "how-rounded": 0.36568300397884834,
+   "bulge-shape": 0.30801093913678596,
+   "spiral-winding": 0.3408256940410393,
+   "spiral-arm-count": 0.2633810134480779
+  },
+  "n_galaxies": 18797,
+  "n_cells": 457013,
+  "n_cells_votes10": 250675,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "checks": {
+  "rmse": 0.2888348546701343,
+  "rmse_constant": 0.29236745810492826,
+  "mean_answer_correlation": 0.10705282956918226,
+  "answers_never_changing": 0,
+  "share_identical": 0.13299994680002128,
+  "n": 18797
+ },
+ "unparsed": 0,
+ "constant_rmse": 0.29236745810492826,
+ "collapsed": false,
+ "ids_exactly_once": true,
+ "n_ids": 18797,
+ "seconds": {
+  "score": 16369.6,
+  "score_summed_over_parts": 65042.0
+ },
+ "model_calls": {
+  "score": 37594
+ },
+ "sample_seeds": {
+  "score": []
+ },
+ "ids_read": {
+  "parts": [
+   {
+    "test": {
+     "images_opened": 4699,
+     "distinct_ids": 4699,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4699,
+     "in_test_subset": 538,
+     "sha256_of_sorted_ids": "59a98e5fc05712a6"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   },
+   {
+    "test": {
+     "images_opened": 4699,
+     "distinct_ids": 4699,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4699,
+     "in_test_subset": 521,
+     "sha256_of_sorted_ids": "e81105831cf3f4d6"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   },
+   {
+    "test": {
+     "images_opened": 4700,
+     "distinct_ids": 4700,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4700,
+     "in_test_subset": 471,
+     "sha256_of_sorted_ids": "890bd532e78785c1"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   },
+   {
+    "test": {
+     "images_opened": 4699,
+     "distinct_ids": 4699,
+     "in_validation_pool": 0,
+     "in_official_test_split": 4699,
+     "in_test_subset": 470,
+     "sha256_of_sorted_ids": "9acd684fd1a8a883"
+    },
+    "program_pool": {
+     "images_opened": 2000,
+     "distinct_ids": 2000,
+     "in_validation_pool": 0,
+     "in_official_test_split": 0,
+     "in_test_subset": 0,
+     "sha256_of_sorted_ids": "d191b70a119a9cb2"
+    }
+   }
+  ]
+ },
+ "split_parts": {
+  "split": "test",
+  "galaxies": 18797,
+  "vms": 4,
+  "asked_for": 4,
+  "parts": [
+   {
+    "part": 1,
+    "worker": "reused-from-ps2-gemma4-e2b",
+    "zone": "asia-southeast1-b",
+    "ids": [
+     0,
+     4699
+    ],
+    "state": "done",
+    "score_seconds": 16270.4,
+    "wall_seconds": 16598,
+    "reused": false
+   },
+   {
+    "part": 2,
+    "worker": "reused-from-ps2-gemma4-e2b",
+    "zone": null,
+    "ids": [
+     4699,
+     9398
+    ],
+    "state": "done",
+    "score_seconds": 16369.6,
+    "wall_seconds": 16658,
+    "reused": false
+   },
+   {
+    "part": 3,
+    "worker": "reused-from-ps2-gemma4-e2b",
+    "zone": null,
+    "ids": [
+     9398,
+     14098
+    ],
+    "state": "done",
+    "score_seconds": 16042.3,
+    "wall_seconds": 16380,
+    "reused": false
+   },
+   {
+    "part": 4,
+    "worker": "reused-from-ps2-gemma4-e2b",
+    "zone": null,
+    "ids": [
+     14098,
+     18797
+    ],
+    "state": "done",
+    "score_seconds": 16359.7,
+    "wall_seconds": 16665,
+    "reused": false
+   }
+  ],
+  "wall_seconds": 17893
+ },
+ "worker": [
+  "reused-from-ps2-gemma4-e2b",
+  "reused-from-ps2-gemma4-e2b",
+  "reused-from-ps2-gemma4-e2b",
+  "reused-from-ps2-gemma4-e2b"
+ ]
+}
