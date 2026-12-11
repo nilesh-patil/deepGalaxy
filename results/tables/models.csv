@@ -1,0 +1,19 @@
+job,model,kind,framework,parameters,parameters_source,search_runs,best_round,state
+baseline,densenet-2018-port,"2018 DenseNet, retrained",Keras 3 on the PyTorch backend as recorded; the saved weights scored on JAX and on PyTorch,5766440,counted on the model in the recorded run,0,,done
+cnn-search,open model search,open model search,Keras 3 on JAX,27844734,counted on the winning file's model in its two-hour run,20,17,done
+cnn-search-dspy,open model search,open model search,Keras 3 on JAX,,,20,10,done
+cnn-search-repeat,open model search,open model search,Keras 3 on JAX,,,20,19,done
+enc-dinov3,dinov3-base,image encoder with a regression head,Keras 3 on JAX (KerasHub weights),85660416,"counted when the encoder was loaded (trained head not included); the final run (224 px, encoder fine-tuned in full) counts encoder 85,660,416 + head 410,654 = 86,071,070, of which 86,071,070 trainable",20,14,partial
+enc-siglip2,siglip2-base,image encoder with a regression head,Keras 3 on JAX (KerasHub weights),92930304,"counted when the encoder was loaded (trained head not included); the final run (192 px, encoder trained through LoRA) counts encoder 92,844,288 + head 410,654 + LoRA 56,918,016 + 144 integer index entries = 150,173,102, of which 57,328,670 trainable; its encoder count differs from the 92,930,304 above because the learned position embedding has one entry per image token, and the final's image size gives a different number of tokens",20,19,done
+gemma4-e2b,gemma-4-e2b,model job,"PyTorch (transformers, PEFT)",5123000000,"safetensors metadata of the model repository, to the nearest million",20,11,partial
+lfm25-vl-16b,lfm2.5-vl-1.6b,model job,"PyTorch (transformers, PEFT)",1597000000,"safetensors metadata of the model repository, to the nearest million",20,20,done
+lfm25-vl-450m,lfm2.5-vl-450m,model job,"PyTorch (transformers, PEFT)",449000000,"safetensors metadata of the model repository, to the nearest million",20,18,done
+qwen35-08b,qwen3.5-0.8b,model job,"PyTorch (transformers, PEFT)",873000000,"safetensors metadata of the model repository, to the nearest million",20,17,done
+qwen35-2b,qwen3.5-2b,model job,"PyTorch (transformers, PEFT)",2274000000,"safetensors metadata of the model repository, to the nearest million",20,18,partial
+qwen35-4b,qwen3.5-4b,model job,"PyTorch (transformers, PEFT)",4660000000,"safetensors metadata of the model repository, to the nearest million",20,16,partial
+qwen35-9b,qwen3.5-9b,model job,"PyTorch (transformers, PEFT)",9653000000,"safetensors metadata of the model repository, to the nearest million",20,20,partial
+smolvlm-256m,smolvlm-256m,model job,"PyTorch (transformers, PEFT)",256000000,"safetensors metadata of the model repository, to the nearest million",20,16,partial
+smolvlm2-22b,smolvlm2-2.2b,model job,"PyTorch (transformers, PEFT)",2247000000,"safetensors metadata of the model repository, to the nearest million",20,13,done
+tf-search,formulation search for a plain transformer,formulation search for a plain transformer,Keras 3 on JAX,3432798,counted on the winning file's model in its two-hour run,20,19,done
+tf-search-dspy,formulation search for a plain transformer,formulation search for a plain transformer,Keras 3 on JAX,,,20,15,done
+tf-search-repeat,formulation search for a plain transformer,formulation search for a plain transformer,Keras 3 on JAX,,,20,18,done

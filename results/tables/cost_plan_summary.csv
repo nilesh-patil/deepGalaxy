@@ -1,0 +1,24 @@
+summary,section,basis,rows,gpu_hours,note
+section by basis,"1 program search, no training",measured,0,0,
+section by basis,"1 program search, no training",derived,36,128.455,
+section by basis,"1 program search, no training",guessed,9,1.354,
+section total,"1 program search, no training",all,45,129.809,
+section by basis,"2 text route trained, config and program searched together",measured,0,0,
+section by basis,"2 text route trained, config and program searched together",derived,50,131.972,
+section by basis,"2 text route trained, config and program searched together",guessed,4,12.338,
+section total,"2 text route trained, config and program searched together",all,54,144.31,
+section by basis,3 file searches with an optimised proposer,measured,0,0,
+section by basis,3 file searches with an optimised proposer,derived,12,61.492,
+section by basis,3 file searches with an optimised proposer,guessed,0,0,
+section total,3 file searches with an optimised proposer,all,12,61.492,
+section by basis,4 full-test scoring of the prompt rows,measured,0,0,
+section by basis,4 full-test scoring of the prompt rows,derived,26,124.744,
+section by basis,4 full-test scoring of the prompt rows,guessed,0,0,
+section total,4 full-test scoring of the prompt rows,all,26,124.744,
+section 4 with the winner and final rows that are counted in sections 1 and 2,4 full-test scoring of the prompt rows,all,44,229.969,all five full-test rows per model where a figure exists: the cost of section 4 if done on its own
+section 4 rows without a figure,4 full-test scoring of the prompt rows,,1,,"qwen35-9b: full test, stage b (optimised prompt on a trained adapter) (adapter not kept)"
+not part of the plan as written: retraining an adapter that is not kept,4 full-test scoring of the prompt rows,guessed,1,10.824,
+plan total by basis,all,measured,0,0,
+plan total by basis,all,derived,124,446.663,
+plan total by basis,all,guessed,13,13.692,
+plan total,all,all,137,460.355,"the rows with counted_in_total = yes; the plan only, no GPU-hours already spent"

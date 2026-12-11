@@ -1,0 +1,60 @@
+table,job,stage,item,reason,source
+search_runs_config.csv,lfm25-vl-450m,round 1,constant-answer checks,the run's row holds no val_checks,results/jobs/lfm25-vl-450m/candidates.jsonl
+search_runs_config.csv,lfm25-vl-450m,round 2,constant-answer checks,the run's row holds no val_checks,results/jobs/lfm25-vl-450m/candidates.jsonl
+search_runs_config.csv,lfm25-vl-450m,round 3,constant-answer checks,the run's row holds no val_checks,results/jobs/lfm25-vl-450m/candidates.jsonl
+search_runs_config.csv,lfm25-vl-450m,round 4,constant-answer checks,the run's row holds no val_checks,results/jobs/lfm25-vl-450m/candidates.jsonl
+search_runs_config.csv,lfm25-vl-450m,round 5,constant-answer checks,the run's row holds no val_checks,results/jobs/lfm25-vl-450m/candidates.jsonl
+search_runs_config.csv,lfm25-vl-450m,round 6,constant-answer checks,the run's row holds no val_checks,results/jobs/lfm25-vl-450m/candidates.jsonl
+search_runs_config.csv,lfm25-vl-450m,round 7,constant-answer checks,the run's row holds no val_checks,results/jobs/lfm25-vl-450m/candidates.jsonl
+search_runs_config.csv,qwen35-08b,round 1,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-08b/candidates.jsonl
+search_runs_config.csv,qwen35-08b,round 2,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-08b/candidates.jsonl
+search_runs_config.csv,qwen35-08b,round 3,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-08b/candidates.jsonl
+search_runs_config.csv,qwen35-08b,round 4,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-08b/candidates.jsonl
+search_runs_config.csv,qwen35-08b,round 5,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-08b/candidates.jsonl
+search_runs_config.csv,qwen35-2b,round 1,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-2b/candidates.jsonl
+search_runs_config.csv,qwen35-2b,round 2,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-2b/candidates.jsonl
+search_runs_config.csv,qwen35-2b,round 3,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-2b/candidates.jsonl
+search_runs_config.csv,qwen35-2b,round 4,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-2b/candidates.jsonl
+search_runs_config.csv,qwen35-2b,round 5,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-2b/candidates.jsonl
+search_runs_config.csv,qwen35-4b,round 1,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-4b/candidates.jsonl
+search_runs_config.csv,qwen35-4b,round 16,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-4b/candidates.jsonl
+search_runs_config.csv,qwen35-4b,round 19,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-4b/candidates.jsonl
+search_runs_config.csv,qwen35-4b,round 2,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-4b/candidates.jsonl
+search_runs_config.csv,qwen35-4b,round 3,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-4b/candidates.jsonl
+search_runs_config.csv,qwen35-4b,round 4,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-4b/candidates.jsonl
+search_runs_config.csv,qwen35-4b,round 5,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-4b/candidates.jsonl
+search_runs_config.csv,qwen35-4b,round 6,constant-answer checks,the run's row holds no val_checks,results/jobs/qwen35-4b/candidates.jsonl
+search_runs_config.csv,smolvlm-256m,round 1,constant-answer checks,the run's row holds no val_checks,results/jobs/smolvlm-256m/candidates.jsonl
+search_runs_config.csv,smolvlm-256m,round 2,constant-answer checks,the run's row holds no val_checks,results/jobs/smolvlm-256m/candidates.jsonl
+search_runs_config.csv,smolvlm-256m,round 3,constant-answer checks,the run's row holds no val_checks,results/jobs/smolvlm-256m/candidates.jsonl
+search_runs_config.csv,smolvlm-256m,round 4,constant-answer checks,the run's row holds no val_checks,results/jobs/smolvlm-256m/candidates.jsonl
+vlm_models.csv,gemma4-e2b,f,image tokens per image,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/gemma4-e2b/final/record.json
+vlm_models.csv,gemma4-e2b,f,vision tower name,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/gemma4-e2b/final/record.json
+vlm_models.csv,gemma4-e2b,f,vision tower parameters,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/gemma4-e2b/final/record.json
+vlm_models.csv,lfm25-vl-16b,f,image tokens per image,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/lfm25-vl-16b/final/record.json
+vlm_models.csv,lfm25-vl-16b,f,vision tower name,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/lfm25-vl-16b/final/record.json
+vlm_models.csv,lfm25-vl-16b,f,vision tower parameters,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/lfm25-vl-16b/final/record.json
+vlm_models.csv,lfm25-vl-450m,f,image tokens per image,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/lfm25-vl-450m/final/record.json
+vlm_models.csv,lfm25-vl-450m,f,vision tower name,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/lfm25-vl-450m/final/record.json
+vlm_models.csv,lfm25-vl-450m,f,vision tower parameters,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/lfm25-vl-450m/final/record.json
+vlm_models.csv,qwen35-08b,f,image tokens per image,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-08b/final/record.json
+vlm_models.csv,qwen35-08b,f,vision tower name,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-08b/final/record.json
+vlm_models.csv,qwen35-08b,f,vision tower parameters,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-08b/final/record.json
+vlm_models.csv,qwen35-08b,f_second_start,image tokens per image,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-08b/final_second_start/record.json
+vlm_models.csv,qwen35-08b,f_second_start,vision tower name,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-08b/final_second_start/record.json
+vlm_models.csv,qwen35-08b,f_second_start,vision tower parameters,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-08b/final_second_start/record.json
+vlm_models.csv,qwen35-2b,f,image tokens per image,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-2b/final/record.json
+vlm_models.csv,qwen35-2b,f,vision tower name,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-2b/final/record.json
+vlm_models.csv,qwen35-2b,f,vision tower parameters,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-2b/final/record.json
+vlm_models.csv,qwen35-4b,f,image tokens per image,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-4b/final/record.json
+vlm_models.csv,qwen35-4b,f,vision tower name,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-4b/final/record.json
+vlm_models.csv,qwen35-4b,f,vision tower parameters,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-4b/final/record.json
+vlm_models.csv,qwen35-9b,f,image tokens per image,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-9b/final/record.json
+vlm_models.csv,qwen35-9b,f,vision tower name,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-9b/final/record.json
+vlm_models.csv,qwen35-9b,f,vision tower parameters,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/qwen35-9b/final/record.json
+vlm_models.csv,smolvlm-256m,f,image tokens per image,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/smolvlm-256m/final/record.json
+vlm_models.csv,smolvlm-256m,f,vision tower name,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/smolvlm-256m/final/record.json
+vlm_models.csv,smolvlm-256m,f,vision tower parameters,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/smolvlm-256m/final/record.json
+vlm_models.csv,smolvlm2-22b,f,image tokens per image,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/smolvlm2-22b/final/record.json
+vlm_models.csv,smolvlm2-22b,f,vision tower name,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/smolvlm2-22b/final/record.json
+vlm_models.csv,smolvlm2-22b,f,vision tower parameters,"no kept record, config or log holds it (the record's sequence_length counts the image tokens and the prompt together)",results/jobs/smolvlm2-22b/final/record.json

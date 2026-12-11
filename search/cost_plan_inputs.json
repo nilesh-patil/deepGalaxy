@@ -1,0 +1,44 @@
+{
+ "what": "Numbers search/cost_plan.py uses that no record under results/ holds. They are feasibility and set-up measurements taken from the project notes; none of them is a result of the experiment.",
+ "feasibility_text_route": {
+  "what": "feasibility measurements made before the experiment on one L4 (smoke VM): 50 LoRA steps on the text route (rank 16, all language-model layers, vision frozen), then the text route scored on 100 validation images (the zero-shot runs of the same check used 200). Images per second and batch size of that scoring. Not results; used only where the stage records of a job have no figure",
+  "eval_images_per_second": {
+   "smolvlm-256m": 2.42,
+   "lfm25-vl-450m": 2.04,
+   "qwen35-08b": 2.79,
+   "lfm25-vl-16b": 1.86,
+   "smolvlm2-22b": 1.39,
+   "qwen35-2b": 2.72,
+   "qwen35-4b": 1.12,
+   "gemma4-e2b": 0.89,
+   "qwen35-9b": 0.64
+  },
+  "eval_batch_size": {
+   "smolvlm-256m": 64,
+   "lfm25-vl-450m": null,
+   "qwen35-08b": 64,
+   "lfm25-vl-16b": null,
+   "smolvlm2-22b": 64,
+   "qwen35-2b": 64,
+   "qwen35-4b": 32,
+   "gemma4-e2b": 32,
+   "qwen35-9b": 32
+  }
+ },
+ "set_up": {
+  "what": "set-up steps measured during the project, from its notes; no record under results/ times the set-up of the first VMs of the model jobs, and none times a model download",
+  "environment_on_a_fresh_vm_seconds": {
+   "what": "two fresh L4 VMs from the plain image, each step with exit code 0: get pixi, install the default, vlm and jax environments from the lock, fetch the dataset, check the splits",
+   "first_vm": {"get_pixi": 2, "install_default": 2, "install_vlm": 26, "install_jax": 7, "fetch_data": 24, "check": 6},
+   "second_vm": {"get_pixi": 3, "install_default": 3, "install_vlm": 87, "install_jax": 4, "fetch_data": 21, "check": 5}
+  },
+  "clone_from_snapshot_seconds": {
+   "what": "a worker VM cloned from a disk snapshot of a job's first VM: 4 to 5 minutes in STAGING, about 1 minute from RUNNING to ready",
+   "staging_low": 240, "staging_high": 300, "running_to_ready": 60
+  },
+  "dataset_download": {
+   "what": "the dataset files at the pinned revision: 2,639,240,867 bytes; fetched in 24 s and 21 s on the two fresh GPU VMs above",
+   "bytes": 2639240867, "seconds": 24
+  }
+ }
+}

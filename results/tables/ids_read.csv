@@ -1,0 +1,683 @@
+job,run,split,images_opened,distinct_ids,in_validation_pool,in_official_test_split,in_test_subset,sha256_of_sorted_ids,source
+cnn-search,search run 1,train,343554,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 1,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 2,train,230638,170371,0,0,0,8189f221ec359713,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 2,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 3,train,550020,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 3,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 4,train,550250,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 4,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 5,train,560194,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 5,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 6,train,523767,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 6,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 7,train,885336,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 8,train,881354,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 9,train,602817,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 10,train,676086,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 11,train,898930,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 12,train,627001,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 13,train,869863,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 14,train,736816,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 15,train,736944,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 16,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 16,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 17,train,871786,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 18,train,727934,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 19,train,868891,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 19,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 20,train,856425,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,f/final,train,5735710,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,f/final,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,f/final,test,18797,18797,0,18797,2000,f5316a281a6b7282,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,f/final,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,as_written,train,345701,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,as_written,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,f_bestval,train,5698850,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search/ids_read.jsonl
+cnn-search,f_bestval,val,48000,2000,2000,0,0,b8baf4bafa8d3279,results/jobs/cnn-search/ids_read.jsonl
+cnn-search-dspy,search run 1,train,345405,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 1,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 2,train,231674,170371,0,0,0,8189f221ec359713,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 2,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 3,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 3,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 4,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 4,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 5,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 5,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 6,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 6,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 7,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 8,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 9,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 10,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 11,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 12,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 13,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 14,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 15,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 16,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 16,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 17,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 18,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 19,train,790254,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 19,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 20,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,f_bestval,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-dspy,f_bestval,val,48000,2000,2000,0,0,b8baf4bafa8d3279,results/jobs/cnn-search-dspy/ids_read.jsonl
+cnn-search-repeat,search run 1,train,344333,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 1,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 2,train,230446,170371,0,0,0,8189f221ec359713,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 2,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 3,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 3,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 4,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 4,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 5,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 5,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 6,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 6,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 7,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 8,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 9,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 10,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 11,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 12,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 13,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 14,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 15,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 16,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 16,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 17,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 18,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 19,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 19,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 20,train,491380,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,f_bestval,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/cnn-search-repeat/ids_read.jsonl
+cnn-search-repeat,f_bestval,val,48000,2000,2000,0,0,b8baf4bafa8d3279,results/jobs/cnn-search-repeat/ids_read.jsonl
+enc-dinov3,search run 1,train,129600,129600,0,0,0,793bf80c6e91d507,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 1,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 2,train,123072,123072,0,0,0,6d435f0cf4517bb5,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 2,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 3,train,68640,68640,0,0,0,50527c4e6dce9b7f,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 3,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 4,train,123328,123328,0,0,0,34a1faca3fed3ced,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 4,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 5,train,123328,123328,0,0,0,34a1faca3fed3ced,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 5,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 6,train,54400,54400,0,0,0,ddf47879f65dfadf,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 6,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 7,train,128276,128276,0,0,0,61e9cdb237cac87e,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 8,train,263360,170374,0,0,0,5fb0984fae563e5d,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 9,train,129088,129088,0,0,0,dbd39fa5a6b2d267,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 10,train,128960,128960,0,0,0,29df37d502c5ed1b,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 11,train,93840,93840,0,0,0,be012f66109b2aea,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 12,train,123264,123264,0,0,0,368ded59295637f8,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 13,train,134080,134080,0,0,0,6777d6f98da3f367,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 14,train,126848,126848,0,0,0,f0e0eb90c84af256,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 15,train,170432,170368,0,0,0,6319634382e91547,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 16,train,127424,127424,0,0,0,5e7cdbe7de27a054,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 16,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 17,train,131072,131072,0,0,0,3b3dbd3fb6fada51,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 18,train,120576,120576,0,0,0,1aa69490621288bb,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 19,train,92400,92400,0,0,0,d578b3eba87d9ab2,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 19,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 20,train,125952,125952,0,0,0,20d82b1e97d57e7f,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,f/final,train,800384,170377,0,0,0,9946d76e7b99aa0d,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,f/final,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,test_f20,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,test_f,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,test_f_full,test,18797,18797,0,18797,2000,f5316a281a6b7282,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,f_bestval,train,781440,170377,0,0,0,9946d76e7b99aa0d,results/jobs/enc-dinov3/ids_read.jsonl
+enc-dinov3,f_bestval,val,48000,2000,2000,0,0,b8baf4bafa8d3279,results/jobs/enc-dinov3/ids_read.jsonl
+enc-siglip2,search run 1,train,100352,100352,0,0,0,6d7fd5db13214596,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 1,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 2,train,96672,96672,0,0,0,8cb2784b25039317,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 2,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 3,train,57664,57664,0,0,0,71c29f71b0026d67,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 3,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 4,train,96768,96768,0,0,0,37a3e1e0bd4b046f,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 4,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 5,train,178880,170368,0,0,0,6319634382e91547,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 5,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 6,train,96172,96172,0,0,0,6f7e66cc3cb7861a,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 6,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 7,train,278976,170374,0,0,0,5fb0984fae563e5d,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 8,train,128384,128384,0,0,0,ff67d1bd7029a78e,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 9,train,178103,170368,0,0,0,6319634382e91547,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 10,train,176384,170368,0,0,0,6319634382e91547,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 11,train,172534,170368,0,0,0,6319634382e91547,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 12,train,187481,170369,0,0,0,aa99191abcc5a127,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 13,train,177847,170368,0,0,0,6319634382e91547,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 14,train,175546,170368,0,0,0,6319634382e91547,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 15,train,172539,170368,0,0,0,6319634382e91547,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 16,train,167036,167036,0,0,0,88ac13cf1d7a45c0,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 16,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 17,train,183027,170369,0,0,0,aa99191abcc5a127,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 18,train,128337,128337,0,0,0,445926aa0d4c196b,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 19,train,173752,170368,0,0,0,6319634382e91547,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 19,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 20,train,151623,151623,0,0,0,d1a79887ef2aed7e,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,f/final,train,1118711,170377,0,0,0,9946d76e7b99aa0d,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,f/final,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,test_f20,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,test_f,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/enc-siglip2/ids_read.jsonl
+enc-siglip2,test_f_full,test,18797,18797,0,18797,2000,f5316a281a6b7282,results/jobs/enc-siglip2/ids_read.jsonl
+gemma4-e2b,search run 1,train,2483,2483,0,0,0,fa99a4b43ea4fb26,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 1,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 2,train,6284,6284,0,0,0,dc74f5ec24d07ae7,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 2,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 4,train,6272,6272,0,0,0,bcb313dcf32e4f7d,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 4,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 5,train,4704,4704,0,0,0,17e5cf8dc9fb3b46,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 5,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 6,train,6232,6232,0,0,0,7c89c323a7cfb267,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 6,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 7,train,19936,19936,0,0,0,50770f775ad46436,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 8,train,6304,6304,0,0,0,6674ad26cccce255,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 9,train,6088,6088,0,0,0,0edc933208cc3240,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 10,train,5524,5524,0,0,0,0a2964b0250133c3,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 11,train,23856,23856,0,0,0,2a8b2a870494c8f3,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 12,train,12952,12952,0,0,0,fa2c23ca7d2791ab,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 13,train,19384,19384,0,0,0,3108f4f78687c8c8,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 14,train,19128,19128,0,0,0,ce0ac220132d5731,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 15,train,28520,28520,0,0,0,186dc44c64fe1a6a,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 16,train,23088,23088,0,0,0,a9a57747d7f53a71,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 16,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 17,train,23728,23728,0,0,0,0b9d9c8d2cdaf533,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 18,train,23728,23728,0,0,0,c1dbab6a041de038,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 19,train,23040,23040,0,0,0,01451c4dae78c78a,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 19,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 20,train,23984,23984,0,0,0,6dcdba6d2efe5fb3,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,f/final,train,141008,141008,0,0,0,337451a66b7b5408,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,f/final,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,test_o,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,test_d,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,test_f20,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,test_f,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,test_f_full,test,18797,18797,0,18797,2000,f5316a281a6b7282,results/jobs/gemma4-e2b/ids_read.jsonl
+gemma4-e2b,test_b,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/gemma4-e2b/ids_read.jsonl
+lfm25-vl-16b,search run 1,train,8465,8465,0,0,0,520c6baf17d39d3e,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 1,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 2,train,18624,18624,0,0,0,491f5244a2458851,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 2,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 3,train,6584,6584,0,0,0,46ad440f955c6c50,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 3,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 4,train,24592,24592,0,0,0,7db011db56d1fe85,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 4,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 5,train,7224,7224,0,0,0,23a1b1fa93b5740b,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 5,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 6,train,6552,6552,0,0,0,6085b91c5858d593,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 6,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 7,train,14136,14136,0,0,0,f5f471cb339262fd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 8,train,6528,6528,0,0,0,05a80addbd6e7d78,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 9,train,6576,6576,0,0,0,9c84234f2ebdb357,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 10,train,29400,29400,0,0,0,58f2e7cc49205c19,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 11,train,12976,12976,0,0,0,4c278f4548fe4c12,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 12,train,14096,14096,0,0,0,af0c67763fb6adf9,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 13,train,29704,29704,0,0,0,6f2e07b92068f493,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 14,train,28232,28232,0,0,0,1abc590f9a19ac57,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 15,train,25784,25784,0,0,0,07dee11847e2d101,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 16,train,31408,31408,0,0,0,51fac18c37c554bc,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 16,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 17,train,28480,28480,0,0,0,bfeedaf89151a68c,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 18,train,28872,28872,0,0,0,60efb16512e86174,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 19,train,38616,38616,0,0,0,4988843ac601c408,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 19,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 20,train,39392,39392,0,0,0,68d72d3a72f5cc96,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,f/final,train,236168,170377,0,0,0,9946d76e7b99aa0d,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,f/final,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,test_o,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,test_d,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,test_f20,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,test_f,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,test_f_full,test,18797,18797,0,18797,2000,f5316a281a6b7282,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-16b,test_b,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/lfm25-vl-16b/ids_read.jsonl
+lfm25-vl-450m,search run 8,train,23008,23008,0,0,0,1a6f0b8c0d70697a,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 9,train,22880,22880,0,0,0,04d2ac30108a121b,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 10,train,22224,22224,0,0,0,0fc54bf19b115d98,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 12,train,22880,22880,0,0,0,04d2ac30108a121b,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 14,train,19616,19616,0,0,0,9438f002bfa723e1,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 16,train,22160,22160,0,0,0,6e12c43ceb2d940f,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 16,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 18,train,76336,76336,0,0,0,b127ac31bb1a815e,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 20,train,22768,22768,0,0,0,c23479db92d251d3,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,f/final,train,457024,170377,0,0,0,9946d76e7b99aa0d,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,f/final,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,test_f20,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,test_f,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,test_f_full,test,18797,18797,0,18797,2000,f5316a281a6b7282,results/jobs/lfm25-vl-450m/ids_read.jsonl
+lfm25-vl-450m,test_b,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/lfm25-vl-450m/ids_read.jsonl
+qwen35-08b,search run 7,train,43984,43984,0,0,0,693231e6d8b826b1,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 8,train,46496,46496,0,0,0,a17e807d9d20c27b,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 9,train,43984,43984,0,0,0,168228ecc73f580f,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 10,train,25992,25992,0,0,0,2d4a7294d8c6023a,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 11,train,43008,43008,0,0,0,29cf9b7637195666,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 12,train,45600,45600,0,0,0,7873f5c41f0738af,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 13,train,46848,46848,0,0,0,e8aef953afa75507,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 14,train,59424,59424,0,0,0,9314f5f1aedb4172,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 15,train,44608,44608,0,0,0,3a79d94f3878ca1d,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 16,train,33216,33216,0,0,0,51de64b2fc94fd7e,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 16,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 17,train,46608,46608,0,0,0,92a24ecfac09a7ca,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 18,train,31344,31344,0,0,0,d06213ade6a77028,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 19,train,45888,45888,0,0,0,bfda504dc408ee14,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 19,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 20,train,46752,46752,0,0,0,d6fec9340009a7b1,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,f/final,train,278232,170376,0,0,0,fde1940621830b34,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,f/final,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,test_f20,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,test_f,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,test_f_full,test,18797,18797,0,18797,2000,f5316a281a6b7282,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-08b,test_b,test_subset,2064,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/qwen35-08b/ids_read.jsonl
+qwen35-2b,search run 6,train,11200,11200,0,0,0,708d9fdd4dc32155,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 6,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 7,train,11552,11552,0,0,0,abb5694196a0d574,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 8,train,11464,11464,0,0,0,8202044879f03d4e,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 9,train,11184,11184,0,0,0,0a050073fc60c5eb,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 10,train,11512,11512,0,0,0,6d39f9760a8d78b6,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 11,train,11528,11528,0,0,0,410028ae1dfa8dc1,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 12,train,11512,11512,0,0,0,6d39f9760a8d78b6,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 13,train,11536,11536,0,0,0,5a51e43d18dd2796,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 14,train,6420,6420,0,0,0,0226ff9c33dcfac9,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 15,train,6184,6184,0,0,0,5b032ff3c7716c17,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 16,train,15376,15376,0,0,0,56287ecea39a6dcc,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 16,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 17,train,11496,11496,0,0,0,cf79843728ed75c3,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 18,train,15208,15208,0,0,0,345753dd4d9b1ae6,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 19,train,7400,7400,0,0,0,a3532078bfe2241a,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 19,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 20,train,15280,15280,0,0,0,c4b6d51509e7290e,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,f/final,train,90280,90280,0,0,0,457d101bf06d4068,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,f/final,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,test_f20,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,test_f,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,test_f_full,test,18797,18797,0,18797,2000,f5316a281a6b7282,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-2b,test_b,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/qwen35-2b/ids_read.jsonl
+qwen35-4b,search run 7,train,12504,12504,0,0,0,561ab62ef1d6cbdb,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 8,train,12728,12728,0,0,0,b4bb77d2c7541c96,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 9,train,15288,15288,0,0,0,acf84694b44b7879,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 10,train,12008,12008,0,0,0,e021243ec36f5b52,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 11,train,14160,14160,0,0,0,db761700d1a696c3,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 12,train,12576,12576,0,0,0,90d9c5553e790849,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 13,train,6964,6964,0,0,0,f64257671cd98088,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 14,train,11232,11232,0,0,0,8d8c714fcb8cffa3,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 15,train,5160,5160,0,0,0,682498f196b43731,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 17,train,9904,9904,0,0,0,0e16ef989e38862c,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 20,train,14916,14916,0,0,0,1da6d5bb32b9d9ea,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-4b,test_b,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/qwen35-4b/ids_read.jsonl
+qwen35-9b,search run 2,train,1380,1380,0,0,0,ac850f1dbf9d3f18,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 2,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 3,train,3394,3394,0,0,0,eaa48362d3bb7494,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 3,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 4,train,2628,2628,0,0,0,15f03ced89d2a004,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 4,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 5,train,4022,4022,0,0,0,0c6053645603b4c3,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 5,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 6,train,6232,6232,0,0,0,df8d5b270adabae7,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 6,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 7,train,6704,6704,0,0,0,6ecd8849d3b9fb68,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 8,train,3440,3440,0,0,0,824e1e415d62f26a,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 9,train,6264,6264,0,0,0,d6cc691ced6e4656,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 10,train,6564,6564,0,0,0,e146da65c69df159,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 11,train,6296,6296,0,0,0,6e26930d95e9b4b9,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 12,train,4064,4064,0,0,0,600fded8136cd226,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 14,train,8656,8656,0,0,0,6700acde2b27245b,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 15,train,4952,4952,0,0,0,a41454c40e43b2de,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 17,train,6368,6368,0,0,0,b33bbca73eb67954,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 18,train,6096,6096,0,0,0,a23311d5a7f961a3,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 20,train,6288,6288,0,0,0,9c9368ede9dd189e,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,f/final,train,36008,36008,0,0,0,d67f76bc6aef3176,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,f/final,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,test_f20,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,test_f,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/qwen35-9b/ids_read.jsonl
+qwen35-9b,test_f_full,test,18797,18797,0,18797,2000,f5316a281a6b7282,results/jobs/qwen35-9b/ids_read.jsonl
+smolvlm-256m,search run 5,train,23296,23296,0,0,0,309fdcce1c77355b,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 5,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 6,train,3368,3368,0,0,0,41e5db1fdc722732,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 6,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 7,train,23104,23104,0,0,0,957507a23f68cd7d,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 8,train,23136,23136,0,0,0,e589ca7382a594da,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 9,train,23296,23296,0,0,0,309fdcce1c77355b,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 10,train,71808,71808,0,0,0,19346c4d56c17db6,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 11,train,23072,23072,0,0,0,eee45e2cf5d96da1,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 12,train,32960,32960,0,0,0,e57e98ff592d6dce,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 13,train,22752,22752,0,0,0,6c24cf2b14b45ee0,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 14,train,23104,23104,0,0,0,8d7615868f93da44,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 15,train,21952,21952,0,0,0,e7f2327a3c30b680,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 16,train,32352,32352,0,0,0,bf2ba1edbed1263d,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 16,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 17,train,4506,4506,0,0,0,7cc6149d2c721429,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 18,train,22720,22720,0,0,0,a01609971da05a72,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 19,train,22752,22752,0,0,0,bb152dce56e13b9b,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 19,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 20,train,21888,21888,0,0,0,af613e7ece8e4a9f,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,f/final,train,190688,170369,0,0,0,0555b6c3116c40a7,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,f/final,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,test_f20,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,test_f,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,test_f_full,test,18797,18797,0,18797,2000,f5316a281a6b7282,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm-256m,test_b,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/smolvlm-256m/ids_read.jsonl
+smolvlm2-22b,search run 1,train,3081,3081,0,0,0,345916384cb1149a,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 1,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 2,train,24064,24064,0,0,0,d4128d93c8c77147,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 2,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 3,train,10064,10064,0,0,0,e468373ea84f72bf,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 3,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 4,train,4984,4984,0,0,0,06cff2039f87c343,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 4,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 5,train,24032,24032,0,0,0,ffa6feb738253829,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 5,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 6,train,1372,1372,0,0,0,4c278d904a919a3b,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 6,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 7,train,10160,10160,0,0,0,6816ebe5e897252b,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 8,train,10208,10208,0,0,0,b7beb44d86d36505,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 10,train,10008,10008,0,0,0,2ff60a7688d72c21,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 11,train,13856,13856,0,0,0,5864c471415a13f6,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 12,train,2790,2790,0,0,0,bbf71453fce4c0e0,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 13,train,13120,13120,0,0,0,71a3a52551f209bc,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 14,train,12696,12696,0,0,0,b8e641460206b16f,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 15,train,13792,13792,0,0,0,1fc1688666e8e9a8,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 17,train,11696,11696,0,0,0,e8494e607c024a05,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 18,train,9264,9264,0,0,0,2cccbd85656c284c,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 19,train,13200,13200,0,0,0,4f002c6b36653130,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 19,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 20,train,13256,13256,0,0,0,9c861add286007e4,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,f/final,train,77272,77272,0,0,0,6ff203e99f416fa9,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,f/final,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,test_o,test_subset,2096,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,test_d,test_subset,2096,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,test_f20,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,test_f,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,test_f_full,test,18797,18797,0,18797,2000,f5316a281a6b7282,results/jobs/smolvlm2-22b/ids_read.jsonl
+smolvlm2-22b,test_b,test_subset,2112,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/smolvlm2-22b/ids_read.jsonl
+tf-search,search run 1,train,3302220,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 1,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 2,train,3253939,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 2,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 3,train,3104065,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 3,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 4,train,3023957,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 4,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 5,train,1794809,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 5,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 6,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 6,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 7,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 8,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 9,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 10,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 11,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 12,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 13,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 14,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 15,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 16,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 16,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 17,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 18,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 19,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 19,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 20,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,f/final,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,f/final,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search/ids_read.jsonl
+tf-search,f/final,test,18797,18797,0,18797,2000,f5316a281a6b7282,results/jobs/tf-search/ids_read.jsonl
+tf-search,f/final,test_subset,2000,2000,0,2000,2000,8a08fc0ebc7c8adf,results/jobs/tf-search/ids_read.jsonl
+tf-search,f_bestval,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search/ids_read.jsonl
+tf-search,f_bestval,val,48000,2000,2000,0,0,b8baf4bafa8d3279,results/jobs/tf-search/ids_read.jsonl
+tf-search-dspy,search run 1,train,3236757,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 1,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 2,train,3231024,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 2,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 3,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 3,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 4,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 4,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 5,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 5,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 6,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 6,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 7,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 8,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 9,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 10,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 11,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 12,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 13,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 14,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 15,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 16,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 16,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 17,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 18,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 19,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 19,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 20,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,f_bestval,train,170377,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-dspy,f_bestval,val,48900,2000,2000,0,0,b8baf4bafa8d3279,results/jobs/tf-search-dspy/ids_read.jsonl
+tf-search-repeat,search run 1,train,3331928,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 1,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 2,train,3305953,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 2,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 3,train,1830745,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 3,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 4,train,3272034,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 4,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 5,train,1990774,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 5,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 6,train,1886356,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 6,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 7,train,1830448,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 7,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 8,train,1162373,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 8,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 9,train,170496,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 9,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 10,train,170496,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 10,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 11,train,1813856,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 11,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 12,train,1882159,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 12,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 13,train,1790462,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 13,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 14,train,1065242,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 14,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 15,train,1490941,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 15,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 16,train,1896505,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 16,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 17,train,1790006,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 17,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 18,train,1904659,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 18,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 19,train,1801533,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 19,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 20,train,1822141,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,search run 20,val,300,300,300,0,0,06a28b8159a6e3dd,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,f_bestval,train,11851039,170377,0,0,0,9946d76e7b99aa0d,results/jobs/tf-search-repeat/ids_read.jsonl
+tf-search-repeat,f_bestval,val,48000,2000,2000,0,0,b8baf4bafa8d3279,results/jobs/tf-search-repeat/ids_read.jsonl
