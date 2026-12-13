@@ -40,6 +40,11 @@ MODULES = (
     "search.proposer_tables",   # file searches with the plain and the optimised proposer (variant C)
     "search.analyses",   # counting-noise floor and the rest of protocol_analyses.md
     "search.reselection",   # re-selection bootstrap of the program searches (protocol_analyses.md, Revision 2)
+    "search.ladder_summary",   # this and the next four: protocol_ladder.md
+    "search.ladder_vs_2018",
+    "search.ladder_cost",
+    "search.ladder_disagreement",
+    "search.ladder_detail",
 )
 TOLERANCE = 1e-9
 
