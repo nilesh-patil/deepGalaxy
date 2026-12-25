@@ -57,7 +57,7 @@ POOL_REF = "program_pool:"   # how a saved example names its galaxy
 SPLITS = {"val": "the validation pool", "val_second": "the second 300 (ids 301 to 600 of the validation pool)",
           "test_subset": "the test subset", "test": "the full test split"}
 TEST_SPLITS = ("test_subset", "test")
-SERVE_CMD = os.environ.get("PROGRAM_SERVE_CMD", "pixi run --frozen -e vlm serve")
+SERVE_CMD = os.environ.get("PROGRAM_SERVE_CMD", "")   # default: the model's serve task
 PHASES = ("trial", "optimise", "score", "record")
 RECORD = dict(n=20000, seconds=300)   # variant B: galaxies to record requests for, and the time limit
 RECORD_TWO_HOUR = dict(n=0, seconds=1800)   # for the 2-hour run (0: the whole training split)
@@ -334,7 +334,10 @@ def wait_for_endpoint(base: str, seconds: float) -> None:
 
 
 def start_endpoint(model: str, served: str, port: int, log: Path, max_batch: int) -> subprocess.Popen:
-    cmd = SERVE_CMD.split() + ["--model", model, "--name", served, "--port", str(port), "--max-batch", str(max_batch)]
+    from vlm.models import MODELS
+
+    serve = SERVE_CMD or f"pixi run --frozen -e {MODELS[model].env} serve"
+    cmd = serve.split() + ["--model", model, "--name", served, "--port", str(port), "--max-batch", str(max_batch)]
     return subprocess.Popen(cmd, cwd=REPO, stdout=open(log, "w"), stderr=subprocess.STDOUT, start_new_session=True)
 
 

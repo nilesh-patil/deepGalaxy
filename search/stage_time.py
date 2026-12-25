@@ -22,6 +22,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from . import job_folders
+
 RUNS = Path(__file__).resolve().parent.parent / "runs"
 STAMP = re.compile(r"(\d{4}/\d\d/\d\d \d\d:\d\d:\d\d) INFO")
 PROGRESS = re.compile(r"(\d+)/(\d+) \[")
@@ -117,7 +119,7 @@ def write(jobs: list[str]) -> None:
 def main() -> int:
     from .export import RESULTS
 
-    jobs = sys.argv[1:] or sorted(p.parent.name for p in (RESULTS / "jobs").glob("*/job.json"))
+    jobs = sys.argv[1:] or sorted(p.parent.name for p in job_folders.glob(RESULTS, "*/job.json"))
     write(jobs)
     return 0
 

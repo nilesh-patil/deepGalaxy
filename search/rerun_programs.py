@@ -9,7 +9,8 @@
 ``--test`` and ``--full-test`` work as in ``search/rerun.py``. They need the pass file of the search,
 ``program_search/winner_check.json`` or ``text_search/final_check.json``.
 
-Training runs in the locked ``vlm`` environment and candidate code in ``search``. Output goes to ``runs/rerun/<job>/<p|t>``.
+Training runs in the locked environment of the model (``vlm``, ``lfm3`` for lfm3-vl-2b) and candidate code in
+``search``. Output goes to ``runs/rerun/<job>/<p|t>``.
 """
 
 from __future__ import annotations
@@ -25,6 +26,12 @@ REPO = Path(__file__).resolve().parent.parent
 RESULTS = REPO / "results" / "jobs"
 PIXI = ["pixi", "run", "--frozen"]
 PORT = 8000
+
+
+def _env(model: str) -> str:
+    from vlm.models import MODELS
+
+    return MODELS[model].env
 
 
 def _read(path: Path) -> dict:
@@ -46,7 +53,7 @@ class Endpoint:
             args += ["--adapter", str(adapter / "adapter"), "--config", str(adapter / "config.yaml")]
         self.name, self.base = name, f"http://127.0.0.1:{PORT}/v1"
         self.log = open(log, "w")
-        self.proc = subprocess.Popen([*PIXI, "-e", "vlm", "serve", *args], cwd=REPO, stdout=self.log,
+        self.proc = subprocess.Popen([*PIXI, "-e", _env(model), "serve", *args], cwd=REPO, stdout=self.log,
                                      stderr=subprocess.STDOUT)
 
     def __enter__(self):
@@ -111,7 +118,7 @@ def rerun_program(a, info: dict, out: Path) -> dict:
              limits.get("record_seconds", 300), *(["--state", state] if state else []))
         seconds = two["train_seconds"] * two["kept_reading"] / two["readings"]
         result.update(kept_reading=two["kept_reading"], readings=two["readings"], train_seconds=seconds)
-        _run("vlm", "train-requests", "--pairs", out / "record" / "record" / "pairs.jsonl", "--config",
+        _run(_env(model), "train-requests", "--pairs", out / "record" / "record" / "pairs.jsonl", "--config",
              src / "winner" / "config.yaml", "--out", out / "train", "--train-seconds", seconds, "--readings", 0)
         adapter = out / "train"
         final = src / ("gepa" if gepa["final_program"] == "after GEPA" else "winner")

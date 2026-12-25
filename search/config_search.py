@@ -74,6 +74,7 @@ SEEDS = {
     "smolvlm-500m": {"batch_size": 8, **_SMOL},
     "qwen3.5-0.8b": {"batch_size": 8, "image_size": 448},
     "lfm2.5-vl-1.6b": {"batch_size": 8},
+    "lfm3-vl-2b": {"batch_size": 8},
     "smolvlm2-2.2b": {"batch_size": 4, "grad_accum": 2, "processor_kwargs": {"size": {"longest_edge": 768}}},
     "qwen3.5-2b": {"batch_size": 4, "grad_accum": 2, "image_size": 448},
     "qwen3.5-4b": {"batch_size": 2, "grad_accum": 4, "image_size": 448},

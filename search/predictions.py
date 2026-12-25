@@ -42,6 +42,8 @@ from pathlib import Path
 
 import numpy as np
 
+from . import job_folders
+
 REPO = Path(__file__).resolve().parent.parent
 RESULTS = Path(os.environ.get("GALAXY_RESULTS") or REPO / "results")
 PRED = RESULTS / "predictions"
@@ -301,7 +303,7 @@ def export(jobs: list[str] | None = None) -> list[dict]:
     _IDS.clear()
     subset_rows = np.array([{g: i for i, g in enumerate(test_ids)}[g] for g in all_ids["test_subset"]], dtype=np.int32)
     rows, absent, kept_files = [], [], {"MANIFEST.csv", "NOT_KEPT.csv", *(f"ids/{s}.npz" for s in SPLITS)}
-    for path in sorted((RESULTS / "jobs").glob("*/job.json")):
+    for path in job_folders.glob(RESULTS, "*/job.json"):
         job = path.parent.name
         if jobs and job not in jobs:
             for file, row in previous.items():
@@ -446,7 +448,7 @@ def export_candidates(jobs: list[str] | None = None) -> set[str]:
     val_ids = ids("val")
     sha = ids_sha(val_ids)
     rows = []
-    for job_json in sorted((RESULTS / "jobs").glob("*/job.json")):
+    for job_json in job_folders.glob(RESULTS, "*/job.json"):
         job = job_json.parent.name
         for variant, folder in SEARCH_FOLDERS.items():
             for c in scored_candidates(job, variant):

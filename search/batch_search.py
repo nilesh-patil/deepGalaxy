@@ -64,7 +64,7 @@ def task_for(job: str, model: str) -> SimpleNamespace:
     get = ("-c \"from huggingface_hub import snapshot_download; from vlm.models import MODELS; "
            f"s = MODELS['{model}']; snapshot_download(s.repo, revision=s.revision)\"")
     if remote.uses_pixi(job):   # the VM may come from a job without the lock, so install it first
-        fetch = f"{remote.setup_command(job, 'vlm')} ; cd ~/galaxy && {remote.PIXI} -e vlm python {get}"
+        fetch = f"{remote.setup_command(job, 'vlm')} ; cd ~/galaxy && {remote.PIXI} -e {remote.vlm_env(job)} python {get}"
     else:
         fetch = f"cd ~/galaxy && ~/env/bin/python {get}"
     return SimpleNamespace(encoder=False, config=cfgmod, seed=dict(SEEDS.get(model, {})), objective=OBJECTIVE,

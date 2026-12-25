@@ -33,9 +33,26 @@ def uses_pixi(job: str) -> bool:
         return False
 
 
-def mark_pixi(job: str):
-    (REPO / "runs" / job).mkdir(parents=True, exist_ok=True)
-    (REPO / "runs" / job / "environment.txt").write_text("pixi\n")
+def mark_pixi(job: str, env: str | None = None, like: str | None = None):
+    """Write the ``environment.txt`` of a job that runs from the lock file.
+
+    Some models need another library release. The second line then names the pixi environment that replaces ``vlm``,
+    from ``env`` or copied from the job ``like``.
+    """
+    folder = REPO / "runs" / job
+    folder.mkdir(parents=True, exist_ok=True)
+    if env is None:
+        env = vlm_env(like) if like else vlm_env(job)
+    (folder / "environment.txt").write_text("pixi\n" + ("" if env == "vlm" else env + "\n"))
+
+
+def vlm_env(job: str) -> str:
+    """The pixi environment for the ``vlm`` tasks of ``job``: the second line of ``environment.txt``, else ``vlm``."""
+    try:
+        words = (REPO / "runs" / job / "environment.txt").read_text().split()
+    except OSError:
+        return "vlm"
+    return words[1] if len(words) > 1 and words[0] == "pixi" else "vlm"
 
 
 def python(job: str, args: str) -> str:
@@ -46,11 +63,14 @@ def python(job: str, args: str) -> str:
     if not m or m.group(1) not in TASKS:
         raise ValueError(f"no pixi task for: python {args[:60]}")
     env, task = TASKS[m.group(1)]
+    if env == "vlm":
+        env = vlm_env(job)
     return f"{PIXI} -e {env} {task}{m.group(2)}"
 
 
 def setup_command(job: str, envs: str) -> str:
     """The shell command that installs the environments of ``job`` on a new VM."""
     if uses_pixi(job):
+        envs = " ".join(vlm_env(job) if e == "vlm" else e for e in envs.split())
         return f"cd ~ && bash galaxy/cloud/setup_pixi.sh {envs} > ~/setup.log 2>&1"
     return "cd ~ && bash galaxy/cloud/setup_vm.sh > ~/setup.log 2>&1"

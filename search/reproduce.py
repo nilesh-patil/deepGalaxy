@@ -45,7 +45,10 @@ MODULES = (
     "search.ladder_cost",
     "search.ladder_disagreement",
     "search.ladder_detail",
+    "search.lfm3",   # protocol_lfm3.md
 )
+# folders of results/ the modules read
+INPUTS = ("jobs", "predictions", "lfm3")
 TOLERANCE = 1e-9
 
 
@@ -88,8 +91,9 @@ def main() -> int:
         shutil.rmtree(scratch, ignore_errors=True)
         scratch.mkdir(parents=True)
     try:
-        for name in ("jobs", "predictions"):
-            os.symlink(RESULTS / name, scratch / name, target_is_directory=True)
+        for name in INPUTS:
+            if (RESULTS / name).exists():
+                os.symlink(RESULTS / name, scratch / name, target_is_directory=True)
         env = dict(os.environ, GALAXY_RESULTS=str(scratch))
         for module in MODULES:
             done = subprocess.run([sys.executable, "-m", module], cwd=REPO, env=env, capture_output=True, text=True)

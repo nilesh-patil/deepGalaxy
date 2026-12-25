@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 
 from . import predictions
+from . import job_folders
 
 REPO = Path(__file__).resolve().parent.parent
 RESULTS = Path(os.environ.get("GALAXY_RESULTS") or REPO / "results")
@@ -1492,7 +1493,7 @@ def a4(_=None, n_resamples: int = N_RESAMPLES) -> list[Path]:
     # variant B: GEPA changed nothing, so one program was scored twice
     import json
 
-    for f in sorted((RESULTS / "jobs").glob("*/text_search/gepa/result.json")):
+    for f in job_folders.glob(RESULTS, "*/text_search/gepa/result.json"):
         g = json.loads(f.read_text())
         job = f.parent.parent.parent.name
         if g.get("no_instruction_changed") and g.get("same_galaxies") and g.get("after_rmse_second_300") is not None:
@@ -1551,7 +1552,7 @@ def manifest_splits(rows: dict) -> tuple[list[str], list[str]]:
 def runs_read_the_manifest(recorded: dict) -> list[dict]:
     """Compares the training data in each more-data run's record with the manifest."""
     out = []
-    for f in sorted((RESULTS / "jobs").glob("*/shared_loader/*/record.json")):
+    for f in job_folders.glob(RESULTS, "*/shared_loader/*/record.json"):
         if f.parent.name not in MORE_DATA_RUNS:
             continue
         import json

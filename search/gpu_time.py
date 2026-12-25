@@ -12,6 +12,8 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+from . import job_folders
+
 RUNS = Path(__file__).resolve().parent.parent / "runs"
 VM_HOURS = ("hours the VMs created under this job's name were running, from each start to each stop, all stages of the "
             "job together (set-up, prompt optimisation, search runs, the two-hour run, scoring, waiting); VMs were handed "
@@ -103,7 +105,7 @@ def write(jobs: list[str]) -> None:
             entry["not_included"] = (f"set-up of the VM, cache builds, speed checks and trial runs: {shared} seconds on that VM, "
                                      f"shared by the {trained} runs trained there")
     texts = {p.parent.name: p.read_text() + ((p.parent / "candidates.jsonl").read_text() if (p.parent / "candidates.jsonl").exists() else "")
-             for p in (RESULTS / "jobs").glob("*/job.json")}
+             for p in job_folders.glob(RESULTS, "*/job.json")}
     for job in jobs:
         out = RESULTS / "jobs" / job
         if not (out / "job.json").exists():

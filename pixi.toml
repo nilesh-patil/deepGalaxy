@@ -46,6 +46,8 @@ prompt-compare = { cmd = "python -m search.prompt_compare", description = "write
 cost-plan = { cmd = "python -m search.cost_plan", description = "write results/tables/cost_plan.csv (GPU-hours planned per step and model, each figure labelled measured, derived or guessed with the record it rests on; the seconds per image of each model's text route) and cost_plan_summary.csv (per section, per basis, the plan's total); reads results/ only" }
 reproduce = { cmd = "python -m search.reproduce", description = "rebuild every file of results/tables in a scratch folder from results/jobs, results/predictions and the dataset labels, and compare with the files in results/tables; exit status 1 and the list of differing files if any differs. No GPU, no weights. Run it from the lock: pixi run --frozen reproduce" }
 proposer-tables = { cmd = "python -m search.proposer_tables", description = "write results/tables/proposer_search.csv and proposer_search_comparisons.csv from results/" }
+lfm3-export = { cmd = "python -m search.lfm3_export", description = "copy the records and per-galaxy predictions of the LFM3-VL-2B ladder from runs/ into results/lfm3 (results/protocol_lfm3.md); needs the run folders" }
+lfm3-tables = { cmd = "python -m search.lfm3", description = "the LFM3-VL-2B ladder's tables (results/tables/lfm3_*.csv) from results/lfm3, results/jobs/lfm3-vl-2b and the dataset labels (results/protocol_lfm3.md)" }
 analyses = { cmd = "python -m search.analyses", description = "the descriptions of the stored predictions under Revisions 1 and 2 of results/protocol_analyses.md: counting-noise floor (A1), leakage check (A5, needs GZ_EXTRA_DIR), error decomposition and calibration (A2), shared mistakes (A3), winner's curse on the validation pool (A4), errors in units of the counting noise (A6), scoring down the question tree (A7), a population check (A8); reads results/predictions, results/tables, results/jobs and the labels (GZ2_DIR). Not search.analysis, which writes the ranking and breakdown tables" }
 ladder = { cmd = "python -m search.ladder_summary && python -m search.ladder_vs_2018 && python -m search.ladder_cost && python -m search.ladder_disagreement && python -m search.ladder_detail", description = "write the ladder analysis tables (ladder_members, ladder_summary, ladder_vs_2018, ladder_cost, ladder_cost_summary, ladder_disagreement, ladder_examples, ladder_by_galaxy_kind, ladder_kind_by_votes, ladder_pairs, ladder_decomposition, ladder_question_by_kind, ladder_examples_questions, ladder_throughput) under results/protocol_ladder.md; reads results/ and the labels (GZ2_DIR)" }
 predictions = { cmd = "python -m search.predictions list", description = "list the prediction arrays kept under results/predictions (file, rows, stored type)" }
@@ -158,6 +160,118 @@ train-requests = { cmd = "python -m vlm.train_requests", description = "variant 
 baseline-recorded = { cmd = "python -m baseline.train", description = "the 2018 DenseNet as recorded (Keras 3 on the PyTorch backend)" }
 baseline-rescore = { cmd = "python -m baseline.rescore", description = "score saved baseline weights, with or without fresh batch-norm statistics" }
 rerun = { cmd = "python -m search.rerun", description = "train or score a model job again from the records in results/: <job> o|d|candidate|final|b" }
+
+# the vlm environment with the transformers release the LFM3-VL-2B model card names
+# LFM3-VL-2B ships its model code in its hub repository. Under transformers 5.26.0 that code decodes wrongly
+# with a cache (it repeats one token) and its training step fails in a hub kernel; under 5.21.0 cached
+# decoding equals decoding without a cache and training runs. Every other pin is the vlm environment's.
+[feature.lfm3]
+platforms = ["linux-64"]
+
+[feature.lfm3.activation.env]
+KERAS_BACKEND = "torch"
+
+[feature.lfm3.pypi-dependencies]
+absl-py = "==2.5.1"
+accelerate = "==1.16.0"
+annotated-doc = "==0.0.7"
+annotated-types = "==0.8.0"
+anyio = "==4.16.0"
+bitsandbytes = "==0.50.2"
+click = "==8.5.1"
+cuda-bindings = "==13.5.0"
+cuda-pathfinder = "==1.9.1"
+cuda-toolkit = "==13.2.2"
+datasets = "==5.2.0"
+dill = "==0.4.1"
+docopt = "==0.6.2"
+einops = "==0.8.2"
+fastapi = "==0.165.2"
+filelock = "==4.3.3"
+fsspec = "==2026.9.0"
+h11 = "==0.16.0"
+h5py = "==3.16.0"
+hf-xet = "==1.8.0"
+httpcore2 = "==2.18.0"
+httpx2 = "==2.18.0"
+huggingface-hub = "==2.6.0"
+idna = "==3.21"
+imageio = "==2.38.2"
+jinja2 = "==3.1.6"
+keras = "==3.16.0"
+kernels = "==0.19.1"
+lazy-loader = "==0.6"
+markdown-it-py = "==4.3.0"
+markupsafe = "==3.0.4"
+mdurl = "==0.1.2"
+ml-dtypes = "==0.7.0"
+mpmath = "==1.3.0"
+multiprocess = "==0.70.19"
+namex = "==0.1.0"
+networkx = "==3.7"
+num2words = "==0.5.14"
+numpy = "==2.5.5"
+nvidia-cublas = "==13.4.1.3"
+nvidia-cuda-cccl = "==13.3.5.0.6"
+nvidia-cuda-cupti = "==13.2.86"
+nvidia-cuda-nvrtc = "==13.2.86"
+nvidia-cuda-runtime = "==13.2.86"
+nvidia-cudnn-cu13 = "==9.26.0.51"
+nvidia-cufft = "==12.2.0.57"
+nvidia-cufile = "==1.17.1.22"
+nvidia-cusolver = "==12.2.0.11"
+nvidia-cusparse = "==12.7.10.12"
+nvidia-cusparselt-cu13 = "==0.8.1"
+nvidia-nccl-cu13 = "==2.30.7"
+nvidia-nvjitlink = "==13.5.37"
+nvidia-nvshmem-cu13 = "==3.7.2"
+nvidia-nvtx = "==13.2.86"
+opentelemetry-api = "==1.46.1"
+optree = "==0.20.0"
+packaging = "==26.4"
+pandas = "==3.1.2"
+peft = "==0.22.0"
+pillow = "==13.0.0"
+psutil = "==7.2.2"
+pyarrow = "==26.0.1"
+pydantic = "==2.14.4"
+pydantic-core = "==2.50.5"
+pygments = "==2.21.0"
+python-dateutil = "==4.0.0"
+pyyaml = "==6.0.4"
+regex = "==2026.12.6"
+rich = "==15.0.0"
+safetensors = "==0.8.0"
+scikit-image = "==0.26.0"
+scipy = "==1.18.1"
+setuptools = "==84.2.1"
+shellingham = "==1.5.4"
+starlette = "==1.10.0"
+sympy = "==1.14.0"
+tifffile = "==2026.11.26"
+tokenizers = "==0.23.3"
+tomlkit = "==0.15.3"
+torch = "==2.15.0"
+torchvision = "==0.29.2"
+tqdm = "==4.70.1"
+transformers = "==5.21.0"
+triton = "==3.9.0"
+truststore = "==0.10.5"
+typer = "==0.29.3"
+typing-extensions = "==4.16.0"
+typing-inspection = "==0.4.5"
+tzdata = "==2026.6"
+uvicorn = "==0.55.0"
+xxhash = "==4.1.0"
+
+[feature.lfm3.tasks]
+evaluate = { cmd = "python -m vlm.evaluate", description = "score a model as shipped, or a trained run, on a split" }
+train = { cmd = "python -m vlm.train_lora", description = "train one config (a search candidate or the long run) and score it on the validation subset" }
+serve = { cmd = "python -m vlm.serve", description = "serve one model state for the prompt optimiser" }
+train-requests = { cmd = "python -m vlm.train_requests", description = "variant B: train the text route on a program's recorded requests and target replies" }
+rerun = { cmd = "python -m search.rerun", description = "train or score a model job again from the records in results/: <job> o|d|candidate|final|b" }
+constrained = { cmd = "python -m vlm.constrained", description = "the reply forced onto the task's grid, and the expected value at each number (results/protocol_lfm3.md)" }
+decision = { cmd = "python -m vlm.decision", description = "the decision model built on LFM3-VL-2B: score it as shipped, or train it on the vote shares" }
 
 # Keras 3 on JAX
 [feature.jax]
@@ -383,6 +497,7 @@ test = { cmd = "python -m pytest tests -q", description = "the tests of the spli
 [environments]
 test = ["test"]
 vlm = ["vlm"]
+lfm3 = ["lfm3"]
 jax = ["jax"]
 search = ["search"]
 cloud = ["cloud"]

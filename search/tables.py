@@ -23,6 +23,8 @@ import os
 import re
 from pathlib import Path
 
+from . import job_folders
+
 REPO = Path(__file__).resolve().parent.parent
 RESULTS = Path(os.environ.get("GALAXY_RESULTS") or REPO / "results")   # another folder, for a dry run
 STAGE_COLUMNS = ["job", "model", "stage", "split", "n", "rmse", "rmse_constant", "mean_answer_correlation",
@@ -255,7 +257,7 @@ def write_csv(path: Path, columns: list[str], rows: list[dict]):
 
 def main():
     stages, candidates, ids, models, readings, runs = [], [], [], [], [], []
-    for folder in sorted((RESULTS / "jobs").glob("*")):
+    for folder in job_folders.dirs(RESULTS):
         if not (folder / "job.json").exists():
             continue
         job, info = folder.name, json.loads((folder / "job.json").read_text())

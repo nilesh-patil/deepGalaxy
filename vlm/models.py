@@ -17,6 +17,8 @@ class ModelSpec:
     revision: str
     params_b: float  # billions, from the hub's safetensors metadata
     four_bit: bool = False  # 4-bit weights, needed to train on 24 GB
+    remote_code: bool = False  # model class from the hub repo at the pinned revision, not from transformers
+    env: str = "vlm"  # pixi environment of its jobs, see pixi.toml
 
 
 MODELS = {
@@ -27,6 +29,7 @@ MODELS = {
         ModelSpec("smolvlm-500m", "HuggingFaceTB/SmolVLM-500M-Instruct", "753c1752602b5e739af7a7fa6947a635051897a3", 0.507),
         ModelSpec("qwen3.5-0.8b", "Qwen/Qwen3.5-0.8B", "2fc06364715b967f1860aea9cf38778875588b17", 0.873),
         ModelSpec("lfm2.5-vl-1.6b", "LiquidAI/LFM2.5-VL-1.6B", "919fde3d022e3f90a4716006f993938ee8c2eb97", 1.597),
+        ModelSpec("lfm3-vl-2b", "LiquidAI/LFM3-VL-2B", "f0d0e1df7bbbfad5bee7ea013f07ab1e9045645e", 1.918, remote_code=True, env="lfm3"),
         ModelSpec("smolvlm2-2.2b", "HuggingFaceTB/SmolVLM2-2.2B-Instruct", "be92141c8d0ceb98596a923c308ac2bbb4a7c466", 2.247),
         ModelSpec("qwen3.5-2b", "Qwen/Qwen3.5-2B", "15852e8c16360a2fea060d615a32b45270f8a8fc", 2.274),
         ModelSpec("qwen3.5-4b", "Qwen/Qwen3.5-4B", "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a", 4.660),
@@ -52,6 +55,8 @@ def load(spec: ModelSpec, four_bit: bool | None = None):
 
     four_bit = spec.four_bit if four_bit is None else four_bit
     kwargs = dict(revision=spec.revision, dtype=torch.bfloat16)
+    remote = {"trust_remote_code": True} if spec.remote_code else {}
+    kwargs.update(remote)
     if four_bit:
         from transformers import BitsAndBytesConfig
 
@@ -65,7 +70,8 @@ def load(spec: ModelSpec, four_bit: bool | None = None):
     model = AutoModelForImageTextToText.from_pretrained(spec.repo, **kwargs)
     if not four_bit:
         model = model.to("cuda")
-    processor = AutoProcessor.from_pretrained(spec.repo, revision=spec.revision)
+    processor = AutoProcessor.from_pretrained(spec.repo, revision=spec.revision, **remote)
+    model.check_cached_decoding = spec.remote_code   # read by check_cached_decoding()
     tok = processor.tokenizer
     if tok.pad_token_id is None:
         tok.pad_token = tok.eos_token
@@ -76,11 +82,14 @@ def _user_message(prompt: str) -> list[dict]:
     return [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": prompt}]}]
 
 
+REASONING = False   # set by the scorer's --reasoning
+
+
 def prompt_text(processor, prompt: str) -> str:
-    """The chat-formatted prompt up to where the reply starts, with reasoning off."""
+    """The chat-formatted prompt up to where the reply starts. Reasoning is off unless ``REASONING`` is set."""
     extra = {}
     if "enable_thinking" in (getattr(processor, "chat_template", None) or ""):
-        extra["enable_thinking"] = False
+        extra["enable_thinking"] = REASONING
     return processor.apply_chat_template(_user_message(prompt), tokenize=False, add_generation_prompt=True, **extra)
 
 
@@ -117,6 +126,44 @@ def encode(processor, images, prompt: str, targets: list[str] | None = None, *, 
         return processor(images=[[im] for im in images], **kw)
     except Exception:
         return processor(images=images, **kw)
+
+
+@torch.inference_mode()
+def check_cached_decoding(model, processor, images, prompt: str, *, n_tokens: int = 12, image_size=None,
+                          processor_kwargs: dict | None = None, near_tie: float = 0.0) -> None:
+    """Raise if greedy decoding with a cache differs from decoding without one.
+
+    Only for models with hub code (``remote_code``), whose cached path can break silently with a new library release. A
+    token that is not the uncached first choice passes if its probability is within ``near_tie`` of it, since the two
+    paths differ slightly in mixed precision."""
+    if not getattr(model, "check_cached_decoding", False) or not images:
+        return
+    model.eval()
+    tok = processor.tokenizer
+    enc = encode(processor, images, prompt, image_size=image_size, processor_kwargs=processor_kwargs,
+                 padding_side="left").to(model.device)
+    with torch.autocast("cuda", dtype=torch.bfloat16):
+        out = model.generate(**enc, max_new_tokens=n_tokens, do_sample=False, pad_token_id=tok.pad_token_id,
+                             repetition_penalty=1.0)   # a penalty would change the choice whatever the cache does
+        cached = out[:, enc["input_ids"].shape[1]:]
+        ids, mask = enc["input_ids"], enc["attention_mask"]
+        rest = {k: v for k, v in enc.items() if k not in ("input_ids", "attention_mask")}
+        plain, gaps = [], []
+        for k in range(cached.shape[1]):
+            probs = model(input_ids=ids, attention_mask=mask, use_cache=False, **rest).logits[:, -1].float().softmax(-1)
+            plain.append(probs.argmax(-1))
+            gaps.append(probs.max(-1).values - probs.gather(1, cached[:, k:k + 1])[:, 0])
+            ids = torch.cat([ids, cached[:, k:k + 1]], 1)
+            mask = torch.cat([mask, torch.ones_like(cached[:, k:k + 1])], 1)
+    plain, gaps = torch.stack(plain, 1), torch.stack(gaps, 1)
+    differ = (cached != plain) & (cached != tok.pad_token_id)
+    gap = float(gaps[differ].max()) if bool(differ.any()) else 0.0
+    if gap > near_tie:
+        raise RuntimeError("cached decoding differs from decoding without a cache: "
+                           f"{tok.batch_decode(cached)!r}; uncached first choices {tok.batch_decode(plain)!r}; "
+                           f"largest probability gap {gap:.4f}")
+    print(f"  decoding check passed: {cached.shape[1]} cached tokens against the uncached first choices on {len(images)} "
+          f"images, {int(differ.sum())} differ (largest probability gap {gap:.4f}, allowed {near_tie})", flush=True)
 
 
 def lora_targets(model, layers: str = "all", train_vision: bool = False) -> list[str]:

@@ -23,6 +23,7 @@ from pathlib import Path
 import numpy as np
 
 from . import predictions
+from . import job_folders
 
 REPO = Path(__file__).resolve().parent.parent
 RESULTS = Path(os.environ.get("GALAXY_RESULTS") or REPO / "results")
@@ -361,7 +362,7 @@ def program_rows(labels) -> list[dict]:
         if r["stage"] in PROGRAM_STAGES:
             by_stage.setdefault((r["job"], r["stage"]), {})[r["split"]] = r
     winners = {(w["job"], w["variant"]): w for w in program_tables.winners(RESULTS)}
-    jobs = sorted(d.name for d in (RESULTS / "jobs").iterdir()
+    jobs = sorted(d.name for d in job_folders.dirs(RESULTS)
                   if (read_json(d / "job.json") or {}).get("kind") == MODEL_KIND)
     rows = []
     for job in jobs:

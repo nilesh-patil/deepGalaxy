@@ -34,6 +34,7 @@ from pathlib import Path
 import numpy as np
 
 from . import predictions
+from . import job_folders
 
 REPO = Path(__file__).resolve().parent.parent
 RESULTS = Path(os.environ.get("GALAXY_RESULTS") or REPO / "results")
@@ -118,7 +119,7 @@ def missing(table: str, job: str, stage: str, item: str, reason: str, source: st
 
 def jobs() -> dict[str, dict]:
     out = {}
-    for f in sorted((RESULTS / "jobs").glob("*/job.json")):
+    for f in job_folders.glob(RESULTS, "*/job.json"):
         out[f.parent.name] = json.loads(f.read_text())
     return out
 

@@ -242,6 +242,14 @@ def main():
 
         model = PeftModel.from_pretrained(model, a.adapter)
     model.eval()
+    if getattr(model, "check_cached_decoding", False):   # model code from the hub: cached decoding must equal uncached
+        from .data import GalaxySplit
+        from .prompts import SEED_PROMPT
+
+        first = GalaxySplit("val", 2)
+        # allow near-ties, because of mixed precision and a prompt the adapter was not trained on
+        models.check_cached_decoding(model, processor, [first.image(0), first.image(1)], SEED_PROMPT,
+                                     image_size=image_size, processor_kwargs=processor_kwargs, near_tie=0.1)
     batcher = Batcher(model, processor, image_size, processor_kwargs, a.max_batch, a.wait_ms)
     batcher.start()
     uvicorn.run(build_app(a.name, batcher), host="127.0.0.1", port=a.port, log_level="warning")

@@ -504,16 +504,23 @@ class VM:
     def fresh(self, rel: str) -> None:
         self.prepare()
         q = shlex.quote(rel)
-        proc = self.ssh(f"cd ~/galaxy || exit 9; if [ -e {q} ]; then mv {q} {q}_interrupted_$(date +%s); fi; "
-                        f"mkdir -p {q} && echo FRESH")
-        if b"FRESH" not in proc.stdout:
+        if not self._told(f"cd ~/galaxy || exit 9; if [ -e {q} ]; then mv {q} {q}_interrupted_$(date +%s); fi; "
+                          f"mkdir -p {q} && echo FRESH", b"FRESH"):
             raise ConnectionError(f"no answer from galaxy-{self.name}")
 
     def put(self, rel: str, data: bytes) -> None:
         q = shlex.quote(rel)
-        proc = self.ssh(f"cd ~/galaxy && mkdir -p $(dirname {q}) && cat > {q} && echo PUT", stdin=data)
-        if b"PUT" not in proc.stdout:
+        if not self._told(f"cd ~/galaxy && mkdir -p $(dirname {q}) && cat > {q} && echo PUT", b"PUT", stdin=data):
             raise ConnectionError(f"could not send {rel} to galaxy-{self.name}")
+
+    def _told(self, command: str, word: bytes, stdin: bytes | None = None) -> bool:
+        """Whether the VM answered ``word``. The command must be safe to repeat."""
+        for attempt in range(READ_TRIES):
+            if word in self.ssh(command, stdin=stdin).stdout:
+                return True
+            if attempt + 1 < READ_TRIES:
+                time.sleep(READ_WAIT)
+        return False
 
     def run(self, args: list[str], env: dict, rel_log: str, timeout: float) -> None:
         from . import remote
@@ -550,7 +557,7 @@ class VM:
             polls += 1
             try:   # a failed look is not the end of the run
                 got = self.ssh(f"cat ~/galaxy/{rc} 2>/dev/null", timeout=180).stdout.strip()
-            except subprocess.TimeoutExpired:
+            except (subprocess.TimeoutExpired, ConnectionError):
                 got = b""
             if got:
                 return
@@ -850,7 +857,7 @@ class VMWorkers:
 
         self.job, self.model, self.max_hours, self.out = job, model, max_hours, out
         self.pool_job = pool_job or f"ps-{job}"
-        remote.mark_pixi(self.pool_job)   # all steps run in the locked pixi environments
+        remote.mark_pixi(self.pool_job, like=job)   # all steps run in the locked pixi environments
         self.pool = _program_pool_class()(self.pool_job, size, max_hours)
         self.machines: dict[str, VM] = {}
         self.lock = threading.Lock()

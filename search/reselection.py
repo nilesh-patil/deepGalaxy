@@ -26,6 +26,7 @@ import numpy as np
 
 from . import analyses as A
 from . import predictions
+from . import job_folders
 
 SEARCHES = (("A", "program_search", "p"), ("B", "text_search", "t"))
 NOTE = ("Revision 2, gap 1 (a view chosen after the Revision 1 numbers were known); every candidate's predictions on the "
@@ -35,7 +36,7 @@ NOTE = ("Revision 2, gap 1 (a view chosen after the Revision 1 numbers were know
 def searches():
     """Yields (variant, job, stage, label, candidates), a candidate being (round, name, recorded rmse, ran late)."""
     for variant, folder, stage in SEARCHES:
-        for cand_file in sorted((A.RESULTS / "jobs").glob(f"*/{folder}/candidates.jsonl")):
+        for cand_file in job_folders.glob(A.RESULTS, f"*/{folder}/candidates.jsonl"):
             job = cand_file.parent.parent.name
             cands = [(int(r["round"]), r["candidate"], float(r["val_rmse"]), bool(r.get("ran_late")))
                      for r in predictions.scored_candidates(job, variant)]

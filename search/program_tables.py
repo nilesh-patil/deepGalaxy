@@ -20,6 +20,8 @@ import json
 import os
 from pathlib import Path
 
+from . import job_folders
+
 REPO = Path(__file__).resolve().parent.parent
 RESULTS = Path(os.environ.get("GALAXY_RESULTS") or REPO / "results")
 COLUMNS = ["variant", "job", "model", "round", "generation", "slot", "candidate", "given", "winner", "idea", "based_on",
@@ -356,7 +358,7 @@ def final_rows(job_dir: Path) -> list[dict]:
 
 def winners(results: Path = RESULTS) -> list[dict]:
     out = []
-    for job_dir in sorted((results / "jobs").iterdir()) if (results / "jobs").exists() else []:
+    for job_dir in job_folders.dirs(results):
         for variant in ("A", "B"):
             row = winner_row(rows_of(job_dir, variant), job_dir, variant)
             if row:
@@ -416,7 +418,7 @@ def extra_rows(job_dir: Path) -> list[dict]:
 
 def build(results: Path = RESULTS) -> Path:
     rows = []
-    for job_dir in sorted((results / "jobs").iterdir()) if (results / "jobs").exists() else []:
+    for job_dir in job_folders.dirs(results):
         rows += (rows_of(job_dir, "A") + rows_of(job_dir, "B") + extra_rows(job_dir)
                  + lost_rows(job_dir, "A") + lost_rows(job_dir, "B"))
     rows.sort(key=lambda r: (r["variant"], r["job"], bool(r["outside_the_search"]), r["round"] or 0))
@@ -435,7 +437,7 @@ def build(results: Path = RESULTS) -> Path:
     with open(results / "tables" / "text_search_final.csv", "w", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(FINAL_COLUMNS)
-        for job_dir in sorted((results / "jobs").iterdir()) if (results / "jobs").exists() else []:
+        for job_dir in job_folders.dirs(results):
             for r in final_rows(job_dir):
                 w.writerow([cell(r.get(c)) for c in FINAL_COLUMNS])
     return target

@@ -712,7 +712,9 @@ def main():
     if not encoder and "p" in a.stages:
         ap.error("stage p (linear-probe) is for image encoders only")
     if a.pixi or encoder:   # Keras and JAX are only in the locked environment
-        remote.mark_pixi(a.job)
+        from vlm.models import MODELS
+
+        remote.mark_pixi(a.job, env=None if encoder else MODELS[a.model].env)
     job = Job(a.job, a.model, REHEARSAL if a.rehearsal else FULL, a.port, a.max_hours, a.resume, a.pool)
     try:
         job.run(a.stages, launch=not a.no_launch)

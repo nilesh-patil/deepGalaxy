@@ -31,6 +31,8 @@ from vlm.score import scorer_fingerprint
 
 from search.reflect import GIVEN, LEGACY_SETTING
 
+from . import job_folders
+
 REPO = Path(__file__).resolve().parent.parent
 RUNS = REPO / "runs"
 RESULTS = Path(os.environ.get("GALAXY_RESULTS") or REPO / "results")   # set it to another folder for a dry run
@@ -739,12 +741,14 @@ def main():
     if sys.argv[1:2] == ["program-search"]:   # works while the searches are running
         from . import program_tables
 
-        jobs = sys.argv[2:] or sorted(p.parent.parent.name for p in RUNS.glob("*/program_search/candidates.jsonl"))
+        jobs = sys.argv[2:] or sorted(p.parent.parent.name for p in RUNS.glob("*/program_search/candidates.jsonl")
+                                      if p.parent.parent.name not in job_folders.LATER_JOBS)
         done = [job for job in jobs if export_program_search(job) | export_program_search(job, variant="B")]
         print(json.dumps({"program_search_jobs": done, "table": str(program_tables.build())}))
         return
     jobs = sys.argv[1:] or sorted(p.parent.name for p in RUNS.glob("*/state.json")
-                                  if p.parent.name not in SKIP and not p.parent.name.endswith("-rehearsal")
+                                  if p.parent.name not in SKIP and p.parent.name not in job_folders.LATER_JOBS
+                                  and not p.parent.name.endswith("-rehearsal")
                                   and not hand_notes(p.parent.name).get("part_of"))
     done = [job for job in jobs if export_job(job)]
     from . import gpu_time, stage_time

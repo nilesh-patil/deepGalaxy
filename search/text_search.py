@@ -272,7 +272,7 @@ def wait_for_finals_gate(job: str, out: Path, runs: Path = None, finals_all: Pat
 
 def pool_vm_hours(pool_job: str, since: float | None = None, names: set | None = None) -> float:
     """VM-hours of the pool from the cloud's operation history, up to now for a VM still up. ``since`` (unix time) skips
-    earlier operations."""
+    earlier operations, ``names`` collects the VMs created."""
     from datetime import datetime
 
     proc = subprocess.run(["gcloud", "compute", "operations", "list", f"--filter=targetLink~galaxy-{pool_job}",
@@ -283,7 +283,7 @@ def pool_vm_hours(pool_job: str, since: float | None = None, names: set | None =
         raise RuntimeError(f"VM-hours of galaxy-{pool_job} not read: the cloud did not answer (gcloud exit "
                            f"{proc.returncode}): {proc.stderr.strip()[-300:]}")
     out = proc.stdout
-    name = re.compile(r"galaxy-" + re.escape(pool_job) + r"(-w[2-4])?")
+    name = re.compile(r"galaxy-" + re.escape(pool_job) + r"(-w\d+|-p\d+)?")   # -p<n>: a VM for one part of a pass
     ops = sorted((o for o in json.loads(out) if o.get("status") == "DONE" and not o.get("error")
                   and "/instances/" in o["targetLink"] and name.fullmatch(o["targetLink"].rsplit("/", 1)[1])),
                  key=lambda o: o["endTime"])
@@ -388,7 +388,7 @@ class TextVM(ps.VM):
         from . import remote
 
         if remote.uses_pixi(self.job):
-            return "cd ~ && bash galaxy/cloud/setup_pixi.sh vlm search > ~/setup.log 2>&1"
+            return remote.setup_command(self.job, "vlm search")
         return ("cd ~ && bash galaxy/cloud/setup_vm.sh > ~/setup.log 2>&1 && "
                 "bash galaxy/cloud/setup_pixi.sh search >> ~/setup.log 2>&1")
 
@@ -580,7 +580,7 @@ class TextVMWorkers(ps.VMWorkers):
 
         self.job, self.model, self.max_hours, self.out = job, model, max_hours, out
         self.pool_job = pool_job or f"tb-{job}"
-        remote.mark_pixi(self.pool_job)
+        remote.mark_pixi(self.pool_job, like=job)
         self.pool = ps._program_pool_class()(self.pool_job, size, max_hours)
         self.machines = {}
         self.lock = threading.Lock()
@@ -673,7 +673,7 @@ class TextSearch(Search):
         """Write the measured cost of the first generation for the cost plan."""
         if generation != 1:
             return
-        hours = None if self.a.synthetic else pool_vm_hours(self.pool_job)
+        hours = None if self.a.synthetic else pool_vm_hours(self.pool_job, since=self.a.pool_since)
         cost = {"job": self.a.job, "candidates": info["candidates"], "pool_vm_hours": hours,
                 "gpu_hours_per_candidate": round(hours / info["candidates"], 3) if hours and info["candidates"] else None,
                 "seconds": {"generation": info["seconds"], "proposer": info["proposer_seconds"]},
@@ -1080,7 +1080,8 @@ class TextSearch(Search):
             machine.put(f"{rel}/final_check.json", check_path.read_bytes())
             args += ["--winner-check", f"{rel}/final_check.json"]
         n = (ids[1] - ids[0]) if ids else run["n"]
-        machine.run(args, {}, f"{rel}/log.txt", n * run["seconds_per_galaxy"] * 4 + 4200)
+        # detached, so a dropped connection does not end the pass
+        machine.run_detached(args, {}, f"{rel}/log.txt", n * run["seconds_per_galaxy"] * 4 + 4200)
         self.fetch(machine, f"{rel}/out", folder)
         self.fetch(machine, rel, folder)
         rec = json.loads((folder / "record.json").read_text()) if (folder / "record.json").exists() else \
@@ -1295,6 +1296,9 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--max-hours", type=float, default=24)
     ap.add_argument("--first-zone", type=int, default=0)
+    ap.add_argument("--pool-since", type=float, default=None,
+                    help="unix time: VM-hours of the pool are counted from operations that ended after it (a search "
+                         "started again after an earlier attempt whose VMs had the same names)")
     ap.add_argument("--generations", type=int)
     ap.add_argument("--hold-minutes", type=float, default=60)
     ap.add_argument("--trial-n", type=int, default=LIMITS["trial_n"])

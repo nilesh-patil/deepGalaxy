@@ -297,3 +297,12 @@ def augment(img, mode: str, rng: np.random.Generator):
     if mode == "flip_rot":
         return img.rotate(float(rng.uniform(0, 360)), resample=Image.BICUBIC)
     raise ValueError(f"unknown augmentation {mode!r}")
+
+
+def symmetries(image) -> list:
+    """The image in the 8 symmetries of the square, in the order of ``cnn.harness.symmetries``."""
+    from PIL import Image
+
+    T = Image.Transpose
+    return [image] + [image.transpose(op) for op in (T.ROTATE_90, T.ROTATE_180, T.ROTATE_270, T.FLIP_LEFT_RIGHT,
+                                                      T.FLIP_TOP_BOTTOM, T.TRANSPOSE, T.TRANSVERSE)]

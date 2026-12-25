@@ -85,3 +85,14 @@ def parse_answer(text: str) -> np.ndarray:
             for r, sl in zip(rows, QUESTION_SLICES.values()):
                 out[sl] = _to_fractions(r)
     return out
+
+
+def reply_after_reasoning(tok, ids) -> str | None:
+    """The text after the reasoning block of a reply given as token ids, None if the block was never closed."""
+    ids = [int(i) for i in ids]
+    end = tok.convert_tokens_to_ids("</think>")
+    if isinstance(end, int) and end != tok.unk_token_id and end in ids:
+        last = len(ids) - 1 - ids[::-1].index(end)
+        return tok.decode(ids[last + 1:], skip_special_tokens=True).strip()
+    text = tok.decode(ids, skip_special_tokens=True)
+    return text.rsplit("</think>", 1)[1].strip() if "</think>" in text else None

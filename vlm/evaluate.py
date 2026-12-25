@@ -34,12 +34,20 @@ def main():
     ap.add_argument("--n", type=int)
     ap.add_argument("--batch-size", type=int)
     ap.add_argument("--max-new-tokens", type=int, default=256)
+    ap.add_argument("--repetition-penalty", type=float, default=None,
+                    help="text route: the repetition penalty of the generation (1.0: plain greedy decoding); "
+                         "default: the one in the model's shipped generation settings")
+    ap.add_argument("--reasoning", action="store_true",
+                    help="text route: leave the model's reasoning mode on; the reply after the reasoning block is parsed")
+    ap.add_argument("--all-symmetries", action="store_true",
+                    help="head route: every image in its 8 symmetries, the head's outputs averaged")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     spec = models.MODELS[a.model]
+    models.REASONING = a.reasoning
     cfg = None
     if a.run:
         cfg = load_config(str(Path(a.run) / "config.yaml"))
@@ -68,11 +76,15 @@ def main():
     torch.cuda.reset_peak_memory_stats()
     batch_size = a.batch_size or models.eval_batch_size(spec)
     replies = None
+    if a.all_symmetries and head is None:
+        raise SystemExit("--all-symmetries is for a run of the head route")
     if head is not None:
-        pred, stats = predict_head(model, head, processor, split, prompt, batch_size=batch_size, **kw)
+        pred, stats = predict_head(model, head, processor, split, prompt, batch_size=batch_size,
+                                   all_symmetries=a.all_symmetries, **kw)
     else:
         pred, replies, stats = predict_text(model, processor, split, prompt, batch_size=batch_size,
-                                            max_new_tokens=a.max_new_tokens, log_every=10, **kw)
+                                            max_new_tokens=a.max_new_tokens, log_every=10, reasoning=a.reasoning,
+                                            repetition_penalty=a.repetition_penalty, **kw)
     result = score(pred, split.targets, split.votes)
     with open(out / "predictions.jsonl", "w") as fh:
         for i, gid in enumerate(split.ids):
@@ -84,6 +96,8 @@ def main():
         "model": a.model, "model_repo": spec.repo, "model_revision": spec.revision, "four_bit": spec.four_bit,
         "run": a.run, "route": cfg["route"] if cfg else "text", "prompt_name": prompt_name, "prompt": prompt,
         "split": a.split, "n": len(split), "batch_size": batch_size, "load_seconds": round(load_seconds, 1),
+        **({"reasoning": True, "max_new_tokens": a.max_new_tokens} if a.reasoning else {}),
+        **({"all_symmetries": True} if a.all_symmetries else {}),
         "peak_gpu_gb_reserved": round(torch.cuda.max_memory_reserved() / 2**30, 2),
         "predict": {k: round(v, 3) if isinstance(v, float) else v for k, v in stats.items()},
         "result": result, "ids_read": data.reads_summary(out / "ids_read"),
