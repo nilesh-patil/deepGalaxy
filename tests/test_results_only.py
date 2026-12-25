@@ -93,8 +93,9 @@ def test_source_names_no_path_under_runs(module):
 @pytest.fixture(scope="module")
 def scratch_results(tmp_path_factory):
     out = tmp_path_factory.mktemp("results")
-    for name in ("jobs", "predictions"):
-        os.symlink(REPO / "results" / name, out / name, target_is_directory=True)
+    for name in reproduce.INPUTS:
+        if (REPO / "results" / name).exists():
+            os.symlink(REPO / "results" / name, out / name, target_is_directory=True)
     return out
 
 

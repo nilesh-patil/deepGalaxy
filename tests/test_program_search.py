@@ -614,3 +614,58 @@ def test_a_second_start_of_the_same_split_pass_does_nothing(tmp_path):
             assert not second
     with program_search.pass_lock(folder) as again:
         assert again
+
+
+class _LocalVM(program_search.VM):
+    """A VM whose ssh is a local shell with its own home folder. The state calls numbered in ``lost`` fail."""
+
+    def __init__(self, home, lost=()):
+        super().__init__("job", "ps-job", "lfm25-vl-450m", "ps-job", lambda **row: None)
+        self.home, self.lost, self.looks, self._ready = home, set(lost), 0, True
+        (home / "galaxy").mkdir(parents=True)
+
+    def ssh(self, command, stdin=None, timeout=600):
+        import subprocess
+        if command.startswith("cat "):
+            self.looks += 1
+            if self.looks in self.lost:
+                raise ConnectionError("no answer from galaxy-ps-job")
+        return subprocess.run(["bash", "-c", command], input=stdin, capture_output=True, timeout=timeout,
+                              env={"HOME": str(self.home), "PATH": "/usr/bin:/bin"})
+
+
+def test_a_detached_run_outlives_lost_connections(tmp_path, monkeypatch):
+    from search import pool, remote
+    monkeypatch.setattr(remote, "python", lambda job, args: f"bash -c {program_search.shlex.quote('sleep 1; echo scored; exit 3')}")
+    monkeypatch.setattr(pool, "group_vms", lambda: {"ps-job": ("a-zone", "RUNNING")})
+    vm = _LocalVM(tmp_path / "home", lost=(1, 2, 3))
+    vm.run_detached(["--split", "test"], {}, "runs/part/log.txt", 30, poll=0.2)
+    assert vm.looks > 3
+    assert (vm.home / "galaxy/runs/part/log.txt").read_text() == "scored\n"
+    assert (vm.home / "galaxy/runs/part/log.txt.rc").read_text() == "3\n"
+
+
+def test_a_detached_run_on_a_vm_that_stopped_is_an_error(tmp_path, monkeypatch):
+    from search import pool, remote
+    monkeypatch.setattr(remote, "python", lambda job, args: "sleep 5")
+    monkeypatch.setattr(pool, "group_vms", lambda: {"ps-job": ("a-zone", "TERMINATED")})
+    vm = _LocalVM(tmp_path / "home", lost=range(1, 1000))
+    with pytest.raises(ConnectionError, match="no longer running"):
+        vm.run_detached([], {}, "runs/part/log.txt", 30, poll=0.02)
+
+
+def test_a_file_is_sent_again_when_one_connection_fails(tmp_path, monkeypatch):
+    monkeypatch.setattr(program_search, "READ_WAIT", 0)
+    vm = _LocalVM(tmp_path / "home")
+    real, tries = vm.ssh, []
+
+    def flaky(command, stdin=None, timeout=600):
+        tries.append(command)
+        return subprocess.CompletedProcess([], 255, b"", b"closed") if len(tries) < 3 else real(command, stdin, timeout)
+
+    monkeypatch.setattr(vm, "ssh", flaky)
+    vm.put("runs/part/saved/candidate.py", b"x = 1\n")
+    assert len(tries) == 3 and (vm.home / "galaxy/runs/part/saved/candidate.py").read_bytes() == b"x = 1\n"
+    monkeypatch.setattr(vm, "ssh", lambda *a, **k: subprocess.CompletedProcess([], 255, b"", b"closed"))
+    with pytest.raises(ConnectionError, match="could not send"):
+        vm.put("runs/part/saved/candidate.py", b"x = 1\n")

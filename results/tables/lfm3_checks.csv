@@ -1,0 +1,379 @@
+check,row,split,value,limit,passed,note,decided_after_test_scores_seen,protocol
+"galaxies of the split, each exactly once",rung 1,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 1,test subset,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 1,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 1,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 1,full test,5.551115123125783e-17,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 1,full test,0.6,0.0,False,largest difference between the two passes' stored values,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 1 greedy,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 1 greedy,validation 300,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 1 greedy,validation 300,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 1 greedy,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 1 greedy,test subset,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 1 greedy,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 1 greedy,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 1 greedy,full test,5.551115123125783e-17,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 1 greedy,full test,0.5,0.0,False,largest difference between the two passes' stored values,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 1 D1,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 1 D1,validation 300,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 1 D1,validation 300,0.0,,,largest difference grid (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 1 D1,validation 300,0.0,,,largest difference expected (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 1 D1,validation 300,0.0,,,largest difference expected normalised (the pass's own record),yes,results/protocol_lfm3.md
+cache check,rung 1 D1,validation 300,1.2576580047607422e-05,0.002,True,,yes,results/protocol_lfm3.md
+projection check,rung 1 D1,validation 300,1.043081283569336e-06,0.002,True,,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 1 D1,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 1 D1,test subset,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 1 D1,test subset,0.0,,,largest difference grid (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 1 D1,test subset,4.692077636758718e-06,,,largest difference expected (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 1 D1,test subset,2.5768751145127666e-06,,,largest difference expected normalised (the pass's own record),yes,results/protocol_lfm3.md
+cache check,rung 1 D1,test subset,1.2874603271484375e-05,0.002,True,,yes,results/protocol_lfm3.md
+projection check,rung 1 D1,test subset,2.5331974029541016e-06,0.002,True,,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 1 D1,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 1 D1,full test,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 1 D1,full test,0.0,,,largest difference grid (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 1 D1,full test,2.899169921799505e-06,,,largest difference expected (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 1 D1,full test,1.7374880190157427e-06,,,largest difference expected normalised (the pass's own record),yes,results/protocol_lfm3.md
+cache check,rung 1 D1,full test,9.328126907348633e-06,0.002,True,,yes,results/protocol_lfm3.md
+projection check,rung 1 D1,full test,1.1920928955078125e-06,0.002,True,,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 1 D2,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 1 D2,validation 300,4.3903486401930536e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 1 D2,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 1 D2,test subset,1.6106289080219938e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 1 D2,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 1 D2,full test,1.2866746557094189e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 1 D2n,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 1 D2n,validation 300,1.6357682430800935e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 1 D2n,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 1 D2n,test subset,1.1539051936182432e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 1 D2n,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 1 D2n,full test,5.57729806782703e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 2,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 2,test subset,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 2,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 2,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 2,full test,5.551115123125783e-17,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 2,full test,0.15000000000000002,0.0,False,largest difference between the two passes' stored values,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 2 greedy,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 2 greedy,validation 300,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 2 greedy,validation 300,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 2 greedy,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 2 greedy,test subset,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 2 greedy,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 2 greedy,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 2 greedy,full test,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 2 greedy,full test,0.15000000000000002,0.0,False,largest difference between the two passes' stored values,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 2 D1,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 2 D1,validation 300,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 2 D1,validation 300,0.0,,,largest difference grid (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 2 D1,validation 300,0.0,,,largest difference expected (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 2 D1,validation 300,0.0,,,largest difference expected normalised (the pass's own record),yes,results/protocol_lfm3.md
+cache check,rung 2 D1,validation 300,2.3365020751953125e-05,0.002,True,,yes,results/protocol_lfm3.md
+projection check,rung 2 D1,validation 300,3.159046173095703e-06,0.002,True,,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 2 D1,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 2 D1,test subset,5.551115123125783e-17,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 2 D1,test subset,0.0,,,largest difference grid (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 2 D1,test subset,9.727478027521386e-07,,,largest difference expected (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 2 D1,test subset,8.024250610083605e-07,,,largest difference expected normalised (the pass's own record),yes,results/protocol_lfm3.md
+cache check,rung 2 D1,test subset,2.276897430419922e-05,0.002,True,,yes,results/protocol_lfm3.md
+projection check,rung 2 D1,test subset,9.5367431640625e-07,0.002,True,,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 2 D1,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 2 D1,full test,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 2 D1,full test,0.0,,,largest difference grid (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 2 D1,full test,1.6784667968838818e-06,,,largest difference expected (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 2 D1,full test,1.0067891294540665e-06,,,largest difference expected normalised (the pass's own record),yes,results/protocol_lfm3.md
+cache check,rung 2 D1,full test,1.990795135498047e-05,0.002,True,,yes,results/protocol_lfm3.md
+projection check,rung 2 D1,full test,4.0531158447265625e-06,0.002,True,,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 2 D2,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 2 D2,validation 300,4.851697099628183e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 2 D2,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 2 D2,test subset,2.0248240306663945e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 2 D2,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 2 D2,full test,0.0,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 2 D2n,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 2 D2n,validation 300,8.394605011119438e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 2 D2n,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 2 D2n,test subset,1.3935304021828188e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 2 D2n,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 2 D2n,full test,5.551115123125783e-17,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 3,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 3,validation 300,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 3,validation 300,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 3,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 3,test subset,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 3,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 3,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 3,full test,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 3,full test,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 4,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 4,test subset,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 4,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 4,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 4,full test,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 4,full test,1.0,0.0,False,largest difference between the two passes' stored values,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 4 greedy,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 4 greedy,validation 300,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 4 greedy,validation 300,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 4 greedy,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 4 greedy,test subset,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 4 greedy,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 4 greedy,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 4 greedy,full test,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 4 greedy,full test,1.0,0.0,False,largest difference between the two passes' stored values,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 4 D1,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 4 D1,validation 300,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 4 D1,validation 300,0.0,,,largest difference grid (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 4 D1,validation 300,0.0,,,largest difference expected (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 4 D1,validation 300,0.0,,,largest difference expected normalised (the pass's own record),yes,results/protocol_lfm3.md
+cache check,rung 4 D1,validation 300,2.86102294921875e-06,0.002,True,,yes,results/protocol_lfm3.md
+projection check,rung 4 D1,validation 300,1.30385160446167e-07,0.002,True,,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 4 D1,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 4 D1,test subset,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 4 D1,test subset,0.0,,,largest difference grid (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 4 D1,test subset,1.430511474609375e-06,,,largest difference expected (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 4 D1,test subset,8.482785880670196e-07,,,largest difference expected normalised (the pass's own record),yes,results/protocol_lfm3.md
+cache check,rung 4 D1,test subset,4.202127456665039e-06,0.002,True,,yes,results/protocol_lfm3.md
+projection check,rung 4 D1,test subset,2.60770320892334e-07,0.002,True,,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 4 D1,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 4 D1,full test,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 4 D1,full test,0.0,,,largest difference grid (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 4 D1,full test,1.3732910155717093e-06,,,largest difference expected (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,rung 4 D1,full test,6.461944791480434e-07,,,largest difference expected normalised (the pass's own record),yes,results/protocol_lfm3.md
+cache check,rung 4 D1,full test,3.874301910400391e-06,0.002,True,,yes,results/protocol_lfm3.md
+projection check,rung 4 D1,full test,2.4586915969848633e-07,0.002,True,,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 4 D2,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 4 D2,validation 300,7.281211217291528e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 4 D2,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 4 D2,test subset,4.105557754874312e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 4 D2,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 4 D2,full test,6.2876492068486556e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 4 D2n,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 4 D2n,validation 300,1.2203431876134374e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 4 D2n,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 4 D2n,test subset,4.0412832524872044e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 4 D2n,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 4 D2n,full test,8.543239171654449e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 5,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 5,validation pool,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 5,validation pool,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 5,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 5,test subset,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 5,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 5,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 5,full test,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 5,full test,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 6,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 6,validation 300,2.705254613655228e-07,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 6,validation 300,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 6,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 6,test subset,1.5199121564113405e-07,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 6,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+the pass is in results/lfm3,rung 6,full test,,,False,not there,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 0,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 0,validation 300,2.925863453184796e-07,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 0,validation 300,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 0,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 0,validation pool,5.972330291426076e-08,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 0,validation pool,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 0,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 0,test subset,6.856105819186276e-08,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 0,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 0,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 0,full test,4.6535495734634225e-08,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 0,full test,0.003599999999999992,0.0,False,largest difference between the two passes' stored values,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 1,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 1,validation 300,2.9107776586267953e-07,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 1,validation 300,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 1,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 1,validation pool,3.3271606675322474e-07,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 1,validation pool,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 1,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 1,test subset,1.0745757889063512e-07,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 1,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 1,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 1,full test,4.375474749185315e-08,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 1,full test,0.004899999999999988,0.0,False,largest difference between the two passes' stored values,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 2,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 2,validation 300,2.688776079839972e-07,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 2,validation 300,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 2,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 2,validation pool,8.600413167747512e-08,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 2,validation pool,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 2,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 2,test subset,1.0228396021827457e-07,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 2,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 2,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 2,full test,9.252001242909813e-08,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 2,full test,0.005599999999999994,0.0,False,largest difference between the two passes' stored values,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D4,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D4,validation pool,1.0409284545431774e-11,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D4,validation pool,4.215559584297424e-06,,,largest difference api (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D4,validation pool,5.1606793073366575e-06,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D4,validation pool,4.215559584297424e-06,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D4,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D4,test subset,9.327529859604056e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D4,test subset,3.7372815897551703e-06,,,largest difference api (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D4,test subset,4.991501166617951e-06,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D4,test subset,3.7372815897551703e-06,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D4,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D4,full test,4.711859236117277e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D4,full test,3.1111464169897296e-06,,,largest difference api (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D4,full test,3.981766950267307e-06,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D4,full test,3.1111464169897296e-06,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D4 without temperature,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D4 without temperature,validation pool,1.2499102863827716e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D4 without temperature,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D4 without temperature,test subset,2.2364200491509223e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D4 without temperature,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D4 without temperature,full test,3.928689040755273e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D4 mixed precision,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D4 mixed precision,validation pool,1.4213269450280563e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D4 mixed precision,validation pool,0.02334838084205848,,,largest difference api (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D4 mixed precision,validation pool,0.031143745985328875,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D4 mixed precision,validation pool,0.02334838084205848,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D4 mixed precision,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D4 mixed precision,test subset,8.165185749753334e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D4 mixed precision,test subset,0.017826100454499227,,,largest difference api (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D4 mixed precision,test subset,0.0236933283551663,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D4 mixed precision,test subset,0.017826100454499227,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D4 mixed precision,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D4 mixed precision,full test,4.6347153892511983e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D4 mixed precision,full test,0.020379897346096687,,,largest difference api (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D4 mixed precision,full test,0.024573616041625,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D4 mixed precision,full test,0.020379897346096687,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 0,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 0,validation pool,7.389762690657165e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 0,validation pool,2.0684835759787745e-06,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 0,validation pool,1.7189878303014439e-06,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 0,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 0,test subset,1.914655156642908e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 0,test subset,3.0661707958734574e-06,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 0,test subset,2.297201139922489e-06,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 0,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 0,full test,2.447213820477856e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 0,full test,3.0024618598023523e-06,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 0,full test,2.2670874429420174e-06,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 0 through temperature,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 0 through temperature,validation pool,1.9120366401281785e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 0 through temperature,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 0 through temperature,test subset,1.0570543051979797e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 0 through temperature,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 0 through temperature,full test,5.181855222691212e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 0 mixed precision,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 0 mixed precision,validation pool,3.1358561580763222e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 0 mixed precision,validation pool,0.015622962132121831,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 0 mixed precision,validation pool,0.01166786767492145,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 0 mixed precision,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 0 mixed precision,test subset,1.1682262379686392e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 0 mixed precision,test subset,0.026606328661618273,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 0 mixed precision,test subset,0.02133337175892036,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+the pass is in results/lfm3,D5 seed 0 mixed precision,full test,,,False,not there,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 1,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 1,validation pool,8.055936473461145e-11,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 1,validation pool,2.2153801444435572e-06,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 1,validation pool,1.6676544325466836e-06,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 1,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 1,test subset,1.849492392569374e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 1,test subset,2.4908671431012053e-06,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 1,test subset,1.8942928241560963e-06,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 1,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 1,full test,6.981469846678579e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 1,full test,2.8055936598381237e-06,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 1,full test,2.0437359548042267e-06,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 1 through temperature,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 1 through temperature,validation pool,1.4431159045535935e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 1 through temperature,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 1 through temperature,test subset,1.3781510654897744e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 1 through temperature,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 1 through temperature,full test,2.1571050501378863e-11,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 1 mixed precision,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 1 mixed precision,validation pool,8.019442609974448e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 1 mixed precision,validation pool,0.01642450641310378,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 1 mixed precision,validation pool,0.012587669358264997,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 1 mixed precision,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 1 mixed precision,test subset,1.4624576549771007e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 1 mixed precision,test subset,0.015601227578447174,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 1 mixed precision,test subset,0.012887103024828539,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+the pass is in results/lfm3,D5 seed 1 mixed precision,full test,,,False,not there,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 2,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 2,validation pool,1.1940240463026441e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 2,validation pool,2.5219631284434385e-06,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 2,validation pool,1.8068559995421118e-06,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 2,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 2,test subset,2.256453968119132e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 2,test subset,1.924722206725349e-06,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 2,test subset,1.5937150082967477e-06,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 2,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 2,full test,9.22187715080014e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 2,full test,2.3320525867620567e-06,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 2,full test,1.7551888759625989e-06,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 2 through temperature,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 2 through temperature,validation pool,1.3005911903007927e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 2 through temperature,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 2 through temperature,test subset,1.4231750777859986e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 2 through temperature,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 2 through temperature,full test,6.68630262268266e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 2 mixed precision,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 2 mixed precision,validation pool,1.8254598666000987e-09,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 2 mixed precision,validation pool,0.015562317375112045,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 2 mixed precision,validation pool,0.011676753313671795,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",D5 seed 2 mixed precision,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,D5 seed 2 mixed precision,test subset,1.18884541100428e-10,5e-07,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 2 mixed precision,test subset,0.015528778610857608,,,largest difference raw (the pass's own record),yes,results/protocol_lfm3.md
+the first 300 read twice,D5 seed 2 mixed precision,test subset,0.011642828829936946,,,largest difference tempered (the pass's own record),yes,results/protocol_lfm3.md
+the pass is in results/lfm3,D5 seed 2 mixed precision,full test,,,False,not there,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",reasoning on,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,reasoning on,validation 300,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,reasoning on,validation 300,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",reasoning on,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,reasoning on,test subset,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,reasoning on,test subset,0.0,0.0,True,largest difference between the two passes' stored values,yes,results/protocol_lfm3.md
+the pass is in results/lfm3,reasoning on,full test,,,False,not there,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",reasoning on greedy,validation 300,300,300,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,reasoning on greedy,validation 300,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,reasoning on greedy,validation 300,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",reasoning on greedy,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,reasoning on greedy,test subset,0.0,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,reasoning on greedy,test subset,0.0,0.0,True,largest difference between the two passes' stored values,yes,results/protocol_lfm3.md
+the pass is in results/lfm3,reasoning on greedy,full test,,,False,not there,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 0 symmetries,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 0 symmetries,validation pool,8.598699141604271e-09,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 0 symmetries,validation pool,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 0 symmetries,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 0 symmetries,test subset,4.3579777564417554e-09,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 0 symmetries,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 0 symmetries,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 0 symmetries,full test,5.499935926134292e-08,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 0 symmetries,full test,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 1 symmetries,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 1 symmetries,validation pool,4.1581705412241377e-08,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 1 symmetries,validation pool,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 1 symmetries,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 1 symmetries,test subset,2.163511730601808e-07,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 1 symmetries,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 1 symmetries,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 1 symmetries,full test,3.939578474554395e-08,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 1 symmetries,full test,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 2 symmetries,validation pool,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 2 symmetries,validation pool,1.8768448989403552e-07,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 2 symmetries,validation pool,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 2 symmetries,test subset,2000,2000,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 2 symmetries,test subset,6.244215705608624e-08,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 2 symmetries,test subset,,,,this pass was read once,yes,results/protocol_lfm3.md
+"galaxies of the split, each exactly once",rung 7 seed 2 symmetries,full test,18797,18797,True,,yes,results/protocol_lfm3.md
+recorded RMSE against the RMSE of the stored values,rung 7 seed 2 symmetries,full test,1.4851628260537098e-08,5e-05,True,"the stored values are the pass's own file, rounded as it wrote them",yes,results/protocol_lfm3.md
+the first 300 read twice,rung 7 seed 2 symmetries,full test,,,,this pass was read once,yes,results/protocol_lfm3.md
+training ids in validation pool,d5 seed0 training,,0,0,True,,yes,results/protocol_lfm3.md
+training ids in official test split,d5 seed0 training,,0,0,True,,yes,results/protocol_lfm3.md
+training ids in test subset,d5 seed0 training,,0,0,True,,yes,results/protocol_lfm3.md
+training ids in validation pool,d5 seed1 training,,0,0,True,,yes,results/protocol_lfm3.md
+training ids in official test split,d5 seed1 training,,0,0,True,,yes,results/protocol_lfm3.md
+training ids in test subset,d5 seed1 training,,0,0,True,,yes,results/protocol_lfm3.md
+training ids in validation pool,d5 seed2 training,,0,0,True,,yes,results/protocol_lfm3.md
+training ids in official test split,d5 seed2 training,,0,0,True,,yes,results/protocol_lfm3.md
+training ids in test subset,d5 seed2 training,,0,0,True,,yes,results/protocol_lfm3.md
+training ids in validation pool,rung7 head seed1 training,,0,0,True,,yes,results/protocol_lfm3.md
+training ids in official test split,rung7 head seed1 training,,0,0,True,,yes,results/protocol_lfm3.md
+training ids in test subset,rung7 head seed1 training,,0,0,True,,yes,results/protocol_lfm3.md
+training ids in validation pool,rung7 head seed2 training,,0,0,True,,yes,results/protocol_lfm3.md
+training ids in official test split,rung7 head seed2 training,,0,0,True,,yes,results/protocol_lfm3.md
+training ids in test subset,rung7 head seed2 training,,0,0,True,,yes,results/protocol_lfm3.md
