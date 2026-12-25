@@ -1,0 +1,103 @@
+{
+ "model": "lfm3-vl-2b",
+ "complete": true,
+ "rounds_run": 20,
+ "generation_sizes": [
+  4,
+  4,
+  4,
+  4,
+  4
+ ],
+ "winner_round": 17,
+ "winner_candidate": "5980f922e291",
+ "winner_val_rmse": 0.22857699552487337,
+ "winner_is_given": false,
+ "given_val_rmse": null,
+ "best_after_each_candidate": [
+  null,
+  null,
+  null,
+  0.26270285459348364,
+  0.25579162332295613,
+  0.25579162332295613,
+  0.25579162332295613,
+  0.25579162332295613,
+  0.25353718913411727,
+  0.25353718913411727,
+  0.24176876108353082,
+  0.24176876108353082,
+  0.23944037449606775,
+  0.23944037449606775,
+  0.23944037449606775,
+  0.23901525736946524,
+  0.22857699552487337,
+  0.22857699552487337,
+  0.22857699552487337,
+  0.22857699552487337
+ ],
+ "failed_by_reason": {
+  "too slow to score": 3,
+  "out of GPU memory in training": 1
+ },
+ "repairs": 1,
+ "limits": {
+  "trial_seconds": 240,
+  "trial_n": 20,
+  "optimise_seconds": 0,
+  "score_seconds": 1200,
+  "val_n": 300,
+  "train_seconds": 1200,
+  "record_n": 20000,
+  "record_seconds": 300
+ },
+ "synthetic": false,
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "proposer": "reflection-a",
+ "environment": "candidate code: locked pixi search environment; training and the endpoint: the environment of the model's stage b (runs/<job>/environment.txt)",
+ "winner_seconds_per_image": 1.485,
+ "given_seconds_per_image": 4.001,
+ "workers": [
+  [
+   "first",
+   "asia-southeast1-a"
+  ],
+  [
+   "w2",
+   "us-central1-b"
+  ],
+  [
+   "w3",
+   "us-central1-c"
+  ],
+  [
+   "w4",
+   "us-central1-c"
+  ]
+ ],
+ "variant": "B",
+ "given": {
+  "program": "the winning program of variant A, as saved",
+  "from": "runs/lfm3-vl-2b/text_search/given_a",
+  "state": "runs/lfm3-vl-2b/text_search/given_a/program.json",
+  "config": {
+   "image_size": null,
+   "processor_kwargs": {},
+   "lora_rank": 32,
+   "lora_layers": "all",
+   "train_vision": true,
+   "lr": 0.0001,
+   "batch_size": 4,
+   "grad_accum": 2,
+   "grad_checkpoint": true,
+   "augment": "flip_rot90",
+   "warmup_steps": 20,
+   "weight_decay": 0.0,
+   "seed": 0
+  },
+  "config_from": "the config of round 4 of the config search (stage b's round)"
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "model_repo": "LiquidAI/d1-2B",
+ "model_revision": "8d1a2371d74692795ed438fef5c425f2978c80f0",
+ "config": {
+  "lr": 0.0002,
+  "train_vision": false,
+  "batch_size": 8,
+  "seed": 0,
+  "lora_rank": 16,
+  "lora_layers": "all",
+  "augment": "flip_rot90",
+  "warmup_steps": 20,
+  "weight_decay": 0.0
+ },
+ "questions": {
+  "smooth-or-featured": {
+   "type": "choice",
+   "instructions": "Is the galaxy simply smooth and rounded, with no sign of a disk?",
+   "criteria": {
+    "smooth": "smooth",
+    "featured-or-disk": "featured or disk",
+    "artifact": "artifact"
+   }
+  },
+  "disk-edge-on": {
+   "type": "choice",
+   "instructions": "Could this be a disk viewed edge-on?",
+   "criteria": {
+    "yes": "yes",
+    "no": "no"
+   }
+  },
+  "has-spiral-arms": {
+   "type": "choice",
+   "instructions": "Is there any sign of a spiral arm pattern?",
+   "criteria": {
+    "yes": "yes",
+    "no": "no"
+   }
+  },
+  "bar": {
+   "type": "choice",
+   "instructions": "Is there a sign of a bar feature through the centre of the galaxy?",
+   "criteria": {
+    "yes": "yes",
+    "no": "no"
+   }
+  },
+  "bulge-size": {
+   "type": "choice",
+   "instructions": "How prominent is the central bulge, compared with the rest of the galaxy?",
+   "criteria": {
+    "dominant": "dominant",
+    "obvious": "obvious",
+    "just-noticeable": "just noticeable",
+    "no": "no"
+   }
+  },
+  "something-odd": {
+   "type": "choice",
+   "instructions": "Is there anything odd?",
+   "criteria": {
+    "yes": "yes",
+    "no": "no"
+   }
+  },
+  "how-rounded": {
+   "type": "choice",
+   "instructions": "How rounded is it?",
+   "criteria": {
+    "round": "round",
+    "in-between": "in between",
+    "cigar": "cigar"
+   }
+  },
+  "bulge-shape": {
+   "type": "choice",
+   "instructions": "Does the galaxy have a bulge at its centre? If so, what shape?",
+   "criteria": {
+    "round": "round",
+    "boxy": "boxy",
+    "no-bulge": "no bulge"
+   }
+  },
+  "spiral-winding": {
+   "type": "choice",
+   "instructions": "How tightly wound do the spiral arms appear?",
+   "criteria": {
+    "tight": "tight",
+    "medium": "medium",
+    "loose": "loose"
+   }
+  },
+  "spiral-arm-count": {
+   "type": "choice",
+   "instructions": "How many spiral arms are there?",
+   "criteria": {
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "more-than-4": "more than 4",
+    "cant-tell": "cant tell"
+   }
+  }
+ },
+ "trainable_parameters": 5308416,
+ "steps": 837,
+ "images_seen": 6696,
+ "train_seconds": 1200.2,
+ "loss_first_20": 0.8263136684894562,
+ "loss_last_20": 0.602197939157486,
+ "grad_clip": 1.0,
+ "peak_gpu_gb_reserved": 18.39,
+ "val_n": 300,
+ "val": {
+  "raw": {
+   "rmse": 0.2066402158994221,
+   "rmse_votes10": 0.15228574971165193,
+   "rmse_per_question": {
+    "smooth-or-featured": 0.09943888101637392,
+    "disk-edge-on": 0.1498766123507801,
+    "has-spiral-arms": 0.23130137431049694,
+    "bar": 0.2267490936973866,
+    "bulge-size": 0.2138830986797254,
+    "something-odd": 0.12667507255417576,
+    "how-rounded": 0.1771726983610515,
+    "bulge-shape": 0.28470653743516167,
+    "spiral-winding": 0.30561274321566606,
+    "spiral-arm-count": 0.22570107020644542
+   },
+   "n_galaxies": 300,
+   "n_cells": 7329,
+   "n_cells_votes10": 3976,
+   "n_missing": 0,
+   "n_galaxies_with_missing": 0,
+   "scorer_version": 1
+  },
+  "tempered": {
+   "rmse": 0.2130917706019919,
+   "rmse_votes10": 0.16087584530065757,
+   "rmse_per_question": {
+    "smooth-or-featured": 0.11723990721349971,
+    "disk-edge-on": 0.15319077346020274,
+    "has-spiral-arms": 0.23979832117739897,
+    "bar": 0.23169035027209478,
+    "bulge-size": 0.2174154980698549,
+    "something-odd": 0.14095604403642617,
+    "how-rounded": 0.183785285138262,
+    "bulge-shape": 0.2957627668237982,
+    "spiral-winding": 0.3087320305884191,
+    "spiral-arm-count": 0.23033625673291705
+   },
+   "n_galaxies": 300,
+   "n_cells": 7329,
+   "n_cells_votes10": 3976,
+   "n_missing": 0,
+   "n_galaxies_with_missing": 0,
+   "scorer_version": 1
+  }
+ },
+ "val_rmse": 0.2066402158994221,
+ "val_pass": {
+  "seconds": 27.839525938034058,
+  "images_per_second": 10.77604556441614,
+  "batch_size": 16,
+  "temperature": [
+   1.337398
+  ]
+ },
+ "ids_read": {
+  "train": {
+   "images_opened": 6896,
+   "distinct_ids": 6896,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "da3c40c652ede4aa"
+  },
+  "val": {
+   "images_opened": 300,
+   "distinct_ids": 300,
+   "in_validation_pool": 300,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+  }
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "lfm3",
+  "pixi_lock_sha256": "bd976b248fe5ae2aa52518405670056139986c6ea1c282191cf1fed2210f3381"
+ }
+}

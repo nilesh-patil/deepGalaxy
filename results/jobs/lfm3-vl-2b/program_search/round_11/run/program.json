@@ -1,0 +1,503 @@
+{
+  "binary['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'smooth or featured' is 'featured or disk'.\nIs this galaxy a flat disk seen exactly edge-on, so that it looks like a thin streak or a narrow line of light?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "binary['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'bar' is 'yes' or the answer to 'bar' is 'no'.\nDoes this galaxy show spiral arms, curved bright bands winding out from its centre?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "binary['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'disk edge on' is 'no'.\nDoes this galaxy have a bar, a straight elongated bright band running through its centre?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "binary['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'bulge size' is 'dominant' or the answer to 'bulge size' is 'obvious' or the answer to 'bulge size' is 'just noticeable' or the answer to 'bulge size' is 'no' or the answer to 'how rounded' is 'round' or the answer to 'how rounded' is 'in between' or the answer to 'how rounded' is 'cigar' or the answer to 'bulge shape' is 'round' or the answer to 'bulge shape' is 'boxy' or the answer to 'bulge shape' is 'no bulge'.\nGalaxy Zoo volunteers were asked 'something odd'. Looking at this image, is the answer yes?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['smooth-or-featured__smooth']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image.\nIs this galaxy simply smooth, a featureless blob of light fading evenly outward from the centre, with no disk, spiral arms, bar, ring or clumps?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['smooth-or-featured__featured-or-disk']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image.\nDoes this galaxy show any features or a disk, such as spiral arms, a bar, a ring, dust lanes, clumps, or a flat disk (also one seen edge-on)?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['smooth-or-featured__artifact']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image.\nIs the object at the centre not a galaxy at all, but a star, an image defect, a satellite trail, or nothing recognisable?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bulge-size__dominant']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'has spiral arms' is 'no' or the answer to 'spiral arm count' is '1' or the answer to 'spiral arm count' is '2' or the answer to 'spiral arm count' is '3' or the answer to 'spiral arm count' is '4' or the answer to 'spiral arm count' is 'more than 4' or the answer to 'spiral arm count' is 'cant tell'.\nIs the bright central bulge so big that it dominates the whole galaxy?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bulge-size__obvious']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'has spiral arms' is 'no' or the answer to 'spiral arm count' is '1' or the answer to 'spiral arm count' is '2' or the answer to 'spiral arm count' is '3' or the answer to 'spiral arm count' is '4' or the answer to 'spiral arm count' is 'more than 4' or the answer to 'spiral arm count' is 'cant tell'.\nIs there an obvious bright central bulge?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bulge-size__just-noticeable']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'has spiral arms' is 'no' or the answer to 'spiral arm count' is '1' or the answer to 'spiral arm count' is '2' or the answer to 'spiral arm count' is '3' or the answer to 'spiral arm count' is '4' or the answer to 'spiral arm count' is 'more than 4' or the answer to 'spiral arm count' is 'cant tell'.\nIs the central bulge only just noticeable?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bulge-size__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'has spiral arms' is 'no' or the answer to 'spiral arm count' is '1' or the answer to 'spiral arm count' is '2' or the answer to 'spiral arm count' is '3' or the answer to 'spiral arm count' is '4' or the answer to 'spiral arm count' is 'more than 4' or the answer to 'spiral arm count' is 'cant tell'.\nIs there no central bulge at all?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['how-rounded__round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'smooth or featured' is 'smooth'.\nIs this galaxy completely round, a circular blob?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['how-rounded__in-between']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'smooth or featured' is 'smooth'.\nIs this galaxy oval, clearly elongated but not as long and thin as a cigar?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['how-rounded__cigar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'smooth or featured' is 'smooth'.\nIs this galaxy very elongated, long and thin like a cigar?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bulge-shape__round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'disk edge on' is 'yes'.\nGalaxy Zoo volunteers were asked 'bulge shape' with the possible answers 'round', 'boxy', 'no bulge'. Looking at this image, does 'round' describe this galaxy?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bulge-shape__boxy']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'disk edge on' is 'yes'.\nDoes this edge-on galaxy have a boxy, square-looking bulge at its centre?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bulge-shape__no-bulge']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'disk edge on' is 'yes'.\nIs this edge-on galaxy a thin line with no bulge at all at its centre?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-winding__tight']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'has spiral arms' is 'yes'.\nAre the spiral arms tightly wound, wrapping closely around the centre?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-winding__medium']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'has spiral arms' is 'yes'.\nAre the spiral arms moderately wound, neither tight nor loose?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-winding__loose']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'has spiral arms' is 'yes'.\nAre the spiral arms loosely wound, opening out widely from the centre?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-arm-count__1']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'spiral winding' is 'tight' or the answer to 'spiral winding' is 'medium' or the answer to 'spiral winding' is 'loose'.\nDoes this galaxy have exactly one spiral arm?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-arm-count__2']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'spiral winding' is 'tight' or the answer to 'spiral winding' is 'medium' or the answer to 'spiral winding' is 'loose'.\nDoes this galaxy have exactly two spiral arms?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-arm-count__3']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'spiral winding' is 'tight' or the answer to 'spiral winding' is 'medium' or the answer to 'spiral winding' is 'loose'.\nDoes this galaxy have exactly three spiral arms?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-arm-count__4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'spiral winding' is 'tight' or the answer to 'spiral winding' is 'medium' or the answer to 'spiral winding' is 'loose'.\nDoes this galaxy have exactly four spiral arms?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-arm-count__more-than-4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'spiral winding' is 'tight' or the answer to 'spiral winding' is 'medium' or the answer to 'spiral winding' is 'loose'.\nDoes this galaxy have more than four spiral arms?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-arm-count__cant-tell']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image. Treat it as a galaxy for which the answer to 'spiral winding' is 'tight' or the answer to 'spiral winding' is 'medium' or the answer to 'spiral winding' is 'loose'.\nAre the spiral arms too faint or unclear to count?\nReply with only Yes or No.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "votes": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Galaxy Zoo volunteers answered ten questions about its shape; a later question was answered by the volunteers whom an earlier answer led to it. Write ten lines, one per question, each starting with its letter and a colon, followed by the whole percentages (0 to 100) of that question's volunteers who chose each answer, in the order given below, separated by spaces and adding up to 100. If no volunteer would have been led to a question, still write its line with equal shares. The questions and the order of their answers:\na: smooth featured-or-disk artifact   (question 'smooth-or-featured')\nb: yes no   (question 'disk-edge-on')\nc: yes no   (question 'has-spiral-arms')\nd: yes no   (question 'bar')\ne: dominant obvious just-noticeable no   (question 'bulge-size')\nf: yes no   (question 'something-odd')\ng: round in-between cigar   (question 'how-rounded')\nh: round boxy no-bulge   (question 'bulge-shape')\ni: tight medium loose   (question 'spiral-winding')\nj: 1 2 3 4 more-than-4 cant-tell   (question 'spiral-arm-count')",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

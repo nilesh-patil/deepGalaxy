@@ -1,0 +1,103 @@
+{
+ "n": 2000,
+ "split": "test_subset",
+ "engine": "llama.cpp tag b13630, built from source with CUDA",
+ "engine_version": "version: 1.2.0-dev (build 1, commit feee865)",
+ "gpu": "NVIDIA L4, 580.196.07",
+ "model_files": [
+  "LFM3-VL-2B-GGUF 1add221a5ea6c047fcf1eaaf2d247939d7cf8849 LFM3-VL-2B-F16.gguf a9996199a258a936b270ac70ceec9766289429fdf15c1a69050ca9f0182d569b",
+  "LFM3-VL-2B-GGUF 1add221a5ea6c047fcf1eaaf2d247939d7cf8849 mmproj-LFM3-VL-2B-F16.gguf 1d8e6e58eefc093e09d6332f081516e1ddbd5b35cfca7f35463fb270db230b1e",
+  "LFM3-VL-2B-DSpark-GGUF 72de8b7c68c5d25a7e08ec09ffaf38033d5f8575 LFM3-VL-2B-DSpark-Q4_0.gguf 191b6f39f08c90dbc8e016cbcf155c2338ba7fe6444968fb1ae7e2d024ab96fc",
+  "LFM3-VL-2B-DFlash2-GGUF 029d22bdaef815fd6ec44e9a6b01521b947a1729 LFM3-VL-2B-DFlash2-Q4_0.gguf f6df837d96a28440f252450cabc8ba9555300eb86f68231c75ffeac9c596feeb"
+ ],
+ "order_of_passes": [
+  "plain_a",
+  "dspark_a",
+  "dflash2_a",
+  "plain_b",
+  "dspark_b",
+  "dflash2_b"
+ ],
+ "passes": {
+  "plain_a": {
+   "flags": "",
+   "galaxies": 2000,
+   "errors": 0,
+   "seconds_per_galaxy": 3.05476926112175,
+   "seconds_total": 6109.5385222435,
+   "generated_tokens": 352175,
+   "generated_tokens_per_second": 60.018566127140836,
+   "prompt_tokens_first": 393,
+   "draft_tokens": 0,
+   "draft_tokens_accepted": 0,
+   "rmse_for_information": 0.3375106554310287,
+   "unparsed_values": 2238,
+   "replies_equal_to_plain_a": 2000
+  },
+  "dspark_a": {
+   "flags": "-md LFM3-VL-2B-DSpark-Q4_0.gguf -ngld 99 --spec-draft-n-max 9",
+   "galaxies": 2000,
+   "errors": 0,
+   "seconds_per_galaxy": 1.5521438035964965,
+   "seconds_total": 3104.287607192993,
+   "generated_tokens": 352280,
+   "generated_tokens_per_second": 123.97189619612975,
+   "prompt_tokens_first": 393,
+   "draft_tokens": 814056,
+   "draft_tokens_accepted": 259831,
+   "rmse_for_information": 0.3375959082282136,
+   "unparsed_values": 2155,
+   "replies_equal_to_plain_a": 1834
+  },
+  "dflash2_a": {
+   "flags": "-md LFM3-VL-2B-DFlash2-Q4_0.gguf -ngld 99",
+   "galaxies": 2000,
+   "errors": 0,
+   "seconds_per_galaxy": 1.8318132174015045,
+   "seconds_total": 3663.626434803009,
+   "generated_tokens": 352146,
+   "generated_tokens_per_second": 103.54286825673441,
+   "prompt_tokens_first": 393,
+   "draft_tokens": 386241,
+   "draft_tokens_accepted": 221399,
+   "rmse_for_information": 0.33757292325368105,
+   "unparsed_values": 2190,
+   "replies_equal_to_plain_a": 1887
+  },
+  "plain_b": {
+   "flags": "",
+   "galaxies": 2000,
+   "errors": 0,
+   "seconds_per_galaxy": 3.0605893132686615,
+   "seconds_total": 6121.178626537323,
+   "generated_tokens": 352175,
+   "generated_tokens_per_second": 59.90696188812269,
+   "prompt_tokens_first": 393,
+   "draft_tokens": 0,
+   "draft_tokens_accepted": 0,
+   "rmse_for_information": 0.3375106554310287,
+   "unparsed_values": 2238,
+   "replies_equal_to_plain_a": 2000
+  },
+  "dspark_b": {
+   "flags": "-md LFM3-VL-2B-DSpark-Q4_0.gguf -ngld 99 --spec-draft-n-max 9",
+   "galaxies": 2000,
+   "errors": 0,
+   "seconds_per_galaxy": 1.5533686072826385,
+   "seconds_total": 3106.737214565277,
+   "generated_tokens": 352280,
+   "generated_tokens_per_second": 123.86556626918552,
+   "prompt_tokens_first": 393,
+   "draft_tokens": 814056,
+   "draft_tokens_accepted": 259831,
+   "rmse_for_information": 0.3375959082282136,
+   "unparsed_values": 2155,
+   "replies_equal_to_plain_a": 1834
+  },
+  "dflash2_b": {
+   "flags": "-md LFM3-VL-2B-DFlash2-Q4_0.gguf -ngld 99",
+   "galaxies": 0,
+   "note": "started, not finished: the machine reached its run limit during this pass, no reply file was written"
+  }
+ }
+}

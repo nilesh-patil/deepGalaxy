@@ -1,0 +1,197 @@
+### Candidate 1: One call per question (all ten), reading the probabilities of the letter options instead of written numbers, so each fraction is the model's own spread over the answers rather than an over-confident written percentage
+Based on: new
+```python
+"""One short call per question. The model answers with a single letter (A, B, C, ...), one letter per answer
+of that question. The program reads the model's probabilities for the first token of the reply and uses the
+probabilities of the option letters as the vote fractions, divided by their sum per question. No optimisation
+step: it checks whether the token distribution carries more about each galaxy than written percentages do.
+"""
+
+import string
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("One call per question; the vote fractions are the model's probabilities of the option letters "
+        "(first reply token), divided by their sum per question, clipped; no optimisation step.")
+
+HINTS = {
+    "smooth-or-featured": "Is the galaxy simply smooth and rounded with no features, does it show features or a disk, or is the image a star or an artifact?",
+    "disk-edge-on": "Could this be a disk viewed edge-on?",
+    "has-spiral-arms": "Is there any sign of a spiral arm pattern?",
+    "bar": "Is there a sign of a bar feature through the centre of the galaxy?",
+    "bulge-size": "How prominent is the central bulge compared with the rest of the galaxy?",
+    "how-rounded": "How rounded is the smooth galaxy?",
+    "edge-on-bulge": "Does the edge-on galaxy have a bulge at its centre, and what shape is it?",
+    "spiral-winding": "How tightly wound do the spiral arms appear?",
+    "spiral-arm-count": "How many spiral arms are there?",
+    "merging": "Is the galaxy merging with another or disturbed by one?",
+}
+
+
+def letters(question):
+    return [string.ascii_uppercase[i] for i in range(len(api.QUESTIONS[question]))]
+
+
+def instructions(question):
+    answers = api.QUESTIONS[question]
+    hint = HINTS.get(question, "")
+    lines = "\n".join(f"{l}) {a.replace('-', ' ')}" for l, a in zip(letters(question), answers))
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. A Galaxy Zoo volunteer looked at it "
+            f"and was asked: '{question.replace('-', ' ')}'. {hint}\n"
+            f"The possible answers are:\n{lines}\n"
+            "Which answer did the volunteer give? Reply with only the letter of the answer.")
+
+
+def predictor_name(question):
+    return "q_" + question.replace("-", "_")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        for q in api.QUESTIONS:
+            setattr(self, predictor_name(q), dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))))
+
+    def forward(self, image):
+        found = {}
+        for q in api.QUESTIONS:
+            opts = letters(q)
+            probs = api.ask_probabilities(getattr(self, predictor_name(q)), image, opts, max_tokens=4)
+            vals = []
+            for o in opts:
+                p = probs.get(o) if isinstance(probs, dict) else None
+                vals.append(float(p) if isinstance(p, (int, float)) else api.NO_VALUE)
+            found[q] = vals
+        return api.result(api.clip(api.normalise(api.values(found))))
+```
+
+### Candidate 2: Walk the question tree with one written-percentage call per question, and let GEPA rewrite each question's instruction from the metric's per-question feedback, run in time-sized chunks that each hand over their best
+Based on: search/programs/tree_fewshot.py
+```python
+"""One call per question, asked only where the tree reaches it (every answer not ruled out is followed),
+written percentages read with the per-question parser. The optimisation step runs dspy.GEPA with the
+proposer as reflection model on the program pool, in chunks sized from a measured rollout time; each chunk
+starts from the last best program and hands its result over, so a stop at the clock loses at most one chunk.
+"""
+
+import math
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Tree walk, one written-percentage call per question; GEPA rewrites the ten per-question instructions "
+        "from the metric's feedback, in time-sized chunks, handing over after each.")
+
+
+def instructions(question):
+    answers = ", ".join(api.QUESTIONS[question])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers were asked: "
+            f"'{question}' with the answers {answers}. Volunteers often disagree, so estimate what percentage of "
+            "volunteers chose each answer rather than picking one. Answer with exactly one line in this format, "
+            "each N a whole number from 0 to 100, the numbers adding up to 100:\n" + api.FORMAT_LINES[question])
+
+
+def predictor_name(question):
+    return "q_" + question.replace("-", "_")
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        for q in api.QUESTIONS:
+            setattr(self, predictor_name(q), dspy.Predict(api.GalaxyVotes.with_instructions(instructions(q))))
+
+    def forward(self, image):
+        found, todo, asked = {}, [api.FIRST_QUESTION], set()
+        while todo:
+            q = todo.pop(0)
+            if q in asked:
+                continue
+            asked.add(q)
+            vals = api.parse_question(api.ask(getattr(self, predictor_name(q)), image), q)
+            found[q] = vals
+            for a, v in zip(api.QUESTIONS[q], vals):
+                if v is None or v > 0:
+                    todo += [f for f in api.FOLLOW_UP[(q, a)] if f not in asked]
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def remaining():
+    left = api.time_left()
+    return 600.0 if math.isinf(left) else left
+
+
+def optimise(program):
+    api.handover(program)
+    pool = api.pool()
+    random.Random(0).shuffle(pool)
+    n = len(pool)
+    nval = min(24, max(2, n // 3))
+    valset = pool[:nval]
+    trainset = pool[nval:nval + 300]
+    if not trainset:
+        return program
+
+    probe = trainset[:16]
+    per = 2.0
+    try:
+        t0 = time.time()
+        dspy.Evaluate(devset=probe, metric=api.metric, num_threads=16, display_progress=False)(program)
+        per = max((time.time() - t0) / max(1, len(probe)), 0.05)
+    except Exception:
+        pass
+
+    best = program
+    while True:
+        left = remaining()
+        calls = int(0.3 * left / per)
+        if calls < nval + 15 or left < 60:
+            break
+        calls = min(calls, 800)
+        try:
+            gepa = dspy.GEPA(metric=api.metric, max_metric_calls=calls, reflection_lm=api.proposer_lm(),
+                             reflection_minibatch_size=3, num_threads=16, track_stats=False, seed=0)
+            started = time.time()
+            best = gepa.compile(best, trainset=trainset, valset=valset)
+            api.handover(best)
+            per = max(per, (time.time() - started) / max(1, calls))
+        except Exception:
+            break
+    return best
+```
+
+### Candidate 3: The single call with the stored optimised prompt, but five sampled replies averaged place by place, so disagreement among samples spreads the fractions the way volunteer votes spread
+Based on: search/programs/given_stage_d.py
+```python
+"""One request per galaxy with the stored optimised prompt (the seed instructions where none is stored), five
+sampled replies (temperature 0.7, harness seeds), each parsed with the standard parser and divided by its sum per
+question; the plain mean of the five, clipped. No optimisation step: it measures how much averaging sampled
+replies gains over the greedy reply of the given first candidate.
+"""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Stored prompt, one request, five sampled replies parsed, normalised per question and averaged "
+        "place by place; no optimisation step.")
+
+N_SAMPLES = 5
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        prompt = api.stored_prompt() or api.SEED_INSTRUCTIONS
+        self.predict = dspy.Predict(api.GalaxyVotes.with_instructions(prompt))
+
+    def forward(self, image):
+        replies = api.ask_samples(self.predict, image, n=N_SAMPLES, temperature=0.7)
+        parsed = [api.normalise(api.parse(r)) for r in replies]
+        return api.result(api.clip(api.mean(parsed)))
+```

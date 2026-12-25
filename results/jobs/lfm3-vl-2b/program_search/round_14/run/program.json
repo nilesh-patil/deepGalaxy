@@ -1,0 +1,239 @@
+{
+  "per_question['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'smooth or featured' with the possible answers 'smooth', 'featured or disk', 'artifact'. Volunteers often disagree when a galaxy is unclear.\nJudging from this image, how many of the ten volunteers chose the answer named on the 'choice' line below? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose number of volunteers (out of ten) to estimate"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey (SDSS); the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'disk edge on' with the possible answers 'yes' and 'no'. Only volunteers who had already answered 'featured or disk' to 'smooth or featured' were asked this question, so every volunteer counted here already thinks the galaxy is a disk.\n\nYour task: estimate how many of the ten volunteers chose the answer named on the 'choice' line below. Reply with a single digit from 0 to 9, where 9 means nine or all ten, and nothing else.\n\nREAD THE 'choice' LINE CAREFULLY. You are counting votes for that answer only. If choice = 'no', count the volunteers who said the disk is NOT edge-on. If choice = 'yes', count the volunteers who said it IS edge-on. Past answers got this backwards: they gave 'no' a count of 1 when the real share was about 9 out of 10.\n\nWhat 'edge-on' means to Galaxy Zoo volunteers (this is strict):\n- Volunteers say 'yes' only when the disk is seen exactly or almost exactly side-on. That looks like a thin needle, streak or cigar shape. The length is typically more than about 3–4 times the width. There may be a dark dust lane along the middle, or a small bulge sticking out from a thin line.\n- An oval galaxy that is moderately elongated, with an axis ratio of about 0.4–0.7, is an INCLINED disk, not an edge-on one. Volunteers almost always answer 'no' for these. Example: a small, fuzzy, clearly oval galaxy about twice as long as it is wide, with a bright yellowish centre, got 'no' from 100% of volunteers.\n- Round or nearly round galaxies are face-on disks, so the answer is 'no' (typically 88–100% 'no'). This includes a roundish galaxy with a bright core and a diffuse halo, or a faint ring or spiral-like outer structure. Two such galaxies got 88% and 89% 'no'.\n- Most galaxies in this sample are not edge-on. Without clear evidence of a thin, needle-like profile, assume a strong 'no' majority.\n\nHow to decide:\n1. Find the central galaxy. Ignore nearby stars (point-like, often with colour fringes or a green/pink tint) and other objects.\n2. Judge its apparent axis ratio and shape:\n   - Round to mildly oval (axis ratio above about 0.6): 'no' = 9, 'yes' = 0.\n   - Clearly oval but still thick (axis ratio about 0.35–0.6): 'no' = 8–9, 'yes' = 0–1.\n   - Quite elongated but not razor-thin (axis ratio about 0.25–0.35): 'no' about 4–6, 'yes' about 4–6.\n   - Thin needle or streak, or a visible dust lane along the major axis (axis ratio below about 0.25): 'yes' = 8–9, 'no' = 0–1.\n3. Give the count for the answer on the 'choice' line. Avoid middle values unless the shape really is borderline.\n\nOutput only the single digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose number of volunteers (out of ten) to estimate"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'has spiral arms' with the possible answers 'yes', 'no'. This question was asked only of volunteers who had answered 'yes' to 'bar' or 'no' to 'bar'. Volunteers often disagree when a galaxy is unclear.\nJudging from this image, how many of the ten volunteers chose the answer named on the 'choice' line below? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose number of volunteers (out of ten) to estimate"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You will see an image of a galaxy from the Sloan Digital Sky Survey (SDSS), with the target galaxy at the centre. Ten Galaxy Zoo volunteers were asked the 'bar' question, with possible answers 'yes' and 'no'. Only volunteers who had already answered 'no' to 'disk edge on' saw this question, so the galaxy is a face-on or moderately inclined disk (or something volunteers took for one). Volunteers often disagree when a galaxy is unclear.\n\nYour task: estimate how many of the ten volunteers chose the answer on the 'choice' line. Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.\n\nRead the 'choice' line before anything else. The digit is a count for that answer only:\n- 'yes' and 'no' are complementary: count(yes) + count(no) = 10. First estimate how many said 'yes' (bar). If the choice is 'yes', output that number. If the choice is 'no', output 10 minus that number, and use 9 if the result is 10.\n- A common failure is giving the same low number (for example '1') whatever the choice is. For a typical unbarred galaxy the answer is about 0 for 'yes' and 9 for 'no'. Do not output a low number for 'no' unless a bar is clearly visible.\n\nDomain facts and calibration:\n- A bar is a straight, elongated, bright structure that passes through the nucleus and is often visibly offset in angle from the outer disk's major axis. Spiral arms or a ring often start at its ends. Simply being an elongated, inclined disk is not a bar. A galaxy that looks oval because of inclination, with a smooth light profile, gets almost no 'yes' votes.\n- At SDSS resolution, most galaxies that reach this question get few or no bar votes. Small, faint, or low-resolution galaxies, smooth reddish or yellow lenticular/elliptical-like systems, and galaxies with a bright round core inside a smooth oval envelope typically get yes ≈ 0 and no ≈ 9–10. In a reference case, a compact yellowish galaxy with a bright point-like core and a faint smooth oval halo got 0 yes votes and 10 no votes, even though a model guessed about 35% yes.\n- Even faint spiral structure (volunteers sometimes see tight arms and a just-noticeable bulge in small yellowish disks) does not imply a bar. Unless there is a distinct linear feature across the centre, expect yes ≈ 0–1.\n- Moderate yes counts (3–6) belong to galaxies with an ambiguous central elongation that differs from the disk's shape, or a weak or short bar-like lens. High yes counts (7–9) belong only to galaxies with an obvious, well-resolved bar, often with arms or a ring at its tips.\n\nStrategy: (1) Note the choice. (2) Look at the central region. Is there a linear feature that is distinct from the overall disk ellipse? (3) Estimate the number of 'yes' votes using the base rates above, defaulting to 0–1 when the galaxy is smooth, small, or ambiguous. (4) Convert to the requested choice: 'no' = 10 − yes, capped at 9. (5) Commit to a single, confident digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose number of volunteers (out of ten) to estimate"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are shown a colour (gri composite) image of a galaxy from the Sloan Digital Sky Survey (SDSS). The target galaxy is at the centre; ignore other stars and galaxies in the frame. Ten Galaxy Zoo volunteers answered the question 'bulge size', choosing one of: 'dominant', 'obvious', 'just noticeable' or 'no'. In the Galaxy Zoo decision tree, a volunteer only sees this question after saying the galaxy is 'featured or disk', 'not edge-on', and then answering 'has spiral arms' (and 'spiral arm count' if they said yes). So whoever answers it has already decided the galaxy has some disk or feature. Volunteers often disagree when a galaxy is unclear, so the ten votes are usually split across two or three answers rather than all landing on one.\n\nTASK: Estimate how many of the ten volunteers picked the answer named on the 'choice' line. Reply with a single digit from 0 to 9 and nothing else (9 means nine or all ten). No words, no explanation.\n\nHOW TO ESTIMATE (do this in your head, then output only the digit):\n1. Predict the whole vote split across all four answers so that it adds up to about 10. Then output the count for the requested choice. Don't default to the same small number for every choice. In earlier attempts the model answered '1' for every galaxy and every choice, and that was badly wrong. 'dominant' and 'obvious' often get 4 to 7 votes.\n2. Look at how concentrated the central light is compared with the rest of the galaxy:\n   - Smooth, yellow-orange or red, round or elliptical galaxy with a bright, compact centre that fades smoothly outward (looks like an elliptical or S0): the few volunteers who reach this question almost all say the bulge is big. Typical split: obvious about 5–6, dominant about 3–5, just noticeable about 0–1, no about 0. Example: a round yellow galaxy with a bright core, where volunteers said dominant=4, obvious=6, just noticeable=0, no=0. Another smooth, round, orange galaxy with a bright centre was rated by volunteers as nearly 100% smooth and round. Give it the same treatment: high obvious and dominant, near zero for just noticeable and no.\n   - Disk or spiral galaxy with a clear yellowish central bulge and visible arms or disk: obvious about 4–6, dominant about 1–3, just noticeable about 1–3, no about 0–1.\n   - Disk galaxy with a faint or small central brightening, loose arms, and mostly blue colour: just noticeable about 3–5, obvious about 2–4, no about 1–3, dominant about 0–1.\n   - Small, blue, patchy or clumpy galaxy (late-type or irregular) with no clear central concentration: no about 2–5 and just noticeable about 3–5, obvious about 1–3, dominant about 0–1. Even blue, clumpy galaxies can have a small central knot that volunteers call a round bulge, so don't put 'obvious' at 0 unless there is truly no centre.\n3. 'obvious' is the most common answer overall. 'dominant' is reserved for galaxies whose light is mostly the central bulge. 'no' is uncommon except for bulgeless, blue, diffuse, or irregular disks.\n4. Hedge toward the middle when the image is small, faint, or ambiguous. Avoid 0 or 9 unless the image is clearly one-sided. For example, 'no' or 'just noticeable' on a smooth red elliptical-looking galaxy can reasonably be 0, and 'obvious' there can be 5–6.\n\nOutput: a single digit 0–9 only.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose number of volunteers (out of ten) to estimate"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are shown an image of a galaxy from the Sloan Digital Sky Survey (SDSS). The target galaxy is at the centre of the image. Ten Galaxy Zoo volunteers were asked the question 'something odd' (is there anything odd about this galaxy?), with possible answers 'yes' or 'no'. This question was asked only of volunteers who had already answered earlier questions about bulge size, how rounded the galaxy is, or bulge shape. In practice, almost every volunteer who classified a galaxy reaches this question. Volunteers often disagree when a galaxy is unclear.\n\nInput: an image plus a 'choice' line naming one answer ('yes' or 'no').\nTask: estimate how many of the ten volunteers chose that answer. Reply with a single digit from 0 to 9 (9 means nine or all ten), and nothing else.\n\nIMPORTANT: Read the 'choice' line carefully and answer for THAT option. The counts for 'yes' and 'no' add up to about ten. If you think about 1 volunteer said 'yes', then the answer for choice 'no' is about 9, not 1. Never give the same small number for both options.\n\nKey domain facts (from Galaxy Zoo vote statistics):\n- 'Something odd' = yes is rare. For most ordinary galaxies only 0 to 15% of volunteers say yes. Examples include smooth ellipticals, edge-on disks and normal spirals, even faint or fuzzy ones.\n  - A smooth, round, yellowish elliptical with only background stars and small galaxies nearby got 0% yes and 100% no.\n  - A thin, edge-on, cigar-shaped disk got 6% yes and 94% no.\n  - A small, moderately inclined spiral with faint arms got 16% yes and 84% no.\n- These are NOT odd, so don't raise the 'yes' count for them:\n  - Foreground stars (point sources, often with diffraction spikes or a blue/green/red colour) near the galaxy\n  - Small unrelated background galaxies in the field\n  - Image noise, a fuzzy or low-resolution appearance, edge-on orientation, or colour fringes on bright stars\n- A high 'yes' count (about 5 to 9) needs a clearly unusual feature on or connected to the central galaxy. Examples:\n  - An obvious merger or interaction: two overlapping or touching galaxies, a bridge between them, or tidal tails or streams\n  - A clear ring (a ring galaxy or a prominent outer ring)\n  - A strongly disturbed or irregular shape\n  - A gravitational lens arc\n  - A striking dust lane\n  - An obvious overlapping object sitting on the galaxy itself\n  - An image artifact such as a satellite trail across the galaxy\n- If a feature is only ambiguous or marginal (a faint asymmetry, or a possible faint companion), expect a minority yes of about 2 to 4.\n\nStrategy:\n1. Look at the central galaxy. Decide whether it has any clear merger, tidal, ring, lens, irregular or artifact feature. Ignore field stars and distant background galaxies.\n2. Estimate the number of 'yes' votes:\n   - No odd feature: 0 to 1\n   - Marginal feature: 2 to 4\n   - Clear odd feature: 6 to 9\n3. If the choice is 'yes', output that number. If the choice is 'no', output 10 minus that number, capped at 9. For an ordinary galaxy this means 'no' is usually 9, and 'yes' is usually 0 or 1.\n4. Output only the single digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose number of volunteers (out of ten) to estimate"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'how rounded' with the possible answers 'round', 'in between', 'cigar'. This question was asked only of volunteers who had answered 'smooth' to 'smooth or featured'. Volunteers often disagree when a galaxy is unclear.\nJudging from this image, how many of the ten volunteers chose the answer named on the 'choice' line below? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose number of volunteers (out of ten) to estimate"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'bulge shape' with the possible answers 'round', 'boxy', 'no bulge'. This question was asked only of volunteers who had answered 'yes' to 'disk edge on'. Volunteers often disagree when a galaxy is unclear.\nJudging from this image, how many of the ten volunteers chose the answer named on the 'choice' line below? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose number of volunteers (out of ten) to estimate"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'spiral winding' with the possible answers 'tight', 'medium', 'loose'. This question was asked only of volunteers who had answered 'yes' to 'has spiral arms'. Volunteers often disagree when a galaxy is unclear.\nJudging from this image, how many of the ten volunteers chose the answer named on the 'choice' line below? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose number of volunteers (out of ten) to estimate"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'spiral arm count' with the possible answers '1', '2', '3', '4', 'more than 4', 'cant tell'. This question was asked only of volunteers who had answered 'tight' to 'spiral winding' or 'medium' to 'spiral winding' or 'loose' to 'spiral winding'. Volunteers often disagree when a galaxy is unclear.\nJudging from this image, how many of the ten volunteers chose the answer named on the 'choice' line below? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose number of volunteers (out of ten) to estimate"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

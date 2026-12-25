@@ -1,0 +1,579 @@
+{
+  "per_answer['smooth-or-featured__smooth']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'smooth or featured' with the possible answers 'smooth', 'featured or disk', 'artifact'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'smooth'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['smooth-or-featured__featured-or-disk']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'smooth or featured' with the possible answers 'smooth', 'featured or disk', 'artifact'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'featured or disk'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['smooth-or-featured__artifact']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'smooth or featured' with the possible answers 'smooth', 'featured or disk', 'artifact'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'artifact'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['disk-edge-on__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'disk edge on' with the possible answers 'yes', 'no'. This question was asked only of volunteers who had answered 'featured or disk' to 'smooth or featured'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'yes'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['disk-edge-on__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'disk edge on' with the possible answers 'yes', 'no'. This question was asked only of volunteers who had answered 'featured or disk' to 'smooth or featured'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'no'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['has-spiral-arms__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'has spiral arms' with the possible answers 'yes', 'no'. This question was asked only of volunteers who had answered 'yes' to 'bar' or 'no' to 'bar'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'yes'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['has-spiral-arms__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'has spiral arms' with the possible answers 'yes', 'no'. This question was asked only of volunteers who had answered 'yes' to 'bar' or 'no' to 'bar'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'no'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bar__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'bar' with the possible answers 'yes', 'no'. This question was asked only of volunteers who had answered 'no' to 'disk edge on'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'yes'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bar__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'bar' with the possible answers 'yes', 'no'. This question was asked only of volunteers who had answered 'no' to 'disk edge on'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'no'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bulge-size__dominant']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'bulge size' with the possible answers 'dominant', 'obvious', 'just noticeable', 'no'. This question was asked only of volunteers who had answered 'no' to 'has spiral arms' or '1' to 'spiral arm count' or '2' to 'spiral arm count' or '3' to 'spiral arm count' or '4' to 'spiral arm count' or 'more than 4' to 'spiral arm count' or 'cant tell' to 'spiral arm count'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'dominant'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bulge-size__obvious']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'bulge size' with the possible answers 'dominant', 'obvious', 'just noticeable', 'no'. This question was asked only of volunteers who had answered 'no' to 'has spiral arms' or '1' to 'spiral arm count' or '2' to 'spiral arm count' or '3' to 'spiral arm count' or '4' to 'spiral arm count' or 'more than 4' to 'spiral arm count' or 'cant tell' to 'spiral arm count'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'obvious'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bulge-size__just-noticeable']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'bulge size' with the possible answers 'dominant', 'obvious', 'just noticeable', 'no'. This question was asked only of volunteers who had answered 'no' to 'has spiral arms' or '1' to 'spiral arm count' or '2' to 'spiral arm count' or '3' to 'spiral arm count' or '4' to 'spiral arm count' or 'more than 4' to 'spiral arm count' or 'cant tell' to 'spiral arm count'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'just noticeable'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bulge-size__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'bulge size' with the possible answers 'dominant', 'obvious', 'just noticeable', 'no'. This question was asked only of volunteers who had answered 'no' to 'has spiral arms' or '1' to 'spiral arm count' or '2' to 'spiral arm count' or '3' to 'spiral arm count' or '4' to 'spiral arm count' or 'more than 4' to 'spiral arm count' or 'cant tell' to 'spiral arm count'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'no'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['something-odd__yes']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'something odd' with the possible answers 'yes', 'no'. This question was asked only of volunteers who had answered 'dominant' to 'bulge size' or 'obvious' to 'bulge size' or 'just noticeable' to 'bulge size' or 'no' to 'bulge size' or 'round' to 'how rounded' or 'in between' to 'how rounded' or 'cigar' to 'how rounded' or 'round' to 'bulge shape' or 'boxy' to 'bulge shape' or 'no bulge' to 'bulge shape'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'yes'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['something-odd__no']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'something odd' with the possible answers 'yes', 'no'. This question was asked only of volunteers who had answered 'dominant' to 'bulge size' or 'obvious' to 'bulge size' or 'just noticeable' to 'bulge size' or 'no' to 'bulge size' or 'round' to 'how rounded' or 'in between' to 'how rounded' or 'cigar' to 'how rounded' or 'round' to 'bulge shape' or 'boxy' to 'bulge shape' or 'no bulge' to 'bulge shape'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'no'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['how-rounded__round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'how rounded' with the possible answers 'round', 'in between', 'cigar'. This question was asked only of volunteers who had answered 'smooth' to 'smooth or featured'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'round'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['how-rounded__in-between']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'how rounded' with the possible answers 'round', 'in between', 'cigar'. This question was asked only of volunteers who had answered 'smooth' to 'smooth or featured'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'in between'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['how-rounded__cigar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'how rounded' with the possible answers 'round', 'in between', 'cigar'. This question was asked only of volunteers who had answered 'smooth' to 'smooth or featured'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'cigar'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bulge-shape__round']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'bulge shape' with the possible answers 'round', 'boxy', 'no bulge'. This question was asked only of volunteers who had answered 'yes' to 'disk edge on'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'round'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bulge-shape__boxy']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'bulge shape' with the possible answers 'round', 'boxy', 'no bulge'. This question was asked only of volunteers who had answered 'yes' to 'disk edge on'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'boxy'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['bulge-shape__no-bulge']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'bulge shape' with the possible answers 'round', 'boxy', 'no bulge'. This question was asked only of volunteers who had answered 'yes' to 'disk edge on'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'no bulge'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-winding__tight']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'spiral winding' with the possible answers 'tight', 'medium', 'loose'. This question was asked only of volunteers who had answered 'yes' to 'has spiral arms'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'tight'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-winding__medium']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'spiral winding' with the possible answers 'tight', 'medium', 'loose'. This question was asked only of volunteers who had answered 'yes' to 'has spiral arms'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'medium'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-winding__loose']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'spiral winding' with the possible answers 'tight', 'medium', 'loose'. This question was asked only of volunteers who had answered 'yes' to 'has spiral arms'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'loose'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-arm-count__1']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'spiral arm count' with the possible answers '1', '2', '3', '4', 'more than 4', 'cant tell'. This question was asked only of volunteers who had answered 'tight' to 'spiral winding' or 'medium' to 'spiral winding' or 'loose' to 'spiral winding'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered '1'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-arm-count__2']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'spiral arm count' with the possible answers '1', '2', '3', '4', 'more than 4', 'cant tell'. This question was asked only of volunteers who had answered 'tight' to 'spiral winding' or 'medium' to 'spiral winding' or 'loose' to 'spiral winding'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered '2'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-arm-count__3']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'spiral arm count' with the possible answers '1', '2', '3', '4', 'more than 4', 'cant tell'. This question was asked only of volunteers who had answered 'tight' to 'spiral winding' or 'medium' to 'spiral winding' or 'loose' to 'spiral winding'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered '3'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-arm-count__4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'spiral arm count' with the possible answers '1', '2', '3', '4', 'more than 4', 'cant tell'. This question was asked only of volunteers who had answered 'tight' to 'spiral winding' or 'medium' to 'spiral winding' or 'loose' to 'spiral winding'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered '4'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-arm-count__more-than-4']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'spiral arm count' with the possible answers '1', '2', '3', '4', 'more than 4', 'cant tell'. This question was asked only of volunteers who had answered 'tight' to 'spiral winding' or 'medium' to 'spiral winding' or 'loose' to 'spiral winding'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'more than 4'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_answer['spiral-arm-count__cant-tell']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Ten Galaxy Zoo volunteers were asked 'spiral arm count' with the possible answers '1', '2', '3', '4', 'more than 4', 'cant tell'. This question was asked only of volunteers who had answered 'tight' to 'spiral winding' or 'medium' to 'spiral winding' or 'loose' to 'spiral winding'. Volunteers often disagree when a galaxy is unclear, and agree when it is clear. Compare this galaxy with any galaxies shown before it and their real counts.\nJudging from this image, how many of the ten volunteers answered 'cant tell'? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

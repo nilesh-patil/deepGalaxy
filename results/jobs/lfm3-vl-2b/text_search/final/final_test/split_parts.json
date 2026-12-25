@@ -1,0 +1,112 @@
+{
+ "split": "test",
+ "galaxies": 18797,
+ "vms": 0,
+ "asked_for": 8,
+ "parts": [
+  {
+   "part": 1,
+   "ids": [
+    0,
+    2350
+   ],
+   "state": "done",
+   "worker": null,
+   "error": null,
+   "score_seconds": 6349.5,
+   "wall_seconds": null,
+   "reused": true
+  },
+  {
+   "part": 2,
+   "ids": [
+    2350,
+    4699
+   ],
+   "state": "done",
+   "worker": null,
+   "error": null,
+   "score_seconds": 5020.1,
+   "wall_seconds": null,
+   "reused": true
+  },
+  {
+   "part": 3,
+   "ids": [
+    4699,
+    7049
+   ],
+   "state": "done",
+   "worker": null,
+   "error": null,
+   "score_seconds": 5208.5,
+   "wall_seconds": null,
+   "reused": true
+  },
+  {
+   "part": 4,
+   "ids": [
+    7049,
+    9398
+   ],
+   "state": "done",
+   "worker": null,
+   "error": null,
+   "score_seconds": 4354.6,
+   "wall_seconds": null,
+   "reused": true
+  },
+  {
+   "part": 5,
+   "ids": [
+    9398,
+    11748
+   ],
+   "state": "done",
+   "worker": null,
+   "error": null,
+   "score_seconds": 6661.3,
+   "wall_seconds": null,
+   "reused": true
+  },
+  {
+   "part": 6,
+   "ids": [
+    11748,
+    14098
+   ],
+   "state": "done",
+   "worker": null,
+   "error": null,
+   "score_seconds": 6482.8,
+   "wall_seconds": null,
+   "reused": true
+  },
+  {
+   "part": 7,
+   "ids": [
+    14098,
+    16447
+   ],
+   "state": "done",
+   "worker": null,
+   "error": null,
+   "score_seconds": 3865.2,
+   "wall_seconds": null,
+   "reused": true
+  },
+  {
+   "part": 8,
+   "ids": [
+    16447,
+    18797
+   ],
+   "state": "done",
+   "worker": null,
+   "error": null,
+   "score_seconds": 7123.2,
+   "wall_seconds": null,
+   "reused": true
+  }
+ ]
+}

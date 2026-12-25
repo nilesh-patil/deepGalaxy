@@ -1,0 +1,279 @@
+{
+  "per_question['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'smooth or featured' (answers: smooth, featured-or-disk, artifact). Rate the share of the volunteers asked who chose the answer on the 'choice' line, from 0 (none) to 9 (all), each step one ninth. Reply with one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'disk edge on' (answers: yes, no). Asked only of volunteers who had answered 'featured or disk' to 'smooth or featured'. Rate the share of the volunteers asked who chose the answer on the 'choice' line, from 0 (none) to 9 (all), each step one ninth. Reply with one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'has spiral arms' (answers: yes, no). Asked only of volunteers who had answered 'yes' to 'bar' or 'no' to 'bar'. Rate the share of the volunteers asked who chose the answer on the 'choice' line, from 0 (none) to 9 (all), each step one ninth. Reply with one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'bar' (answers: yes, no). Asked only of volunteers who had answered 'no' to 'disk edge on'. Rate the share of the volunteers asked who chose the answer on the 'choice' line, from 0 (none) to 9 (all), each step one ninth. Reply with one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'bulge size' (answers: dominant, obvious, just-noticeable, no). Asked only of volunteers who had answered 'no' to 'has spiral arms' or '1' to 'spiral arm count' or '2' to 'spiral arm count' or '3' to 'spiral arm count' or '4' to 'spiral arm count' or 'more than 4' to 'spiral arm count' or 'cant tell' to 'spiral arm count'. Rate the share of the volunteers asked who chose the answer on the 'choice' line, from 0 (none) to 9 (all), each step one ninth. Reply with one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'something odd' (answers: yes, no). Asked only of volunteers who had answered 'dominant' to 'bulge size' or 'obvious' to 'bulge size' or 'just noticeable' to 'bulge size' or 'no' to 'bulge size' or 'round' to 'how rounded' or 'in between' to 'how rounded' or 'cigar' to 'how rounded' or 'round' to 'bulge shape' or 'boxy' to 'bulge shape' or 'no bulge' to 'bulge shape'. Rate the share of the volunteers asked who chose the answer on the 'choice' line, from 0 (none) to 9 (all), each step one ninth. Reply with one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'how rounded' (answers: round, in-between, cigar). Asked only of volunteers who had answered 'smooth' to 'smooth or featured'. Rate the share of the volunteers asked who chose the answer on the 'choice' line, from 0 (none) to 9 (all), each step one ninth. Reply with one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'bulge shape' (answers: round, boxy, no-bulge). Asked only of volunteers who had answered 'yes' to 'disk edge on'. Rate the share of the volunteers asked who chose the answer on the 'choice' line, from 0 (none) to 9 (all), each step one ninth. Reply with one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'spiral winding' (answers: tight, medium, loose). Asked only of volunteers who had answered 'yes' to 'has spiral arms'. Rate the share of the volunteers asked who chose the answer on the 'choice' line, from 0 (none) to 9 (all), each step one ninth. Reply with one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'spiral arm count' (answers: 1, 2, 3, 4, more-than-4, cant-tell). Asked only of volunteers who had answered 'tight' to 'spiral winding' or 'medium' to 'spiral winding' or 'loose' to 'spiral winding'. Rate the share of the volunteers asked who chose the answer on the 'choice' line, from 0 (none) to 9 (all), each step one ninth. Reply with one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "per_question['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Galaxy Zoo volunteers were asked 'smooth or featured' with the possible answers 'smooth', 'featured-or-disk', 'artifact'. Each volunteer chose exactly one answer. Rate the share of the volunteers asked this question who chose the answer named on the 'choice' line, on a scale from 0 to 9: 0 means none of them, 9 means all of them, and each step is one ninth of the volunteers. Reply with only that one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Galaxy Zoo volunteers were asked 'disk edge on' with the possible answers 'yes', 'no'. This question was asked only of volunteers who had answered 'featured or disk' to 'smooth or featured'. Each volunteer chose exactly one answer. Rate the share of the volunteers asked this question who chose the answer named on the 'choice' line, on a scale from 0 to 9: 0 means none of them, 9 means all of them, and each step is one ninth of the volunteers. Reply with only that one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Galaxy Zoo volunteers were asked 'has spiral arms' with the possible answers 'yes', 'no'. This question was asked only of volunteers who had answered 'yes' to 'bar' or 'no' to 'bar'. Each volunteer chose exactly one answer. Rate the share of the volunteers asked this question who chose the answer named on the 'choice' line, on a scale from 0 to 9: 0 means none of them, 9 means all of them, and each step is one ninth of the volunteers. Reply with only that one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Galaxy Zoo volunteers were asked 'bar' with the possible answers 'yes', 'no'. This question was asked only of volunteers who had answered 'no' to 'disk edge on'. Each volunteer chose exactly one answer. Rate the share of the volunteers asked this question who chose the answer named on the 'choice' line, on a scale from 0 to 9: 0 means none of them, 9 means all of them, and each step is one ninth of the volunteers. Reply with only that one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Galaxy Zoo volunteers were asked 'bulge size' with the possible answers 'dominant', 'obvious', 'just-noticeable', 'no'. This question was asked only of volunteers who had answered 'no' to 'has spiral arms' or '1' to 'spiral arm count' or '2' to 'spiral arm count' or '3' to 'spiral arm count' or '4' to 'spiral arm count' or 'more than 4' to 'spiral arm count' or 'cant tell' to 'spiral arm count'. Each volunteer chose exactly one answer. Rate the share of the volunteers asked this question who chose the answer named on the 'choice' line, on a scale from 0 to 9: 0 means none of them, 9 means all of them, and each step is one ninth of the volunteers. Reply with only that one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Galaxy Zoo volunteers were asked 'something odd' with the possible answers 'yes', 'no'. This question was asked only of volunteers who had answered 'dominant' to 'bulge size' or 'obvious' to 'bulge size' or 'just noticeable' to 'bulge size' or 'no' to 'bulge size' or 'round' to 'how rounded' or 'in between' to 'how rounded' or 'cigar' to 'how rounded' or 'round' to 'bulge shape' or 'boxy' to 'bulge shape' or 'no bulge' to 'bulge shape'. Each volunteer chose exactly one answer. Rate the share of the volunteers asked this question who chose the answer named on the 'choice' line, on a scale from 0 to 9: 0 means none of them, 9 means all of them, and each step is one ninth of the volunteers. Reply with only that one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Galaxy Zoo volunteers were asked 'how rounded' with the possible answers 'round', 'in-between', 'cigar'. This question was asked only of volunteers who had answered 'smooth' to 'smooth or featured'. Each volunteer chose exactly one answer. Rate the share of the volunteers asked this question who chose the answer named on the 'choice' line, on a scale from 0 to 9: 0 means none of them, 9 means all of them, and each step is one ninth of the volunteers. Reply with only that one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Galaxy Zoo volunteers were asked 'bulge shape' with the possible answers 'round', 'boxy', 'no-bulge'. This question was asked only of volunteers who had answered 'yes' to 'disk edge on'. Each volunteer chose exactly one answer. Rate the share of the volunteers asked this question who chose the answer named on the 'choice' line, on a scale from 0 to 9: 0 means none of them, 9 means all of them, and each step is one ninth of the volunteers. Reply with only that one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Galaxy Zoo volunteers were asked 'spiral winding' with the possible answers 'tight', 'medium', 'loose'. This question was asked only of volunteers who had answered 'yes' to 'has spiral arms'. Each volunteer chose exactly one answer. Rate the share of the volunteers asked this question who chose the answer named on the 'choice' line, on a scale from 0 to 9: 0 means none of them, 9 means all of them, and each step is one ninth of the volunteers. Reply with only that one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. Galaxy Zoo volunteers were asked 'spiral arm count' with the possible answers '1', '2', '3', '4', 'more-than-4', 'cant-tell'. This question was asked only of volunteers who had answered 'tight' to 'spiral winding' or 'medium' to 'spiral winding' or 'loose' to 'spiral winding'. Each volunteer chose exactly one answer. Rate the share of the volunteers asked this question who chose the answer named on the 'choice' line, on a scale from 0 to 9: 0 means none of them, 9 means all of them, and each step is one ninth of the volunteers. Reply with only that one digit.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Choice:",
+          "description": "the answer whose share is rated"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

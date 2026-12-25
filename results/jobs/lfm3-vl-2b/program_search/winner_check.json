@@ -1,0 +1,25 @@
+{
+ "job": "lfm3-vl-2b",
+ "candidate": "05c93445a6c5",
+ "round": 18,
+ "file_sha256": "05c93445a6c5b0258250235fd48a7a6a999b648493709b0fb8ae9b81e8593561",
+ "program_sha256": "efe2b4c3d4d4725c2513d1d7b998b7a64c908b329a8dc5e2abf3519bee668795",
+ "passed": true,
+ "identical_to_given": false,
+ "read_against": "results/protocol_dspy_autoresearch.md, 'What a candidate may do' and 'What a candidate may not do'",
+ "what_it_does": "Per galaxy: 30 greedy calls of at most 2 tokens, one per answer, through ten per-question predictors. Each call shows the image and a 'choice' line that names one answer and says in words what it looks like, and asks whether one typical volunteer would choose it (Yes or No). The value of an answer is the probability of Yes divided by the probability of Yes plus No, read from the token probabilities; a call without either token gives no value. Each question's values are divided by their sum and clipped. Its optimisation step (GEPA in timed chunks, reflection through the proposer, program pool only) rewrote six of the ten instructions (smooth-or-featured, disk-edge-on, bar, bulge-size, something-odd, bulge-shape: 2,718 to 4,561 characters); the other four are as written in the file (548 to 643 characters). No example is placed in a request.",
+ "rules": {
+  "weights": "no training, adapter or gradient step; the served base model",
+  "numeric_parameters": "the file and its arithmetic carry none; the numbers in the file are sizes, seeds, a reply-length limit, a time limit and time shares of its optimisation step. The rewritten instruction text names percentage ranges for kinds of galaxies in words: see the first note.",
+  "arithmetic": "the expected value over the Yes and No token probabilities (Yes = 1, No = 0), division of a question's values by their sum, clipping",
+  "data": "program pool only; ids_read shows 2,000 program-pool ids and the 300 validation ids of the harness's scoring, none of the test split or the test subset",
+  "what_was_learned": "instruction text only (six instructions, 29 proposer calls, 4,614 model calls, 1,112.9 s of the 1,200 s, 7 handovers); no example is placed in a request"
+ },
+ "notes": [
+  "The rewritten instructions tell the model, in words, how volunteers usually vote for kinds of galaxies it can see (for example 'about 85-88% smooth' for a clear smooth elliptical, and 'keep artifact low (a few percent) whenever a real galaxy is clearly visible'), and that its Yes probability is read as a vote share. This is instruction text, the one thing the protocol lets a candidate learn, written by the proposer from program-pool galaxies; it is not a table applied by the code, and the answer still depends on what the model sees. The same reading was made for the winners of gemma4-e2b and smolvlm2-22b. A reader should know that part of the gain over the given prompt may come from these stated ranges.",
+  "On the 300: 0.2903834199636929 against 0.3132373829034405 for the best constant answer and 0.3202510582875449 for the given stage-d program; 0.33 % of galaxies share one answer; mean correlation of an answer with the votes 0.266; no answer place constant; 0 unparsed; harness mark collapsed = false.",
+  "3 of the 20 candidates failed (too slow to score); 4 repairs.",
+  "30 calls per galaxy through the harness's endpoint: 2.874 s per galaxy on the 300 (862.3 s for 300; 9,000 model calls). Expected for its scoring at that speed: test subset 1.60 GPU-hours, full test 15.0 (under the 25-hour guard; to be split)."
+ ],
+ "read_by": "read by hand before any scoring beyond the 300"
+}

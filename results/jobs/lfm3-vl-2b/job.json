@@ -1,0 +1,188 @@
+{
+ "job": "lfm3-vl-2b",
+ "model": "lfm3-vl-2b",
+ "state": "done",
+ "failed_stages": {},
+ "state_note": null,
+ "numbers": {
+  "o_val_rmse": 0.3377136273862182,
+  "o_val_unparsed": 431,
+  "d_val_rmse": 0.3200570765886979,
+  "d_val_unparsed": 0,
+  "o_test_rmse": 0.33597973061180214,
+  "o_test_n": 2000,
+  "o_test_unparsed": 2374,
+  "o_test_checks": {
+   "rmse": 0.336,
+   "rmse_constant": 0.3258,
+   "mean_answer_correlation": 0.0793,
+   "answers_never_changing": 0,
+   "share_identical": 0.125,
+   "n": 2000
+  },
+  "d_test_rmse": 0.31445750750402335,
+  "d_test_n": 2000,
+  "d_test_unparsed": 0,
+  "d_test_checks": {
+   "rmse": 0.3145,
+   "rmse_constant": 0.3144,
+   "mean_answer_correlation": 0.0369,
+   "answers_never_changing": 7,
+   "share_identical": 0.1705,
+   "n": 2000
+  },
+  "f20_val_rmse": 0.188304537548879,
+  "f20_route": "head",
+  "f20_round": 17,
+  "f_rounds_run": 20,
+  "f_rounds_text": 3,
+  "f_rounds_head": 17,
+  "f_generation_sizes": [
+   1,
+   3,
+   4,
+   4,
+   4,
+   4
+  ],
+  "f_workers": [
+   "first",
+   "w2",
+   "w3",
+   "w4"
+  ],
+  "f_final_vm": "first",
+  "b_beside": "w4",
+  "b_on": "the best text-route round of the search (round 4, val 0.2487)",
+  "b_text_round": 4,
+  "f20_test_rmse": 0.18721121404322444,
+  "f20_test_n": 2000,
+  "f20_test_unparsed": 0,
+  "f20_test_checks": {
+   "rmse": 0.1872,
+   "rmse_constant": 0.2763,
+   "mean_answer_correlation": 0.6104,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "b_val_rmse_before": 0.24786609154846526,
+  "b_val_rmse": 0.24786609154846526,
+  "b_val_unparsed": 0,
+  "b_test_rmse": 0.2464621033830218,
+  "b_test_n": 2000,
+  "b_test_unparsed": 0,
+  "b_test_checks": {
+   "rmse": 0.2465,
+   "rmse_constant": 0.2793,
+   "mean_answer_correlation": 0.4172,
+   "answers_never_changing": 0,
+   "share_identical": 0.0245,
+   "n": 2000
+  },
+  "f_val_rmse": 0.18213850180901411,
+  "f_route": "head",
+  "f_train_seconds": 7200.6,
+  "f_images_seen": 187584,
+  "f_val_checks": {
+   "rmse": 0.18213850180901411,
+   "rmse_constant": 0.2786855949952377,
+   "mean_answer_correlation": 0.6420954157911882,
+   "answers_never_changing": 0,
+   "share_identical": 0.0033333333333333335,
+   "n": 300
+  },
+  "f_ids_read": {
+   "train": {
+    "images_opened": 187984,
+    "distinct_ids": 170371,
+    "in_validation_pool": 0,
+    "in_official_test_split": 0,
+    "in_test_subset": 0,
+    "sha256_of_sorted_ids": "3b403c941d8861ad"
+   },
+   "val": {
+    "images_opened": 300,
+    "distinct_ids": 300,
+    "in_validation_pool": 300,
+    "in_official_test_split": 0,
+    "in_test_subset": 0,
+    "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+   }
+  },
+  "f_test_rmse": 0.17734564807939948,
+  "f_test_n": 2000,
+  "f_test_unparsed": 0,
+  "f_test_checks": {
+   "rmse": 0.1773,
+   "rmse_constant": 0.2763,
+   "mean_answer_correlation": 0.6537,
+   "answers_never_changing": 0,
+   "share_identical": 0.0005,
+   "n": 2000
+  },
+  "f_full_test_rmse": 0.1794640784743852,
+  "f_full_test_n": 18797,
+  "f_full_test_unparsed": 0,
+  "f_full_test_checks": {
+   "rmse": 0.1795,
+   "rmse_constant": 0.2774,
+   "mean_answer_correlation": 0.6495,
+   "answers_never_changing": 0,
+   "share_identical": 0.0001,
+   "n": 18797
+  },
+  "p_test_rmse": 0.28720496972816306,
+  "p_full_test_rmse": 0.2876005038226898,
+  "p_full_test_n": 18797,
+  "p_full_test_unparsed": 0,
+  "p_full_test_checks": {
+   "rmse": 0.2876,
+   "rmse_constant": 0.3081,
+   "mean_answer_correlation": 0.2505,
+   "answers_never_changing": 0,
+   "share_identical": 0.0001,
+   "n": 18797
+  },
+  "p_full_test_seconds_per_image": 0.7941,
+  "t_val_pool_rmse": 0.21966557103459866,
+  "t_test_rmse": 0.2209515044060421,
+  "t_full_test_rmse": 0.2201334714984786,
+  "t_full_test_n": 18797,
+  "t_full_test_unparsed": 0,
+  "t_full_test_checks": {
+   "rmse": 0.2201,
+   "rmse_constant": 0.2779,
+   "mean_answer_correlation": 0.4337,
+   "answers_never_changing": 0,
+   "share_identical": 0.0001,
+   "n": 18797
+  },
+  "t_full_test_seconds_per_image": 0.379
+ },
+ "checks": {},
+ "data": {
+  "dataset": "mwalmsley/gz2",
+  "revision": "7d1040db6ae5da099c710e3a6114349d846481d4"
+ },
+ "seeds": {
+  "validation_pool": 20180402,
+  "test_subset": 20180403,
+  "prompt_examples": 7
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "search_runs": 20,
+ "best_round": 17,
+ "kind": "model job",
+ "framework": "PyTorch (transformers, PEFT)",
+ "model_repo": "LiquidAI/LFM3-VL-2B",
+ "model_revision": "f0d0e1df7bbbfad5bee7ea013f07ab1e9045645e",
+ "four_bit": false,
+ "model_params": 1918000000,
+ "model_params_source": "safetensors metadata of the model repository, to the nearest million",
+ "final_environment": "pixi lfm3 bd976b248fe5",
+ "later_stages": {},
+ "later_run_folders": {},
+ "environment": "pixi (lock hash in each record)"
+}

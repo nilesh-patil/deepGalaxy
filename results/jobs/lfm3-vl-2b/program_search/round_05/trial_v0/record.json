@@ -1,0 +1,72 @@
+{
+ "job": "lfm3-vl-2b",
+ "served_name": "lfm3-vl-2b@base",
+ "candidate": "b0d743c2aca7",
+ "idea": "Per answer, one Yes/No call; the value is the expected value over the Yes/No token probabilities (Yes=1, No=0), divided by its sum per question, clipped; all questions asked; no optimisation step.",
+ "has_optimise": false,
+ "optimisers": [],
+ "stored_prompt_sha256": "1624c8fcf4627e14",
+ "limits": {
+  "trial_n": 20,
+  "trial_seconds": 240.0,
+  "optimise_seconds": 1200.0,
+  "score_seconds": 1200.0,
+  "val_n": 300
+ },
+ "versions": {
+  "dspy": "3.5.0",
+  "gepa": "0.1.4"
+ },
+ "scorer": "fec35226a697c964",
+ "synthetic": false,
+ "splits": "81f1a89d728db5ab",
+ "program_pool_sha256": "bf699c946fa4162f9851b3b194e925a669401bb3bbd796536c7c4927c8b6830e",
+ "trial": {
+  "n": 20,
+  "unparsed": 0,
+  "optimise_stopped_at_limit": false,
+  "handovers": 0,
+  "seconds": 32.5
+ },
+ "state": "trial passed",
+ "failure": null,
+ "error": null,
+ "seconds": {
+  "trial": 38.0
+ },
+ "model_calls": {
+  "trial": 600,
+  "optimise": 0,
+  "score": 0
+ },
+ "proposer_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 0
+ },
+ "sampled_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 0
+ },
+ "sample_seeds": {
+  "trial": [],
+  "optimise": [],
+  "score": []
+ },
+ "refused_calls": {
+  "trial": 0,
+  "optimise": 0,
+  "score": 0
+ },
+ "ids_read": {
+  "program_pool": {
+   "images_opened": 20,
+   "distinct_ids": 20,
+   "in_validation_pool": 0,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "b84f59d35bc09334"
+  }
+ }
+}

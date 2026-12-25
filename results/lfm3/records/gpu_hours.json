@@ -1,0 +1,162 @@
+{
+ "what": "hours the VMs of each step were running, from each start to each stop, one L4 each: set-up of the VM, caches, training and scoring together. A start that has no stop yet is counted in no sum.",
+ "steps": [
+  {
+   "step": "set-up trials (environment, 64 validation galaxies, the draft engine's build); no score of the tables",
+   "vms": 1,
+   "starts": 4,
+   "hours": 2.665,
+   "starts_still_running": 0
+  },
+  {
+   "step": "the model's job, as every other model's: stages o and d, the 20 runs of the search, the 2-hour head final, stage b, with their scoring",
+   "vms": 4,
+   "starts": 4,
+   "hours": 14.114,
+   "starts_still_running": 0
+  },
+  {
+   "step": "full test of the generated replies of rungs 1, 2 and 4, as run",
+   "vms": 3,
+   "starts": 3,
+   "hours": 5.39,
+   "starts_still_running": 0
+  },
+  {
+   "step": "rungs 1, 2 and 4 again without the repetition penalty",
+   "vms": 3,
+   "starts": 3,
+   "hours": 6.075,
+   "starts_still_running": 0
+  },
+  {
+   "step": "D1 and D2: the reply on the grid and the expected value, rungs 1, 2 and 4",
+   "vms": 7,
+   "starts": 7,
+   "hours": 23.107,
+   "starts_still_running": 0
+  },
+  {
+   "step": "rung 3: the program search (20 rounds) and its winner up to the full test",
+   "vms": 4,
+   "starts": 7,
+   "hours": 32.911,
+   "starts_still_running": 0
+  },
+  {
+   "step": "rung 5: the search, first attempt (stopped after 12 rounds)",
+   "vms": 4,
+   "starts": 4,
+   "hours": 10.605,
+   "starts_still_running": 0
+  },
+  {
+   "step": "rung 5: the search, second attempt (20 rounds)",
+   "vms": 4,
+   "starts": 4,
+   "hours": 16.926,
+   "starts_still_running": 0
+  },
+  {
+   "step": "rung 5: the 2-hour run of the winner, with its eight readings",
+   "vms": 1,
+   "starts": 1,
+   "hours": 3.759,
+   "starts_still_running": 0
+  },
+  {
+   "step": "rung 5: prompt optimisation of the winner's program",
+   "vms": 1,
+   "starts": 1,
+   "hours": 0.461,
+   "starts_still_running": 0
+  },
+  {
+   "step": "rung 5: scoring of the final, first start (validation pool and test subset kept; its full test was lost when the driving machine froze)",
+   "vms": 2,
+   "starts": 2,
+   "hours": 17.536,
+   "starts_still_running": 0
+  },
+  {
+   "step": "rung 5: scoring of the final, second start (lost when the driving machine was reset)",
+   "vms": 4,
+   "starts": 4,
+   "hours": 1.831,
+   "starts_still_running": 0
+  },
+  {
+   "step": "rung 5: scoring of the final, third start (full test in eight parts, the other program)",
+   "vms": 9,
+   "starts": 9,
+   "hours": 16.319,
+   "starts_still_running": 0
+  },
+  {
+   "step": "rung 7: the 2-hour head final with two more seeds, with their scoring",
+   "vms": 2,
+   "starts": 2,
+   "hours": 4.592,
+   "starts_still_running": 0
+  },
+  {
+   "step": "the symmetry readings of the three head finals",
+   "vms": 3,
+   "starts": 3,
+   "hours": 3.866,
+   "starts_still_running": 0
+  },
+  {
+   "step": "the reasoning-on passes",
+   "vms": 2,
+   "starts": 4,
+   "hours": 1.548,
+   "starts_still_running": 0
+  },
+  {
+   "step": "diagnostic passes (the decoding check, the length of the reasoning); no score of the tables",
+   "vms": 3,
+   "starts": 3,
+   "hours": 0.521,
+   "starts_still_running": 0
+  },
+  {
+   "step": "D3: the draft-model speed test, with the engine's build",
+   "vms": 1,
+   "starts": 1,
+   "hours": 9.037,
+   "starts_still_running": 0
+  },
+  {
+   "step": "D4: the decision model as shipped, mixed precision",
+   "vms": 1,
+   "starts": 1,
+   "hours": 1.125,
+   "starts_still_running": 0
+  },
+  {
+   "step": "D4: the decision model as shipped, float32",
+   "vms": 1,
+   "starts": 1,
+   "hours": 3.77,
+   "starts_still_running": 0
+  },
+  {
+   "step": "D5: the six 20-minute candidates of the adapted decision model",
+   "vms": 3,
+   "starts": 3,
+   "hours": 2.447,
+   "starts_still_running": 0
+  },
+  {
+   "step": "D5: the adapted decision model, three 2-hour seeds, with their scoring",
+   "vms": 3,
+   "starts": 3,
+   "hours": 12.15,
+   "starts_still_running": 0
+  }
+ ],
+ "total_hours": 190.755,
+ "hours_of_the_stopped_starts": 190.755,
+ "starts_still_running": 0
+}

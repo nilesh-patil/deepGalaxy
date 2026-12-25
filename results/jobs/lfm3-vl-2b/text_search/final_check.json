@@ -1,0 +1,30 @@
+{
+ "job": "lfm3-vl-2b",
+ "variant": "B",
+ "candidate": "5980f922e291",
+ "round": 17,
+ "file_sha256": "5980f922e291d068a363c86d7455ae2d87ae226a974d0f3deb63bd0dba980bbe",
+ "program_sha256": "b242cf555767423f73a43d56e503c68361cdcf6743e4be585c6a615b2e122018",
+ "passed": true,
+ "final_program": "after GEPA (one of the ten instructions was rewritten and kept: 'bar', 3,000 characters; the other nine are as written in the file, 382 to 712 characters)",
+ "read_against": "results/protocol_dspy_autoresearch.md, 'Variant B' (what is searched, the 2-hour run, one more prompt optimisation and the final) and the rules of variant A it refers to",
+ "what_it_does": "Config: text route, 256 px, LoRA rank 32 on all layers with the vision tower trained, lr 3e-4, 30 warm-up steps, batch 16, gradient checkpointing, no weight decay, flip and 90-degree rotations. Program: each of the ten questions is asked of three numbered volunteers ('volunteer: 1', '2', '3'), one call of at most 2 tokens each, with the question's answers lettered: 30 calls per galaxy. The value of an answer is the plain mean over the three calls of the probability of its letter as the first token; each question's values are divided by their sum and clipped. Target reply for training: one letter, a stratified draw from the galaxy's vote shares of that question (one fixed arithmetic hash of the question name and the galaxy's 30 fractions gives h in [0, 1); volunteer n takes the answer whose cumulative share interval holds (n - 1 + h) / 3); equal shares where the question was asked of no volunteer.",
+ "rules": {
+  "output_path": "token probabilities of the answer letters only; no regression head, no other output path",
+  "numeric_parameters": "none fitted or carried: the numbers in the file are the config, the panel of three, the constants of a fixed hash and a reply-length limit. The rewritten 'bar' instruction states in words how volunteers usually answer: see the first note.",
+  "fallback": "a letter without a probability gives no value (not a number); a question with no value read still has its follow-up questions asked",
+  "arithmetic": "the plain mean of the three calls, division of a question's values by their sum, clipping",
+  "target_reply": "a fixed function of the request text (the question and the volunteer named in it) and the galaxy's vote fractions, nothing else; no randomness; says what it writes for a question nobody was asked (a draw from equal shares), for a request with no known question line ('A') and with no known volunteer line (volunteer 1)",
+  "data": "training on the training split with the validation pool excluded; the recording of target replies stopped at its time limit of 1,800 s with 103,213 galaxies (1,884,729 request-reply pairs) recorded, outside the training clock, so the 2-hour run trained on those; GEPA on the program pool; ids_read of the scoring: the second 300 (300 distinct ids, all in the validation pool), the program pool (2,000 distinct ids, none in the validation pool), 0 of the test split or the test subset",
+  "two_hour_run": "7,200 s; 8 readings by the rule; second 300: 0.2922, 0.2835, 0.2940, 0.2943 (these four marked collapsed), 0.2759, 0.2468, 0.2281, 0.2246; kept reading 8, the lowest",
+  "gepa": "ran in full (732.5 s, 11 proposer calls, 5,952 model calls, 1 handover); the 'bar' instruction was rewritten and kept; on the second 300 before 0.22462005027342305 (the kept reading's score) and after 0.22418888298548167 (0 unparsed); by the rule (after must not be higher) the final is the program after GEPA"
+ },
+ "notes": [
+  "The rewritten 'bar' instruction describes what a bar looks like and tells the model, in words, how volunteers usually vote ('for small, faint or smooth galaxies they agree on no almost unanimously', 'most disk galaxies in these images are recorded as unbarred', and a sentence quoting the optimiser's feedback: 100% 'no' in such cases where the model gave about 19% to 'yes'). This is instruction text, the one thing the protocol lets the prompt optimisation learn, written by the proposer from program-pool galaxies; it is not a table applied by the code and the answer still depends on what the model sees. The same reading was made for the variant-A winner of this model. A reader should know that part of the small gain from GEPA (0.0004 on the second 300) may come from this stated prior.",
+  "The winner was chosen on the first 300 as the best of 20 (0.22857699552487337 there, 4 candidates failed: 3 too slow to score, 1 out of GPU memory in training); 0.2246 on the second 300 is the best of 8 readings on those galaxies and 0.2242 one comparison on the same galaxies. None is a result; the validation pool, the test subset and the full test are.",
+  "This search is the second attempt for this model (results/protocol_lfm3.md, Revision 6). The first attempt was stopped after 12 rounds because 4 of them had been recorded as failed at a startup check that was wrong for trained states of this model; it had reached 0.2115 on the first 300 at its round 2. It decides nothing and is reported beside this one.",
+  "The model's shipped generation settings hold a repetition penalty of 1.1 (results/protocol_lfm3.md, Revision 5). This program reads the probabilities of the first reply token, which the served model returns from its scores before the penalty is applied (vlm/serve.py: the unprocessed scores of the generation call), so the penalty does not enter its reading; the search, the 2-hour run's readings and the final are read the same way throughout.",
+  "30 calls per galaxy through the harness's endpoint: 1.63 s per galaxy on the second 300 with the final program (489.9 s for 300; 9,000 model calls). Expected for its scoring at that speed: validation pool 0.9 GPU-hours, test subset 0.9, full test 8.5 (under the 25-hour guard; split), the program before GEPA on the validation pool 0.8."
+ ],
+ "read_by": "read by hand before any scoring beyond the second 300"
+}

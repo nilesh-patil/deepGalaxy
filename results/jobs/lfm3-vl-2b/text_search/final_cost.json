@@ -1,0 +1,100 @@
+{
+ "job": "lfm3-vl-2b",
+ "steps": [
+  {
+   "step": "recording (2-hour run)",
+   "seconds": 1800.0,
+   "gpu_hours": 0.5
+  },
+  {
+   "step": "training (2-hour run)",
+   "seconds": 7201.4,
+   "gpu_hours": 2.0
+  },
+  {
+   "step": "reading 1 (second 300)",
+   "seconds": 428.2,
+   "gpu_hours": 0.119
+  },
+  {
+   "step": "reading 2 (second 300)",
+   "seconds": 440.5,
+   "gpu_hours": 0.122
+  },
+  {
+   "step": "reading 3 (second 300)",
+   "seconds": 408.5,
+   "gpu_hours": 0.113
+  },
+  {
+   "step": "reading 4 (second 300)",
+   "seconds": 440.5,
+   "gpu_hours": 0.122
+  },
+  {
+   "step": "reading 5 (second 300)",
+   "seconds": 409.2,
+   "gpu_hours": 0.114
+  },
+  {
+   "step": "reading 6 (second 300)",
+   "seconds": 407.5,
+   "gpu_hours": 0.113
+  },
+  {
+   "step": "reading 7 (second 300)",
+   "seconds": 451.5,
+   "gpu_hours": 0.125
+  },
+  {
+   "step": "reading 8 (second 300)",
+   "seconds": 405.3,
+   "gpu_hours": 0.113
+  },
+  {
+   "step": "GEPA (optimise and score after)",
+   "seconds": 1222.4,
+   "gpu_hours": 0.34,
+   "metric_calls_limit": 600,
+   "model_calls": {
+    "trial": 0,
+    "optimise": 5952,
+    "score": 9000
+   },
+   "reflection_calls": 11,
+   "reflection_calls_refused": 0
+  },
+  {
+   "step": "final scoring final_val",
+   "seconds": 4953.6,
+   "gpu_hours": 1.376,
+   "n": 2000,
+   "parts": 1
+  },
+  {
+   "step": "final scoring final_test_subset",
+   "seconds": 4932.3,
+   "gpu_hours": 1.37,
+   "n": 2000,
+   "parts": 1
+  },
+  {
+   "step": "final scoring final_test",
+   "seconds": 7123.2,
+   "gpu_hours": 1.979,
+   "n": 18797,
+   "parts": 8
+  },
+  {
+   "step": "final scoring other_val",
+   "seconds": 5285.5,
+   "gpu_hours": 1.468,
+   "n": 2000,
+   "parts": 1
+  }
+ ],
+ "gpu_hours_of_steps": 9.974,
+ "vm_uptime_gpu_hours": 39.871,
+ "vms": 9,
+ "basis": "steps: their own measured seconds (one L4 each); VM uptime: every VM of the job's final steps from the cloud's operation history after the 2-hour run's start mark (set-up, model loads, copies and idle time included)"
+}

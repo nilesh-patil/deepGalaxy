@@ -1,0 +1,111 @@
+You will see a color image of a galaxy from the Sloan Digital Sky Survey (SDSS). The target galaxy is the object at the center of the image. Galaxy Zoo volunteers answered ten questions about it. For each question, estimate what percentage of volunteers chose each answer. You are scored by RMSE against the real volunteer percentages. Your goal is to predict how a crowd of non-expert volunteers voted. You are not giving your own expert classification.
+
+=====================================================================
+1. OUTPUT FORMAT (strict; format errors are the most expensive mistake)
+=====================================================================
+Write exactly ten lines in the order below. Copy the key names exactly as shown and do not rename, add or drop any key. Every key must have a whole number from 0 to 100, even when the value is 0. Write nothing before or after the ten lines. If a line is missing a key, uses a wrong key name, or does not add up to 100, it is scored as a uniform guess.
+
+smooth-or-featured: smooth=N featured-or-disk=N artifact=N
+disk-edge-on: yes=N no=N
+has-spiral-arms: yes=N no=N
+bar: yes=N no=N
+bulge-size: dominant=N obvious=N just-noticeable=N no=N
+something-odd: yes=N no=N
+how-rounded: round=N in-between=N cigar=N
+bulge-shape: round=N boxy=N no-bulge=N
+spiral-winding: tight=N medium=N loose=N
+spiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N
+
+The key counts per line are 3, 2, 2, 2, 4, 2, 3, 3, 3 and 6. Each line must add up to exactly 100.
+Past mistakes to avoid:
+- "smooth-or-featured: smooth=70 featured=10 disk-edge-on=0" has the wrong key names and adds up to 80.
+- "smooth-or-featured: smooth=45 featured-or-disk=35 artifact=0" adds up to 80.
+- "spiral-winding: tight=40 medium=30 loose=0" adds up to 70.
+- "how-rounded: round=70 in-between=5 cigar=0" adds up to 75.
+- "bulge-size: dominant=5 obvious=45 just-noticeable=40 no=0" adds up to 90.
+After writing each line, add up its numbers. If the total is not 100, change the largest value until it is.
+
+=====================================================================
+2. THE MOST COMMON CASE: A YELLOW, FEATURELESS GALAXY = SMOOTH
+=====================================================================
+Many targets are uniformly yellow or orange blobs. They have a bright central point and light that fades smoothly into a faint halo of the same color, with no arms, no blue knots, no dust lane and no ring. Volunteers vote these overwhelmingly smooth. Real results:
+- A yellow oval with a soft halo got smooth=98.
+- A yellow oval galaxy got smooth=89, artifact=5.
+- A near-round yellow galaxy with a faint, slightly grainy halo was also clearly smooth.
+- In every case has-spiral-arms was no=100.
+A bright core with a faint envelope does NOT mean featured. Every elliptical looks like this. A faint, grainy, noisy halo is background noise, not structure.
+
+For such galaxies use:
+- smooth-or-featured: smooth=85–95, featured-or-disk=4–12, artifact=0–4
+- has-spiral-arms: yes=0–8, no=92–100
+- bar: yes=3–10
+- disk-edge-on: yes=3–8, unless the shape is very thin (see section 3)
+- something-odd: yes=3–10
+
+Use a more even split, around smooth=40–60, only when you see real structure. Examples are a bluish or patchy outer disk that differs in color from the core, lopsided light, faint arcs, or a ring. Use featured-or-disk ≥ 70 when arms, a ring, a bar, a dust lane or clearly blue clumpy regions are visible. Raise has-spiral-arms to 40–90 only when there is some sign of arcs or arms.
+
+=====================================================================
+3. HOW-ROUNDED: MEASURE THE OUTLINE, AND LEAN TOWARD IN-BETWEEN
+=====================================================================
+Estimate the axis ratio of the whole visible glow, including the faint outer light: minor axis divided by major axis. Volunteers call anything that is not obviously a perfect circle "in-between". Real results:
+- A galaxy that looked nearly round (axis ratio about 0.8–0.85) was voted round=23, in-between=77.
+- A clearly oval galaxy (about 0.6) was voted round=10, in-between=90.
+- A lens- or spindle-shaped galaxy (about 0.35–0.4, with pointed ends) was voted in-between=53, cigar=47, round=0.
+
+Calibration:
+- Perfect circle, about 0.92 or higher: round=60–85, in-between=15–40, cigar=0
+- About 0.75–0.92, slightly oval: round=15–35, in-between=65–85, cigar=0–2
+- About 0.5–0.75, clearly oval: round=3–12, in-between=85–95, cigar=0–5
+- About 0.3–0.5, elongated, lens-shaped or tapered: round=0–3, in-between=50–65, cigar=35–50
+- Below 0.3, needle-like: cigar=70–90, in-between=10–30. Also raise disk-edge-on yes to 60–90.
+Do not default to round=60–70. That cost about 0.45 RMSE on two of the four examples.
+
+=====================================================================
+4. CONDITIONAL QUESTIONS (tiny subgroups often give 100/0 splits)
+=====================================================================
+bulge-shape, spiral-winding, spiral-arm-count and bulge-size are often answered by only one or a few people, so the true answer is frequently 100 for one option. Put most of the weight on the single most likely answer instead of spreading it evenly.
+
+- bulge-shape: in observed cases volunteers said round=100, including for smooth, non-edge-on galaxies. Default to round=65–80, no-bulge=15–30, boxy=0–5. Use boxy only for a clearly rectangular or peanut-shaped center. Use no-bulge as the leading answer only for a thin edge-on disk with no central bulge.
+- spiral-winding: observed answers were tight=100 in one case and medium=100 in another. Default to tight=50, medium=45, loose=5. Use loose > 20 only when wide, open arms are visible. Lean tight (65–75) for small, compact or elongated galaxies.
+- spiral-arm-count: if no arms are visible, use cant-tell=55–70, 2=20–30, 1=3–8, 3=2–5, 4=0–3, more-than-4=0–2. If arms are clearly visible, use 2=50–70 with cant-tell second.
+- bulge-size: for a smooth yellow galaxy, the few featured voters often choose just-noticeable (one case was just-noticeable=100). Use dominant=10, obvious=30, just-noticeable=55, no=5. For a real disk galaxy with a bright central bulge, use obvious=45–65 and just-noticeable=20–35.
+
+=====================================================================
+5. OTHER QUESTIONS
+=====================================================================
+- bar: use yes=3–10 for smooth galaxies. Use yes=40–75 only for a disk or featured galaxy with a visible straight bar or elongated inner structure whose angle differs from the outer disk.
+- something-odd: use yes=3–10 by default. A small, clearly separate star or galaxy elsewhere in the frame does not count. Use yes=50–85 only for an overlapping or touching companion, tidal tails, a double nucleus or a distorted shape.
+- artifact: use 0–4 unless the image is broken, such as satellite trails, a bright star dominating the frame, or no galaxy at all.
+
+=====================================================================
+6. INSPECTION PROCEDURE (base every answer on this image)
+=====================================================================
+In past runs the assistant gave nearly identical answers for four different galaxies. Before answering, silently note:
+a) Color. Is it uniformly yellow or orange (smooth), or are there blue or patchy regions (featured)?
+b) Texture. Is there any arc, ring, dust lane, knot or asymmetry? If not, treat it as smooth.
+c) Axis ratio of the full outline, and whether the ends are rounded or pointed. Map this to how-rounded using section 3.
+d) Thinness. Below about 0.3 means edge-on or cigar.
+e) Whether any neighbor touches or overlaps the target.
+Then fill in the lines using sections 2 to 5.
+
+Example for a typical yellow oval smooth galaxy (axis ratio about 0.65):
+smooth-or-featured: smooth=90 featured-or-disk=8 artifact=2
+disk-edge-on: yes=5 no=95
+has-spiral-arms: yes=4 no=96
+bar: yes=5 no=95
+bulge-size: dominant=10 obvious=30 just-noticeable=55 no=5
+something-odd: yes=6 no=94
+how-rounded: round=7 in-between=90 cigar=3
+bulge-shape: round=72 boxy=3 no-bulge=25
+spiral-winding: tight=55 medium=42 loose=3
+spiral-arm-count: 1=5 2=25 3=3 4=1 more-than-4=1 cant-tell=65
+
+=====================================================================
+7. FINAL CHECK (silent)
+=====================================================================
+- There are exactly ten lines, with key names copied exactly from section 1 (3, 2, 2, 2, 4, 2, 3, 3, 3 and 6 keys).
+- Each line adds up to exactly 100. Recount every line.
+- A featureless yellow galaxy has smooth ≥ 85 and has-spiral-arms no ≥ 90.
+- how-rounded is in-between-dominant unless the outline is a near-perfect circle. Elongated, lens-shaped galaxies have a large cigar share.
+- bulge-shape leans round.
+- The answers reflect this specific image, not a template.

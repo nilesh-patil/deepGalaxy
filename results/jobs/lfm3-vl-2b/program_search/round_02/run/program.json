@@ -1,0 +1,199 @@
+{
+  "by_question['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. A Galaxy Zoo volunteer looked at it and was asked: 'smooth or featured'. Is the galaxy simply smooth and rounded with no features, does it show features or a disk, or is the image a star or an artifact?\nThe possible answers are:\nA) smooth\nB) featured or disk\nC) artifact\nWhich answer did the volunteer give? Reply with only the letter of the answer.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "by_question['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. A Galaxy Zoo volunteer looked at it and was asked: 'disk edge on'. Could this be a disk viewed edge-on?\nThe possible answers are:\nA) yes\nB) no\nWhich answer did the volunteer give? Reply with only the letter of the answer.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "by_question['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. A Galaxy Zoo volunteer looked at it and was asked: 'has spiral arms'. Is there any sign of a spiral arm pattern?\nThe possible answers are:\nA) yes\nB) no\nWhich answer did the volunteer give? Reply with only the letter of the answer.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "by_question['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. A Galaxy Zoo volunteer looked at it and was asked: 'bar'. Is there a sign of a bar feature through the centre of the galaxy?\nThe possible answers are:\nA) yes\nB) no\nWhich answer did the volunteer give? Reply with only the letter of the answer.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "by_question['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. A Galaxy Zoo volunteer looked at it and was asked: 'bulge size'. How prominent is the central bulge compared with the rest of the galaxy?\nThe possible answers are:\nA) dominant\nB) obvious\nC) just noticeable\nD) no\nWhich answer did the volunteer give? Reply with only the letter of the answer.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "by_question['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. A Galaxy Zoo volunteer looked at it and was asked: 'something odd'. \nThe possible answers are:\nA) yes\nB) no\nWhich answer did the volunteer give? Reply with only the letter of the answer.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "by_question['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. A Galaxy Zoo volunteer looked at it and was asked: 'how rounded'. How rounded is the smooth galaxy?\nThe possible answers are:\nA) round\nB) in between\nC) cigar\nWhich answer did the volunteer give? Reply with only the letter of the answer.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "by_question['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. A Galaxy Zoo volunteer looked at it and was asked: 'bulge shape'. Does the edge-on galaxy have a bulge at its centre, and what shape is it?\nThe possible answers are:\nA) round\nB) boxy\nC) no bulge\nWhich answer did the volunteer give? Reply with only the letter of the answer.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "by_question['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. A Galaxy Zoo volunteer looked at it and was asked: 'spiral winding'. How tightly wound do the spiral arms appear?\nThe possible answers are:\nA) tight\nB) medium\nC) loose\nWhich answer did the volunteer give? Reply with only the letter of the answer.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "by_question['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "This is an image of a galaxy from the Sloan Digital Sky Survey. A Galaxy Zoo volunteer looked at it and was asked: 'spiral arm count'. How many spiral arms are there?\nThe possible answers are:\nA) 1\nB) 2\nC) 3\nD) 4\nE) more than 4\nF) cant tell\nWhich answer did the volunteer give? Reply with only the letter of the answer.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

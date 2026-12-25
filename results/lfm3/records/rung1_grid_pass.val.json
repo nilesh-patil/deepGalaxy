@@ -1,0 +1,123 @@
+{
+ "model": "lfm3-vl-2b",
+ "model_repo": "LiquidAI/LFM3-VL-2B",
+ "model_revision": "f0d0e1df7bbbfad5bee7ea013f07ab1e9045645e",
+ "run": null,
+ "prompt_name": "seed",
+ "prompt": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered ten questions about its shape. For each question, estimate what percentage of volunteers chose each answer.\n\nAnswer with exactly ten lines in this format, replacing each N with a whole number from 0 to 100. The numbers on a line must add up to 100.\n\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+ "format": "named",
+ "precision": "float32",
+ "split": "val",
+ "n": 300,
+ "load_seconds": 45.2,
+ "peak_gpu_gb_reserved": 11.13,
+ "pass": {
+  "reply_tokens": 168,
+  "cache": true,
+  "cache_check": {
+   "galaxies": 16,
+   "largest_probability_difference": 1.2576580047607422e-05,
+   "same_numbers_chosen": true,
+   "tolerance": 0.002
+  },
+  "projection_check": {
+   "largest_probability_difference": 1.043081283569336e-06,
+   "tolerance": 0.002
+  },
+  "seconds": 199.06882405281067,
+  "images_per_second": 1.50701648752601,
+  "prompt_tokens": 393,
+  "batch_size": 16,
+  "mean_probability_of_chosen_number": 0.6465369462966919
+ },
+ "repeat_of_first": {
+  "galaxies": 300,
+  "largest_difference_grid": 0.0,
+  "largest_difference_expected": 0.0,
+  "largest_difference_expected_normalised": 0.0
+ },
+ "result": {
+  "grid": {
+   "rmse": 0.34061713469012644,
+   "rmse_votes10": 0.3288920737661955,
+   "rmse_per_question": {
+    "smooth-or-featured": 0.28640667471193665,
+    "disk-edge-on": 0.2587051287828662,
+    "has-spiral-arms": 0.43026391108309764,
+    "bar": 0.293143530746717,
+    "bulge-size": 0.4018139383415115,
+    "something-odd": 0.18506153310790893,
+    "how-rounded": 0.36601686411474854,
+    "bulge-shape": 0.38313061023357914,
+    "spiral-winding": 0.3985547423185473,
+    "spiral-arm-count": 0.3143527259302692
+   },
+   "n_galaxies": 300,
+   "n_cells": 7329,
+   "n_cells_votes10": 3976,
+   "n_missing": 0,
+   "n_galaxies_with_missing": 0,
+   "scorer_version": 1
+  },
+  "expected": {
+   "rmse": 0.3319479830373731,
+   "rmse_votes10": 0.31727369114721726,
+   "rmse_per_question": {
+    "smooth-or-featured": 0.2560064578651215,
+    "disk-edge-on": 0.2532413928379239,
+    "has-spiral-arms": 0.42773643501584807,
+    "bar": 0.2871842437059531,
+    "bulge-size": 0.3865116074086653,
+    "something-odd": 0.18219653976256567,
+    "how-rounded": 0.3587044433168326,
+    "bulge-shape": 0.379342325109602,
+    "spiral-winding": 0.39274014962517084,
+    "spiral-arm-count": 0.31436079394803196
+   },
+   "n_galaxies": 300,
+   "n_cells": 7329,
+   "n_cells_votes10": 3976,
+   "n_missing": 0,
+   "n_galaxies_with_missing": 0,
+   "scorer_version": 1
+  },
+  "expected_normalised": {
+   "rmse": 0.332625760074951,
+   "rmse_votes10": 0.31685766632831225,
+   "rmse_per_question": {
+    "smooth-or-featured": 0.2642872246387974,
+    "disk-edge-on": 0.25012532971730395,
+    "has-spiral-arms": 0.4274599594881787,
+    "bar": 0.28253577405595715,
+    "bulge-size": 0.39093705487415026,
+    "something-odd": 0.17974907886319524,
+    "how-rounded": 0.35747728650416427,
+    "bulge-shape": 0.37634442975591487,
+    "spiral-winding": 0.3993091031046105,
+    "spiral-arm-count": 0.310572373583233
+   },
+   "n_galaxies": 300,
+   "n_cells": 7329,
+   "n_cells_votes10": 3976,
+   "n_missing": 0,
+   "n_galaxies_with_missing": 0,
+   "scorer_version": 1
+  }
+ },
+ "ids_read": {
+  "val": {
+   "images_opened": 604,
+   "distinct_ids": 300,
+   "in_validation_pool": 300,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "06a28b8159a6e3dd"
+  }
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "lfm3",
+  "pixi_lock_sha256": "bd976b248fe5ae2aa52518405670056139986c6ea1c282191cf1fed2210f3381"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "model": "lfm3-vl-2b",
+ "model_repo": "LiquidAI/LFM3-VL-2B",
+ "model_revision": "f0d0e1df7bbbfad5bee7ea013f07ab1e9045645e",
+ "four_bit": false,
+ "run": "runs/lfm3-vl-2b/vm/lfm3-vl-2b/f/final",
+ "route": "head",
+ "prompt_name": "head",
+ "prompt": "Describe the morphology of this galaxy.",
+ "split": "val",
+ "n": 2000,
+ "batch_size": 64,
+ "load_seconds": 50.7,
+ "peak_gpu_gb_reserved": 5.01,
+ "predict": {
+  "seconds": 51.355,
+  "images_per_second": 38.945,
+  "prompt_tokens": 84,
+  "views_per_image": 1
+ },
+ "result": {
+  "rmse": 0.17876900382317,
+  "rmse_votes10": 0.09682003243856895,
+  "rmse_per_question": {
+   "smooth-or-featured": 0.06446782077879198,
+   "disk-edge-on": 0.12148928594479191,
+   "has-spiral-arms": 0.19443503517579042,
+   "bar": 0.16700829362355668,
+   "bulge-size": 0.19658163190365546,
+   "something-odd": 0.0853191143459514,
+   "how-rounded": 0.11136553603101712,
+   "bulge-shape": 0.26682456592538417,
+   "spiral-winding": 0.29466421178344,
+   "spiral-arm-count": 0.2064658944724214
+  },
+  "n_galaxies": 2000,
+  "n_cells": 48881,
+  "n_cells_votes10": 26417,
+  "n_missing": 0,
+  "n_galaxies_with_missing": 0,
+  "scorer_version": 1
+ },
+ "ids_read": {
+  "val": {
+   "images_opened": 2000,
+   "distinct_ids": 2000,
+   "in_validation_pool": 2000,
+   "in_official_test_split": 0,
+   "in_test_subset": 0,
+   "sha256_of_sorted_ids": "b8baf4bafa8d3279"
+  }
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "lfm3",
+  "pixi_lock_sha256": "bd976b248fe5ae2aa52518405670056139986c6ea1c282191cf1fed2210f3381"
+ }
+}

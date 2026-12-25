@@ -1,0 +1,201 @@
+{
+ "model_repo": "LiquidAI/d1-2B",
+ "model_revision": "8d1a2371d74692795ed438fef5c425f2978c80f0",
+ "run": null,
+ "config": null,
+ "questions": {
+  "smooth-or-featured": {
+   "type": "choice",
+   "instructions": "Is the galaxy simply smooth and rounded, with no sign of a disk?",
+   "criteria": {
+    "smooth": "smooth",
+    "featured-or-disk": "featured or disk",
+    "artifact": "artifact"
+   }
+  },
+  "disk-edge-on": {
+   "type": "choice",
+   "instructions": "Could this be a disk viewed edge-on?",
+   "criteria": {
+    "yes": "yes",
+    "no": "no"
+   }
+  },
+  "has-spiral-arms": {
+   "type": "choice",
+   "instructions": "Is there any sign of a spiral arm pattern?",
+   "criteria": {
+    "yes": "yes",
+    "no": "no"
+   }
+  },
+  "bar": {
+   "type": "choice",
+   "instructions": "Is there a sign of a bar feature through the centre of the galaxy?",
+   "criteria": {
+    "yes": "yes",
+    "no": "no"
+   }
+  },
+  "bulge-size": {
+   "type": "choice",
+   "instructions": "How prominent is the central bulge, compared with the rest of the galaxy?",
+   "criteria": {
+    "dominant": "dominant",
+    "obvious": "obvious",
+    "just-noticeable": "just noticeable",
+    "no": "no"
+   }
+  },
+  "something-odd": {
+   "type": "choice",
+   "instructions": "Is there anything odd?",
+   "criteria": {
+    "yes": "yes",
+    "no": "no"
+   }
+  },
+  "how-rounded": {
+   "type": "choice",
+   "instructions": "How rounded is it?",
+   "criteria": {
+    "round": "round",
+    "in-between": "in between",
+    "cigar": "cigar"
+   }
+  },
+  "bulge-shape": {
+   "type": "choice",
+   "instructions": "Does the galaxy have a bulge at its centre? If so, what shape?",
+   "criteria": {
+    "round": "round",
+    "boxy": "boxy",
+    "no-bulge": "no bulge"
+   }
+  },
+  "spiral-winding": {
+   "type": "choice",
+   "instructions": "How tightly wound do the spiral arms appear?",
+   "criteria": {
+    "tight": "tight",
+    "medium": "medium",
+    "loose": "loose"
+   }
+  },
+  "spiral-arm-count": {
+   "type": "choice",
+   "instructions": "How many spiral arms are there?",
+   "criteria": {
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "more-than-4": "more than 4",
+    "cant-tell": "cant tell"
+   }
+  }
+ },
+ "split": "test",
+ "n": 18797,
+ "load_seconds": 7.4,
+ "peak_gpu_gb_reserved": 6.14,
+ "pass": {
+  "seconds": 2919.234134197235,
+  "images_per_second": 6.439017610750505,
+  "batch_size": 16,
+  "temperature": [
+   1.337398
+  ],
+  "largest_difference_api_tempered": 0.0
+ },
+ "repeat_of_first": {
+  "galaxies": 300,
+  "largest_difference_api": 0.020379897346096687,
+  "largest_difference_raw": 0.024573616041625,
+  "largest_difference_tempered": 0.020379897346096687
+ },
+ "result": {
+  "api": {
+   "rmse": 0.31796981002264824,
+   "rmse_votes10": 0.3119309356175794,
+   "rmse_per_question": {
+    "smooth-or-featured": 0.24366175625738487,
+    "disk-edge-on": 0.3792118521313748,
+    "has-spiral-arms": 0.4420228991363114,
+    "bar": 0.2514316571270045,
+    "bulge-size": 0.2850733495698782,
+    "something-odd": 0.22730732090486938,
+    "how-rounded": 0.31453853618059546,
+    "bulge-shape": 0.2992825725145532,
+    "spiral-winding": 0.4362519932834591,
+    "spiral-arm-count": 0.305748424261831
+   },
+   "n_galaxies": 18797,
+   "n_cells": 457013,
+   "n_cells_votes10": 250675,
+   "n_missing": 0,
+   "n_galaxies_with_missing": 0,
+   "scorer_version": 1
+  },
+  "raw": {
+   "rmse": 0.33235946003309585,
+   "rmse_votes10": 0.3274267267392831,
+   "rmse_per_question": {
+    "smooth-or-featured": 0.26312954084583384,
+    "disk-edge-on": 0.37752810340781484,
+    "has-spiral-arms": 0.45812991867297775,
+    "bar": 0.2638898329381666,
+    "bulge-size": 0.29146409967755477,
+    "something-odd": 0.2079553114387362,
+    "how-rounded": 0.3320604752658219,
+    "bulge-shape": 0.3142790604366314,
+    "spiral-winding": 0.4762983467540969,
+    "spiral-arm-count": 0.3289377408836898
+   },
+   "n_galaxies": 18797,
+   "n_cells": 457013,
+   "n_cells_votes10": 250675,
+   "n_missing": 0,
+   "n_galaxies_with_missing": 0,
+   "scorer_version": 1
+  },
+  "tempered": {
+   "rmse": 0.31796981002264824,
+   "rmse_votes10": 0.3119309356175794,
+   "rmse_per_question": {
+    "smooth-or-featured": 0.24366175625738487,
+    "disk-edge-on": 0.3792118521313748,
+    "has-spiral-arms": 0.4420228991363114,
+    "bar": 0.2514316571270045,
+    "bulge-size": 0.2850733495698782,
+    "something-odd": 0.22730732090486938,
+    "how-rounded": 0.31453853618059546,
+    "bulge-shape": 0.2992825725145532,
+    "spiral-winding": 0.4362519932834591,
+    "spiral-arm-count": 0.305748424261831
+   },
+   "n_galaxies": 18797,
+   "n_cells": 457013,
+   "n_cells_votes10": 250675,
+   "n_missing": 0,
+   "n_galaxies_with_missing": 0,
+   "scorer_version": 1
+  }
+ },
+ "ids_read": {
+  "test": {
+   "images_opened": 19097,
+   "distinct_ids": 18797,
+   "in_validation_pool": 0,
+   "in_official_test_split": 18797,
+   "in_test_subset": 2000,
+   "sha256_of_sorted_ids": "f5316a281a6b7282"
+  }
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "lfm3",
+  "pixi_lock_sha256": "bd976b248fe5ae2aa52518405670056139986c6ea1c282191cf1fed2210f3381"
+ }
+}

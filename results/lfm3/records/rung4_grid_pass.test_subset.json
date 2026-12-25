@@ -1,0 +1,123 @@
+{
+ "model": "lfm3-vl-2b",
+ "model_repo": "LiquidAI/LFM3-VL-2B",
+ "model_revision": "f0d0e1df7bbbfad5bee7ea013f07ab1e9045645e",
+ "run": "runs/lfm3-vl-2b/vm/lfm3-vl-2b/f/round_04",
+ "prompt_name": "file",
+ "prompt": "This is an image of a galaxy from the Sloan Digital Sky Survey. Galaxy Zoo volunteers answered ten questions about its shape. For each question, estimate what percentage of volunteers chose each answer.\n\nAnswer with exactly ten lines in this format, replacing each N with a whole number from 0 to 100. The numbers on a line must add up to 100.\n\nsmooth-or-featured: smooth=N featured-or-disk=N artifact=N\ndisk-edge-on: yes=N no=N\nhas-spiral-arms: yes=N no=N\nbar: yes=N no=N\nbulge-size: dominant=N obvious=N just-noticeable=N no=N\nsomething-odd: yes=N no=N\nhow-rounded: round=N in-between=N cigar=N\nbulge-shape: round=N boxy=N no-bulge=N\nspiral-winding: tight=N medium=N loose=N\nspiral-arm-count: 1=N 2=N 3=N 4=N more-than-4=N cant-tell=N",
+ "format": "named",
+ "precision": "float32",
+ "split": "test_subset",
+ "n": 2000,
+ "load_seconds": 9.2,
+ "peak_gpu_gb_reserved": 11.64,
+ "pass": {
+  "reply_tokens": 168,
+  "cache": true,
+  "cache_check": {
+   "galaxies": 16,
+   "largest_probability_difference": 4.202127456665039e-06,
+   "same_numbers_chosen": true,
+   "tolerance": 0.002
+  },
+  "projection_check": {
+   "largest_probability_difference": 2.60770320892334e-07,
+   "tolerance": 0.002
+  },
+  "seconds": 1499.7888238430023,
+  "images_per_second": 1.3335210719034933,
+  "prompt_tokens": 393,
+  "batch_size": 16,
+  "mean_probability_of_chosen_number": 0.7611518502235413
+ },
+ "repeat_of_first": {
+  "galaxies": 300,
+  "largest_difference_grid": 0.0,
+  "largest_difference_expected": 1.430511474609375e-06,
+  "largest_difference_expected_normalised": 8.482785880670196e-07
+ },
+ "result": {
+  "grid": {
+   "rmse": 0.26094255310875086,
+   "rmse_votes10": 0.21795927233989698,
+   "rmse_per_question": {
+    "smooth-or-featured": 0.10789849406285673,
+    "disk-edge-on": 0.18350468442835452,
+    "has-spiral-arms": 0.2869720202706525,
+    "bar": 0.26055827559100586,
+    "bulge-size": 0.3076817233285182,
+    "something-odd": 0.1496944018881806,
+    "how-rounded": 0.19725415990360137,
+    "bulge-shape": 0.3032768332917156,
+    "spiral-winding": 0.41335233452462045,
+    "spiral-arm-count": 0.2960467497615792
+   },
+   "n_galaxies": 2000,
+   "n_cells": 48739,
+   "n_cells_votes10": 26620,
+   "n_missing": 0,
+   "n_galaxies_with_missing": 0,
+   "scorer_version": 1
+  },
+  "expected": {
+   "rmse": 0.23251541269548714,
+   "rmse_votes10": 0.18663769862255666,
+   "rmse_per_question": {
+    "smooth-or-featured": 0.10246649635522845,
+    "disk-edge-on": 0.16433181305741207,
+    "has-spiral-arms": 0.26042576488725283,
+    "bar": 0.23787437871431485,
+    "bulge-size": 0.2492606916505277,
+    "something-odd": 0.13945579612250586,
+    "how-rounded": 0.1736327513896023,
+    "bulge-shape": 0.2948399993254038,
+    "spiral-winding": 0.369498908756541,
+    "spiral-arm-count": 0.27096601381350127
+   },
+   "n_galaxies": 2000,
+   "n_cells": 48739,
+   "n_cells_votes10": 26620,
+   "n_missing": 0,
+   "n_galaxies_with_missing": 0,
+   "scorer_version": 1
+  },
+  "expected_normalised": {
+   "rmse": 0.22517030365337423,
+   "rmse_votes10": 0.17444412490302122,
+   "rmse_per_question": {
+    "smooth-or-featured": 0.09987102826999202,
+    "disk-edge-on": 0.15515320302798027,
+    "has-spiral-arms": 0.2423373156114166,
+    "bar": 0.21542107121269716,
+    "bulge-size": 0.24986242218713473,
+    "something-odd": 0.13114874346164818,
+    "how-rounded": 0.18174750810421234,
+    "bulge-shape": 0.29089328717566326,
+    "spiral-winding": 0.354882688657129,
+    "spiral-arm-count": 0.2600403533119464
+   },
+   "n_galaxies": 2000,
+   "n_cells": 48739,
+   "n_cells_votes10": 26620,
+   "n_missing": 0,
+   "n_galaxies_with_missing": 0,
+   "scorer_version": 1
+  }
+ },
+ "ids_read": {
+  "test_subset": {
+   "images_opened": 2304,
+   "distinct_ids": 2000,
+   "in_validation_pool": 0,
+   "in_official_test_split": 2000,
+   "in_test_subset": 2000,
+   "sha256_of_sorted_ids": "8a08fc0ebc7c8adf"
+  }
+ },
+ "scorer": "fec35226a697c964",
+ "splits": "81f1a89d728db5ab",
+ "environment": {
+  "pixi_environment": "lfm3",
+  "pixi_lock_sha256": "bd976b248fe5ae2aa52518405670056139986c6ea1c282191cf1fed2210f3381"
+ }
+}

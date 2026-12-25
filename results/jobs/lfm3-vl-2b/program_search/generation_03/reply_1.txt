@@ -1,0 +1,656 @@
+### Candidate 1: Few-shot calibration for the best reader so far. The model still asks "how many of ten volunteers" per answer and reads the digit expectation, as in 35d33. One pool galaxy is placed before each question as an image example, with its real count written out. LabeledFewShot random search on api.metric picks which galaxy, and a timing guard keeps scoring under the limit. Every reader so far is worse than the mean answer because of its level, and an example is the allowed way to show the model what typical answers look like.
+Based on: 35d33753138
+```python
+"""Per answer, one short call asking how many of ten Galaxy Zoo volunteers chose that answer. The value is the
+expected digit over the 0-9 token probabilities, read as tens of percent, divided by its sum per question and
+clipped. This is the reader of 35d33753138, the only one so far whose answers move with the galaxy.
+
+Its answers stay near uniform, worse than the mean answer. So this file places one pool galaxy before each
+question as an example: its image, then its real count of ten written as the assistant's digit. The model then
+sees what a real answer for a real galaxy looks like.
+
+The optimisation step uses dspy.LabeledFewShot to install the example on each answer's predictor. It runs a
+random search over which pool galaxy to use, mostly galaxies that were asked many questions. Each choice is
+scored with api.metric on held-out pool galaxies. A choice is only handed over when the measured time projects
+the 300-galaxy scoring well under the limit. If examples on every predictor are too slow, they are kept only on
+the first question and the yes/no questions. The zero-shot program is handed over first, so it stays the
+candidate when nothing beats it.
+"""
+
+import math
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Per-answer 'how many of ten' digit expectation with one pool galaxy (image + its real count) placed "
+        "before every question; the galaxy chosen by LabeledFewShot random search on api.metric, time-guarded.")
+
+DIGITS = [str(d) for d in range(10)]
+LIMIT = 950.0
+INDEX = {qa: i for i, qa in enumerate(api.ANSWERS)}
+
+
+def nice(name):
+    return name.replace("-", " ")
+
+
+def parents(question):
+    return [(pq, pa) for (pq, pa), follows in api.FOLLOW_UP.items() if question in follows]
+
+
+def context(question):
+    ps = parents(question)
+    if not ps:
+        return ""
+    said = " or ".join(f"'{nice(a)}' to '{nice(p)}'" for p, a in ps)
+    return f" This question was asked only of volunteers who had answered {said}."
+
+
+def instruction(question, answer):
+    answers = ", ".join(f"'{nice(x)}'" for x in api.QUESTIONS[question])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. "
+            f"Ten Galaxy Zoo volunteers were asked '{nice(question)}' with the possible answers {answers}."
+            f"{context(question)} Volunteers often disagree when a galaxy is unclear, and agree when it is clear.\n"
+            f"Judging from this image, how many of the ten volunteers answered '{nice(answer)}'? "
+            "Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.")
+
+
+def key(question, answer):
+    return question + "__" + answer
+
+
+def expected_fraction(probs):
+    if not isinstance(probs, dict):
+        return api.NO_VALUE
+    weight, mass = 0.0, 0.0
+    for d in DIGITS:
+        p = probs.get(d)
+        if isinstance(p, (int, float)):
+            weight += int(d) * float(p)
+            mass += float(p)
+    if mass <= 0:
+        return api.NO_VALUE
+    return (weight / mass) / 10.0
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.per_answer = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(instruction(q, a)))
+                           for q, a in api.ANSWERS}
+
+    def forward(self, image):
+        found = {q: [] for q in api.QUESTIONS}
+        for q, a in api.ANSWERS:
+            probs = api.ask_probabilities(self.per_answer[key(q, a)], image, DIGITS, max_tokens=2)
+            found[q].append(expected_fraction(probs))
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+class Holder(dspy.Module):
+    def __init__(self, predictor):
+        super().__init__()
+        self.predictor = predictor
+
+    def forward(self, **kwargs):
+        return self.predictor(**kwargs)
+
+
+def count_of_ten(f):
+    return min(9, int(10.0 * f + 0.5))
+
+
+def make_demo(ex, question, answer, in_name, out_name):
+    f = ex.fractions[INDEX[(question, answer)]]
+    if not isinstance(f, (int, float)):
+        return None
+    d = ex.copy()
+    d[in_name] = ex.image
+    d[out_name] = str(count_of_ten(f))
+    return d
+
+
+def install(program, galaxies, scope, in_name, out_name):
+    cand = program.deepcopy()
+    for q, a in api.ANSWERS:
+        if q not in scope:
+            continue
+        demos = [d for d in (make_demo(g, q, a, in_name, out_name) for g in galaxies) if d is not None]
+        if not demos:
+            continue
+        k = key(q, a)
+        got = dspy.LabeledFewShot(k=len(demos)).compile(Holder(cand.per_answer[k]), trainset=demos)
+        cand.per_answer[k] = got.predictor
+    return cand
+
+
+def timed_score(program, devset):
+    started = time.time()
+    r = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16, display_progress=False)(program)
+    s = float(getattr(r, "score", r))
+    per = (time.time() - started) / max(1, len(devset))
+    return s, per * 300.0
+
+
+def answered(ex):
+    return sum(1 for v in ex.fractions if v is not None)
+
+
+def optimise(program):
+    api.handover(program)
+    first_q, first_a = api.ANSWERS[0]
+    sig = program.per_answer[key(first_q, first_a)].signature
+    in_name = next(iter(sig.input_fields))
+    out_name = next(iter(sig.output_fields))
+
+    pool = api.pool()
+    rng = random.Random(0)
+    rng.shuffle(pool)
+    n = len(pool)
+    nval = min(32, max(4, n // 2))
+    valset, rest = pool[:nval], pool[nval:]
+    if not rest:
+        return program
+    rich = sorted(rest[:400], key=lambda e: -answered(e))[:60]
+
+    best = program
+    try:
+        best_score, _ = timed_score(program, valset)
+    except Exception:
+        best_score = -math.inf
+
+    core = {q for q in api.QUESTIONS if q == api.FIRST_QUESTION or len(api.QUESTIONS[q]) == 2}
+    scopes = [set(api.QUESTIONS), core]
+    level = 0
+    margin = 60.0
+    tries = 0
+    while level < len(scopes) and api.time_left() > margin and tries < 40:
+        tries += 1
+        g = rng.choice(rich) if tries % 3 else rng.choice(rest)
+        started = time.time()
+        try:
+            cand = install(program, [g], scopes[level], in_name, out_name)
+            s, projected = timed_score(cand, valset)
+        except Exception:
+            margin = max(margin, 1.5 * (time.time() - started) + 10.0)
+            continue
+        margin = max(margin, 1.5 * (time.time() - started) + 10.0)
+        if projected > LIMIT:
+            level += 1
+            continue
+        if s > best_score:
+            best, best_score = cand, s
+            api.handover(best)
+    return best
+```
+
+### Candidate 2: GEPA learning the instruction text for the digit-expectation reader. There are ten per-question predictors, and the answer being judged is an input field. GEPA's reflection on api.metric feedback can write the per-question guidance the model lacks, such as when to answer 0. Runs in time-sized chunks, with a scoring-time check before each handover.
+Based on: d54473753138
+```python
+"""One short call per answer (every question asked), through ten per-question predictors. The answer being
+judged is passed as a 'choice' input field. Each call asks how many of ten volunteers chose that answer, and
+the value is the expected digit over the 0-9 token probabilities, as tens of percent. Values are divided by
+their sum per question and clipped. This is the reader of 35d33753138, the only one whose answers move with
+the galaxy.
+
+That reader is still off in level: near-uniform answers, worse than the mean answer. So the optimisation step
+runs dspy.GEPA with the proposer as reflection model on the ten instructions. The metric's feedback names the
+worst questions, and GEPA can write in what the model gets wrong, e.g. that 'artifact' is rare. It runs in
+chunks sized from measured rollout times. After each chunk the result is timed on pool galaxies and handed
+over only if the projected scoring time is well under the limit.
+"""
+
+import math
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Per-answer digit expectation via ten per-question predictors (answer as an input field); GEPA "
+        "rewrites the ten instructions from metric feedback in time-sized chunks, time-guarded handovers.")
+
+DIGITS = [str(d) for d in range(10)]
+LIMIT = 950.0
+
+
+def nice(name):
+    return name.replace("-", " ")
+
+
+def parents(question):
+    return [(pq, pa) for (pq, pa), follows in api.FOLLOW_UP.items() if question in follows]
+
+
+def context(question):
+    ps = parents(question)
+    if not ps:
+        return ""
+    said = " or ".join(f"'{nice(a)}' to '{nice(p)}'" for p, a in ps)
+    return f" This question was asked only of volunteers who had answered {said}."
+
+
+def instructions(question):
+    answers = ", ".join(f"'{nice(x)}'" for x in api.QUESTIONS[question])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. "
+            f"Ten Galaxy Zoo volunteers were asked '{nice(question)}' with the possible answers {answers}."
+            f"{context(question)} Volunteers often disagree when a galaxy is unclear.\n"
+            "Judging from this image, how many of the ten volunteers chose the answer named on the 'choice' line "
+            "below? Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.")
+
+
+def signature(question):
+    return api.GalaxyVotes.with_instructions(instructions(question)).append(
+        "choice", dspy.InputField(desc="the answer whose number of volunteers (out of ten) to estimate"), type_=str)
+
+
+def expected_fraction(probs):
+    if not isinstance(probs, dict):
+        return api.NO_VALUE
+    weight, mass = 0.0, 0.0
+    for d in DIGITS:
+        p = probs.get(d)
+        if isinstance(p, (int, float)):
+            weight += int(d) * float(p)
+            mass += float(p)
+    if mass <= 0:
+        return api.NO_VALUE
+    return (weight / mass) / 10.0
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.per_question = {q: dspy.Predict(signature(q)) for q in api.QUESTIONS}
+
+    def forward(self, image):
+        found = {}
+        for q, answers in api.QUESTIONS.items():
+            vals = []
+            for a in answers:
+                probs = api.ask_probabilities(self.per_question[q], image, DIGITS, max_tokens=2, choice=nice(a))
+                vals.append(expected_fraction(probs))
+            found[q] = vals
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def remaining():
+    left = api.time_left()
+    return 600.0 if math.isinf(left) else left
+
+
+def timed(program, devset):
+    started = time.time()
+    dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16, display_progress=False)(program)
+    elapsed = time.time() - started
+    return elapsed, elapsed / max(1, len(devset)) * 300.0
+
+
+def optimise(program):
+    api.handover(program)
+    pool = api.pool()
+    random.Random(2).shuffle(pool)
+    n = len(pool)
+    nval = min(16, max(2, n // 3))
+    valset = pool[:nval]
+    trainset = pool[nval:nval + 300]
+    if not trainset:
+        return program
+
+    probe = trainset[:16]
+    per = 8.0
+    try:
+        elapsed, _ = timed(program, probe)
+        per = max(elapsed / 3.0, 1.0)
+    except Exception:
+        pass
+
+    best = program
+    first = True
+    while True:
+        left = remaining()
+        calls = int(0.5 * left / per)
+        if first:
+            calls = min(calls, 80)
+        calls = min(calls, 300)
+        if calls < nval + 10 or left < 90:
+            break
+        try:
+            gepa = dspy.GEPA(metric=api.metric, max_metric_calls=calls, reflection_lm=api.proposer_lm(),
+                             reflection_minibatch_size=3, num_threads=16, track_stats=False, seed=0)
+            started = time.time()
+            cand = gepa.compile(best, trainset=trainset, valset=valset)
+            per = max(1.0, (time.time() - started) / max(1, calls))
+        except Exception:
+            break
+        first = False
+        if remaining() < 45:
+            break
+        try:
+            _, projected = timed(cand, probe)
+        except Exception:
+            projected = math.inf
+        if projected <= LIMIT:
+            best = cand
+            api.handover(best)
+        else:
+            break
+    return best
+```
+
+### Candidate 3: Natural yes/no questions read as token probabilities. Each binary question gets one plain question ("Does it have a bar?"), with P(Yes) and P(No) as the two answers. Each answer of a multi-answer question gets its own plainly worded yes/no question. The yes/no reader separated galaxies best (0.014 below its constant), but its awkward "is 'no' the right answer" wording put the level badly off.
+Based on: b0d743c2aca7
+```python
+"""Token probabilities of Yes and No, asked as natural visual questions. A question whose answers are yes/no gets
+one call: "Does this galaxy have a bar? Reply Yes or No". The probabilities of Yes and No, divided by their sum,
+are that question's two values. Each answer of any other question gets one call with a plainly worded yes/no
+question about what that answer means visually, e.g. "Is this image a star or an image defect rather than a
+galaxy?". The value is the probability of Yes over Yes+No, then each question's values are divided by their sum
+and clipped. Answers without a written question get a generic one. No optimisation step.
+
+b0d743c2aca7 had the largest gap to its constant answer of all candidates: the Yes probability carries the
+most about each galaxy. But its 'is <answer> the right answer to <question>?' wording put the level badly off,
+especially for 'no' answers and for 'artifact'.
+"""
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Natural yes/no visual questions: one call per yes/no question (P(Yes), P(No) as its two values), one "
+        "plainly worded yes/no call per answer elsewhere; Yes probability, normalised per question.")
+
+YES = ("Yes", "yes")
+NO = ("No", "no")
+OPTIONS = list(YES) + list(NO)
+
+PREFIX = "This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre of the image."
+
+BINARY = {
+    "disk-edge-on": "Is this galaxy a flat disk seen exactly edge-on, so that it looks like a thin streak or a narrow line of light?",
+    "has-spiral-arms": "Does this galaxy show spiral arms, curved bright bands winding out from its centre?",
+    "bar": "Does this galaxy have a bar, a straight elongated bright band running through its centre?",
+}
+
+NATURAL = {
+    ("smooth-or-featured", "smooth"): "Is this galaxy simply smooth, a featureless blob of light fading evenly outward from the centre, with no disk, spiral arms, bar, ring or clumps?",
+    ("smooth-or-featured", "featured-or-disk"): "Does this galaxy show any features or a disk, such as spiral arms, a bar, a ring, dust lanes, clumps, or a flat disk (also one seen edge-on)?",
+    ("smooth-or-featured", "artifact"): "Is the object at the centre not a galaxy at all, but a star, an image defect, a satellite trail, or nothing recognisable?",
+    ("how-rounded", "round"): "Is this galaxy completely round, a circular blob?",
+    ("how-rounded", "completely-round"): "Is this galaxy completely round, a circular blob?",
+    ("how-rounded", "in-between"): "Is this galaxy oval, clearly elongated but not as long and thin as a cigar?",
+    ("how-rounded", "cigar-shaped"): "Is this galaxy very elongated, long and thin like a cigar?",
+    ("how-rounded", "cigar"): "Is this galaxy very elongated, long and thin like a cigar?",
+    ("edge-on-bulge", "rounded"): "Does this edge-on galaxy have a rounded bulge bulging out at its centre?",
+    ("edge-on-bulge", "boxy"): "Does this edge-on galaxy have a boxy, square-looking bulge at its centre?",
+    ("edge-on-bulge", "none"): "Is this edge-on galaxy a thin line with no bulge at all at its centre?",
+    ("bulge-shape", "rounded"): "Does this edge-on galaxy have a rounded bulge bulging out at its centre?",
+    ("bulge-shape", "boxy"): "Does this edge-on galaxy have a boxy, square-looking bulge at its centre?",
+    ("bulge-shape", "no-bulge"): "Is this edge-on galaxy a thin line with no bulge at all at its centre?",
+    ("bulge-size", "dominant"): "Is the bright central bulge so big that it dominates the whole galaxy?",
+    ("bulge-size", "large"): "Is the bright central bulge large compared with the rest of the galaxy?",
+    ("bulge-size", "obvious"): "Is there an obvious bright central bulge?",
+    ("bulge-size", "moderate"): "Is the bright central bulge of moderate size compared with the rest of the galaxy?",
+    ("bulge-size", "small"): "Is the bright central bulge small compared with the rest of the galaxy?",
+    ("bulge-size", "just-noticeable"): "Is the central bulge only just noticeable?",
+    ("bulge-size", "none"): "Is there no central bulge at all?",
+    ("bulge-size", "no"): "Is there no central bulge at all?",
+    ("spiral-winding", "tight"): "Are the spiral arms tightly wound, wrapping closely around the centre?",
+    ("spiral-winding", "medium"): "Are the spiral arms moderately wound, neither tight nor loose?",
+    ("spiral-winding", "loose"): "Are the spiral arms loosely wound, opening out widely from the centre?",
+    ("spiral-arm-count", "1"): "Does this galaxy have exactly one spiral arm?",
+    ("spiral-arm-count", "2"): "Does this galaxy have exactly two spiral arms?",
+    ("spiral-arm-count", "3"): "Does this galaxy have exactly three spiral arms?",
+    ("spiral-arm-count", "4"): "Does this galaxy have exactly four spiral arms?",
+    ("spiral-arm-count", "more-than-4"): "Does this galaxy have more than four spiral arms?",
+    ("spiral-arm-count", "cant-tell"): "Are the spiral arms too faint or unclear to count?",
+    ("merging", "none"): "Does this galaxy look undisturbed, with no sign of interacting or merging with another galaxy?",
+    ("merging", "minor-disturbance"): "Does this galaxy show a slight disturbance, such as a mild asymmetry or a faint tidal feature?",
+    ("merging", "major-disturbance"): "Is this galaxy strongly disturbed, with a heavily distorted shape or long tidal tails?",
+    ("merging", "merger"): "Is this galaxy merging with another galaxy, two galaxies overlapping or joined together?",
+}
+
+
+def nice(name):
+    return name.replace("-", " ")
+
+
+def parents(question):
+    return [(pq, pa) for (pq, pa), follows in api.FOLLOW_UP.items() if question in follows]
+
+
+def context(question):
+    ps = parents(question)
+    if not ps:
+        return ""
+    said = " or ".join(f"the answer to '{nice(p)}' is '{nice(a)}'" for p, a in ps)
+    return f" Treat it as a galaxy for which {said}."
+
+
+def is_binary(question):
+    return tuple(api.QUESTIONS[question]) == ("yes", "no")
+
+
+def binary_instruction(question):
+    text = BINARY.get(question)
+    if text is None:
+        text = f"Galaxy Zoo volunteers were asked '{nice(question)}'. Looking at this image, is the answer yes?"
+    return PREFIX + context(question) + "\n" + text + "\nReply with only Yes or No."
+
+
+def answer_instruction(question, answer):
+    text = NATURAL.get((question, answer))
+    if text is None:
+        answers = ", ".join(f"'{nice(x)}'" for x in api.QUESTIONS[question])
+        text = (f"Galaxy Zoo volunteers were asked '{nice(question)}' with the possible answers {answers}. "
+                f"Looking at this image, does '{nice(answer)}' describe this galaxy?")
+    return PREFIX + context(question) + "\n" + text + "\nReply with only Yes or No."
+
+
+def key(question, answer):
+    return question + "__" + answer
+
+
+def total(probs, options):
+    got = 0.0
+    for o in options:
+        p = probs.get(o)
+        if isinstance(p, (int, float)):
+            got += float(p)
+    return got
+
+
+def yes_no(probs):
+    if not isinstance(probs, dict):
+        return api.NO_VALUE, api.NO_VALUE
+    y = total(probs, YES)
+    n = total(probs, NO)
+    if y + n <= 0:
+        return api.NO_VALUE, api.NO_VALUE
+    return y / (y + n), n / (y + n)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.binary = {q: dspy.Predict(api.GalaxyVotes.with_instructions(binary_instruction(q)))
+                       for q in api.QUESTIONS if is_binary(q)}
+        self.per_answer = {key(q, a): dspy.Predict(api.GalaxyVotes.with_instructions(answer_instruction(q, a)))
+                           for q, a in api.ANSWERS if not is_binary(q)}
+
+    def forward(self, image):
+        found = {}
+        for q, answers in api.QUESTIONS.items():
+            if q in self.binary:
+                y, n = yes_no(api.ask_probabilities(self.binary[q], image, OPTIONS, max_tokens=2))
+                found[q] = [y, n]
+            else:
+                vals = []
+                for a in answers:
+                    y, _ = yes_no(api.ask_probabilities(self.per_answer[key(q, a)], image, OPTIONS, max_tokens=2))
+                    vals.append(y)
+                found[q] = vals
+        return api.result(api.clip(api.normalise(api.values(found))))
+```
+
+### Candidate 4: Describe-then-digits. One short, length-capped call writes notes on what the galaxy shows. The 30 per-answer digit calls then get the image plus those notes, which should tie each count to visible features. Two note instructions and a no-notes setting are compared on pool galaxies with api.metric, and timing decides what is safe to hand over.
+Based on: 67329e7eb627
+```python
+"""First one short call writes what is visible in the galaxy: shape, disk, arms, bar, bulge, disturbance. It is
+capped at a few dozen new tokens through the predictor's max_tokens. Then the per-answer 'how many of ten
+volunteers' calls of 35d33753138 each get the image plus those notes as a 'notes' line. The value is the
+expected digit over the 0-9 token probabilities, as tens of percent, divided by its sum per question and
+clipped.
+
+Seen alone, the image gives near-uniform counts. A written statement such as 'two clear spiral arms, no bar'
+should pull the counts for this galaxy apart. 67329e7eb627 failed on time because its second call wrote a long
+ten-line reply. Here the second stage is 30 one-token reads, and the note is capped.
+
+The optimisation step first hands over the program with notes switched off (the note instruction set to the
+OFF text, so no note is written): the plain digit reader. It then scores two note instructions, a free
+description and a short checklist, on held-out pool galaxies with api.metric. A variant is handed over only if
+it beats the best so far and its measured time projects the 300-galaxy scoring well under the limit.
+"""
+
+import math
+import random
+import time
+
+import dspy
+
+from search import program_api as api
+
+IDEA = ("Describe-then-digits: one capped call writes visible features, then 30 per-answer 'how many of ten' "
+        "digit-probability calls see image + notes; note instruction (or none) picked on api.metric, time-guarded.")
+
+DIGITS = [str(d) for d in range(10)]
+LIMIT = 950.0
+NOTE_TOKENS = 80
+
+OFF = "(No notes are written in this program.)"
+
+DESCRIBE = ("Describe the galaxy at the centre of this Sloan Digital Sky Survey image in at most 40 words: is it "
+            "a smooth featureless blob or does it show a disk or structure; its shape (round, oval, cigar-like, or "
+            "a thin edge-on streak); spiral arms and how many; a bar through the centre; how big the central bulge "
+            "is; any disturbance, tidal tail or merging neighbour; or a star or image defect instead of a galaxy. "
+            "Say only what you can actually see, and say when something is unclear.")
+
+DESCRIBE_LIST = ("Look at the galaxy at the centre of this Sloan Digital Sky Survey image and answer each item in "
+                 "one to three words, one item per line, saying 'unclear' where you cannot tell:\n"
+                 "smooth or featured:\nshape:\nedge-on disk:\nspiral arms:\nbar:\nbulge:\n"
+                 "disturbed or merging:\nstar or image defect:")
+
+
+def nice(name):
+    return name.replace("-", " ")
+
+
+def parents(question):
+    return [(pq, pa) for (pq, pa), follows in api.FOLLOW_UP.items() if question in follows]
+
+
+def context(question):
+    ps = parents(question)
+    if not ps:
+        return ""
+    said = " or ".join(f"'{nice(a)}' to '{nice(p)}'" for p, a in ps)
+    return f" This question was asked only of volunteers who had answered {said}."
+
+
+def instruction(question, answer):
+    answers = ", ".join(f"'{nice(x)}'" for x in api.QUESTIONS[question])
+    return ("This is an image of a galaxy from the Sloan Digital Sky Survey; the galaxy is at the centre. "
+            f"Ten Galaxy Zoo volunteers were asked '{nice(question)}' with the possible answers {answers}."
+            f"{context(question)} Volunteers often disagree when a galaxy is unclear. An observer's notes on "
+            "this galaxy are given on the 'notes' line below; use them together with the image.\n"
+            f"Judging from this galaxy, how many of the ten volunteers answered '{nice(answer)}'? "
+            "Reply with a single digit from 0 to 9 (9 means nine or all ten), nothing else.")
+
+
+def key(question, answer):
+    return question + "__" + answer
+
+
+def expected_fraction(probs):
+    if not isinstance(probs, dict):
+        return api.NO_VALUE
+    weight, mass = 0.0, 0.0
+    for d in DIGITS:
+        p = probs.get(d)
+        if isinstance(p, (int, float)):
+            weight += int(d) * float(p)
+            mass += float(p)
+    if mass <= 0:
+        return api.NO_VALUE
+    return (weight / mass) / 10.0
+
+
+def answer_signature(question, answer):
+    return api.GalaxyVotes.with_instructions(instruction(question, answer)).append(
+        "notes", dspy.InputField(desc="an observer's short notes on the galaxy in the image"), type_=str)
+
+
+class Program(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.describe = dspy.Predict(api.GalaxyVotes.with_instructions(DESCRIBE), max_tokens=NOTE_TOKENS)
+        self.per_answer = {key(q, a): dspy.Predict(answer_signature(q, a)) for q, a in api.ANSWERS}
+
+    def forward(self, image):
+        notes = ""
+        if self.describe.signature.instructions.strip() != OFF:
+            notes = (api.ask(self.describe, image) or "").strip()[:600]
+        if not notes:
+            notes = "none"
+        found = {q: [] for q in api.QUESTIONS}
+        for q, a in api.ANSWERS:
+            probs = api.ask_probabilities(self.per_answer[key(q, a)], image, DIGITS, max_tokens=2, notes=notes)
+            found[q].append(expected_fraction(probs))
+        return api.result(api.clip(api.normalise(api.values(found))))
+
+
+def variant(program, text):
+    cand = program.deepcopy()
+    cand.describe.signature = cand.describe.signature.with_instructions(text)
+    return cand
+
+
+def timed_score(program, devset):
+    started = time.time()
+    r = dspy.Evaluate(devset=devset, metric=api.metric, num_threads=16, display_progress=False)(program)
+    s = float(getattr(r, "score", r))
+    elapsed = time.time() - started
+    return s, elapsed / max(1, len(devset)) * 300.0, elapsed
+
+
+def optimise(program):
+    off = variant(program, OFF)
+    api.handover(off)
+    pool = api.pool()
+    random.Random(4).shuffle(pool)
+    n = len(pool)
+    nval = min(64, max(4, n // 2))
+    valset = pool[:nval]
+    try:
+        best_score, _, spent = timed_score(off, valset)
+    except Exception:
+        return off
+    best = off
+    for text in (DESCRIBE, DESCRIBE_LIST):
+        left = api.time_left()
+        if not math.isinf(left) and left < 3.0 * spent + 30.0:
+            break
+        cand = variant(program, text)
+        try:
+            s, projected, _ = timed_score(cand, valset)
+        except Exception:
+            continue
+        if projected <= LIMIT and s > best_score:
+            best, best_score = cand, s
+            api.handover(best)
+    return best
+```

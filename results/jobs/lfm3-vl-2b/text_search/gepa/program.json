@@ -1,0 +1,319 @@
+{
+  "per_question['smooth-or-featured']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'smooth or featured'. Each volunteer chose one of the answers on the 'answers' line; they agree when the galaxy is clear and disagree when it is unclear. The volunteer on the 'volunteer' line is one of a small panel. Reply with only the letter of the answer that volunteer chose.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Answers:",
+          "description": "the possible answers, each with its letter"
+        },
+        {
+          "prefix": "Volunteer:",
+          "description": "which volunteer of the panel"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['disk-edge-on']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'disk edge on'. Asked only of volunteers who had answered 'featured or disk' to 'smooth or featured'. Each volunteer chose one of the answers on the 'answers' line; they agree when the galaxy is clear and disagree when it is unclear. The volunteer on the 'volunteer' line is one of a small panel. Reply with only the letter of the answer that volunteer chose.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Answers:",
+          "description": "the possible answers, each with its letter"
+        },
+        {
+          "prefix": "Volunteer:",
+          "description": "which volunteer of the panel"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['has-spiral-arms']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'has spiral arms'. Asked only of volunteers who had answered 'yes' to 'bar' or 'no' to 'bar'. Each volunteer chose one of the answers on the 'answers' line; they agree when the galaxy is clear and disagree when it is unclear. The volunteer on the 'volunteer' line is one of a small panel. Reply with only the letter of the answer that volunteer chose.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Answers:",
+          "description": "the possible answers, each with its letter"
+        },
+        {
+          "prefix": "Volunteer:",
+          "description": "which volunteer of the panel"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['bar']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You will see a Galaxy Zoo image from the Sloan Digital Sky Survey (SDSS) with the target galaxy at the centre. The volunteers were asked \"bar\": does this galaxy have a bar? The answer line maps letters to answers, normally A = yes and B = no. Only volunteers who had answered \"no\" to \"disk edge on\" saw this question. So the galaxy was judged to be a disk that is not seen edge-on. It may still be tilted, and the image may be small, faint or smooth. The volunteer line names one member of a small panel. Reply with only the letter of the answer that volunteer most likely chose: no words, no punctuation, no explanation.\n\nWhat a bar looks like:\n- A bar is a straight, bright, elongated structure that crosses the galaxy centre. It sits inside a larger, rounder disk or ring.\n- Spiral arms or a ring often start from its two ends.\n- To call it a bar you need to see two things at once: the elongated central feature, and a surrounding disk with a different shape or a different long-axis direction. One elongated blob is not a bar.\n\nLook at the image in this order:\n1. Size and detail. Is the galaxy only a few tens of pixels across, faint, or blurred by the seeing? If so, almost no internal structure can be seen, and volunteers answer \"no\".\n2. Overall shape. Is the whole galaxy an oval or a cigar? That is almost always a tilted disk or an elliptical-like body, not a bar. Compare the axis of the bright inner part with the axis of the outer light. If they line up and the light fades smoothly from the centre outward, there is no bar.\n3. Smoothness. A smooth, featureless galaxy (round, yellow-orange, a bright core fading evenly, no arms, rings or knots) gets \"no\" from nearly all volunteers.\n4. Answer \"yes\" only if you can see a distinct, straight, high-contrast feature through the centre that stands out from a rounder or differently aligned disk. Spiral arms or a ring attached to its ends make \"yes\" more likely.\n\nHow to treat the volunteer and the prior:\n- Volunteers agree when the image is clear. For small, faint or smooth SDSS galaxies they agree on \"no\" almost unanimously. Past feedback showed 100% \"no\" in exactly these cases, while the model gave about 19% to \"yes\". Don't hedge toward \"yes\" on these images.\n- Most disk galaxies in these images are recorded as unbarred. If you are in doubt and no clear bar-plus-disk structure is visible, answer \"no\".\n- A single volunteer may break from the majority only when the image is truly ambiguous, for example a moderately resolved spiral with a slightly elongated centre. Only in such cases should you consider \"yes\" because the volunteer might have seen a bar.\n\nMistakes to avoid:\n- Don't read the elongation of a tilted disk as a bar.\n- Don't read an oval or boxy central bulge as a bar.\n- Don't read a bright core plus its blurred glow as a bar.\n- Don't read nearby stars or companion galaxies lined up with the target as a bar.\n- Ignore objects away from the centre of the image.\n\nOutput exactly one letter from the answers line.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Answers:",
+          "description": "the possible answers, each with its letter"
+        },
+        {
+          "prefix": "Volunteer:",
+          "description": "which volunteer of the panel"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['bulge-size']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'bulge size'. Asked only of volunteers who had answered 'no' to 'has spiral arms' or '1' to 'spiral arm count' or '2' to 'spiral arm count' or '3' to 'spiral arm count' or '4' to 'spiral arm count' or 'more than 4' to 'spiral arm count' or 'cant tell' to 'spiral arm count'. Each volunteer chose one of the answers on the 'answers' line; they agree when the galaxy is clear and disagree when it is unclear. The volunteer on the 'volunteer' line is one of a small panel. Reply with only the letter of the answer that volunteer chose.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Answers:",
+          "description": "the possible answers, each with its letter"
+        },
+        {
+          "prefix": "Volunteer:",
+          "description": "which volunteer of the panel"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['something-odd']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'something odd'. Asked only of volunteers who had answered 'dominant' to 'bulge size' or 'obvious' to 'bulge size' or 'just noticeable' to 'bulge size' or 'no' to 'bulge size' or 'round' to 'how rounded' or 'in between' to 'how rounded' or 'cigar' to 'how rounded' or 'round' to 'bulge shape' or 'boxy' to 'bulge shape' or 'no bulge' to 'bulge shape'. Each volunteer chose one of the answers on the 'answers' line; they agree when the galaxy is clear and disagree when it is unclear. The volunteer on the 'volunteer' line is one of a small panel. Reply with only the letter of the answer that volunteer chose.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Answers:",
+          "description": "the possible answers, each with its letter"
+        },
+        {
+          "prefix": "Volunteer:",
+          "description": "which volunteer of the panel"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['how-rounded']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'how rounded'. Asked only of volunteers who had answered 'smooth' to 'smooth or featured'. Each volunteer chose one of the answers on the 'answers' line; they agree when the galaxy is clear and disagree when it is unclear. The volunteer on the 'volunteer' line is one of a small panel. Reply with only the letter of the answer that volunteer chose.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Answers:",
+          "description": "the possible answers, each with its letter"
+        },
+        {
+          "prefix": "Volunteer:",
+          "description": "which volunteer of the panel"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['bulge-shape']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'bulge shape'. Asked only of volunteers who had answered 'yes' to 'disk edge on'. Each volunteer chose one of the answers on the 'answers' line; they agree when the galaxy is clear and disagree when it is unclear. The volunteer on the 'volunteer' line is one of a small panel. Reply with only the letter of the answer that volunteer chose.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Answers:",
+          "description": "the possible answers, each with its letter"
+        },
+        {
+          "prefix": "Volunteer:",
+          "description": "which volunteer of the panel"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['spiral-winding']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'spiral winding'. Asked only of volunteers who had answered 'yes' to 'has spiral arms'. Each volunteer chose one of the answers on the 'answers' line; they agree when the galaxy is clear and disagree when it is unclear. The volunteer on the 'volunteer' line is one of a small panel. Reply with only the letter of the answer that volunteer chose.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Answers:",
+          "description": "the possible answers, each with its letter"
+        },
+        {
+          "prefix": "Volunteer:",
+          "description": "which volunteer of the panel"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "per_question['spiral-arm-count']": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Galaxy image from the Sloan Digital Sky Survey, galaxy at the centre. Galaxy Zoo volunteers were asked 'spiral arm count'. Asked only of volunteers who had answered 'tight' to 'spiral winding' or 'medium' to 'spiral winding' or 'loose' to 'spiral winding'. Each volunteer chose one of the answers on the 'answers' line; they agree when the galaxy is clear and disagree when it is unclear. The volunteer on the 'volunteer' line is one of a small panel. Reply with only the letter of the answer that volunteer chose.",
+      "fields": [
+        {
+          "prefix": "Image:",
+          "description": "${image}"
+        },
+        {
+          "prefix": "Question:",
+          "description": "the question the volunteers were asked"
+        },
+        {
+          "prefix": "Answers:",
+          "description": "the possible answers, each with its letter"
+        },
+        {
+          "prefix": "Volunteer:",
+          "description": "which volunteer of the panel"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}
