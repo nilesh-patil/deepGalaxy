@@ -41,7 +41,7 @@ def main():
     from vlm.score import score, scorer_fingerprint
 
     from . import model as modelling
-    from .config import ENCODERS, load_config
+    from .config import ENCODERS, load_config, precision_for
 
     run, out = Path(a.run), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -52,7 +52,7 @@ def main():
         raise SystemExit("no JAX GPU backend")
     spec = ENCODERS[a.model]
     trained = json.loads((run / "record.json").read_text()) if (run / "record.json").exists() else {}
-    precision = trained.get("precision", "mixed_float16")
+    precision = trained.get("precision") or precision_for(a.model)
 
     t0 = time.time()
     model, info = modelling.build(cfg, precision)
