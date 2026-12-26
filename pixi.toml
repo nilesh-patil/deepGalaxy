@@ -37,7 +37,8 @@ fetch-extra = { cmd = "python -m extra.sets fetch", description = "download both
 verify-extra = { cmd = "python -m extra.sets verify", description = "hash the parquet files on this disk and compare with the pinned sha256" }
 build-manifest = { cmd = "python -m extra.manifest build", description = "split every row of the four sets by sky position (extra/manifest.py) and write extra/splits/manifest.json and the id lists" }
 check-manifest = { cmd = "python -m extra.manifest check", description = "build the splits again and compare with extra/splits; exit status 1 and a diff if anything differs. Run it from the lock: pixi run --frozen check-manifest" }
-tables = { cmd = "python -m search.tables", description = "rebuild results/tables (stages, candidates, ids read, models, the data of the two figures) from the records in results/jobs" }
+tables = { cmd = "python -m search.tables", description = "write stages, later_runs, readings, candidates, ids_read, models, figure_size and figure_search in results/tables from the records in results/jobs" }
+readme-figures = { cmd = "python -m search.readme_figures", description = "draw the charts of the README and of docs/ from results/tables into docs/figures (--check: only compare)" }
 analysis = { cmd = "python -m search.analysis", description = "write the analysis tables (paired bootstrap of the full-test ranking, breakdown per final, search configs, loss curves, model table, the accepted column) into results/tables; reads results/jobs, results/predictions and the labels (GZ2_DIR)" }
 posttraining = { cmd = "python -m search.posttraining", description = "write results/tables/posttraining_choices.csv (what is chosen or fitted, from validation data only) and then results/tables/posttraining.csv (ensembles, question-tree consistency, recalibration and test-time augmentation on runs that already exist; rules in results/protocol_posttraining.md)" }
 approaches = { cmd = "python -m search.approaches", description = "write results/tables/approaches.csv (one row per approach, model and variant: RMSE on validation, the test subset and the full test split, top-answer accuracy and macro-F1, GPU-hours where the records can tell) and approach_summary.csv; reads results/ and the labels (GZ2_DIR)" }
@@ -159,7 +160,7 @@ serve = { cmd = "python -m vlm.serve", description = "serve one model state for 
 train-requests = { cmd = "python -m vlm.train_requests", description = "variant B: train the text route on a program's recorded requests and target replies" }
 baseline-recorded = { cmd = "python -m baseline.train", description = "the 2018 DenseNet as recorded (Keras 3 on the PyTorch backend)" }
 baseline-rescore = { cmd = "python -m baseline.rescore", description = "score saved baseline weights, with or without fresh batch-norm statistics" }
-rerun = { cmd = "python -m search.rerun", description = "train or score a model job again from the records in results/: <job> o|d|candidate|final|b" }
+rerun = { cmd = "python -m search.rerun", description = "train or score a model job again from the records in results/: <job> o|d|candidate|final|b|p|t" }
 
 # the vlm environment with the transformers release the LFM3-VL-2B model card names
 # LFM3-VL-2B ships its model code in its hub repository. Under transformers 5.26.0 that code decodes wrongly
@@ -487,12 +488,12 @@ vm-status = { cmd = "bash cloud/status.sh", description = "list the VMs of the g
 vm-stop = { cmd = "bash cloud/stop.sh", description = "stop or delete VMs of the group" }
 guard = { cmd = "bash cloud/guard.sh", description = "stop every VM of the group when the GPU-hour limit is reached" }
 
-# the tests of extra/ (synthetic catalogues and a tiny cache; no GPU, no images)
+# the tests (no GPU, no images of the dataset)
 [feature.test.pypi-dependencies]
 pytest = "==9.2.0"
 
 [feature.test.tasks]
-test = { cmd = "python -m pytest tests -q", description = "the tests of the splits and of the shared loader. Run it from the lock: pixi run --frozen -e test test" }
+test = { cmd = "python -m pytest tests -q", description = "all tests: splits, loader, searches, tables, docs (no GPU). Run it from the lock: pixi run --frozen -e test test" }
 
 [environments]
 test = ["test"]

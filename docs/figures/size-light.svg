@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 452" width="880" height="452" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Model size against test error</title>
+<desc id="d">Gemma 4 E2B: 5123 million parameters, 0.194; LFM2.5-VL 1.6B: 1597 million parameters, 0.176; LFM2.5-VL 450M: 449 million parameters, 0.179; Qwen3.5 0.8B: 873 million parameters, 0.178; Qwen3.5 2B: 2274 million parameters, 0.179; Qwen3.5 4B: 4660 million parameters, 0.180; Qwen3.5 9B: 9653 million parameters, 0.184; SmolVLM 256M: 256 million parameters, 0.177; SmolVLM2 2.2B: 2247 million parameters, 0.179; LFM3-VL-2B: 1918 million parameters, 0.179; SigLIP 2: 93 million parameters, 0.176; DINOv3: 86 million parameters, 0.194; CNN search: 28 million parameters, 0.185; transformer search: 3 million parameters, 0.218</desc>
+<rect width="880" height="452" rx="8" fill="#ffffff"/>
+<text x="24" y="32" font-size="17" font-weight="600" fill="#191919" text-anchor="start">Model size against test error, 2-hour training budget</text>
+<line x1="70" y1="388.9" x2="850" y2="388.9" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="62" y="392.9" font-size="12" font-weight="400" fill="#666666" text-anchor="end">0.17</text>
+<line x1="70" y1="333.4" x2="850" y2="333.4" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="62" y="337.4" font-size="12" font-weight="400" fill="#666666" text-anchor="end">0.18</text>
+<line x1="70" y1="277.9" x2="850" y2="277.9" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="62" y="281.9" font-size="12" font-weight="400" fill="#666666" text-anchor="end">0.19</text>
+<line x1="70" y1="222.3" x2="850" y2="222.3" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="62" y="226.3" font-size="12" font-weight="400" fill="#666666" text-anchor="end">0.20</text>
+<line x1="70" y1="166.8" x2="850" y2="166.8" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="62" y="170.8" font-size="12" font-weight="400" fill="#666666" text-anchor="end">0.21</text>
+<line x1="70" y1="111.3" x2="850" y2="111.3" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="62" y="115.3" font-size="12" font-weight="400" fill="#666666" text-anchor="end">0.22</text>
+<text x="194.3" y="418" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">10M</text>
+<line x1="194.3" y1="400" x2="194.3" y2="405" stroke="#8a8a8a" stroke-width="1.0"/>
+<text x="400.7" y="418" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">100M</text>
+<line x1="400.7" y1="400" x2="400.7" y2="405" stroke="#8a8a8a" stroke-width="1.0"/>
+<text x="607.2" y="418" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">1B</text>
+<line x1="607.2" y1="400" x2="607.2" y2="405" stroke="#8a8a8a" stroke-width="1.0"/>
+<text x="813.6" y="418" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">10B</text>
+<line x1="813.6" y1="400" x2="813.6" y2="405" stroke="#8a8a8a" stroke-width="1.0"/>
+<line x1="70" y1="400" x2="850" y2="400" stroke="#8a8a8a" stroke-width="1.0"/>
+<text x="460" y="438" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">parameters (log scale)</text>
+<text x="24" y="60" font-size="12" font-weight="400" fill="#666666" text-anchor="start">RMSE, full test</text>
+<line x1="70" y1="233.6" x2="850" y2="233.6" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="850" y="226.6" font-size="12" font-weight="600" fill="#191919" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2018 network 0.198 (5.8M)</text>
+<circle cx="150" cy="56" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="160" y="60" font-size="12" font-weight="400" fill="#666666" text-anchor="start">vision-language model + head</text>
+<circle cx="356" cy="56" r="5.0" fill="#d9541a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="366" y="60" font-size="12" font-weight="400" fill="#666666" text-anchor="start">image encoder + head</text>
+<circle cx="516" cy="56" r="5.0" fill="#00957a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="526" y="60" font-size="12" font-weight="400" fill="#666666" text-anchor="start">searched network</text>
+<circle cx="644" cy="56" r="4.2" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.8"/>
+<text x="654" y="60" font-size="12" font-weight="400" fill="#666666" text-anchor="start">second run, best reading kept</text>
+<circle cx="753.7" cy="255.6" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="649.2" cy="353.1" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="535.4" cy="338.6" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M590.8 81.8L599.2 90.2M590.8 90.2L599.2 81.8" fill="none" stroke="#257de0" stroke-width="2.2" stroke-linecap="round"/>
+<text x="606" y="90" font-size="12" font-weight="400" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">first start of Qwen3.5 0.8B: 0.277, collapsed</text>
+<circle cx="595" cy="344.6" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="680.9" cy="338.9" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="745.2" cy="335.6" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="810.5" cy="308.9" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="485" cy="351.8" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="679.8" cy="338.4" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="665.6" cy="336.4" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="394.2" cy="356.9" r="5.0" fill="#d9541a" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="386.9" y1="258" x2="386.9" y2="361.6" stroke="#d9541a" stroke-width="1.8"/>
+<circle cx="386.9" cy="361.6" r="4.2" fill="#ffffff" stroke="#d9541a" stroke-width="1.8"/>
+<circle cx="386.9" cy="258" r="5.0" fill="#d9541a" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="286.1" y1="303.5" x2="286.1" y2="365.7" stroke="#00957a" stroke-width="1.8"/>
+<circle cx="286.1" cy="365.7" r="4.2" fill="#ffffff" stroke="#00957a" stroke-width="1.8"/>
+<circle cx="286.1" cy="303.5" r="5.0" fill="#00957a" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="98.4" y1="124.4" x2="98.4" y2="342.8" stroke="#00957a" stroke-width="1.8"/>
+<circle cx="98.4" cy="342.8" r="4.2" fill="#ffffff" stroke="#00957a" stroke-width="1.8"/>
+<circle cx="98.4" cy="124.4" r="5.0" fill="#00957a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="753.7" y="275.6" font-size="12" font-weight="400" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gemma 4 E2B</text>
+<line x1="651.2" y1="359.1" x2="657.2" y2="378.1" stroke="#8a8a8a" stroke-width="1.0"/>
+<text x="659.2" y="389.1" font-size="12" font-weight="400" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">LFM2.5-VL 1.6B</text>
+<text x="535.4" y="327.6" font-size="12" font-weight="400" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">LFM2.5-VL 450M</text>
+<text x="595" y="364.6" font-size="12" font-weight="400" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Qwen3.5 0.8B</text>
+<text x="686.9" y="357.9" font-size="12" font-weight="400" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Qwen3.5 2B</text>
+<text x="745.2" y="324.6" font-size="12" font-weight="400" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Qwen3.5 4B</text>
+<text x="810.5" y="297.9" font-size="12" font-weight="400" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Qwen3.5 9B</text>
+<text x="485" y="371.8" font-size="12" font-weight="400" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">SmolVLM 256M</text>
+<line x1="682.2" y1="332.4" x2="689.4" y2="312.4" stroke="#8a8a8a" stroke-width="1.0"/>
+<text x="691.8" y="308.4" font-size="12" font-weight="400" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">SmolVLM2 2.2B</text>
+<text x="661.6" y="326.4" font-size="12" font-weight="400" fill="#191919" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">LFM3-VL-2B</text>
+<text x="398.2" y="377.9" font-size="12" font-weight="400" fill="#191919" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">SigLIP 2</text>
+<text x="396.9" y="262" font-size="12" font-weight="400" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">DINOv3</text>
+<text x="296.1" y="307.5" font-size="12" font-weight="400" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">CNN search</text>
+<text x="108.4" y="128.4" font-size="12" font-weight="400" fill="#191919" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">transformer search</text>
+</svg>

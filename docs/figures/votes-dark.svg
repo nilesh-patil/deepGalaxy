@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Where the remaining error is</title>
+<desc id="d">1 vote: 11.5% of the scored answers, 48.1% of the squared error; 2 to 9 votes: 33.6% of the scored answers, 40.0% of the squared error; 10 or more: 54.9% of the scored answers, 11.9% of the squared error</desc>
+<rect width="880" height="330" rx="8" fill="#0d1117"/>
+<text x="24" y="32" font-size="17" font-weight="600" fill="#efefef" text-anchor="start">Where the remaining error is</text>
+<text x="24" y="54" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">by how many volunteers answered the question for that galaxy</text>
+<text x="24" y="96" font-size="13" font-weight="600" fill="#efefef" text-anchor="start">Share of the scored answers</text>
+<rect x="24" y="108" width="44.5" height="34" rx="3" fill="#b6d5f8"/>
+<text x="29" y="130" font-size="11.5" font-weight="600" fill="#0b0b0b">11.5%</text>
+<rect x="70.5" y="108" width="133.9" height="34" rx="3" fill="#338ced"/>
+<text x="75.5" y="130" font-size="11.5" font-weight="600" fill="#0b0b0b">33.6%</text>
+<rect x="206.4" y="108" width="219.6" height="34" rx="3" fill="#1757ac"/>
+<text x="211.4" y="130" font-size="11.5" font-weight="600" fill="#ffffff">54.9%</text>
+<text x="24" y="184" font-size="13" font-weight="600" fill="#efefef" text-anchor="start">Share of the searched CNN's squared error</text>
+<rect x="24" y="196" width="192.3" height="34" rx="3" fill="#b6d5f8"/>
+<text x="29" y="218" font-size="11.5" font-weight="600" fill="#0b0b0b">48.1%</text>
+<rect x="218.3" y="196" width="159.6" height="34" rx="3" fill="#338ced"/>
+<text x="223.3" y="218" font-size="11.5" font-weight="600" fill="#0b0b0b">40.0%</text>
+<rect x="380" y="196" width="46" height="34" rx="3" fill="#1757ac"/>
+<text x="385" y="218" font-size="11.5" font-weight="600" fill="#ffffff">11.9%</text>
+<rect x="24" y="258" width="12" height="12" rx="3" fill="#b6d5f8"/>
+<text x="42" y="268" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">1 vote</text>
+<rect x="110" y="258" width="12" height="12" rx="3" fill="#338ced"/>
+<text x="128" y="268" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">2 to 9 votes</text>
+<rect x="230" y="258" width="12" height="12" rx="3" fill="#1757ac"/>
+<text x="248" y="268" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">10 or more</text>
+<text x="462" y="54" font-size="13" font-weight="600" fill="#efefef" text-anchor="start">RMSE in each group</text>
+<line x1="560" y1="84" x2="560" y2="262" stroke="#262c36" stroke-width="1.0"/>
+<text x="560" y="280" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">0.0</text>
+<line x1="632.5" y1="84" x2="632.5" y2="262" stroke="#262c36" stroke-width="1.0"/>
+<text x="632.5" y="280" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">0.1</text>
+<line x1="705" y1="84" x2="705" y2="262" stroke="#262c36" stroke-width="1.0"/>
+<text x="705" y="280" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">0.2</text>
+<line x1="777.5" y1="84" x2="777.5" y2="262" stroke="#262c36" stroke-width="1.0"/>
+<text x="777.5" y="280" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">0.3</text>
+<line x1="850" y1="84" x2="850" y2="262" stroke="#262c36" stroke-width="1.0"/>
+<text x="850" y="280" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">0.4</text>
+<text x="462" y="120" font-size="13" font-weight="400" fill="#efefef" text-anchor="start">1 vote</text>
+<line x1="560" y1="116" x2="850" y2="116" stroke="#262c36" stroke-width="1.0"/>
+<circle cx="830.4" cy="116" r="5.5" fill="#7d8590" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="819" cy="116" r="5.5" fill="#00a888" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="815" cy="116" r="5.5" fill="#338ced" stroke="#0d1117" stroke-width="1.5"/>
+<text x="462" y="178" font-size="13" font-weight="400" fill="#efefef" text-anchor="start">2 to 9 votes</text>
+<line x1="560" y1="174" x2="850" y2="174" stroke="#262c36" stroke-width="1.0"/>
+<line x1="691.6" y1="161" x2="691.6" y2="187" stroke="#efefef" stroke-width="2.4"/>
+<circle cx="739.9" cy="174" r="5.5" fill="#7d8590" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="707.8" cy="174" r="5.5" fill="#00a888" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="696.1" cy="174" r="5.5" fill="#338ced" stroke="#0d1117" stroke-width="1.5"/>
+<text x="462" y="236" font-size="13" font-weight="400" fill="#efefef" text-anchor="start">10 or more</text>
+<line x1="560" y1="232" x2="850" y2="232" stroke="#262c36" stroke-width="1.0"/>
+<line x1="607.3" y1="219" x2="607.3" y2="245" stroke="#efefef" stroke-width="2.4"/>
+<circle cx="755.9" cy="232" r="5.5" fill="#7d8590" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="660.4" cy="232" r="5.5" fill="#00a888" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="618.1" cy="232" r="5.5" fill="#338ced" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="467" cy="304" r="5.0" fill="#7d8590" stroke="#0d1117" stroke-width="1.5"/>
+<text x="477" y="308" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">always the average</text>
+<circle cx="613" cy="304" r="5.0" fill="#00a888" stroke="#0d1117" stroke-width="1.5"/>
+<text x="623" y="308" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">2018 network</text>
+<circle cx="721" cy="304" r="5.0" fill="#338ced" stroke="#0d1117" stroke-width="1.5"/>
+<text x="731" y="308" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">searched CNN</text>
+<line x1="829" y1="296" x2="829" y2="312" stroke="#efefef" stroke-width="2.4"/>
+<text x="837" y="308" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">floor</text>
+</svg>
