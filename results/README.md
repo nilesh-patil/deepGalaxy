@@ -1,12 +1,12 @@
 # What the runs produced
 
-[Back to the README](../README.md) · [what the stage letters mean](../docs/glossary.md)
+[Back to the README](../README.md) · [what the stage letters mean](../docs/reference/glossary.md)
 
 | folder | |
 |---|---|
 | `jobs/<job>/` | one job's numbers and checks (`job.json`), every search run with its score (`candidates.jsonl`, `configs/`, `files/`), the winner and its 2-hour run (`final/`), prompts, and which image ids each run opened |
 | `predictions/` | 30 predicted shares per galaxy, 106.5 MB in 559 files |
-| `lfm3/` | records and predictions of [the LFM3-VL-2B ladder](../docs/lfm3-vl-2b.md) |
+| `lfm3/` | records and predictions of [the LFM3-VL-2B ladder](../docs/reference/experiments.md#lfm3-vl-2b) |
 | `tables/` | 75 CSV files, all rebuilt by `pixi run --frozen reproduce` |
 | `protocol_*.md` | the rules, written before the numbers they govern |
 
@@ -70,7 +70,7 @@ The column `source` or `protocol` in most tables says where a row comes from. Wh
 
 | table | |
 |---|---|
-| `approaches.csv` | every approach, model and variant ([columns](../docs/analyses.md#every-approach-in-one-table)) |
+| `approaches.csv` | every approach, model and variant ([columns](../docs/reference/analyses.md#every-approach-in-one-table)) |
 | `approach_summary.csv` | best, median and worst per approach; the best is the best of many on test |
 | `prompt_rows_full_test.csv` | stages that answer in text, on the full test |
 | `program_search_comparisons.csv` | their paired comparisons, with verdicts |
@@ -84,7 +84,7 @@ The column `source` or `protocol` in most tables says where a row comes from. Wh
 | `cost_plan.csv` | GPU-hours planned per step, each figure marked measured, derived or guessed |
 | `cost_plan_summary.csv` | the same, added up |
 
-**`pixi run analyses`**, described in [docs/analyses.md](../docs/analyses.md#error-analyses-a1-to-a8):
+**`pixi run analyses`**, described in [the analyses page](../docs/reference/analyses.md#error-analyses-a1-to-a8):
 
 | table | |
 |---|---|
@@ -106,7 +106,7 @@ The column `source` or `protocol` in most tables says where a row comes from. Wh
 | `cumulative_scoring.csv` | the score with answers multiplied down the question tree |
 | `population_check.csv` | bar and spiral-arm fractions over the test split |
 
-**`pixi run ladder`**, the approaches in [six groups](../docs/analyses.md#the-six-groups):
+**`pixi run ladder`**, the approaches in [six groups](../docs/reference/analyses.md#the-six-groups):
 
 | table | |
 |---|---|
@@ -122,7 +122,7 @@ The column `source` or `protocol` in most tables says where a row comes from. Wh
 
 **`pixi run lfm3-tables`** writes `lfm3_ladder.csv`, `lfm3_pairs.csv`, `lfm3_seeds.csv`, `lfm3_combined.csv`,
 `lfm3_draft.csv`, `lfm3_text_search.csv`, `lfm3_gpu_hours.csv` and `lfm3_checks.csv`, described on [its
-page](../docs/lfm3-vl-2b.md#tables).
+page](../docs/reference/experiments.md#lfm3-vl-2b-tables).
 
 ## Protocols
 

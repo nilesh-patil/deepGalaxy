@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import json
 import re
 import subprocess
 import tomllib
@@ -16,9 +17,9 @@ from search import readme_figures
 REPO = Path(__file__).resolve().parents[1]
 PROTOCOLS = sorted((REPO / "results").glob("protocol_*.md"))
 PAGES = [*(REPO / name for name in ("README.md", "DATA_LICENCE.md", "THIRD_PARTY.md", "weights/README.md", "results/README.md")),
-         *sorted((REPO / "docs").glob("*.md"))]
+         *sorted(p for p in (REPO / "docs").rglob("*.md") if not {"_build", ".pixi", "gallery"} & set(p.relative_to(REPO).parts))]
 FENCE = re.compile(r"^```.*?^```", re.M | re.S)
-TOP_LEVEL = {"baseline", "cloud", "cnn", "docs", "encoders", "extra", "results", "search", "tests", "transformer", "vlm", "weights"}
+TOP_LEVEL = {"baseline", "cloud", "cnn", "docs", "encoders", "examples", "extra", "results", "search", "tests", "transformer", "vlm", "weights"}
 
 
 def page_id(path: Path) -> str:
@@ -37,6 +38,10 @@ def test_links_lead_somewhere(page):
     targets = re.findall(r"\]\(([^)\s]+)\)", text) + re.findall(r'(?:src|srcset)="([^"]+)"', text)
     for target in targets:
         if target.startswith("http"):
+            here = re.match(r"https://github\.com/nilesh-patil/deepGalaxy/(?:blob|tree)/master/([^#]*)", target)
+            assert not here or (REPO / here.group(1)).exists(), f"{page_id(page)}: {target}"
+            continue
+        if target.startswith("/") or "gallery/" in target:  # the example gallery is written when the site is built
             continue
         name, _, anchor = target.partition("#")
         file = (page.parent / name).resolve() if name else page
@@ -57,9 +62,21 @@ def test_named_paths_exist(page):
 def test_tasks_exist(page):
     pixi = tomllib.loads((REPO / "pixi.toml").read_text())
     tasks = {"default": set(pixi["tasks"])} | {env: set(f.get("tasks", {})) for env, f in pixi["feature"].items()}
-    for options, env, task in re.findall(r"pixi run((?: --frozen| -e (\w+))*) ([\w-]+)", page.read_text()):
+    site = set(tomllib.loads((REPO / "docs" / "pixi.toml").read_text())["tasks"])
+    for task in re.findall(r"pixi run --manifest-path docs/pixi\.toml(?: --frozen)? ([\w-]+)", page.read_text()):
+        assert task == "python" or task in site, f"{page_id(page)}: {task} is not a task of docs/pixi.toml"
+    for options, env, task in re.findall(r"pixi run((?: --frozen| -e (\w+))*) (\w[\w-]*)", page.read_text()):
         if task != "python":
             assert task in tasks[env or "default"], f"{page_id(page)}: pixi run{options} {task}"
+
+
+def test_every_page_is_in_a_menu():
+    """Each page of the website is named in the toctree of its folder's index."""
+    for page in PAGES:
+        if "docs" not in page.parent.parts or page.name == "index.md":
+            continue
+        menu = "\n".join(re.findall(r"^```\{toctree\}.*?^```", (page.parent / "index.md").read_text(), re.M | re.S))
+        assert re.search(rf"\b{re.escape(page.stem)}\b", menu), f"{page_id(page)} is in no toctree"
 
 
 def test_every_table_is_listed():
@@ -83,6 +100,20 @@ def test_scores_of_the_results_table():
     assert len(rows) == 11
     for shown, job, stage in rows:
         assert f"{float(scores[job, stage]):.4f}" == shown, (job, stage)
+
+
+def test_scores_of_the_front_page():
+    """The four scores beside the chart, and the galaxies of the viewer."""
+    shown = re.findall(r"<dt>(0\.\d{3})</dt>", (REPO / "docs" / "index.md").read_text())
+    with open(REPO / "results" / "tables" / "approaches.csv", newline="") as f:
+        scores = {(r["job"], r["stage"]): r["test_rmse"] for r in csv.DictReader(f) if r["order"] != "11"}
+    runs = [("baseline", "recomputed_bn_best"), ("enc-siglip2", "f"), ("cnn-search", "shared_f_moredata_all_kept")]
+    assert shown == [f"{x:.3f}" for x in (readme_figures.references()["average"], *(float(scores[r]) for r in runs))]
+
+    folder = REPO / "docs" / "_static" / "galaxies"
+    table = json.loads((folder / "galaxies.json").read_text())
+    assert {g["image"] for g in table["galaxies"]} == {p.name for p in folder.glob("*.jpg")} and len(table["galaxies"]) == 24
+    assert all((REPO / p).exists() for p in table["predictions"])
 
 
 def test_figures_are_drawn_from_the_tables():

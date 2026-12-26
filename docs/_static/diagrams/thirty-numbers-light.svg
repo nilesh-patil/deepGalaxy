@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 452" width="600" height="452" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title id="t">Three ways to get 30 numbers out of a vision-language model</title><desc id="d">Written text: the model writes percentages and a parser reads them. Answer letters: the model is asked one question at a time and the probabilities of the letters are the shares. Regression head: a small network reads the hidden state and gives 30 shares.</desc><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8z" fill="#8a8a8a"/></marker></defs><rect width="600" height="452" fill="#ffffff"/><text x="4" y="20" font-size="14" fill="#666666" text-anchor="start" font-weight="400">Every way starts with the picture and a prompt.</text>
+<rect x="4" y="40" width="4" height="116" fill="#d9541a"/>
+<text x="18" y="56" font-size="15.5" fill="#c24a15" text-anchor="start" font-weight="600">Written percentages</text>
+<text x="592" y="56" font-size="14" fill="#666666" text-anchor="end" font-weight="400">plain and optimised prompt</text>
+<rect x="18" y="74" width="156" height="70" rx="6" fill="#f5f6f8" stroke="#c9cdd3" stroke-width="1.2"/>
+<text x="96.0" y="104" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">ten questions</text>
+<text x="96.0" y="124" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">in one prompt</text>
+<rect x="206" y="74" width="190" height="70" rx="6" fill="#f5f6f8" stroke="#c9cdd3" stroke-width="1.2"/>
+<text x="301.0" y="104" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">the model writes</text>
+<text x="301.0" y="124" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">“bar: yes=30 no=70”</text>
+<rect x="428" y="74" width="164" height="70" rx="6" fill="#f5f6f8" stroke="#c9cdd3" stroke-width="1.2"/>
+<text x="510.0" y="104" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">a parser reads</text>
+<text x="510.0" y="124" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">the numbers</text>
+<path d="M174 109.0H200" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M396 109.0H422" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="4" y="180" width="4" height="116" fill="#257de0"/>
+<text x="18" y="196" font-size="15.5" fill="#1b66bd" text-anchor="start" font-weight="600">Answer letters</text>
+<text x="592" y="196" font-size="14" fill="#666666" text-anchor="end" font-weight="400">text route after training</text>
+<rect x="18" y="214" width="156" height="70" rx="6" fill="#f5f6f8" stroke="#c9cdd3" stroke-width="1.2"/>
+<text x="96.0" y="244" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">a question with</text>
+<text x="96.0" y="264" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">A, B, C as answers</text>
+<rect x="206" y="214" width="190" height="70" rx="6" fill="#f5f6f8" stroke="#c9cdd3" stroke-width="1.2"/>
+<text x="301.0" y="244" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">probability of A, B, C</text>
+<text x="301.0" y="264" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">as the next token</text>
+<rect x="428" y="214" width="164" height="70" rx="6" fill="#f5f6f8" stroke="#c9cdd3" stroke-width="1.2"/>
+<text x="510.0" y="244" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">the shares follow</text>
+<text x="510.0" y="264" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">from those</text>
+<path d="M174 249.0H200" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M396 249.0H422" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="4" y="320" width="4" height="116" fill="#00957a"/>
+<text x="18" y="336" font-size="15.5" fill="#007f68" text-anchor="start" font-weight="600">Regression head</text>
+<text x="592" y="336" font-size="14" fill="#666666" text-anchor="end" font-weight="400">trained with the adapter</text>
+<rect x="18" y="354" width="156" height="70" rx="6" fill="#f5f6f8" stroke="#c9cdd3" stroke-width="1.2"/>
+<text x="96.0" y="384" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">a fixed short</text>
+<text x="96.0" y="404" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">prompt</text>
+<rect x="206" y="354" width="190" height="70" rx="6" fill="#f5f6f8" stroke="#c9cdd3" stroke-width="1.2"/>
+<text x="301.0" y="384" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">hidden state of</text>
+<text x="301.0" y="404" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">the last token</text>
+<rect x="428" y="354" width="164" height="70" rx="6" fill="#f5f6f8" stroke="#c9cdd3" stroke-width="1.2"/>
+<text x="510.0" y="384" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">a small network</text>
+<text x="510.0" y="404" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">gives 30 shares</text>
+<path d="M174 389.0H200" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M396 389.0H422" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#a)"/></svg>

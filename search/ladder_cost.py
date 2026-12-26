@@ -6,7 +6,7 @@ Writes ``ladder_cost.csv`` and ``ladder_cost_summary.csv`` to ``results/tables/`
 checked against the stored predictions. They are compared with the training mean (constant answer) and with the
 representative of the 2018 network.
 
-Cost comes in two readings (``docs/reproduce.md``), both taken from ``results/jobs/<job>/``:
+Cost comes in two readings (``docs/reference/cost.md``), both taken from ``results/jobs/<job>/``:
   ``*_recorded_gpu_hours``  seconds of training, search and scoring in the job records, without set-up and idle time
   ``*_vm_hours``            up-time of the VMs, with set-up and idle time. For later runs it is the queue step instead.
 

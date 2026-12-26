@@ -4,8 +4,8 @@
 
 ``approaches.csv`` has a row for every stage of every job in ``stages.csv``, for the winners of the program searches,
 and for the rows of ``posttraining.csv``. The kept and the last weights of a later run are two rows. The approaches are
-numbered in ``APPROACHES``, and ``docs/analyses.md`` explains the columns. Empty cells were not scored or not recorded,
-and the note columns say why.
+numbered in ``APPROACHES``, and ``docs/reference/analyses.md`` explains the columns. Empty cells were not scored or not
+recorded, and the note columns say why.
 
 Reads ``stages.csv``, ``candidates.csv`` and ``posttraining.csv`` in ``results/tables/``, the records in
 ``results/jobs/`` and the predictions in ``results/predictions/``.

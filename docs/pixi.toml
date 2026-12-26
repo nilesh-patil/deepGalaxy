@@ -1,0 +1,30 @@
+# The environment that builds the website. It is kept apart from the pixi.toml at the top, whose lock file records the
+# versions of the experiments.
+#
+#   pixi run --manifest-path docs/pixi.toml html      build the site into docs/_build/html
+#   pixi run --manifest-path docs/pixi.toml serve     look at it on http://localhost:8000
+
+[workspace]
+name = "deepgalaxy-docs"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64"]
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+sphinx = "*"
+pydata-sphinx-theme = "*"
+myst-parser = "*"
+sphinx-gallery = "*"
+sphinx-design = "*"
+sphinx-copybutton = "*"
+matplotlib = "*"
+numpy = "*"
+pandas = "*"
+pillow = "*"
+
+[tasks]
+html = { cmd = "sphinx-build -W --keep-going -b html . _build/html", description = "build the site, warnings are errors" }
+serve = { cmd = "python -m http.server 8000 --directory _build/html", description = "serve the built site on this machine" }
+clean = { cmd = "rm -rf _build gallery", description = "remove everything a build wrote" }

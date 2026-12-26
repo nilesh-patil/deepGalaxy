@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 716 666" width="716" height="666" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title id="t">The Galaxy Zoo 2 question tree</title><desc id="d">Smooth or featured comes first. Smooth leads to how rounded. Featured leads to edge-on disk. Edge-on yes leads to bulge shape, no leads to bar, then spiral arms. Spiral arms yes leads to how tightly wound, how many arms and bulge size, no leads to bulge size directly. How rounded, bulge shape and bulge size all lead to anything odd. The answer artifact ends the questions.</desc><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8z" fill="#7d8590"/></marker></defs><rect width="716" height="666" fill="#0d1117"/><rect x="200" y="12" width="260" height="56" rx="6" fill="#161c26" stroke="#3a4350" stroke-width="1.2"/>
+<text x="330.0" y="36" font-size="15.5" fill="#efefef" text-anchor="middle" font-weight="600">Smooth or featured?</text>
+<text x="330.0" y="56" font-size="13.5" fill="#9c9c9c" text-anchor="middle" font-weight="400">smooth · featured or disk · artifact</text>
+<rect x="4" y="236" width="186" height="56" rx="6" fill="#161c26" stroke="#3a4350" stroke-width="1.2"/>
+<text x="97.0" y="260" font-size="15.5" fill="#efefef" text-anchor="middle" font-weight="600">How rounded?</text>
+<text x="97.0" y="280" font-size="13.5" fill="#9c9c9c" text-anchor="middle" font-weight="400">round · in between · cigar</text>
+<rect x="310" y="122" width="170" height="56" rx="6" fill="#161c26" stroke="#3a4350" stroke-width="1.2"/>
+<text x="395.0" y="146" font-size="15.5" fill="#efefef" text-anchor="middle" font-weight="600">Edge-on disk?</text>
+<text x="395.0" y="166" font-size="13.5" fill="#9c9c9c" text-anchor="middle" font-weight="400">yes · no</text>
+<rect x="206" y="236" width="186" height="56" rx="6" fill="#161c26" stroke="#3a4350" stroke-width="1.2"/>
+<text x="299.0" y="260" font-size="15.5" fill="#efefef" text-anchor="middle" font-weight="600">Bulge shape?</text>
+<text x="299.0" y="280" font-size="13.5" fill="#9c9c9c" text-anchor="middle" font-weight="400">round · boxy · no bulge</text>
+<rect x="400" y="236" width="288" height="56" rx="6" fill="#161c26" stroke="#3a4350" stroke-width="1.2"/>
+<text x="544.0" y="260" font-size="15.5" fill="#efefef" text-anchor="middle" font-weight="600">Bar?</text>
+<text x="544.0" y="280" font-size="13.5" fill="#9c9c9c" text-anchor="middle" font-weight="400">yes · no</text>
+<rect x="400" y="326" width="288" height="56" rx="6" fill="#161c26" stroke="#3a4350" stroke-width="1.2"/>
+<text x="544.0" y="350" font-size="15.5" fill="#efefef" text-anchor="middle" font-weight="600">Spiral arms?</text>
+<text x="544.0" y="370" font-size="13.5" fill="#9c9c9c" text-anchor="middle" font-weight="400">yes · no</text>
+<rect x="400" y="430" width="288" height="56" rx="6" fill="#161c26" stroke="#3a4350" stroke-width="1.2"/>
+<text x="544.0" y="454" font-size="15.5" fill="#efefef" text-anchor="middle" font-weight="600">How tightly wound?</text>
+<text x="544.0" y="474" font-size="13.5" fill="#9c9c9c" text-anchor="middle" font-weight="400">tight · medium · loose</text>
+<rect x="400" y="514" width="288" height="56" rx="6" fill="#161c26" stroke="#3a4350" stroke-width="1.2"/>
+<text x="544.0" y="538" font-size="15.5" fill="#efefef" text-anchor="middle" font-weight="600">How many arms?</text>
+<text x="544.0" y="558" font-size="13.5" fill="#9c9c9c" text-anchor="middle" font-weight="400">1 · 2 · 3 · 4 · more than 4 · can't tell</text>
+<rect x="400" y="598" width="288" height="56" rx="6" fill="#161c26" stroke="#3a4350" stroke-width="1.2"/>
+<text x="544.0" y="622" font-size="15.5" fill="#efefef" text-anchor="middle" font-weight="600">How big is the bulge?</text>
+<text x="544.0" y="642" font-size="13.5" fill="#9c9c9c" text-anchor="middle" font-weight="400">dominant · obvious · just noticeable · no</text>
+<rect x="4" y="598" width="368" height="56" rx="6" fill="#161c26" stroke="#3a4350" stroke-width="1.2"/>
+<text x="188.0" y="622" font-size="15.5" fill="#efefef" text-anchor="middle" font-weight="600">Anything odd?</text>
+<text x="188.0" y="642" font-size="13.5" fill="#9c9c9c" text-anchor="middle" font-weight="400">yes · no</text>
+<path d="M250 68V82Q250 90 242 90H105.0Q97.0 90 97.0 98V230" fill="none" stroke="#7d8590" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="107.0" y="112" font-size="14" fill="#63a9f2" text-anchor="start" font-weight="600">smooth</text>
+<path d="M395 68V116" fill="none" stroke="#7d8590" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="405" y="98" font-size="14" fill="#63a9f2" text-anchor="start" font-weight="600">featured or disk</text>
+<path d="M460 40H536" fill="none" stroke="#7d8590" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="470" y="32" font-size="14" fill="#63a9f2" text-anchor="start" font-weight="600">artifact</text>
+<text x="543" y="45" font-size="14" fill="#9c9c9c" text-anchor="start" font-weight="400">no more questions</text>
+<path d="M350 178V194Q350 202 342 202H307.0Q299.0 202 299.0 210V230" fill="none" stroke="#7d8590" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="309.0" y="223" font-size="14" fill="#63a9f2" text-anchor="start" font-weight="600">yes</text>
+<path d="M440 178V194Q440 202 448 202H536.0Q544.0 202 544.0 210V230" fill="none" stroke="#7d8590" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="554.0" y="223" font-size="14" fill="#63a9f2" text-anchor="start" font-weight="600">no</text>
+<path d="M544.0 292V320" fill="none" stroke="#7d8590" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M544.0 382V424" fill="none" stroke="#7d8590" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="554.0" y="408" font-size="14" fill="#63a9f2" text-anchor="start" font-weight="600">yes</text>
+<path d="M544.0 486V508" fill="none" stroke="#7d8590" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M544.0 570V592" fill="none" stroke="#7d8590" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M688 354H700Q708 354 708 362V618Q708 626 700 626H694" fill="none" stroke="#7d8590" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="700" y="408" font-size="14" fill="#63a9f2" text-anchor="end" font-weight="600">no</text>
+<path d="M97.0 292V592" fill="none" stroke="#7d8590" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M299.0 292V592" fill="none" stroke="#7d8590" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M400 626H378" fill="none" stroke="#7d8590" stroke-width="1.5" marker-end="url(#a)"/></svg>

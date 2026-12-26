@@ -26,8 +26,12 @@ Each dataset card, at the pinned revision, states the licence in these words:
 
 ## In this repository
 
-* No image of any set is in this repository, and no label file. `pixi run fetch-data` and `pixi run fetch-extra`
-  download the sets from their publisher. The banner in `docs/figures/` is a drawing.
+* The images of 24 test galaxies are in `docs/_static/galaxies/`, for the website: the middle of each picture, made
+  smaller. Their votes and the predictions of three models are in `galaxies.json` next to them, and `docs/galaxies.py`
+  says how the 24 were drawn. The images come from the Sloan Digital Sky Survey through the Galaxy Zoo 2 set and stay
+  under CC BY-NC-SA 4.0.
+* No other image is in this repository, and no label file. `pixi run fetch-data` and `pixi run fetch-extra` download the
+  sets from their publisher. The banner in `docs/figures/` is a drawing.
 * Some votes of single Galaxy Zoo 2 galaxies are quoted in the records:
   * `results/tables/ladder_examples.csv` and `ladder_examples_questions.csv`, 162 test galaxies;
   * the examples inside saved prompt programs, 108 training galaxies (`program.json` under `results/jobs/`);
@@ -46,8 +50,8 @@ Each dataset card, at the pinned revision, states the licence in these words:
 
 ## Citation
 
-The votes were given by the Galaxy Zoo volunteers, who are named at http://authors.galaxyzoo.org. The images and votes
-were not altered here; what was made from them is listed above.
+The votes were given by the Galaxy Zoo volunteers, who are named at http://authors.galaxyzoo.org. The votes were
+not altered here. The 24 images were cropped and made smaller; what else was made from the data is listed above.
 
 The cards ask that, for each set used, the original Galaxy Zoo data release paper is cited, and the telescope
 description paper cited therein. Galaxy Zoo asks for one of its first two papers as well. The cards also mention a paper

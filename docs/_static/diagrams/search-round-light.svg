@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title id="t">One generation of a file search</title><desc id="d">The proposer model sees all earlier files and scores and writes up to four new training files. Each is checked and tried briefly, then trained for 20 minutes on one GPU, then scored on 300 validation galaxies. The scores go into the table the proposer sees next. After 20 files the winner is trained for 2 hours.</desc><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8z" fill="#8a8a8a"/></marker></defs><rect width="600" height="420" fill="#ffffff"/><rect x="6" y="16" width="250" height="80" rx="6" fill="#f5f6f8" stroke="#c9cdd3" stroke-width="1.2"/>
+<text x="131.0" y="42" font-size="15.5" fill="#191919" text-anchor="middle" font-weight="600">Table of results</text>
+<text x="131.0" y="63" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">every earlier file</text>
+<text x="131.0" y="81" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">with its score</text>
+<rect x="344" y="16" width="250" height="80" rx="6" fill="#f5f6f8" stroke="#257de0" stroke-width="1.6"/>
+<text x="469.0" y="42" font-size="15.5" fill="#191919" text-anchor="middle" font-weight="600">Proposer model</text>
+<text x="469.0" y="63" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">reads the table, writes up</text>
+<text x="469.0" y="81" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">to four new training files</text>
+<rect x="344" y="146" width="250" height="80" rx="6" fill="#f5f6f8" stroke="#c9cdd3" stroke-width="1.2"/>
+<text x="469.0" y="172" font-size="15.5" fill="#191919" text-anchor="middle" font-weight="600">Check and trial run</text>
+<text x="469.0" y="193" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">the rules, then a short run,</text>
+<text x="469.0" y="211" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">at most two repairs</text>
+<rect x="344" y="276" width="250" height="80" rx="6" fill="#f5f6f8" stroke="#c9cdd3" stroke-width="1.2"/>
+<text x="469.0" y="302" font-size="15.5" fill="#191919" text-anchor="middle" font-weight="600">Training</text>
+<text x="469.0" y="323" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">20 minutes on one GPU,</text>
+<text x="469.0" y="341" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">loading included</text>
+<rect x="6" y="146" width="250" height="80" rx="6" fill="#f5f6f8" stroke="#c9cdd3" stroke-width="1.2"/>
+<text x="131.0" y="172" font-size="15.5" fill="#191919" text-anchor="middle" font-weight="600">Score</text>
+<text x="131.0" y="193" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">error on the first 300</text>
+<text x="131.0" y="211" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">validation galaxies</text>
+<path d="M256 56H338" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M469.0 96V140" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M469.0 226V270" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M344 316H139.0Q131.0 316 131.0 308V232" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M131.0 146V102" fill="none" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="300" y="48" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">next</text>
+<text x="300" y="76" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">round</text>
+<rect x="6" y="374" width="588" height="38" rx="6" fill="none" stroke="#00957a" stroke-width="1.6"/>
+<text x="300" y="398" font-size="14.5" fill="#191919" text-anchor="middle" font-weight="600">After 20 files: the one with the lowest score is trained for 2 hours</text></svg>

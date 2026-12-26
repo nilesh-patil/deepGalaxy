@@ -1,42 +1,45 @@
-# Data, splits and the scorer
+# Data details
 
-[Back to the README](../README.md)
+The parts of the data handling that the [guide](../guide/data.md) leaves out: the pinned files, the scorer and its
+fingerprints, how four Galaxy Zoo campaigns were matched on the sky, and the image loader of the runs with more data.
 
 ## Galaxy Zoo 2
 
-The images and votes come from `mwalmsley/gz2` on Hugging Face, the SDSS slice of Galaxy Zoo Evo, pinned to one revision
-in `vlm/data.py`. The pictures are 424 px jpegs. Each galaxy has ten questions and 30 answers, and the target is the
-share of volunteers behind each answer.
+The images and votes come from `mwalmsley/gz2` on Hugging Face, pinned to one revision in `vlm/data.py`. It is the
+slice of Galaxy Zoo Evo from the Sloan Digital Sky Survey (SDSS). The pictures are 424 px jpegs. Each galaxy has ten
+questions and 30 answers, and the target is the share of volunteers behind each answer. A cell is one galaxy and one
+answer.
 
 When no volunteer was asked a question about a galaxy, that question has no votes and no shares. Those cells are left
 out of the loss and out of the score. The one exception is text training: the model always writes all ten lines, so a
 question without votes gets the training average as its target (`vlm/train_lora.py`).
 
+The repository has no record of whether the pretrained models had already seen these SDSS images.
+
 `pixi run --frozen fetch-data` downloads the pinned revision (about 2.5 GB) and prints the folder. Tasks that need the
 labels read that folder from `GZ2_DIR`.
 
-## The score
+The validation pool was drawn with seed 20180402, the test subset with 20180403 and the program pool with 20180404
+(`vlm/data.py`). The ids are in `vlm/splits/`.
+
+## The scorer and the fingerprints
 
 `vlm/score.py` takes the root mean square error over all cells with at least one vote, each with the same weight:
 457,013 cells on the full test split, 48,739 on the test subset. A value that could not be parsed counts as 1/k for a
 question with k answers, and predictions are clipped to [0, 1]. The scorer and the splits are fixed inputs. No search
 step edits them and nothing trains on them.
 
+`pixi run --frozen check` compares both with these recorded values. The runs write the first two into their records.
+
+| what | fingerprint |
+|---|---|
+| splits: `val_ids.txt` and `test_subset_ids.txt` | `81f1a89d728db5ab` |
+| scorer | `fec35226a697c964` |
+| program pool, drawn later | its sha256 is in `vlm/prepare.py` |
+
 Generated text was too slow to score on all 18,797 test galaxies at every stage, so every stage of every model job has a
 score on one fixed subset of 2,000 (`vlm/splits/test_subset_ids.txt`). The full split came later for the prompt stages
-and is what the README quotes. Which galaxies choose what is drawn in the [glossary](glossary.md#which-galaxies).
-
-## Four ways to get 30 numbers out of a language model
-
-* The model writes percentages and `vlm/prompts.py` parses the reply. This is the text route of the config search. Stage
-  `t` is called the text route too, but its finals parse nothing: they read the probabilities of the first answer letter
-  or digit (`ask_probabilities` in `search/program_api.py`).
-* A small regression head reads the hidden state of the last prompt token and is trained with squared error. In every
-  config search here the head won over the text.
-* The reply is forced onto the number grid and the probabilities of the number tokens give an expected value
-  (`vlm/constrained.py`).
-* A decision model returns a probability per option (`vlm/decision.py`). It was used once, beside [the LFM3
-  ladder](lfm3-vl-2b.md).
+and is what this site quotes. Which galaxies choose what is drawn in the [glossary](glossary.md#which-galaxies).
 
 ## Four campaigns, one split
 
@@ -75,19 +78,23 @@ them, that row is moved or dropped. The rules are in the header of `extra/manife
 | Galaxy Zoo CANDELS | test | 9,620 | 0 | 0 | 9,620 | 0 |
 | all | | 735,134 | 595,685 | 8,975 | 127,591 | 2,883 |
 
-Runs named `moredata_desi` train on Galaxy Zoo 2 and DESI, runs named `moredata_all` on all four, 425,308 extra rows.
-Nothing here reads the `eval` and `test` rows of the other campaigns. No image or vote of theirs is opened and no score
-on them is reported.
+Runs named `moredata_desi` train on Galaxy Zoo 2 and DESI. Runs named `moredata_all` train on all four, which adds
+425,308 extra rows. Of the `eval` and `test` rows of the other campaigns only ids and positions are read. No image or
+vote of theirs is opened and no score on them is reported.
 
 Of the 425,308 extra rows, 73,983 lie within 3 arcsec of a Galaxy Zoo 2 training galaxy, nearly all of them DESI images.
 They are second pictures of galaxies already in training. That is no leak, but it does mean the extra data is less new
 than its size suggests (`leakage_check.csv`, part d).
 
-<details>
-<summary>What the positions show: separations between the sets, twins, and the pairs near a radius</summary>
+`extra/splits/` has `manifest.json` (rules, pins, counts, fingerprints) and the sorted keys of the `eval`, `test` and
+`dropped` rows with the rule that put each there, 5.7 MB of text. Everything else is `train`. `pixi run --frozen
+fetch-extra` downloads the sets (26 GB), `pixi run --frozen build-manifest` builds the split and `pixi run --frozen
+check-manifest` builds it again and exits with a diff if anything moved.
 
-All of this is in `extra/splits/manifest.json`. Pairs of rows by separation in arcsec; a bin holds separations above its
-lower edge up to and including its upper edge, and 0 is in the first bin.
+### Separations between the sets
+
+All of this is in `extra/splits/manifest.json`. The table counts pairs of rows by separation in arcsec. Each bin holds
+separations above its lower edge up to and including its upper edge, and 0 is in the first bin.
 
 | pair of sets | 0-0.1 | 0.1-0.2 | 0.2-0.5 | 0.5-1 | 1-2 | 2-3 | 3-5 | 5-10 | 10-20 | 20-30 | 30-60 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -107,9 +114,9 @@ its published train split and the other in its published test split. No other se
 inside either Hubble set no two other rows are closer than 1.0 arcsec.
 
 18,735 of the 18,797 Galaxy Zoo 2 test galaxies are also in the published test split of Galaxy Zoo DESI, and none is in
-its train split. 74,459 Galaxy Zoo 2 training galaxies are DESI training rows. So are 855 galaxies of the validation
-pool, and those rows went to `eval`. One Galaxy Zoo 2 training galaxy is in the DESI test split. Four Hubble training
-rows are Galaxy Zoo 2 test galaxies and went to `test`.
+its train split. 74,459 Galaxy Zoo 2 training galaxies are in the published DESI train split, before rows were moved or
+dropped. So are 855 galaxies of the validation pool, whose rows went to `eval`. One Galaxy Zoo 2 training galaxy is in
+the DESI test split. Four Hubble training rows are Galaxy Zoo 2 test galaxies and went to `test`.
 
 Between 3 and 10 arcsec there are 340 pairs of a Galaxy Zoo 2 row and a DESI row, 96 at 3 to 5 and 244 at 5 to 10. By
 eye these are often one large galaxy that the two catalogues centre differently. The rule calls them two galaxies and
@@ -117,13 +124,6 @@ they were left that way. 61 of the pairs hold a Galaxy Zoo 2 test galaxy, and th
 split every time. 4 hold a validation galaxy, and there the 60 arcsec buffer drops the DESI row. The other 275 hold a
 training galaxy (264 of the DESI rows train, 6 are `test`, 2 `eval`, 3 dropped by the buffer). No row of the other
 campaigns within 60 arcsec of a held-out Galaxy Zoo 2 galaxy is trained on.
-
-</details>
-
-`extra/splits/` has `manifest.json` (rules, pins, counts, fingerprints) and the sorted keys of the `eval`, `test` and
-`dropped` rows with the rule that put each there, 5.7 MB of text. Everything else is `train`. `pixi run fetch-extra`
-downloads the sets (26 GB), `pixi run --frozen build-manifest` builds the split and `pixi run --frozen check-manifest`
-builds it again and exits with a diff if anything moved.
 
 ## The shared loader
 
@@ -136,8 +136,8 @@ Images are decoded once into a uint8 cache, in the view the model file uses when
 Which rows a step holds and how each is augmented depend on the seed and the step number only. Each pass goes through
 the rows in a new random order and cuts them into batches; the remainder is dropped. A control batch is all Galaxy Zoo
 2. A more-data batch is half Galaxy Zoo 2 and half rows from one pool of the other campaigns, so at the same minute it
-has seen half as many Galaxy Zoo 2 images as its control. Cells that don't count (no votes, or an answer of another
-campaign) are NaN in the target and masked.
+has seen about half as many Galaxy Zoo 2 images as its control. Cells that don't count (no votes, or an answer of
+another campaign) are NaN in the target and masked.
 
 A more-data model has one output head per campaign. Its loss is the Galaxy Zoo 2 loss plus the mean of the others. A
 more-data run therefore differs from its control in the data and in the extra heads, and this design can't tell the two
@@ -145,14 +145,17 @@ apart.
 
 The rewrite changed a few other things:
 
-* The CNN's cache holds its evaluation view (centre crop of half the side, 160 px), and the only augmentation left is
-  one of the 8 symmetries of the square. The random scale, shift and free rotation its own file had are gone.
+* The CNN's cache holds its evaluation view (the central 212 of 424 px, resized to 160 px), and the only augmentation
+  left is one of the 8 symmetries of the square. The random scale, shift and free rotation its own file had are gone.
 * The transformer keeps its augmentation, a turn and a mirror of a log-polar view. The view is computed without the
-  library call of the winning file and differs from it by at most one grey level in a few cells per image. Rows come in
-  permutation passes from the host, where the winning file made one shuffled pass and then drew rows with replacement on
-  the GPU.
+  library call of the winning file and differs from it by at most one grey level at a few grid points per image. Rows
+  come in permutation passes from the host, where the winning file made one shuffled pass and then drew rows with
+  replacement on the GPU.
 
 The cache of the Galaxy Zoo 2 training split is 13.1 GB for the CNN (170,377 images of 160 x 160, about 100 seconds to
 build with 7 processes) and 8.4 GB for the transformer (128 x 128, about 12 minutes). A run reads it once before its
 clock starts. Each row is read with its own read call. On the disks used here, rows not yet in memory came at about
 2,700 images a second that way and at about 580 through a memory map.
+
+The runs that used the loader are listed under [later runs](experiments.md#later-runs-best-reading-and-more-data), and
+the commands are under [the shared-loader runs](commands.md#the-shared-loader-runs).
