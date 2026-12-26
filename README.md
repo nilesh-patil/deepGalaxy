@@ -121,11 +121,11 @@ always answering the training average gives 0.277. The galaxies come from the SD
 
 ## Try it
 
-To look at the numbers you need [pixi](https://pixi.sh) and a minute. The prefix on the clone skips 2.8 GB of trained
-weights that no table needs.
+To look at the numbers you need [pixi](https://pixi.sh) and a minute. The clone leaves out the 2.8 GB of trained weights;
+no table needs them, and [weights/README.md](weights/README.md) says how to get them.
 
 ```
-GIT_LFS_SKIP_SMUDGE=1 git clone <this repository> && cd deepGalaxy
+git clone https://github.com/nilesh-patil/deepGalaxy.git && cd deepGalaxy
 curl -fsSL https://pixi.sh/install.sh | sh
 pixi install --frozen
 pixi run --frozen python -c "import pandas as pd; t = pd.read_csv('results/tables/ladder_summary.csv'); print(t[['rung', 'kind', 'representative_model', 'representative_test_rmse']].round(4).to_string(index=False))"

@@ -2,6 +2,8 @@
 
 [Back to the README](README.md)
 
+The licences of the models the weights were trained from are in [weights/README.md](weights/README.md#terms).
+
 Two of the 2017 files are adapted from public Keras code. The dropout, the regularisers and the input size were changed
 for this project.
 

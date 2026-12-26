@@ -2,12 +2,14 @@
 
 You don't need these to read or rebuild any table. They are for scoring the trained models again without training them.
 
-The large files are in Git LFS, 34 of them and 2.8 GB together. Until you pull them a clone has small pointer files:
+The large files are in Git LFS, 34 of them and 2.8 GB together. A clone has small pointer files in their place
+(`.lfsconfig` leaves `weights/` out, which is why the lines below need the empty `--exclude`). Please pull only the model
+you need, the downloads count against a small monthly limit:
 
 ```
-git lfs pull --include "weights/qwen35-08b/**"     # one model
-git lfs pull --include "weights/**"                # everything
-cd weights && shasum -a 256 -c SHA256SUMS          # fails on files that are still pointers
+git lfs pull --include "weights/qwen35-08b/**" --exclude ""     # one model
+git lfs pull --include "weights/**" --exclude ""                # everything
+cd weights && shasum -a 256 -c SHA256SUMS                       # fails on files that are still pointers
 ```
 
 ## What is here
@@ -22,9 +24,8 @@ cd weights && shasum -a 256 -c SHA256SUMS          # fails on files that are sti
 | `lfm25-vl-450m/t_rehearsal/` | a rehearsal of the text route | `adapter/`, `adapter_sha256.json` | LFM2.5-VL 450M |
 
 `<model>` is one of `qwen35-08b`, `qwen35-2b`, `qwen35-4b`, `qwen35-9b`, `smolvlm-256m`, `smolvlm2-22b`, `gemma4-e2b`
-(all Apache-2.0), `lfm25-vl-450m` and `lfm25-vl-16b` (their publisher's own licence, on the model cards). The licence
-names are the ones the cards carry. Base models are not here; they are downloaded from their publishers when a run
-starts.
+(all Apache-2.0), `lfm25-vl-450m` and `lfm25-vl-16b` (LFM Open License v1.0). The licence names are the ones the cards
+carry. Base models are not here; they are downloaded from their publishers when a run starts.
 
 `qwen35-08b/f/` is the start that collapsed. Use `f_second_start/` if you want that model to work.
 
@@ -55,4 +56,17 @@ and a rerun trains its own weights.
 
 Everything here was trained on Galaxy Zoo data under CC BY-NC-SA 4.0 ([DATA_LICENCE.md](../DATA_LICENCE.md)). As far as
 the weights derive from that data they come under the same terms: attribution, non-commercial, share-alike. An adapter
-or a fine-tuned encoder also derives from its base model and comes under that model's licence too.
+or a fine-tuned encoder also derives from its base model and comes under that model's licence too. Copies of both
+licences are in [licences/](licences):
+
+| base model | publisher | licence |
+|---|---|---|
+| Qwen3.5 0.8B, 2B, 4B, 9B | Alibaba Cloud (Copyright 2026) | [Apache-2.0](licences/apache-2.0.txt) |
+| Gemma 4 E2B | Google | [Apache-2.0](licences/apache-2.0.txt) |
+| SigLIP 2 base | Google, in the Keras version | [Apache-2.0](licences/apache-2.0.txt) |
+| SmolVLM 256M, SmolVLM2 2.2B | Hugging Face | [Apache-2.0](licences/apache-2.0.txt) |
+| LFM2.5-VL 450M, 1.6B | Liquid AI | [LFM Open License v1.0](licences/lfm-open-license-1.0.txt) |
+
+What I changed: I trained LoRA adapters and a small regression head on these models with Galaxy Zoo 2 votes. The text
+route (`t`) has an adapter and no head, `enc-siglip2/linear_probe/` a head and no adapter. The files here are those
+adapters and heads. The publishers' own weights are not among them.
