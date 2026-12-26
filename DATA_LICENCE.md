@@ -2,7 +2,8 @@
 
 [Back to the README](README.md)
 
-This note covers the data the code reads and what in this repository is derived from it.
+This note covers the data the code reads and what in this repository is derived from it. The code itself is under the
+MIT licence (`LICENSE`).
 
 ## The sets
 
@@ -26,7 +27,7 @@ Each dataset card, at the pinned revision, states the licence in these words:
 ## In this repository
 
 * No image of any set is in this repository, and no label file. `pixi run fetch-data` and `pixi run fetch-extra`
-  download the sets from their publisher.
+  download the sets from their publisher. The banner in `docs/figures/` is a drawing.
 * Some votes of single Galaxy Zoo 2 galaxies are quoted in the records:
   * `results/tables/ladder_examples.csv` and `ladder_examples_questions.csv`, 162 test galaxies;
   * the examples inside saved prompt programs, 108 training galaxies (`program.json` under `results/jobs/`);
@@ -35,8 +36,8 @@ Each dataset card, at the pinned revision, states the licence in these words:
     `prompt_search_*.json` under `results/jobs/`).
 * These excerpts are under CC BY-NC-SA 4.0 (attribution, non-commercial, share-alike), and so is everything here that
   was computed from the sets: the id lists of the splits (`vlm/splits/`, `extra/splits/`), the mean training vote
-  fraction per answer (`vlm/splits/train_answer_means.txt`), and the predictions, scores and tables under
-  `results/`.
+  fraction per answer (`vlm/splits/train_answer_means.txt`), the predictions, scores and tables under `results/`, and
+  the charts in `docs/figures/`.
 * The cards' request about models: every model file, config and training script of the runs reported here is in this
   repository as source code. The final and kept weights of the runs whose weights were kept are in `weights/`
   (`weights/README.md`); as far as they are derived from the sets they come under the same terms.
